@@ -5,6 +5,8 @@ extends Node2D
 ## The characters of ZoneData.layout:
 ## . grass   , path   ~ water   ^ chasm   = bridge   T tree   Y dead tree   R rock   B bush
 ## W ruin wall   H house   A arch   U altar   G grave   I lantern   F f fence   O barrel   S start
+## N forest tree   Q well   V tent   k campfire   c crystals of the corruption   K roots that block a way
+## C chest   j journal page   i old inscription
 ## People, things to gather and enemies are listed below.
 const NPCS: Dictionary[String, StringName] = {"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom"}
 const GATHER: Dictionary[String, StringName] = {
@@ -12,12 +14,13 @@ const GATHER: Dictionary[String, StringName] = {
 }
 const ENEMIES: Dictionary[String, StringName] = {"w": &"corrupted_wolf"}
 ## Layout characters that the hero cannot stand on.
-const BLOCKED: String = "TYRWHAUGIFfO~^"
+const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKk~^"
 const ART: String = "res://assets/pilot/world/"
 ## Pixels each picture reaches below its ground position. Must match tools/art/map.py.
 const DROPS: Dictionary[String, float] = {
 	"tree": 48.0, "rock": 32.0, "bush": 24.0, "wall": 32.0, "house": 32.0, "arch": 40.0, "altar": 32.0, "grave": 22.0,
-	"lantern": 24.0, "fence": 30.0, "barrel": 20.0,
+	"lantern": 24.0, "fence": 30.0, "barrel": 20.0, "well": 38.0, "tent": 42.0, "fire": 30.0, "crystal": 30.0,
+	"roots": 40.0, "chest": 22.0, "journal": 15.0, "stone": 28.0,
 }
 const GROUND_PIECE: Vector2 = Vector2(1024.0, 800.0)
 ## Texture pixels per world pixel. The camera shows the world small enough for this to be sharp.
@@ -228,6 +231,24 @@ func _build_objects() -> void:
 				# The variants match prop_names in tools/art/map.py, which draws the shadows.
 				"T":
 					_add_prop("tree_a%d" % ((x + y * 2) % 3), center, Iso.circle_polygon(0.3))
+				"N":
+					_add_prop("tree_c%d" % ((x * 3 + y) % 4), center, Iso.circle_polygon(0.3))
+				"Q":
+					_add_prop("well0", center, Iso.circle_polygon(0.46))
+				"V":
+					_add_prop("tent0", center, Iso.box_polygon(Vector2.ONE))
+				"k":
+					_add_prop("fire0", center, Iso.circle_polygon(0.3))
+				"c":
+					_add_prop("crystal%d" % (x % 2), center, Iso.circle_polygon(0.28))
+				"K":
+					_add_prop("roots0", center, Iso.box_polygon(Vector2.ONE))
+				"C":
+					_add_prop("chest0", center, Iso.box_polygon(Vector2(0.6, 0.45)))
+				"j":
+					_add_prop("journal0", center, PackedVector2Array())
+				"i":
+					_add_prop("stone0", center, Iso.box_polygon(Vector2(0.7, 0.3)))
 				"Y":
 					_add_prop("tree_b%d" % (x % 2), center, Iso.circle_polygon(0.3))
 				"R":
@@ -276,7 +297,7 @@ func _add_prop(art: String, ground: Vector2, collision: PackedVector2Array) -> v
 	var prop: Prop = Prop.new()
 	prop.texture = load(ART + art + ".png")
 	prop.position = Iso.to_screen(ground)
-	prop.drop = DROPS[art.rstrip("0123456789").trim_suffix("_a").trim_suffix("_b")]
+	prop.drop = DROPS[art.get_slice("_", 0).rstrip("0123456789")]
 	entities.add_child(prop)
 	if not collision.is_empty():
 		entities.add_child(_static_body(ground, collision, Iso.PHYSICS_SOLID))

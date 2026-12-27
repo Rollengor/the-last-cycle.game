@@ -58,3 +58,6 @@ SAFE = (0, 27, 26, 11)  # x, y, width, depth: enemies stay out.
 PLACES = {"wolf_clearing": (13.5, 13.5, 4.0)}  # Centre and radius.
 DRY = (2,)  # Indices of rivers without water.
 RESPAWN = 6.0
+CHAPELS = ((26.5, 4.8),)
+KEEPS = ((-2.2, -2.2),)  # A gate house beyond the edge.
+BOULDERS = ((-12.5, 6.0, 0.8), (-11.8, 6.5, 0.45), (13.0, -2.0, 0.7), (-3.4, -12.8, 0.55), (15.0, 4.0, 0.9))

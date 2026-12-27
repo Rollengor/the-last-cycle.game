@@ -1,7 +1,9 @@
 """Renders a zone in the muted valley style: the ground in large pieces, and the things that
 stand on it as separate sprites, which all zones share. The plan comes from zone_plan.py.
 
-    blender --background --factory-startup --python tools/art/map.py -- ground|props OUT_DIR [ZONE]
+    blender --background --factory-startup --python tools/art/map.py -- ground|props OUT_DIR [ZONE [I,J ...]]
+
+"props" renders only the sprites that assets/pilot/world/ does not have yet. To redraw one, delete it first.
 
 The valley tools in ravine.py work in any flat coordinates; here they are game ground metres.
 """
@@ -16,6 +18,7 @@ import bpy
 from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import objects  # noqa: E402
 import zone_plan  # noqa: E402
 import ravine  # noqa: E402
 import render as kit  # noqa: E402
@@ -39,6 +42,8 @@ def b(gx, gy, z=0.0):
 ravine.at = b
 ravine.RIVERS = plan.RIVERS
 ravine.PATHS = plan.PATHS
+ravine.DRY = plan.DRY
+ravine.BOULDERS = plan.BOULDERS
 land.height = lambda x, y: 0.0
 
 # Screen right, as a ground direction.
@@ -194,12 +199,15 @@ def make_models(study):
     made["fence0"] = models.build(lambda: study.fence((-0.5, 0.0), (0.5, 0.0)))
     made["fence1"] = models.build(lambda: study.fence((0.0, -0.5), (0.0, 0.5)))
     made["barrel0"] = models.build(lambda: study.barrel(0, 0))
+    made.update(objects.build(study, models))
     return models, made
 
 
 def prop_names(c, x, y):
     """Matches _build_objects in world/zone.gd."""
-    return {"T": "tree_a%d" % ((x + y * 2) % 3), "Y": "tree_b%d" % (x % 2), "R": "rock%d" % ((x + y) % 2), "B": "bush0",
+    return {"N": "tree_c%d" % ((x * 3 + y) % 4), "Q": "well0", "V": "tent0", "k": "fire0", "c": "crystal%d" % (x % 2),
+            "K": "roots0", "C": "chest0", "j": "journal0", "i": "stone0",
+            "T": "tree_a%d" % ((x + y * 2) % 3), "Y": "tree_b%d" % (x % 2), "R": "rock%d" % ((x + y) % 2), "B": "bush0",
             "W": "wall%d" % ((x + y) % 2), "H": "house0", "A": "arch0", "U": "altar0", "G": "grave%d" % (x // 2 % 2),
             "I": "lantern0", "F": "fence0", "f": "fence1", "O": "barrel0"}.get(c)
 
@@ -244,6 +252,9 @@ class Valley(ravine.Ravine):
         self.put(mesh, (0, 0, 0))
 
     def water_sheet(self):
+        wet = [river for n, river in enumerate(plan.RIVERS) if n not in plan.DRY]
+        if not wet:
+            return
         mat = self.water_material()
         cell, made = 0.14, {}
         west, _, north, _ = ground_bounds()
@@ -252,7 +263,7 @@ class Valley(ravine.Ravine):
         def corner(i, j):
             if (i, j) not in made:
                 u, v = west + i * cell, north + j * cell
-                depth = min(plan.RIVERS[:2], key=lambda river: ravine.polyline(river[0], u, v)[0] - river[1])[2]
+                depth = min(wet, key=lambda river: ravine.polyline(river[0], u, v)[0] - river[1])[2]
                 made[i, j] = bm.verts.new(b(u, v, -depth + 0.5))
             return made[i, j]
 
@@ -260,7 +271,7 @@ class Valley(ravine.Ravine):
         for j in range(int((south - north) / cell)):
             for i in range(int((east - west) / cell)):
                 u, v = west + i * cell, north + j * cell
-                if on_picture(u, v, 160.0) and min(zone_plan.distance(p, u, v) - w for p, w, _ in plan.RIVERS[:2]) < 0.6:
+                if on_picture(u, v, 160.0) and min(zone_plan.distance(p, u, v) - w for p, w, _ in wet) < 0.6:
                     bm.faces.new((corner(i, j), corner(i, j + 1), corner(i + 1, j + 1), corner(i + 1, j)))
         self.put(self.mesh(bm, mat, True), (0, 0, 0))
 
@@ -345,22 +356,21 @@ class Valley(ravine.Ravine):
                     s = rng.uniform(0.4, 0.75)
                     self.put(white, b(fu, fv), (s, s, s), rng.uniform(0, 6.3))
 
-    def chapel(self):
-        """The broken floor of the ruined chapel, with rubble."""
+    def chapel(self, cx, cy):
+        """The broken floor of a ruined chapel, with rubble."""
         rng = self.rng
         floor = [self.slab_mesh(i + 30, self.stones_light[i % 3], 0.05) for i in range(5)]
-        self.paved = set()
         for i in range(-7, 8):
             for j in range(-6, 7):
                 x, y = i * 0.45 + (j % 2) * 0.2 + rng.uniform(-0.08, 0.08), j * 0.45 + rng.uniform(-0.08, 0.08)
                 if (x / 3.2) ** 4 + (y / 2.6) ** 4 > 1.0 + rng.uniform(-0.35, 0.2) or rng.random() < 0.07:
                     continue
                 size = rng.uniform(0.22, 0.31)
-                self.put(rng.choice(floor), b(26.5 + x, 4.8 + y, rng.uniform(0.0, 0.02)), (size, size, 1.0), rng.uniform(0, 6.3))
-        self.paved = {x * 1000 + y for x in range(24, 29) for y in range(3, 7)}
+                self.put(rng.choice(floor), b(cx + x, cy + y, rng.uniform(0.0, 0.02)), (size, size, 1.0), rng.uniform(0, 6.3))
+        self.paved |= {x * 1000 + y for x in range(int(cx) - 2, int(cx) + 3) for y in range(int(cy) - 1, int(cy) + 3)}
         for _ in range(50):
-            u, v = 26.5 + rng.uniform(-4.0, 4.0), 4.8 + rng.uniform(-3.2, 3.2)
-            if abs(u - 26.5) > 2.2 or abs(v - 4.8) > 1.6:
+            u, v = cx + rng.uniform(-4.0, 4.0), cy + rng.uniform(-3.2, 3.2)
+            if abs(u - cx) > 2.2 or abs(v - cy) > 1.6:
                 self.block(b(u, v, 0.06), (rng.uniform(0.1, 0.34), rng.uniform(0.1, 0.22), 0.12), rng.uniform(0, 3.1),
                            tilt=rng.uniform(-0.4, 0.4))
 
@@ -426,6 +436,9 @@ class Valley(ravine.Ravine):
         """Trees, rocks and bushes beyond the edge of the map."""
         rng = self.rng
         kinds = ["tree_a0", "tree_a1", "tree_a2", "tree_a0", "tree_a1", "tree_b0", "tree_b1", "rock0", "rock1", "bush0", "bush0"]
+        if plan.WOODS:
+            kinds = ["tree_a0", "tree_a1", "tree_a2", "tree_c0", "tree_c0", "tree_c1", "tree_c2", "tree_c3", "tree_b0",
+                     "rock0", "rock1", "bush0"]
         west, east, north, south = ground_bounds()
         y = north
         while y < south:
@@ -434,7 +447,7 @@ class Valley(ravine.Ravine):
                 gx, gy = x + rng.uniform(-0.7, 0.7), y + rng.uniform(-0.7, 0.7)
                 front = gx > plan.WIDTH or gy > plan.HEIGHT
                 clear = not inside(gx, gy, 2.5 if front else 0.6)
-                keep = -9.0 < gx + gy < 0.0 and abs(gx - gy) < 14.0
+                keep = plan.KEEPS and -9.0 < gx + gy < 0.0 and abs(gx - gy) < 14.0
                 if (on_picture(gx, gy, 200.0) and clear and not keep and ravine.water_distance(gx, gy) > 0.8
                         and ravine.path_distance(gx, gy) > 0.8 and rng.random() < 0.8):
                     models.place(made[rng.choice(kinds)], b(gx, gy), rng.uniform(0.85, 1.2), rng.uniform(-0.6, 0.6))
@@ -444,7 +457,9 @@ class Valley(ravine.Ravine):
 
 def ground(study, out):
     models, made = make_models(study)
-    study.chapel()
+    study.paved = set()
+    for spot in plan.CHAPELS:
+        study.chapel(*spot)
     study.land_mesh()
     study.cliffs()
     study.water_sheet()
@@ -455,13 +470,15 @@ def ground(study, out):
     study.growth()
     for spec in plan.BRIDGES:
         study.bridge(*spec)
-    study.gatehouse(-2.2, -2.2)
+    for spot in plan.KEEPS:
+        study.gatehouse(*spot)
 
     # Shadows of the things that the game draws as sprites.
     for y, line in enumerate(LAYOUT):
         for x, c in enumerate(line):
             name = prop_names(c, x, y)
-            if name:
+            # What can disappear during the game casts no baked shadow.
+            if name and c not in "cK":
                 models.place(made[name], b(x + 0.5, y + 0.5), seen=False)
     study.wilds(models, made)
 
@@ -476,17 +493,20 @@ def ground(study, out):
     scene.scene.cycles.use_denoising = True
     r.use_persistent_data = True
     width, height = PIECE[0] + 2 * BLEED, PIECE[1] + 2 * BLEED
-    progress = Progress("ground", PIECES[0] * PIECES[1])
-    for j in range(PIECES[1]):
-        for i in range(PIECES[0]):
-            sx = ORIGIN[0] + (i + 0.5) * PIECE[0]
-            sy = ORIGIN[1] + (j + 0.5) * PIECE[1]
-            gx, gy = (sx / 64.0 + sy / 32.0) / 2.0, (sy / 32.0 - sx / 64.0) / 2.0
-            camera.location = home + b(gx, gy)
-            scene.frame(width, height, (width / 2.0, height / 2.0))
-            r.resolution_x, r.resolution_y = int(width * SCALE), int(height * SCALE)
-            scene.render("%s/ground_%d_%d.png" % (out, i, j))
-            progress.step()
+    pieces = [(i, j) for j in range(PIECES[1]) for i in range(PIECES[0])]
+    wanted = sys.argv[sys.argv.index("--") + 4:]  # "i,j" to try a few pieces first.
+    if wanted:
+        pieces = [tuple(int(n) for n in piece.split(",")) for piece in wanted]
+    progress = Progress("ground_" + plan.id, len(pieces))
+    for i, j in pieces:
+        sx = ORIGIN[0] + (i + 0.5) * PIECE[0]
+        sy = ORIGIN[1] + (j + 0.5) * PIECE[1]
+        gx, gy = (sx / 64.0 + sy / 32.0) / 2.0, (sy / 32.0 - sx / 64.0) / 2.0
+        camera.location = home + b(gx, gy)
+        scene.frame(width, height, (width / 2.0, height / 2.0))
+        r.resolution_x, r.resolution_y = int(width * SCALE), int(height * SCALE)
+        scene.render("%s/ground_%d_%d.png" % (out, i, j))
+        progress.step()
 
 
 # --- sprites ---------------------------------------------------------------
@@ -568,14 +588,16 @@ def props(study, out):
     scene.scene.cycles.samples = 48
     scene.scene.cycles.use_denoising = True
     # Name to width, height, and the row where the ground position lands.
-    sizes = {"tree": (380, 360, 312.0), "rock": (130, 110, 78.0), "bush": (110, 100, 76.0), "wall": (128, 152, 120.0),
+    sizes = {**objects.SIZES, "tree": (380, 360, 312.0), "rock": (130, 110, 78.0), "bush": (110, 100, 76.0), "wall": (128, 152, 120.0),
              "house": (150, 224, 192.0), "arch": (220, 290, 250.0), "altar": (130, 120, 88.0), "grave": (80, 100, 78.0),
              "lantern": (110, 190, 166.0), "fence": (110, 100, 70.0), "barrel": (64, 90, 70.0),
              "spores": (80, 80, 68.0), "web": (80, 80, 68.0), "root": (80, 80, 68.0), "shard": (80, 80, 68.0),
              "branch": (80, 80, 68.0)}
+    have = pathlib.Path(__file__).resolve().parents[2] / "assets/pilot/world"
+    made = {name: model for name, model in made.items() if not (have / (name + ".png")).exists()}
     progress = Progress("props", len(made))
     for name, model in made.items():
-        width, height, anchor = sizes[name.rstrip("0123456789").removesuffix("_a").removesuffix("_b")]
+        width, height, anchor = sizes[name.split("_")[0].rstrip("0123456789")]
         copy = models.place(model, Vector((0, 0, 0)))
         scene.frame(width, height, (width / 2.0, anchor))
         r.resolution_x, r.resolution_y = width, height

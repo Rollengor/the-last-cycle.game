@@ -40,6 +40,9 @@ RIVERS = (
     (((17.0, 11.5), (12.0, 7.6), (9.0, 4.8), (7.2, 2.0), (5.8, 0.2)), 0.8, 1.3),
     (((-19.0, -0.5), (-13.0, 1.4), (-9.0, 0.6), (-6.4, 2.4)), 1.5, 2.6),
 )
+DRY = (2,)  # Indices of the rivers without water.
+# Loose big stones: position and size.
+BOULDERS = ((-12.5, 6.0, 0.8), (-11.8, 6.5, 0.45), (13.0, -2.0, 0.7), (-3.4, -12.8, 0.55), (15.0, 4.0, 0.9))
 # Paths: points and half width.
 PATHS = (
     (((-17.0, -8.5), (-10.0, -5.6), (-6.0, -6.4), (-1.6, -5.2), (0.6, -2.0), (-0.4, 1.6), (-2.6, 4.6), (-5.6, 6.6), (-7.0, 10.0), (-9.0, 16.0)), 0.95),
@@ -183,15 +186,15 @@ class Ravine(land.Study):
                                      at(u - nu * side * into + rng.uniform(-0.12, 0.12), v - nv * side * into + rng.uniform(-0.12, 0.12), z),
                                      (s, s * rng.uniform(0.7, 1.1), s * rng.uniform(0.9, 1.5)), rng.uniform(0, 6.3))
         # Stones standing in the water, each with a collar of foam.
-        points, wide, depth = RIVERS[0]
-        for i in range(46):
+        points, wide, depth = next((r for n, r in enumerate(RIVERS) if n not in DRY), ((), 0, 0))
+        for i in range(46 if points else 0):
             (au, av), (bu, bv) = points[i % (len(points) - 1)], points[i % (len(points) - 1) + 1]
             t = rng.random()
             u, v = au + (bu - au) * t + rng.uniform(-0.75, 0.75), av + (bv - av) * t + rng.uniform(-0.5, 0.5)
             s = rng.uniform(0.1, 0.3)
             self.put(rng.choice(bare), at(u, v, -depth + 0.5), (s, s, s * 0.75), rng.uniform(0, 6.3))
             self.foam(u, v, -depth + 0.56, s * 1.5, s * 0.8, 70)
-        for u, v, s in ((-12.5, 6.0, 0.8), (-11.8, 6.5, 0.45), (13.0, -2.0, 0.7), (-3.4, -12.8, 0.55), (15.0, 4.0, 0.9)):
+        for u, v, s in BOULDERS:
             self.put(rng.choice(big), at(u, v, s * 0.15), (s, s * 0.9, s * 0.75), rng.uniform(0, 6.3))
 
     def foam(self, u, v, z, ru, rv, count):
@@ -288,15 +291,19 @@ class Ravine(land.Study):
         links.new(clear.outputs["BSDF"], blend.inputs[1])
         links.new(glow.outputs["Emission"], blend.inputs[2])
         links.new(blend.outputs["Shader"], out.inputs["Surface"])
-        points, wide, depth = RIVERS[2]
-        for z in (-depth * 0.75, -depth * 0.55, -depth * 0.4):
-            bm = bmesh.new()
-            rows = []
-            for u, v in points:
-                rows.append([bm.verts.new(at(u, v + s * (wide + 0.3), z)) for s in (-1.0, 1.0)])
-            for a, b in zip(rows, rows[1:]):
-                bm.faces.new((a[0], a[1], b[1], b[0]))
-            self.put(self.mesh(bm, mat), (0, 0, 0))
+        for index in DRY:
+            points, wide, depth = RIVERS[index]
+            for z in (-depth * 0.75, -depth * 0.55, -depth * 0.4):
+                bm = bmesh.new()
+                rows = []
+                for k, (u, v) in enumerate(points):
+                    (au, av), (bu, bv) = points[max(0, k - 1)], points[min(len(points) - 1, k + 1)]
+                    length = math.hypot(bu - au, bv - av)
+                    nu, nv = -(bv - av) / length, (bu - au) / length
+                    rows.append([bm.verts.new(at(u + nu * s * (wide + 0.3), v + nv * s * (wide + 0.3), z)) for s in (-1.0, 1.0)])
+                for a, b in zip(rows, rows[1:]):
+                    bm.faces.new((a[0], a[1], b[1], b[0]))
+                self.put(self.mesh(bm, mat), (0, 0, 0))
 
     # --- paving and plants -------------------------------------------------
 

@@ -24,7 +24,7 @@ CAMERA_EDGE = 5
 DEFAULTS = {
     "RIVERS": (), "DRY": (), "PATHS": (), "BRIDGES": (), "FALLS": (), "THINGS": {}, "SAFE": (0, 0, 0, 0),
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
-    "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (),
+    "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (),
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKk~^"
