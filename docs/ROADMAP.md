@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Phase 1: planning | These documents | Approved |
 | **Phase 2: prototype** | Movement, combat, one wolf, loot, touch controls | Combat feels responsive in a playtest; art and audio sources chosen |
-| **Phase 3: RPG systems** (built, awaiting playtest) | Levels, skills, inventory, equipment, crafting, quests, dialogue, saves | Systems work together and survive save/load |
+| **Phase 3: RPG systems** (passed: playtested on a phone, version 0.6.0) | Levels, skills, inventory, equipment, crafting, quests, dialogue, saves | Systems work together and survive save/load |
 | Phase 4a: Springlands | One finished region with final art, Willowbrook, 3 quests, the Ancient Root | Quality approved; frame rate measured on a phone |
 | Phases 4b–5: content | Four more regions, bosses, full story, both endings | Playable start to finish in 2–3 hours |
 | Phase 6: polish | Animation, effects, lighting, music | No placeholders left |
@@ -21,11 +21,14 @@ The Ancient Root is built in 4a so that the boss system is proven before four mo
 - The Wardens change to the story was approved.
 - Still open from this gate: the source of final art and sound.
 
+## Art baseline, 2026-12-27
+
+The basic graphics and models are settled: models built in code and rendered to sprites with Blender, in the muted valley style. This test map and the zoom of 0.55 have been checked on a PC only.
+
 ## Open decisions
 
 | Decision | Needed by |
 | --- | --- |
-| Source of final art: 3D rendered to sprites, commissioned or licensed 2D, or generated images | Before Phase 4a |
 | Source of music and sound | Before Phase 4a |
 | Frame rate measured on a mid-range Android phone | Before Phase 4a |
 | Mac or macOS runner, and an Apple Developer account | Before Phase 8 |
