@@ -15,6 +15,7 @@ godot --headless --fixed-fps 60 --path . -s tests/run_tests.gd -- --filter=test_
 godot --path . --resolution 1600x720 -s tools/capture.gd -- --out=DIR # screenshots of town, a scripted fight and every menu (needs a display)
 godot --path . -s tools/capture.gd -- --stress                        # frame times with 15 wolves
 godot --headless --path . --export-debug "Android debug" build/the-last-cycle-debug.apk  # arm64 test APK
+tools/check_export.sh                                                 # the exported pack has the same data and working dialogue; run after changing data
 tools/make_placeholders.sh                                            # regenerate placeholder art and sound (needs a display)
 ```
 
@@ -30,6 +31,7 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - `Combatant.members(team)` lists the living fighters.
 - **Progress:** `GameState.hero` (`HeroState`) is the only lasting state; call `GameState.changed()` after altering it. Rules are in `systems/`, and `Stats.compute` is the only place bonuses add up. See `docs/ARCHITECTURE.md`.
 - **UI:** `Menus` stacks `Screen`s over a paused game. A screen rebuilds itself from state in `build()`; call `refresh()`, never rebuild inside a button press.
+- Keep `editor/export/convert_text_resources_to_binary` off: the conversion emptied every `PackedStringArray` property in the exported game. Tests run from the project, so they cannot see export-only faults.
 - Load data folders with `ResourceLoader.list_directory`, not `DirAccess`, which sees different names in an exported game.
 - `world/prototype.gd` is a temporary test map built from text. Real regions will be editor scenes. Enemies can't navigate corridors one tile wide.
 

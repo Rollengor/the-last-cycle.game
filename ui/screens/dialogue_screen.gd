@@ -26,7 +26,11 @@ static func greeting(data: NpcData) -> PackedStringArray:
 
 func build() -> void:
 	var list: VBoxContainer = scroll_list(body)
-	list.add_child(UiTheme.label(tr(lines[line]), 24))
+	# Missing lines are an error, but must not take the buttons with them.
+	if lines.is_empty():
+		push_error("No dialogue lines for " + npc.id)
+	else:
+		list.add_child(UiTheme.label(tr(lines[line]), 24))
 	if line < lines.size() - 1:
 		body.add_child(UiTheme.button(tr("DIALOGUE_NEXT"), advance))
 	elif offer != null:
@@ -39,7 +43,7 @@ func build() -> void:
 
 
 func advance() -> void:
-	line = mini(line + 1, lines.size() - 1)
+	line = clampi(line + 1, 0, maxi(0, lines.size() - 1))
 	refresh()
 
 

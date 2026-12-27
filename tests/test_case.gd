@@ -35,6 +35,8 @@ func until(condition: Callable, limit: int) -> bool:
 ## A test map without wolves, and a new hero who already knows Fireball unless told otherwise.
 func open_world(with_fireball: bool = true) -> Prototype:
 	new_hero(with_fireball)
+	# The navigation map otherwise updates on another thread, which fast headless frames can outrun.
+	NavigationServer2D.map_set_use_async_iterations(tree.root.get_world_2d().navigation_map, false)
 	_world = Prototype.new()
 	_world.spawns_wolves = false
 	tree.root.add_child(_world)

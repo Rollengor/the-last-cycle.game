@@ -33,6 +33,7 @@ func _text_keys(resource: Resource) -> PackedStringArray:
 			keys.append(objective.text_key)
 	elif resource is NpcData:
 		for entry: DialogueEntry in (resource as NpcData).greetings:
+			check(not entry.lines.is_empty(), "%s: a greeting without lines" % (resource as NpcData).id)
 			keys.append_array(entry.lines)
 	return keys
 
