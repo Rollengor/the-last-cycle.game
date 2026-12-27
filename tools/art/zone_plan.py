@@ -10,6 +10,7 @@ Positions are game ground metres. Rivers and paths run on past the edge of the m
 import importlib
 import math
 import pathlib
+import random
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -23,7 +24,12 @@ CAMERA_EDGE = 5
 DEFAULTS = {
     "RIVERS": (), "DRY": (), "PATHS": (), "BRIDGES": (), "FALLS": (), "THINGS": {}, "SAFE": (0, 0, 0, 0),
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
+    "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (),
 }
+# Characters that nothing walks through.
+SOLID = "TNYRWHAUGIFfOQiCVcKk~^"
+# Trees keep this many tiles from anything solid, so that enemies can pass between them.
+SPACING = 3
 
 
 def distance(points, x, y):
@@ -64,7 +70,24 @@ class Plan:
         if not (x == 0 or y == 0 or x == self.WIDTH - 1 or y == self.HEIGHT - 1):
             return "."
         pick = (x * 7 + y * 13) % 11
+        if self.WOODS:
+            return {0: "N", 2: "B", 3: "N", 5: "T", 6: "Y", 8: "R", 9: "T"}.get(pick, ".")
         return {0: "T", 4: "T", 6: "Y", 8: "R", 2: "B"}.get(pick, ".")
+
+    def grow(self, grid):
+        """Scatters the woods: ((x, y, radius, share of the possible places, characters), ...)."""
+        rng = random.Random(self.SEED)
+        free = [(x, y) for y in range(2, self.HEIGHT - 2) for x in range(2, self.WIDTH - 2)]
+        rng.shuffle(free)
+        for x, y in free:
+            wood = next((w for w in self.WOODS if math.hypot(x + 0.5 - w[0], y + 0.5 - w[1]) < w[2]), None)
+            if (wood is None or grid[y][x] != "." or rng.random() > wood[3]
+                    or min((distance(points, x + 0.5, y + 0.5) - w for points, w in self.PATHS), default=9) < 0.7):
+                continue
+            near = [grid[ny][nx] for ny in range(max(0, y - SPACING + 1), min(self.HEIGHT, y + SPACING))
+                    for nx in range(max(0, x - SPACING + 1), min(self.WIDTH, x + SPACING))]
+            if not any(c not in ".,B" for c in near):
+                grid[y][x] = rng.choice(wood[4])
 
     def layout(self):
         bridges = self.bridge_tiles()
@@ -85,10 +108,37 @@ class Plan:
             grid.append(row)
         for char, places in self.THINGS.items():
             for x, y in places:
-                assert grid[y][x] not in "~^=", "%s: %s at %d,%d stands in water or on a bridge" % (self.id, char, x, y)
-                assert grid[y][x] in ".,TYRB", "%s: two things at %d,%d (%s and %s)" % (self.id, x, y, grid[y][x], char)
+                assert grid[y][x] not in "~^=" or char == "K", "%s: %s at %d,%d stands in water or on a bridge" % (self.id, char, x, y)
+                assert grid[y][x] in ".,TNYRB=", "%s: two things at %d,%d (%s and %s)" % (self.id, x, y, grid[y][x], char)
                 grid[y][x] = char
+        self.grow(grid)
         return ["".join(row) for row in grid]
+
+    def reachable(self, open_barriers):
+        """Tiles that can be walked to from the start."""
+        grid = self.layout()
+        start = next((x, y) for y, row in enumerate(grid) for x, c in enumerate(row) if c == "S")
+        solid = SOLID.replace("K", "") if open_barriers else SOLID
+        seen, todo = {start}, [start]
+        while todo:
+            x, y = todo.pop()
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if (0 <= nx < self.WIDTH and 0 <= ny < self.HEIGHT and (nx, ny) not in seen and grid[ny][nx] not in solid):
+                    seen.add((nx, ny))
+                    todo.append((nx, ny))
+        return seen
+
+    def problems(self):
+        grid, now, later = self.layout(), self.reachable(False), self.reachable(True)
+        for y, row in enumerate(grid):
+            for x, c in enumerate(row):
+                if c in ".,=~^BTNYRWHFf":
+                    continue
+                beside = {(x, y), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
+                if not beside & later:
+                    yield "%s at %d,%d cannot be reached" % (c, x, y)
+                elif not beside & now:
+                    yield "%s at %d,%d is behind roots" % (c, x, y)
 
     def resource(self):
         lines = ['[gd_resource type="Resource" script_class="ZoneData" format=3]', "",
@@ -121,6 +171,8 @@ def main():
         (HERE.parents[1] / "data/zones" / (zone + ".tres")).write_text(plan.resource())
         print("%s: %d x %d metres, %d x %d pictures" % (zone, plan.WIDTH, plan.HEIGHT, *plan.PIECES))
         print("\n".join(plan.layout()))
+        for problem in plan.problems():
+            print("  " + problem)
 
 
 if __name__ == "__main__":
