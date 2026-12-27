@@ -1,13 +1,14 @@
-"""Renders the test map in the detailed style: the ground in large pieces, and the things that
-stand on it as separate sprites. The layout is read from world/prototype.gd.
+"""Renders the test map in the muted valley style: the ground in large pieces, and the things
+that stand on it as separate sprites. The plan comes from map_plan.py.
 
     blender --background --factory-startup --python tools/art/map.py -- ground|props OUT_DIR
+
+The valley tools in ravine.py work in any flat coordinates; here they are game ground metres.
 """
 
 import math
 import pathlib
 import random
-import re
 import sys
 
 import bmesh
@@ -15,52 +16,34 @@ import bpy
 from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import landscape as land  # noqa: E402
+import map_plan as plan  # noqa: E402
+import ravine  # noqa: E402
 import render as kit  # noqa: E402
 from progress import Progress  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-LAYOUT = re.findall(r'^\t"(.+)",$', (ROOT / "world/prototype.gd").read_text().split("const LAYOUT")[1].split("\n]")[0], re.M)
-MAP_W, MAP_H = len(LAYOUT[0]), len(LAYOUT)
+land = ravine.land
+smooth = land.smooth
 
 # Screen area covered by ground pieces; must match world/prototype.gd.
-ORIGIN = (-2880, -192)
-PIECE = (1024, 800)
-PIECES = (5, 3)
-BLEED = 8  # Rendered past each edge and cut off, so that pieces join.
+ORIGIN = (-3712, -480)
+PIECE = (1024, 800)  # In world pixels.
+PIECES = (7, 4)
+SCALE = 0.75  # Texture pixels per world pixel.
+BLEED = 16  # World pixels rendered past each edge and cut off, so that pieces join.
 
-# The things on the map are flat ground; heights in the study do not apply.
+
+def b(gx, gy, z=0.0):
+    """Game ground to Blender."""
+    return Vector((gx, -gy, z))
+
+
+ravine.at = b
+ravine.RIVERS = plan.RIVERS
+ravine.PATHS = plan.PATHS
 land.height = lambda x, y: 0.0
 
-
-def tile(gx, gy):
-    """The layout character under a point in game ground metres. Forest outside the map."""
-    x, y = math.floor(gx), math.floor(gy)
-    return LAYOUT[y][x] if 0 <= x < MAP_W and 0 <= y < MAP_H else "T"
-
-
-def is_path(c):
-    return c in ",PSEtMLZ"
-
-
-def share(gx, gy, test, radius):
-    """How much of the surroundings passes the test, with a ragged outline."""
-    gx += 0.16 * noise.noise(Vector((gx * 1.7, gy * 1.7, 0.0)))
-    gy += 0.16 * noise.noise(Vector((gx * 1.7, gy * 1.7, 5.0)))
-    offsets = (-radius, 0.0, radius)
-    return sum(test(tile(gx + dx, gy + dy)) for dx in offsets for dy in offsets) / 9.0
-
-
-def wetness(gx, gy):
-    return share(gx, gy, lambda c: c == "~", 0.2)
-
-
-def bridge_cells():
-    def water(x, ys):
-        return any(0 <= y < MAP_H and LAYOUT[y][x] == "~" for y in ys)
-
-    return [(x, y) for y in range(MAP_H) for x in range(MAP_W)
-            if is_path(LAYOUT[y][x]) and water(x, (y - 1, y - 2)) and water(x, (y + 1, y + 2))]
+# Screen right, as a ground direction.
+ACROSS = (math.sqrt(0.5), -math.sqrt(0.5))
 
 
 def screen(gx, gy):
@@ -73,9 +56,22 @@ def on_picture(gx, gy, margin=96.0):
             and ORIGIN[1] - margin < sy < ORIGIN[1] + PIECE[1] * PIECES[1] + margin)
 
 
-def b(gx, gy, z=0.0):
-    """Game ground to Blender."""
-    return Vector((gx, -gy, z))
+def ground_bounds():
+    xs, ys = (ORIGIN[0], ORIGIN[0] + PIECE[0] * PIECES[0]), (ORIGIN[1], ORIGIN[1] + PIECE[1] * PIECES[1])
+    corners = [((x / 64.0 + y / 32.0) / 2.0, (y / 32.0 - x / 64.0) / 2.0) for x in xs for y in ys]
+    return (min(c[0] for c in corners), max(c[0] for c in corners), min(c[1] for c in corners), max(c[1] for c in corners))
+
+
+def inside(gx, gy, margin=0.0):
+    return -margin <= gx <= plan.WIDTH + margin and -margin <= gy <= plan.HEIGHT + margin
+
+
+LAYOUT = plan.layout()
+
+
+def tile(gx, gy):
+    x, y = math.floor(gx), math.floor(gy)
+    return LAYOUT[y][x] if 0 <= x < plan.WIDTH and 0 <= y < plan.HEIGHT else "."
 
 
 # --- models ----------------------------------------------------------------
@@ -89,6 +85,10 @@ class Models:
     def build(self, make):
         before = set(bpy.data.objects)
         make()
+        made = [o for o in bpy.data.objects if o not in before]
+        lamps = [o for o in made if o.type == "LIGHT"]
+        for lamp in lamps:
+            bpy.data.objects.remove(lamp)
         made = [o for o in bpy.data.objects if o not in before]
         bpy.ops.object.select_all(action="DESELECT")
         for obj in made:
@@ -110,226 +110,370 @@ class Models:
         self.study.scene.scene.collection.objects.link(obj)
         return obj
 
-    def block(self, position, size, turn=0.0, mat=None):
-        """A worn stone block."""
-        bm = bmesh.new()
-        bmesh.ops.create_cube(bm, size=1.0)
-        bmesh.ops.transform(bm, verts=bm.verts, matrix=Matrix.Diagonal((*size, 1.0)))
-        bmesh.ops.bevel(bm, geom=bm.edges, offset=0.03, segments=2, affect="EDGES")
-        bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=2, use_grid_fill=True)
-        for v in bm.verts:
-            v.co += Vector((noise.noise(v.co * 4 + position), noise.noise(v.co * 4 - position),
-                            noise.noise(v.co * 5 + position * 2))) * 0.03
-        self.study.put(self.study.mesh(bm, mat or self.study.stone), position, turn=turn)
+
+# Cottage colours to quieter ones: slate roofs and weathered plaster.
+QUIET = {"b4533c": "5e6468", "a34834": "545a5f", "bd6043": "687074", "97412f": "4b5156", "6d2f24": "3a3f43",
+         "e2d0a8": "b9ae92"}
 
 
 def make_models(study):
-    colors = study.colors
-    study.stone = study.paint("stone", colors["stone"], 1.4)
-    study.moss = study.paint("moss", (colors["grass"][1], colors["moss"]), 3.0, 1.0)
+    study.setup()
     models = Models(study)
     made = {}
-
-    for i, seed in enumerate((1, 3, 7)):
-        made["tree_a%d" % i] = models.build(lambda: study.tree(0, 0, colors["leaf"], 0.74, seed))
-    for i, seed in enumerate((2, 4)):
-        made["tree_b%d" % i] = models.build(lambda: study.tree(0, 0, colors["blossom"], 0.7, seed))
+    for i, seed in enumerate((3, 8, 12)):
+        made["tree_a%d" % i] = models.build(lambda: study.tree(0, 0, 0.9, seed, True))
+    for i, seed in enumerate((21, 23)):
+        made["tree_b%d" % i] = models.build(lambda: study.tree(0, 0, 0.75, seed, False))
 
     rng = random.Random(9)
     for i in range(2):
         def rock(i=i):
-            big = study.rock_mesh(i + 1, True)
-            study.put(big, (0, 0, 0.22), (0.44, 0.42, 0.38), rng.uniform(0, 6.3))
+            study.put(study.rock_mesh(i + 1, True), (0, 0, 0.2), (0.46, 0.43, 0.38), rng.uniform(0, 6.3))
             small = study.rock_mesh(i + 20, False)
             study.put(small, (0.3, -0.22, 0.07), (0.16, 0.15, 0.13), rng.uniform(0, 6.3))
             study.put(small, (-0.32, 0.18, 0.05), (0.12, 0.13, 0.1), rng.uniform(0, 6.3))
         made["rock%d" % i] = models.build(rock)
 
     def bush():
-        for center, radius in (((0, 0, 0.22), 0.3), ((0.22, -0.12, 0.15), 0.2), ((-0.2, 0.15, 0.17), 0.23)):
-            kit.leaves(study.scene, center, radius, int(1500 * radius), 0.055, colors["leaf"], rng)
+        study.bush(0, 0, 5)
+        for center, radius in (((0.05, -0.05, 0.22), 0.2), ((-0.16, 0.1, 0.16), 0.15)):
+            kit.leaves(study.scene, center, radius, int(900 * radius), 0.045, study.colors["leaf"][:3], rng)
     made["bush0"] = models.build(bush)
 
     for i in range(2):
         def wall():
-            models.block(Vector((0, 0, 0.36)), (0.86, 0.86, 0.72))
             for row in range(3):
-                z = 0.13 + row * 0.25
-                for k in range(3):
-                    at = -0.33 + k * 0.33 + (0.04 if row % 2 else -0.03)
-                    models.block(Vector((at, -0.42, z)), (0.31, 0.17, 0.235))
-                    models.block(Vector((0.42, at, z)), (0.17, 0.31, 0.235))
-            for x in (-0.25, 0.25):
-                for y in (-0.25, 0.25):
-                    models.block(Vector((x, y, 0.8 + rng.uniform(-0.06, 0.08))), (0.48, 0.48, 0.16))
-            for _ in range(5):
-                patch = study.rock_mesh(30, False).copy()
-                patch.materials.clear()
-                patch.materials.append(study.moss)
-                study.put(patch, (rng.uniform(-0.35, 0.4), rng.uniform(-0.4, 0.35), 0.9), (0.13, 0.11, 0.04), rng.uniform(0, 6.3))
+                for k in range(2):
+                    at = -0.23 + k * 0.46 + (0.06 if row % 2 else -0.06)
+                    study.block(b(at, 0.23, 0.14 + row * 0.28), (0.45, 0.45, 0.27))
+                    study.block(b(at, -0.23, 0.14 + row * 0.28), (0.45, 0.45, 0.27))
+            for k in range(3):
+                study.block(b(rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25), 0.9 + rng.uniform(0, 0.1)),
+                            (0.4, 0.4, 0.2), rng.uniform(-0.3, 0.3))
         made["wall%d" % i] = models.build(wall)
 
-    # The cottage from the pilot set, with the same grain as everything else.
     plain = kit.material
 
-    def grainy(color, roughness=0.85, mottle=0.15, scale=7.0, glow=0.0):
-        mat = plain(color, roughness, mottle * 2.0, scale, glow)
-        nodes, links = mat.node_tree.nodes, mat.node_tree.links
-        if "Bump" not in nodes:
-            fine = nodes.new("ShaderNodeTexNoise")
-            fine.inputs["Scale"].default_value = 24.0
-            fine.inputs["Detail"].default_value = 5.0
-            links.new(nodes.new("ShaderNodeNewGeometry").outputs["Position"], fine.inputs["Vector"])
-            bump = nodes.new("ShaderNodeBump", )
-            bump.name = "Bump"
-            bump.inputs["Strength"].default_value = 0.8
-            bump.inputs["Distance"].default_value = 0.05
-            links.new(fine.outputs["Fac"], bump.inputs["Height"])
-            links.new(bump.outputs["Normal"], nodes["Principled BSDF"].inputs["Normal"])
-        return mat
+    def quiet(color, roughness=0.85, mottle=0.15, scale=7.0, glow=0.0):
+        return plain(QUIET.get(color, color), roughness, mottle * 2.0, scale, glow * 0.6)
 
-    kit.material = grainy
+    kit.material = quiet
     made["house0"] = models.build(lambda: kit.house(study.scene, 6))
     kit.material = plain
+
+    def arch():
+        # Spans screen left to right, so that the whole of it sorts as one thing.
+        for side in (-1.0, 1.0):
+            x, y = side * 0.95 * ACROSS[0], side * 0.95 * ACROSS[1]
+            for level in range(5):
+                study.block(b(x, y, 0.2 + level * 0.36), (0.42, 0.42, 0.35), ravine.turn_of(*ACROSS))
+            study.block(b(x, y, 2.02), (0.56, 0.54, 0.16), ravine.turn_of(*ACROSS))
+        study.arch(0, 0, ACROSS[0], ACROSS[1], 0.95, 2.1, 0.36, 0.4)
+        study.ivy(b(-0.6, 0.6, 2.3))
+        study.ivy(b(0.5, -0.5, 2.7))
+    made["arch0"] = models.build(arch)
+
+    def altar():
+        turn = ravine.turn_of(*ACROSS)
+        study.block(b(0, 0, 0.12), (1.1, 0.66, 0.24), turn)
+        study.block(b(0, 0, 0.42), (0.8, 0.45, 0.4), turn)
+        study.block(b(0, 0, 0.69), (1.04, 0.6, 0.14), turn)
+    made["altar0"] = models.build(altar)
+
+    for i in range(2):
+        def grave(i=i):
+            turn = ravine.turn_of(1, 0)
+            if i:
+                study.block(b(0, 0, 0.45), (0.14, 0.13, 0.9), turn, tilt=0.07)
+                study.block(b(0, 0, 0.62), (0.5, 0.13, 0.14), turn, tilt=0.07)
+            else:
+                study.block(b(0, 0, 0.3), (0.46, 0.15, 0.62), turn, tilt=-0.08)
+                study.block(b(0, 0, 0.64), (0.32, 0.14, 0.14), turn, tilt=-0.08)
+        made["grave%d" % i] = models.build(grave)
+
+    made["lantern0"] = models.build(lambda: study.lantern(0, 0))
+    made["fence0"] = models.build(lambda: study.fence((-0.5, 0.0), (0.5, 0.0)))
+    made["fence1"] = models.build(lambda: study.fence((0.0, -0.5), (0.0, 0.5)))
+    made["barrel0"] = models.build(lambda: study.barrel(0, 0))
     return models, made
+
+
+def prop_names(c, x, y):
+    """Matches _build_objects in world/prototype.gd."""
+    return {"T": "tree_a%d" % ((x + y * 2) % 3), "Y": "tree_b%d" % (x % 2), "R": "rock%d" % ((x + y) % 2), "B": "bush0",
+            "W": "wall%d" % ((x + y) % 2), "H": "house0", "A": "arch0", "U": "altar0", "G": "grave%d" % (x // 2 % 2),
+            "I": "lantern0", "F": "fence0", "f": "fence1", "O": "barrel0"}.get(c)
 
 
 # --- ground ----------------------------------------------------------------
 
+class Valley(ravine.Ravine):
+    def land_mesh(self):
+        cell = 0.11
+        west, east, north, south = ground_bounds()
+        columns, rows = int((east - west) / cell) + 1, int((south - north) / cell) + 1
+        made, verts, levels, bare, faces, steep = {}, [], [], [], [], []
+
+        def corner(i, j):
+            if (i, j) not in made:
+                u, v = west + i * cell, north + j * cell
+                h = ravine.height(u, v)
+                made[i, j] = len(verts)
+                verts.append(b(u, v, h))
+                levels.append(h)
+                edge = ravine.path_distance(u, v) + 0.45 * noise.noise(Vector((u * 1.3, v * 1.3, 4.0)))
+                patch = smooth(0.32, 0.55, noise.noise(Vector((u * 0.33, v * 0.33, 11.0))))
+                bare.append(max(smooth(0.45, -0.1, edge), patch * 0.8))
+            return made[i, j]
+
+        for j in range(rows):
+            for i in range(columns):
+                if not on_picture(west + i * cell, north + j * cell, 160.0):
+                    continue
+                ids = (corner(i, j), corner(i, j + 1), corner(i + 1, j + 1), corner(i + 1, j))
+                faces.append(ids)
+                heights = [levels[k] for k in ids]
+                steep.append(max(heights) - min(heights) > 0.1 or max(heights) < -0.5)
+        mesh = bpy.data.meshes.new("ground")
+        mesh.from_pydata(verts, [], faces)
+        mesh.materials.append(self.paint("ground", self.colors["grass"], 0.6, attribute="bare", under=self.colors["dirt"]))
+        mesh.materials.append(self.paint("cliff", ("34352f", "55564d", "75736a"), 1.1))
+        for polygon, is_steep in zip(mesh.polygons, steep):
+            polygon.material_index = 1 if is_steep else 0
+            polygon.use_smooth = True
+        mesh.attributes.new("bare", "FLOAT", "POINT").data.foreach_set("value", bare)
+        self.put(mesh, (0, 0, 0))
+
+    def water_sheet(self):
+        mat = self.water_material()
+        cell, made = 0.14, {}
+        west, _, north, _ = ground_bounds()
+        bm = bmesh.new()
+
+        def corner(i, j):
+            if (i, j) not in made:
+                u, v = west + i * cell, north + j * cell
+                depth = min(plan.RIVERS[:2], key=lambda river: ravine.polyline(river[0], u, v)[0] - river[1])[2]
+                made[i, j] = bm.verts.new(b(u, v, -depth + 0.5))
+            return made[i, j]
+
+        _, east, _, south = ground_bounds()
+        for j in range(int((south - north) / cell)):
+            for i in range(int((east - west) / cell)):
+                u, v = west + i * cell, north + j * cell
+                if on_picture(u, v, 160.0) and min(plan.distance(p, u, v) - w for p, w, _ in plan.RIVERS[:2]) < 0.6:
+                    bm.faces.new((corner(i, j), corner(i, j + 1), corner(i + 1, j + 1), corner(i + 1, j)))
+        self.put(self.mesh(bm, mat, True), (0, 0, 0))
+
+    def falls(self, x, y, wide):
+        """A ledge across the river, which flows towards +y, with water pouring over it."""
+        rng = self.rng
+        top, bottom = -0.35, -1.0
+        ledge = [self.crag_mesh(i + 60, False) for i in range(3)]
+        for k in range(int(wide * 2 / 0.3) + 1):
+            self.put(rng.choice(ledge), b(x - wide + k * 0.3, y - 0.25, top - 0.3), (0.3, 0.3, 0.26), rng.uniform(0, 6.3))
+        water, white = bmesh.new(), bmesh.new()
+        for bm, count, width in ((water, 46, 0.09), (white, 90, 0.024)):
+            for _ in range(count):
+                at, lean = x + rng.uniform(-wide, wide) * 0.85, rng.uniform(-0.06, 0.06)
+                path = [b(at, y - 0.05, top), b(at + lean, y + 0.12, top - 0.18),
+                        b(at + lean * 2, y + 0.22, (top + bottom) / 2), b(at + lean * 3, y + 0.34, bottom)]
+                side = Vector((1.0, 0.0, 0.0))
+                rows = [[bm.verts.new(p + side * s * width * rng.uniform(0.6, 1.3)) for s in (-1.0, 1.0)] for p in path]
+                for first, second in zip(rows, rows[1:]):
+                    bm.faces.new((first[0], first[1], second[1], second[0]))
+        self.put(self.mesh(water, kit.material("5f8f92", roughness=0.15, mottle=0.2), True), (0, 0, 0))
+        self.put(self.mesh(white, kit.material("e4efee", mottle=0.1, glow=0.15), True), (0, 0, 0))
+        self.foam(x, y + 0.5, bottom + 0.04, wide * 1.1, 0.45, 420)
+
+    def setts(self):
+        rng = self.rng
+        slabs = [self.slab_mesh(i, self.stones_light[i % 3]) for i in range(9)]
+        pebbles = [self.rock_mesh(i + 80, False) for i in range(4)]
+        bridges = plan.bridge_tiles()
+        step = 0.34
+        west, east, north, south = ground_bounds()
+        for row in range(int((south - north) / step)):
+            v = north + row * step
+            for column in range(int((east - west) / step)):
+                u = west + column * step + (row % 2) * step / 2
+                d = ravine.path_distance(u, v)
+                if d > 0.5 or ravine.water_distance(u, v) < 0.2 or not on_picture(u, v) or (math.floor(u), math.floor(v)) in bridges:
+                    continue
+                worn = noise.noise(Vector((u * 0.55, v * 0.55, 8.0)))
+                if d < -0.18 and worn > -0.22:
+                    s = step * rng.uniform(0.46, 0.6)
+                    self.put(rng.choice(slabs), b(u + rng.uniform(-0.05, 0.05), v + rng.uniform(-0.05, 0.05)),
+                             (s, s * rng.uniform(0.8, 1.0), rng.uniform(0.3, 0.55)), rng.uniform(0, 6.3))
+                elif rng.random() < 0.55:
+                    s = rng.uniform(0.025, 0.08)
+                    self.put(rng.choice(pebbles), b(u + rng.uniform(-0.2, 0.2), v + rng.uniform(-0.2, 0.2)), (s, s, s * 0.6), rng.uniform(0, 6.3))
+
+    def growth(self):
+        rng = self.rng
+        tufts = [self.clump(tone, 24, 0.19, 0.01) for tone in self.colors["blade"] for _ in range(2)]
+        tall = [self.clump(self.colors["blade"][i], 20, 0.45, 0.012) for i in (1, 2)]
+        dry = self.clump("8f7a45", 22, 0.3, 0.01)
+        white = self.flower("dcd9c6")
+        west, east, north, south = ground_bounds()
+        area = PIECE[0] * PIECES[0] * PIECE[1] * PIECES[1] / 8192.0  # Square metres in the picture.
+
+        def anywhere():
+            while True:
+                u, v = rng.uniform(west, east), rng.uniform(north, south)
+                if on_picture(u, v):
+                    return u, v
+
+        for _ in range(int(area * 14)):
+            u, v = anywhere()
+            edge = ravine.water_distance(u, v)
+            if (edge < 0.25 or math.floor(u) * 1000 + math.floor(v) in self.paved
+                    or ravine.path_distance(u, v) < 0.3 * noise.noise(Vector((u, v, 9.0))) + 0.05):
+                continue
+            thick = noise.noise(Vector((u * 0.5, v * 0.5, 2.0)))
+            if thick > -0.18 or rng.random() < 0.12:
+                s = 0.65 + max(0.0, thick) * 1.1
+                self.put(rng.choice(tufts), b(u, v), (s, s, s), rng.uniform(0, 6.3))
+            if edge < 0.6 and rng.random() < 0.12:
+                self.put(rng.choice(tall), b(u, v), turn=rng.uniform(0, 6.3))
+            if rng.random() < 0.01:
+                self.put(dry, b(u, v), turn=rng.uniform(0, 6.3))
+        for _ in range(int(area / 19)):
+            u, v = anywhere()
+            for _ in range(rng.randint(6, 18)):
+                fu, fv = u + rng.gauss(0, 0.32), v + rng.gauss(0, 0.32)
+                if ravine.water_distance(fu, fv) > 0.3 and ravine.path_distance(fu, fv) > 0.25:
+                    s = rng.uniform(0.4, 0.75)
+                    self.put(white, b(fu, fv), (s, s, s), rng.uniform(0, 6.3))
+
+    def chapel(self):
+        """The broken floor of the ruined chapel, with rubble."""
+        rng = self.rng
+        floor = [self.slab_mesh(i + 30, self.stones_light[i % 3], 0.05) for i in range(5)]
+        self.paved = set()
+        for i in range(-7, 8):
+            for j in range(-6, 7):
+                x, y = i * 0.45 + (j % 2) * 0.2 + rng.uniform(-0.08, 0.08), j * 0.45 + rng.uniform(-0.08, 0.08)
+                if (x / 3.2) ** 4 + (y / 2.6) ** 4 > 1.0 + rng.uniform(-0.35, 0.2) or rng.random() < 0.07:
+                    continue
+                size = rng.uniform(0.22, 0.31)
+                self.put(rng.choice(floor), b(26.5 + x, 4.8 + y, rng.uniform(0.0, 0.02)), (size, size, 1.0), rng.uniform(0, 6.3))
+        self.paved = {x * 1000 + y for x in range(24, 29) for y in range(3, 7)}
+        for _ in range(50):
+            u, v = 26.5 + rng.uniform(-4.0, 4.0), 4.8 + rng.uniform(-3.2, 3.2)
+            if abs(u - 26.5) > 2.2 or abs(v - 4.8) > 1.6:
+                self.block(b(u, v, 0.06), (rng.uniform(0.1, 0.34), rng.uniform(0.1, 0.22), 0.12), rng.uniform(0, 3.1),
+                           tilt=rng.uniform(-0.4, 0.4))
+
+    def bridge(self, first, last, axis, kind):
+        rng = self.rng
+        along = (1.0, 0.0) if axis == "x" else (0.0, 1.0)
+        side = (0.0, 1.0) if axis == "x" else (1.0, 0.0)
+        cu, cv = (first[0] + last[0] + 1) / 2.0, (first[1] + last[1] + 1) / 2.0
+        length = (last[0] - first[0] + 1) if axis == "x" else (last[1] - first[1] + 1)
+        turn = ravine.turn_of(*along)
+
+        def at(t, across, z):
+            return b(cu + along[0] * t + side[0] * across, cv + along[1] * t + side[1] * across, z)
+
+        if kind == "wood":
+            for k in range(int(length / 0.22)):
+                self.block(at(-length / 2 + 0.11 + k * 0.22, rng.uniform(-0.03, 0.03), 0.06),
+                           (0.2, 2.0 + rng.uniform(-0.08, 0.08), 0.08), turn + rng.uniform(-0.03, 0.03), self.wood)
+            for edge in (-1.0, 1.0):
+                self.block(at(0, edge * 1.08, 0.5), (length, 0.09, 0.09), turn, self.wood)
+                self.block(at(0, edge * 0.85, -0.12), (length, 0.14, 0.18), turn, self.wood)
+                for k in range(int(length / 1.2) + 1):
+                    t = -length / 2 + k * length / int(length / 1.2)
+                    self.block(at(t, edge * 1.1, 0.26), (0.13, 0.13, 0.64), turn, self.wood)
+            return
+        slabs = [self.slab_mesh(i + 50, self.stones_light[i % 3], 0.07) for i in range(4)]
+        for k in range(int(length / 0.25)):
+            t = -length / 2 + 0.12 + k * 0.25
+            for n in range(7):
+                shift = -0.86 + n * 0.29 + (k % 2) * 0.07
+                self.put(rng.choice(slabs), at(t, shift, 0.01), (0.165, 0.165, 0.8), rng.uniform(0, 6.3))
+            for edge in (-1.0, 1.0):
+                self.block(at(t, edge * 1.14, 0.14), (0.27, 0.26, 0.28), turn)
+                if k % 5 == 0:
+                    self.block(at(t, edge * 1.14, 0.38), (0.34, 0.34, 0.24), turn)
+                if abs(t) > 1.25:  # Masonry down to the water, open under the arch.
+                    for level in range(5):
+                        self.block(at(t, edge * 1.14, -0.15 - level * 0.28), (0.27, 0.3, 0.28), turn)
+        for edge in (-1.0, 1.0):
+            self.arch(cu + side[0] * edge * 1.14, cv + side[1] * edge * 1.14, along[0], along[1], 1.2, -1.15, 0.36, 0.34)
+
+    def gatehouse(self, x, y):
+        """A keep beyond the northern corner, facing the camera."""
+        dx, dy = ACROSS
+        turn = ravine.turn_of(dx, dy)
+
+        def at(along):
+            return x + dx * along, y + dy * along
+
+        self.wall(at(-4.2), at(-1.2), 8, True)
+        self.wall(at(1.2), at(4.4), 8, True)
+        for side in (-1.0, 1.0):
+            px, py = at(side * 1.15)
+            for level in range(10):
+                self.block(b(px + 0.2, py + 0.2, 0.16 + level * 0.3), (0.85, 0.85, 0.29), turn)
+            self.block(b(px + 0.2, py + 0.2, 3.2), (1.05, 1.05, 0.22), turn)
+        self.arch(x + 0.3, y + 0.3, dx, dy, 0.65, 1.2, 0.3, 0.5)
+        for k in range(-1, 2):
+            self.block(b(x + dx * k * 0.36 + 0.1, y + dy * k * 0.36 + 0.1, 0.8), (0.34, 0.12, 1.55), turn, self.wood)
+        self.block(b(x, y, 2.45), (1.5, 0.6, 0.8), turn)
+
+    def wilds(self, models, made):
+        """Trees, rocks and bushes beyond the edge of the map."""
+        rng = self.rng
+        kinds = ["tree_a0", "tree_a1", "tree_a2", "tree_a0", "tree_a1", "tree_b0", "tree_b1", "rock0", "rock1", "bush0", "bush0"]
+        west, east, north, south = ground_bounds()
+        y = north
+        while y < south:
+            x = west
+            while x < east:
+                gx, gy = x + rng.uniform(-0.7, 0.7), y + rng.uniform(-0.7, 0.7)
+                front = gx > plan.WIDTH or gy > plan.HEIGHT
+                clear = not inside(gx, gy, 2.5 if front else 0.6)
+                keep = -9.0 < gx + gy < 0.0 and abs(gx - gy) < 14.0
+                if (on_picture(gx, gy, 200.0) and clear and not keep and ravine.water_distance(gx, gy) > 0.8
+                        and ravine.path_distance(gx, gy) > 0.8 and rng.random() < 0.8):
+                    models.place(made[rng.choice(kinds)], b(gx, gy), rng.uniform(0.85, 1.2), rng.uniform(-0.6, 0.6))
+                x += 3.3
+            y += 3.3
+
+
 def ground(study, out):
-    colors, rng = study.colors, study.rng
     models, made = make_models(study)
-
-    step = 0.1
-    west, east, north, south = -27.0, 54.0, -22.0, 59.0
-    columns, rows = int((east - west) / step), int((south - north) / step)
-    vertices, bare, faces = [], [], []
-    for j in range(rows + 1):
-        gy = north + j * step
-        for i in range(columns + 1):
-            gx = west + i * step
-            near = -1.0 <= gx <= MAP_W + 1.0 and -1.0 <= gy <= MAP_H + 1.0
-            wet = land.smooth(0.25, 0.75, wetness(gx, gy)) if near else 0.0
-            lumps = 0.035 * noise.noise(Vector((gx * 0.9, gy * 0.9, 2.0))) * (1.0 - wet)
-            vertices.append(b(gx, gy, lumps - 0.34 * wet))
-            path = land.smooth(0.2, 0.8, share(gx, gy, is_path, 0.3)) if near else 0.0
-            bare.append(max(path, land.smooth(0.0, 0.5, wet)))
-    for j in range(rows):
-        for i in range(columns):
-            a = j * (columns + 1) + i
-            faces.append((a, a + columns + 1, a + columns + 2, a + 1))
-    mesh = bpy.data.meshes.new("ground")
-    mesh.from_pydata(vertices, [], faces)
-    mesh.materials.append(study.paint("ground", colors["grass"], 0.55, attribute="bare", under=colors["dirt"]))
-    for polygon in mesh.polygons:
-        polygon.use_smooth = True
-    mesh.attributes.new("bare", "FLOAT", "POINT").data.foreach_set("value", bare)
-    study.put(mesh, (0, 0, 0))
-
-    # Water lies under the whole map and shows where the ground dips.
-    water = bpy.data.materials.new("water")
-    water.use_nodes = True
-    nodes, links = water.node_tree.nodes, water.node_tree.links
-    shader = nodes["Principled BSDF"]
-    shader.inputs["Base Color"].default_value = kit.linear(colors["water"])
-    shader.inputs["Roughness"].default_value = 0.08
-    ripples = nodes.new("ShaderNodeTexNoise")
-    ripples.inputs["Scale"].default_value = 3.0
-    links.new(nodes.new("ShaderNodeNewGeometry").outputs["Position"], ripples.inputs["Vector"])
-    bump = nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.4
-    bump.inputs["Distance"].default_value = 0.12
-    links.new(ripples.outputs["Fac"], bump.inputs["Height"])
-    links.new(bump.outputs["Normal"], shader.inputs["Normal"])
-    bm = bmesh.new()
-    bm.faces.new([bm.verts.new(b(x, y, -0.13)) for x, y in ((west, north), (west, south), (east, south), (east, north))])
-    study.put(study.mesh(bm, water), (0, 0, 0))
-
-    # Planks where the path crosses the water.
-    wood = study.paint("wood", colors["bark"], 9.0)
-    for x, y in bridge_cells():
-        for k in range(5):
-            models.block(b(x + 0.1 + k * 0.2, y + 0.5, 0.0), (0.18, 1.04, 0.07), rng.uniform(-0.04, 0.04), wood)
-
-    pebbles = [study.rock_mesh(i + 10, False) for i in range(4)]
-    tufts = [study.clump(tone, 22, 0.13, 0.01) for tone in colors["blade"] for _ in range(2)]
-    reeds = [study.clump(colors["blade"][1], 14, 0.45, 0.015) for _ in range(2)]
-    broad = [study.clump(colors["leaf"][i], 10, 0.24, 0.06) for i in (1, 2)]
-    petals = [study.flower(c) for c in (colors["blossom"][2], colors["blossom"][3], "d8b84a")]
-
-    def anywhere():
-        while True:
-            gx, gy = rng.uniform(west, east), rng.uniform(north, south)
-            if on_picture(gx, gy):
-                return gx, gy
-
-    area = PIECE[0] * PIECES[0] * PIECE[1] * PIECES[1] / 4096.0
-    for _ in range(int(area * 13)):
-        gx, gy = anywhere()
-        path, wet = share(gx, gy, is_path, 0.45), wetness(gx, gy)
-        if wet > 0.0:
-            if wet < 0.45:
-                s = rng.uniform(0.6, 1.0)
-                if rng.random() < 0.35:
-                    study.put(rng.choice(reeds), b(gx, gy, -0.08), (s, s, s), rng.uniform(0, 6.3))
-                elif rng.random() < 0.3:
-                    study.put(rng.choice(pebbles), b(gx, gy, -0.04), (s * 0.14, s * 0.12, s * 0.09), rng.uniform(0, 6.3))
-            continue
-        if path > 0.05:
-            if path > 0.6 and rng.random() < 0.5 and noise.noise(Vector((gx * 0.6, gy * 0.6, 5.0))) > -0.1:
-                s = rng.uniform(0.12, 0.22)
-                study.put(rng.choice(pebbles), b(gx, gy, 0.0), (s, s * 0.8, 0.035), rng.uniform(0, 6.3))
-            elif rng.random() < 0.35:
-                s = rng.uniform(0.015, 0.05)
-                study.put(rng.choice(pebbles), b(gx, gy, 0.0), (s, s, s * 0.6), rng.uniform(0, 6.3))
-            continue
-        thick = noise.noise(Vector((gx * 0.45, gy * 0.45, 2.0)))
-        if thick > -0.05 or rng.random() < 0.12:
-            s = 0.7 + max(0.0, thick)
-            study.put(rng.choice(tufts), b(gx, gy, -0.01), (s, s, s), rng.uniform(0, 6.3))
-        if rng.random() < 0.012:
-            s = rng.uniform(0.7, 1.2)
-            study.put(rng.choice(broad), b(gx, gy), (s, s, s), rng.uniform(0, 6.3))
-    for _ in range(int(area / 14)):
-        gx, gy = anywhere()
-        kind = rng.choice(petals)
-        for _ in range(rng.randint(4, 11)):
-            fx, fy = gx + rng.gauss(0, 0.3), gy + rng.gauss(0, 0.3)
-            if share(fx, fy, is_path, 0.45) == 0.0 and wetness(fx, fy) == 0.0:
-                s = rng.uniform(0.6, 1.0)
-                study.put(kind, b(fx, fy, -0.02), (s, s, s), rng.uniform(0, 6.3))
+    study.chapel()
+    study.land_mesh()
+    study.cliffs()
+    study.water_sheet()
+    for (x, y), wide in plan.FALLS:
+        study.falls(x, y, wide)
+    study.mist()
+    study.setts()
+    study.growth()
+    for spec in plan.BRIDGES:
+        study.bridge(*spec)
+    study.gatehouse(-2.2, -2.2)
 
     # Shadows of the things that the game draws as sprites.
     for y, line in enumerate(LAYOUT):
         for x, c in enumerate(line):
-            names = {"T": [tree_variant(x, y)], "R": ["rock%d" % ((x + y) % 2)], "B": ["bush0"],
-                     "W": ["wall%d" % ((x + y) % 2)], "H": ["house0"]}.get(c)
-            if names:
-                models.place(made[names[0]], b(x + 0.5, y + 0.5), seen=False)
+            name = prop_names(c, x, y)
+            if name:
+                models.place(made[name], b(x + 0.5, y + 0.5), seen=False)
+    study.wilds(models, made)
 
-    # Forest beyond the edge. Kept further back where the crowns would lean over the map.
-    trees = [made[name] for name in made if name.startswith("tree")]
-    y = north
-    while y < south:
-        x = west
-        while x < east:
-            gx, gy = x + rng.uniform(-0.5, 0.5), y + rng.uniform(-0.5, 0.5)
-            behind = gx < -0.6 or gy < -0.6
-            front = gx > MAP_W + 2.8 or gy > MAP_H + 2.8
-            beside = not (-0.6 <= gx <= MAP_W + 2.8 and -0.6 <= gy <= MAP_H + 2.8)
-            if on_picture(gx, gy, 200.0) and beside and (behind or front):
-                models.place(rng.choice(trees), b(gx, gy), rng.uniform(0.85, 1.15), rng.uniform(-0.5, 0.5))
-            x += 1.5
-        y += 1.5
-
-    study.light("detailed")
+    study.light()
     scene = study.scene
     camera = scene.camera
     home = camera.location.copy()
     r = scene.scene.render
     r.engine = "CYCLES"
     r.film_transparent = False
-    scene.scene.cycles.samples = 28
+    scene.scene.cycles.samples = 32
     scene.scene.cycles.use_denoising = True
     r.use_persistent_data = True
     width, height = PIECE[0] + 2 * BLEED, PIECE[1] + 2 * BLEED
@@ -341,14 +485,9 @@ def ground(study, out):
             gx, gy = (sx / 64.0 + sy / 32.0) / 2.0, (sy / 32.0 - sx / 64.0) / 2.0
             camera.location = home + b(gx, gy)
             scene.frame(width, height, (width / 2.0, height / 2.0))
-            r.resolution_x, r.resolution_y = width, height
+            r.resolution_x, r.resolution_y = int(width * SCALE), int(height * SCALE)
             scene.render("%s/ground_%d_%d.png" % (out, i, j))
             progress.step()
-
-
-def tree_variant(x, y):
-    """Matches _build_objects in world/prototype.gd."""
-    return "tree_a%d" % ((x + y * 2) % 3) if (x * 3 + y * 5) % 4 != 0 else "tree_b%d" % (x % 2)
 
 
 # --- sprites ---------------------------------------------------------------
@@ -422,7 +561,7 @@ def gather_models(study, models):
 def props(study, out):
     models, made = make_models(study)
     made.update(gather_models(study, models))
-    study.light("detailed")
+    study.light()
     scene = study.scene
     r = scene.scene.render
     r.engine = "CYCLES"
@@ -430,9 +569,11 @@ def props(study, out):
     scene.scene.cycles.samples = 48
     scene.scene.cycles.use_denoising = True
     # Name to width, height, and the row where the ground position lands.
-    sizes = {"tree": (300, 340, 292.0), "rock": (130, 110, 78.0), "bush": (110, 100, 76.0), "wall": (128, 152, 120.0),
-             "house": (150, 224, 192.0), "spores": (80, 80, 68.0), "web": (80, 80, 68.0), "root": (80, 80, 68.0),
-             "shard": (80, 80, 68.0), "branch": (80, 80, 68.0)}
+    sizes = {"tree": (380, 360, 312.0), "rock": (130, 110, 78.0), "bush": (110, 100, 76.0), "wall": (128, 152, 120.0),
+             "house": (150, 224, 192.0), "arch": (220, 290, 250.0), "altar": (130, 120, 88.0), "grave": (80, 100, 78.0),
+             "lantern": (110, 190, 166.0), "fence": (110, 100, 70.0), "barrel": (64, 90, 70.0),
+             "spores": (80, 80, 68.0), "web": (80, 80, 68.0), "root": (80, 80, 68.0), "shard": (80, 80, 68.0),
+             "branch": (80, 80, 68.0)}
     progress = Progress("props", len(made))
     for name, model in made.items():
         width, height, anchor = sizes[name.rstrip("0123456789").removesuffix("_a").removesuffix("_b")]
@@ -446,7 +587,8 @@ def props(study, out):
 
 def main():
     what, out = sys.argv[sys.argv.index("--") + 1:][:2]
-    study = land.Study("detailed")
+    study = Valley("muted")
+    study.paved = set()
     {"ground": ground, "props": props}[what](study, out)
 
 

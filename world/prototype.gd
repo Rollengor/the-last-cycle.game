@@ -3,63 +3,74 @@ extends Node2D
 ## The test map: a Springlands clearing with wolves and a small Willowbrook to the south.
 ## Real regions will be scenes made in the editor.
 
-## . grass   , path   ~ water   T tree   R rock   B bush   W ruin wall   H house   w wolf
-## P clearing (on path)   S start in town   E M t L Npcs (Edward, Mira, Bran, Lina) and Z Tom
+## Written by tools/art/map_plan.py; change the map there.
+## . grass   , path   ~ water   ^ chasm   = bridge   T tree   Y dead tree   R rock   B bush   w wolf
+## W ruin wall   H house   A arch   U altar   G grave   I lantern   F f fence   O barrel
+## P clearing   S start in town   E M t L Npcs (Edward, Mira, Bran, Lina) and Z Tom
 ## x sword shard   m spores   s web   r old root   n fallen branch   (M and m differ)
 const LAYOUT: Array[String] = [
-	"TTTTTTTTTTTTTTTTTTTTTTTTTT",
-	"TTT.TT..T....TT..~~.T..TTT",
-	"TT....B.x....,...~~....BTT",
-	"T.....m....T.,...~~......T",
-	"TT...WWW.....,...~~..T...T",
-	"T..x.W.....R.,...~~.....TT",
-	"T....W....w..,...~~..wr..T",
-	"T.B..........,...~~......T",
-	"TT.......T...,...~~...R.TT",
-	"T..m.........,,,,,,,,,...T",
-	"T..R.........,...,,..,...T",
-	"TT.......B...,...~~..,..TT",
-	"T.....n......,...~~..,...T",
-	"T....w.......P...~~..,.B.T",
-	"TT.......T...,...~~..,s..T",
-	"T............,...~~..,..TT",
-	"T.,,,,,,,,,,,,...~~..,...T",
-	"T.,.......R......~~.w....T",
-	"TT,...WW.........~~....n.T",
-	"T.,...W.x..w..T..~~..T..TT",
-	"T.,..............~~......T",
-	"T....B...T......~~~..s.B.T",
-	"TT..r.......R...~~~..T...T",
-	"TTT..T.....T.,,.~~~.....TT",
-	"TTTT..TT..T..,,.~~~T.T.TTT",
-	"TTTTTTTTTTTT,,,TTTTTTTTTTT",
-	"T..........,,,,.......s..T",
-	"T.HH......E.,......HH.s..T",
-	"T.HH....Z...,...L..HH....T",
-	"T...........,...........mT",
-	"T.....B.,,,,S,,,,,,....m.T",
-	"T.....M.,.........,..m..mT",
-	"T.......,....t....,......T",
-	"T.HH...,,.........,,..HH.T",
-	"T.HH..B.,..........,..HH.T",
-	"T.......,..........,.....T",
-	"T..n...................n.T",
-	"BBBBBBBBBBBBBBBBBBBBBBBBBB",
+	"T...YB...RTT.,,YB~~.RTT...YB...RTT",
+	"B............,,..~~...T..........B",
+	"T...T.B.T....,,.~~~..f.WW...W....T",
+	"Y.....m...Y.R,.Y~~~..f.O..A..W...Y",
+	"R....WWW.....,..~~~.TfW.........RR",
+	"...T.W.......,..~~~...W...U...W...",
+	".....W......w,...~~...wr.,....W...",
+	"..B..........,...~~...I.,,........",
+	".........T...,.I.~~...,,.....Y.T..",
+	"...m.........,,,=====,R.........n.",
+	"...R.........,,,=====,,,...w......",
+	"T..........B.,...~~~..B.,,,......T",
+	"B.....n......,...~~~...B...,,..R.Y",
+	"T..Y.w.......P...~~~~~~.B....,...T",
+	"YR...........,...~~~~~~~~~...,...Y",
+	"R.T......T...,...~~....~~~~BI,...R",
+	".............,..~~~..s...~~~~==...",
+	"...FF.....R..,..~~~w.TwY...~~==~~~",
+	".....T.W....,,...~~.....R....==~~~",
+	"......WWx.w.,,...~~..........==...",
+	"...R.........,...~~.....T....==...",
+	"..B^^^.r.....,.f.~~..Bs......,....",
+	"^^^^^^^..R.Y.,.f~~~.......,,,,..wT",
+	"^^^^^^.......,..~~~.T....==......B",
+	"^^^..........,...~~~~....==~~....T",
+	"Y.........B..,....~~~~~~~==~~~~~~~",
+	"R...T.Y......,..T..~~~~~~==~~~~~~~",
+	"..HH.......E,,.....HH.~~.==....~~~",
+	"..HH....Z...,,.L...HH..sI==.....BT",
+	"....O,,,,,.I,........Osm,m........",
+	".,,,,.....,,S,,,,,,,,,,....FFF.FF.",
+	",.....M....,,..I.....mm.m..f.G.G.G",
+	"..........t,...............f......",
+	"T.....B..O.,...FFF.T.....T..G.G.GT",
+	"B.HH...B..,..........HH...Yf.....B",
+	"T.HH......,..........HH....f.G.G.T",
+	"Y.....n..T....T........n.........Y",
+	"RTT...YB.,.RTT...YB...RTT...YB...Y",
 ]
 const WOLF: EnemyData = preload("res://data/enemies/corrupted_wolf.tres")
 const ART: String = "res://assets/pilot/world/"
 ## Pixels each picture reaches below its ground position. Must match tools/art/map.py.
-const DROPS: Dictionary[String, float] = {"tree": 48.0, "rock": 32.0, "bush": 24.0, "wall": 32.0, "house": 32.0}
+const DROPS: Dictionary[String, float] = {
+	"tree": 48.0, "rock": 32.0, "bush": 24.0, "wall": 32.0, "house": 32.0, "arch": 40.0, "altar": 32.0, "grave": 22.0,
+	"lantern": 24.0, "fence": 30.0, "barrel": 20.0,
+}
+## Layout characters that the hero cannot stand on.
+const BLOCKED: String = "TYRWHAUGIFfO~^"
 ## The rendered ground: its top left corner on screen, and the size and number of its pieces.
 const GROUND_ART: String = "res://assets/pilot/map/ground_%d_%d.webp"
-const GROUND_ORIGIN: Vector2 = Vector2(-2880.0, -192.0)
+const GROUND_ORIGIN: Vector2 = Vector2(-3712.0, -480.0)
 const GROUND_PIECE: Vector2 = Vector2(1024.0, 800.0)
-const GROUND_PIECES: Vector2i = Vector2i(5, 3)
+const GROUND_PIECES: Vector2i = Vector2i(7, 4)
+## Texture pixels per world pixel. The camera shows the world small enough for this to be sharp.
+const GROUND_SCALE: float = 0.75
+## Pale air towards the top of the screen.
+const HAZE: Color = Color(0.69, 0.745, 0.737)
 const RESPAWN_DELAY: float = 6.0
 const NAVIGATION_MARGIN: float = 34.0
 const EDGE_THICKNESS: float = 1.0
 ## The town, where wolves do not come.
-const TOWN: Rect2 = Rect2(0.0, 26.0, 26.0, 13.0)
+const TOWN: Rect2 = Rect2(0.0, 27.0, 26.0, 11.0)
 const CLEARING: Vector2 = Vector2(13.5, 13.5)
 const CLEARING_RADIUS: float = 4.0
 const NPCS: Dictionary[String, StringName] = {"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom"}
@@ -97,6 +108,7 @@ func _ready() -> void:
 	player.projectiles = projectiles
 	entities.add_child(player)
 	add_child(Feedback.new())
+	add_child(_build_haze())
 	camera = FollowCamera.new(player, map_size())
 	add_child(camera)
 	menus = Menus.new(player)
@@ -139,7 +151,7 @@ func _is_walkable(ground: Vector2) -> bool:
 	var cell: Vector2i = Vector2i(ground.floor())
 	if ground == Vector2.ZERO or cell.y < 0 or cell.y >= LAYOUT.size() or cell.x < 0 or cell.x >= LAYOUT[0].length():
 		return false
-	return LAYOUT[cell.y][cell.x] not in ["T", "R", "W", "H", "~"]
+	return not BLOCKED.contains(LAYOUT[cell.y][cell.x])
 
 
 func _apply_settings() -> void:
@@ -194,8 +206,29 @@ func _build_ground() -> Node2D:
 			piece.texture = load(GROUND_ART % [x, y])
 			piece.centered = false
 			piece.position = GROUND_ORIGIN + Vector2(x, y) * GROUND_PIECE
+			piece.scale = Vector2.ONE / GROUND_SCALE
 			ground.add_child(piece)
 	return ground
+
+
+func _build_haze() -> CanvasLayer:
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 0
+	var gradient: Gradient = Gradient.new()
+	gradient.colors = PackedColorArray([Color(HAZE, 0.32), Color(HAZE, 0.0)])
+	var texture: GradientTexture2D = GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill_to = Vector2(0.0, 1.0)
+	texture.width = 4
+	texture.height = 64
+	var haze: TextureRect = TextureRect.new()
+	haze.texture = texture
+	haze.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	haze.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	haze.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	haze.offset_bottom = 300.0
+	layer.add_child(haze)
+	return layer
 
 
 func _build_objects() -> void:
@@ -203,21 +236,38 @@ func _build_objects() -> void:
 		for x: int in LAYOUT[y].length():
 			var center: Vector2 = Vector2(x + 0.5, y + 0.5)
 			match LAYOUT[y][x]:
+				# The variants match prop_names in tools/art/map.py, which draws the shadows.
 				"T":
-					# Matches tree_variant in tools/art/map.py, which draws the shadows.
-					var variant: String = "tree_a%d" % ((x + y * 2) % 3) if (x * 3 + y * 5) % 4 != 0 else "tree_b%d" % (x % 2)
-					_add_prop(variant, center, Iso.circle_polygon(0.3))
+					_add_prop("tree_a%d" % ((x + y * 2) % 3), center, Iso.circle_polygon(0.3))
+				"Y":
+					_add_prop("tree_b%d" % (x % 2), center, Iso.circle_polygon(0.3))
 				"R":
 					_add_prop("rock%d" % ((x + y) % 2), center, Iso.circle_polygon(0.48))
 				"B":
 					_add_prop("bush0", center, PackedVector2Array())
 				"W":
 					_add_prop("wall%d" % ((x + y) % 2), center, Iso.box_polygon(Vector2.ONE))
-				"~":
-					var water: StaticBody2D = _static_body(center, Iso.box_polygon(Vector2.ONE), Iso.PHYSICS_WATER)
-					entities.add_child(water)
 				"H":
 					_add_prop("house0", center, Iso.box_polygon(Vector2.ONE))
+				"A":
+					_add_prop("arch0", center, PackedVector2Array())
+					# Only the two pillars block; the way through stays open.
+					for side: float in [-0.67, 0.67]:
+						entities.add_child(_static_body(center + Vector2(side, -side), Iso.circle_polygon(0.3), Iso.PHYSICS_SOLID))
+				"U":
+					_add_prop("altar0", center, Iso.box_polygon(Vector2(0.9, 0.9)))
+				"G":
+					_add_prop("grave%d" % ((x >> 1) % 2), center, Iso.circle_polygon(0.25))
+				"I":
+					_add_prop("lantern0", center, Iso.circle_polygon(0.18))
+				"F":
+					_add_prop("fence0", center, Iso.box_polygon(Vector2(1.0, 0.2)))
+				"f":
+					_add_prop("fence1", center, Iso.box_polygon(Vector2(0.2, 1.0)))
+				"O":
+					_add_prop("barrel0", center, Iso.circle_polygon(0.3))
+				"~", "^":
+					entities.add_child(_static_body(center, Iso.box_polygon(Vector2.ONE), Iso.PHYSICS_WATER))
 				"S":
 					_start = center
 				"w":

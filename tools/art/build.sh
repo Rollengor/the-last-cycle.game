@@ -12,6 +12,7 @@ for what in hero wolf npc; do
 	render "$what" "$work/people" & pids+=($!)
 done
 for pid in "${pids[@]}"; do wait "$pid"; done
+python3 "$root/tools/art/map_plan.py" >/dev/null
 for what in props ground; do
 	blender --background --factory-startup --python-exit-code 1 --python "$root/tools/art/map.py" -- "$what" "$work/$what" >"$work/$what.log" 2>&1
 done

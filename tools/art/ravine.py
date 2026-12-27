@@ -206,7 +206,7 @@ class Ravine(land.Study):
             bm.faces.new([bm.verts.new(p) for p in corners])
         self.put(self.mesh(bm, kit.material("d6e6e4", mottle=0.08, glow=0.12)), (0, 0, 0))
 
-    def water(self):
+    def water_material(self):
         mat = bpy.data.materials.new("water")
         mat.use_nodes = True
         nodes, links = mat.node_tree.nodes, mat.node_tree.links
@@ -223,6 +223,10 @@ class Ravine(land.Study):
         bump.inputs["Distance"].default_value = 0.14
         links.new(ripples.outputs["Fac"], bump.inputs["Height"])
         links.new(bump.outputs["Normal"], shader.inputs["Normal"])
+        return mat
+
+    def water(self):
+        mat = self.water_material()
         bm = bmesh.new()
         cell, made = 0.12, {}
 

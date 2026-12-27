@@ -126,6 +126,7 @@ func _show_burst(at: Vector2, radius: float, color: Color) -> void:
 func _new_number() -> Label:
 	var label: Label = Label.new()
 	label.add_theme_font_size_override(&"font_size", 26)
+	label.scale = Vector2.ONE * FollowCamera.TEXT_SCALE
 	label.add_theme_constant_override(&"outline_size", 8)
 	label.add_theme_color_override(&"font_outline_color", Color(0.08, 0.05, 0.04))
 	return label

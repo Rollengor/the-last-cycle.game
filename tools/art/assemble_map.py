@@ -4,12 +4,13 @@
 """
 
 import pathlib
-import shutil
 import sys
 
 from PIL import Image
 
-BLEED = 8  # Must match tools/art/map.py.
+import ravine_finish
+
+BLEED = 12  # Texture pixels: BLEED * SCALE of tools/art/map.py.
 
 
 def main():
@@ -19,10 +20,14 @@ def main():
     pieces = list((render / "ground").glob("ground_*.png"))
     for path in pieces:
         image = Image.open(path).convert("RGB")
+        image = ravine_finish.paint(image)
         image = image.crop((BLEED, BLEED, image.width - BLEED, image.height - BLEED))
         image.save(pilot / "map" / (path.stem + ".webp"), quality=92, method=6)
     for path in (render / "props").glob("*.png"):
-        shutil.copy(path, pilot / "world" / path.name)
+        image = Image.open(path).convert("RGBA")
+        painted = ravine_finish.paint(image.convert("RGB"))
+        painted.putalpha(image.getchannel("A"))
+        painted.save(pilot / "world" / path.name, optimize=True)
     print("%d ground pieces written to %s" % (len(pieces), pilot / "map"))
 
 

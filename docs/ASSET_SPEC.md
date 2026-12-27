@@ -11,8 +11,9 @@ Every asset, from any source, must follow this. It exists so that art from diffe
 
 ## Style
 
-The detailed style of the test map is the reference (approved on a phone in version 0.6.0): `tools/art/map.py` for scenery, `tools/art/characters.py` for characters.
+The muted valley of the test map is the reference for scenery: `tools/art/map.py`, with the look study in `tools/art/ravine.py`. Its painted finish is `tools/art/ravine_finish.py`. Characters follow `tools/art/characters.py`.
 
+- A muted, slightly hazy palette of olive grass, grey rock and worn paving. Painterly, with soft edges to the detail.
 - Detailed, grounded surfaces: visible grain on stone, cloth, leather, metal and fur, with bumps that catch the light. The style of Diablo 3 or Path of Exile 2, but not their dark mood: the colors stay alive.
 - Realistic proportions and layered equipment. The silhouette must still read at 50% size.
 - No black outlines. Edges are separated by value and the rim light.

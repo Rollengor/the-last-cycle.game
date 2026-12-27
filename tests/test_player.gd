@@ -29,8 +29,8 @@ func test_ground_pictures_cover_the_view() -> void:
 	var pieces: Array[Node] = world.get_node("Ground").get_children()
 	var covered: Rect2 = Rect2((pieces[0] as Sprite2D).position, Vector2.ZERO)
 	for piece: Sprite2D in pieces:
-		check(piece.texture.get_size() == Prototype.GROUND_PIECE, "size of %s" % piece.texture.resource_path)
-		covered = covered.merge(Rect2(piece.position, piece.texture.get_size()))
+		check(piece.texture.get_size() == Prototype.GROUND_PIECE * Prototype.GROUND_SCALE, "size of %s" % piece.texture.resource_path)
+		covered = covered.merge(Rect2(piece.position, piece.texture.get_size() * piece.scale))
 	# The furthest the camera can see on a 20:9 screen.
 	var half: Vector2 = Vector2(1600.0, 720.0) * 0.5 / FollowCamera.ZOOM
 	var size: Vector2 = world.map_size()

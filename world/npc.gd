@@ -41,6 +41,8 @@ func _label(font_size: int, at: Vector2) -> Label:
 	var label: Label = Label.new()
 	label.position = at
 	label.size.x = 180.0
+	label.pivot_offset = Vector2(90.0, float(font_size) * 1.4)
+	label.scale = Vector2.ONE * FollowCamera.TEXT_SCALE
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override(&"font_size", font_size)
 	label.add_theme_constant_override(&"outline_size", 7)
