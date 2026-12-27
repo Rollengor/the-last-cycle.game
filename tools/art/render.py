@@ -674,4 +674,5 @@ def main():
             scene.render("%s/ground%d.png" % (out, index))
 
 
-main()
+if __name__ == "__main__":
+    main()
