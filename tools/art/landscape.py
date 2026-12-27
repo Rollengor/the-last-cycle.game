@@ -417,4 +417,5 @@ def main():
     scene.render(out)
 
 
-main()
+if __name__ == "__main__":
+    main()

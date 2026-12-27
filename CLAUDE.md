@@ -31,6 +31,7 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - `Combatant.members(team)` lists the living fighters.
 - **Progress:** `GameState.hero` (`HeroState`) is the only lasting state; call `GameState.changed()` after altering it. Rules are in `systems/`, and `Stats.compute` is the only place bonuses add up. See `docs/ARCHITECTURE.md`.
 - **UI:** `Menus` stacks `Screen`s over a paused game. A screen rebuilds itself from state in `build()`; call `refresh()`, never rebuild inside a button press.
+- The test map's ground and object shadows are rendered from `LAYOUT` in `world/prototype.gd`. After changing the layout, run `tools/art/build.sh` (Blender 5.2; it reports progress in `build/progress/`).
 - Keep `editor/export/convert_text_resources_to_binary` off: the conversion emptied every `PackedStringArray` property in the exported game. Tests run from the project, so they cannot see export-only faults.
 - Load data folders with `ResourceLoader.list_directory`, not `DirAccess`, which sees different names in an exported game.
 - `world/prototype.gd` is a temporary test map built from text. Real regions will be editor scenes. Enemies can't navigate corridors one tile wide.

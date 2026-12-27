@@ -48,12 +48,13 @@ const LAYOUT: Array[String] = [
 ]
 const WOLF: EnemyData = preload("res://data/enemies/corrupted_wolf.tres")
 const ART: String = "res://assets/pilot/world/"
-## Pixels each picture reaches below its ground position. Must match tools/art/render.py.
-const DROPS: Dictionary[String, float] = {"tree_a": 26.0, "tree_b": 26.0, "bush": 20.0, "rock": 28.0, "wall": 32.0, "house": 32.0}
-## Columns of ground.png. Flowers, the third, appear less often.
-const GRASS_TILES: Array[int] = [0, 1, 0, 1, 2]
-const PATH_TILE: int = 3
-const WATER_TILE: int = 4
+## Pixels each picture reaches below its ground position. Must match tools/art/map.py.
+const DROPS: Dictionary[String, float] = {"tree": 48.0, "rock": 32.0, "bush": 24.0, "wall": 32.0, "house": 32.0}
+## The rendered ground: its top left corner on screen, and the size and number of its pieces.
+const GROUND_ART: String = "res://assets/pilot/map/ground_%d_%d.webp"
+const GROUND_ORIGIN: Vector2 = Vector2(-2880.0, -192.0)
+const GROUND_PIECE: Vector2 = Vector2(1024.0, 800.0)
+const GROUND_PIECES: Vector2i = Vector2i(5, 3)
 const RESPAWN_DELAY: float = 6.0
 const NAVIGATION_MARGIN: float = 34.0
 const EDGE_THICKNESS: float = 1.0
@@ -182,31 +183,19 @@ func _on_combatant_died(combatant: Combatant) -> void:
 		entities.add_child(Pickup.create(item, drops[item], enemy.ground_position + scatter))
 
 
-func _build_ground() -> TileMapLayer:
-	var tiles: TileSet = TileSet.new()
-	tiles.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
-	tiles.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
-	tiles.tile_size = Vector2i(Iso.TILE)
-	var source: TileSetAtlasSource = TileSetAtlasSource.new()
-	source.texture = load(ART + "ground.png")
-	source.texture_region_size = Vector2i(Iso.TILE)
-	for column: int in WATER_TILE + 1:
-		source.create_tile(Vector2i(column, 0))
-	tiles.add_source(source)
-	var layer: TileMapLayer = TileMapLayer.new()
-	layer.tile_set = tiles
-	layer.z_index = -10
-	layer.position = Iso.to_screen(Vector2(0.5, 0.5)) - layer.map_to_local(Vector2i.ZERO)
-	for y: int in LAYOUT.size():
-		for x: int in LAYOUT[y].length():
-			var column: int = GRASS_TILES[hash(Vector2i(x, y)) % GRASS_TILES.size()]
-			match LAYOUT[y][x]:
-				",", "P", "S":
-					column = PATH_TILE
-				"~":
-					column = WATER_TILE
-			layer.set_cell(Vector2i(x, y), 0, Vector2i(column, 0))
-	return layer
+## The ground is pictures of the whole map, drawn below everything.
+func _build_ground() -> Node2D:
+	var ground: Node2D = Node2D.new()
+	ground.name = "Ground"
+	ground.z_index = -10
+	for y: int in GROUND_PIECES.y:
+		for x: int in GROUND_PIECES.x:
+			var piece: Sprite2D = Sprite2D.new()
+			piece.texture = load(GROUND_ART % [x, y])
+			piece.centered = false
+			piece.position = GROUND_ORIGIN + Vector2(x, y) * GROUND_PIECE
+			ground.add_child(piece)
+	return ground
 
 
 func _build_objects() -> void:
@@ -215,19 +204,20 @@ func _build_objects() -> void:
 			var center: Vector2 = Vector2(x + 0.5, y + 0.5)
 			match LAYOUT[y][x]:
 				"T":
-					var variant: String = "tree_a" if (x * 3 + y * 5) % 4 != 0 else "tree_b"
+					# Matches tree_variant in tools/art/map.py, which draws the shadows.
+					var variant: String = "tree_a%d" % ((x + y * 2) % 3) if (x * 3 + y * 5) % 4 != 0 else "tree_b%d" % (x % 2)
 					_add_prop(variant, center, Iso.circle_polygon(0.3))
 				"R":
-					_add_prop("rock", center, Iso.circle_polygon(0.48))
+					_add_prop("rock%d" % ((x + y) % 2), center, Iso.circle_polygon(0.48))
 				"B":
-					_add_prop("bush", center, PackedVector2Array())
+					_add_prop("bush0", center, PackedVector2Array())
 				"W":
-					_add_prop("wall", center, Iso.box_polygon(Vector2.ONE))
+					_add_prop("wall%d" % ((x + y) % 2), center, Iso.box_polygon(Vector2.ONE))
 				"~":
 					var water: StaticBody2D = _static_body(center, Iso.box_polygon(Vector2.ONE), Iso.PHYSICS_WATER)
 					entities.add_child(water)
 				"H":
-					_add_prop("house", center, Iso.box_polygon(Vector2.ONE))
+					_add_prop("house0", center, Iso.box_polygon(Vector2.ONE))
 				"S":
 					_start = center
 				"w":
@@ -244,7 +234,7 @@ func _add_prop(art: String, ground: Vector2, collision: PackedVector2Array) -> v
 	var prop: Prop = Prop.new()
 	prop.texture = load(ART + art + ".png")
 	prop.position = Iso.to_screen(ground)
-	prop.drop = DROPS[art]
+	prop.drop = DROPS[art.rstrip("0123456789").trim_suffix("_a").trim_suffix("_b")]
 	entities.add_child(prop)
 	if not collision.is_empty():
 		entities.add_child(_static_body(ground, collision, Iso.PHYSICS_SOLID))

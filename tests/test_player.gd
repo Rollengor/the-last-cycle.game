@@ -24,12 +24,20 @@ func test_runs_at_the_same_ground_speed_in_every_direction() -> void:
 		await steps(2)
 
 
-func test_tile_layer_matches_ground_space() -> void:
+func test_ground_pictures_cover_the_view() -> void:
 	var world: Prototype = await open_world()
-	var layer: TileMapLayer = world.find_children("*", "TileMapLayer", true, false)[0]
-	for cell: Vector2i in [Vector2i(0, 0), Vector2i(5, 2), Vector2i(3, 9)]:
-		var center: Vector2 = Iso.to_screen(Vector2(cell) + Vector2(0.5, 0.5))
-		check((layer.position + layer.map_to_local(cell)).is_equal_approx(center), "cell %s" % cell)
+	var pieces: Array[Node] = world.get_node("Ground").get_children()
+	var covered: Rect2 = Rect2((pieces[0] as Sprite2D).position, Vector2.ZERO)
+	for piece: Sprite2D in pieces:
+		check(piece.texture.get_size() == Prototype.GROUND_PIECE, "size of %s" % piece.texture.resource_path)
+		covered = covered.merge(Rect2(piece.position, piece.texture.get_size()))
+	# The furthest the camera can see on a 20:9 screen.
+	var half: Vector2 = Vector2(1600.0, 720.0) * 0.5 / FollowCamera.ZOOM
+	var size: Vector2 = world.map_size()
+	for x: float in [FollowCamera.EDGE, size.x - FollowCamera.EDGE]:
+		for y: float in [FollowCamera.EDGE, size.y - FollowCamera.EDGE]:
+			var middle: Vector2 = Iso.to_screen(Vector2(x, y)) + Vector2(0.0, -40.0)
+			check(covered.encloses(Rect2(middle - half, half * 2.0)), "camera at %s, %s" % [x, y])
 
 
 func test_walls_and_water_block() -> void:

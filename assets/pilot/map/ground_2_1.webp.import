@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjjn8gp8bnm0t"
-path="res://.godot/imported/bush.png-fa0574d532f94e97cbfb58987987a398.ctex"
+uid="uid://hbbm5joluacj"
+path.s3tc="res://.godot/imported/ground_2_1.webp-219b7c0333775dc9cbb31f72fa74dcea.s3tc.ctex"
+path.etc2="res://.godot/imported/ground_2_1.webp-219b7c0333775dc9cbb31f72fa74dcea.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/pilot/world/bush.png"
-dest_files=["res://.godot/imported/bush.png-fa0574d532f94e97cbfb58987987a398.ctex"]
+source_file="res://assets/pilot/map/ground_2_1.webp"
+dest_files=["res://.godot/imported/ground_2_1.webp-219b7c0333775dc9cbb31f72fa74dcea.s3tc.ctex", "res://.godot/imported/ground_2_1.webp-219b7c0333775dc9cbb31f72fa74dcea.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

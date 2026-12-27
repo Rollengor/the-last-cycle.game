@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Renders the pilot art with Blender and writes the sheets to assets/pilot/. Takes a few minutes.
+# Renders the pilot art with Blender and writes the sheets to assets/pilot/. Takes about half an hour.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 work="${1:-$(mktemp -d)}"
-mkdir -p "$work/people" "$work/world"
+mkdir -p "$work/people" "$work/ground" "$work/props"
 render() {
 	blender --background --factory-startup --python-exit-code 1 --python "$root/tools/art/render.py" -- "$1" "$2" >"$work/$1.log" 2>&1
 }
@@ -11,6 +11,9 @@ pids=()
 for what in hero wolf npc; do
 	render "$what" "$work/people" & pids+=($!)
 done
-render world "$work/world" & pids+=($!)
 for pid in "${pids[@]}"; do wait "$pid"; done
+for what in props ground; do
+	blender --background --factory-startup --python-exit-code 1 --python "$root/tools/art/map.py" -- "$what" "$work/$what" >"$work/$what.log" 2>&1
+done
 python3 "$root/tools/art/assemble.py" "$work" "$root/assets/pilot"
+python3 "$root/tools/art/assemble_map.py" "$work" "$root/assets/pilot"

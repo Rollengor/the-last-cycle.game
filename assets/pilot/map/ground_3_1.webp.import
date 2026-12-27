@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sy8cif57epmn"
-path="res://.godot/imported/rock.png-a674014954722ba93656403309ca3f6b.ctex"
+uid="uid://bakf3v20wfc6h"
+path.s3tc="res://.godot/imported/ground_3_1.webp-2bed6658ea9bf4bf5247a84e7da04c64.s3tc.ctex"
+path.etc2="res://.godot/imported/ground_3_1.webp-2bed6658ea9bf4bf5247a84e7da04c64.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/pilot/world/rock.png"
-dest_files=["res://.godot/imported/rock.png-a674014954722ba93656403309ca3f6b.ctex"]
+source_file="res://assets/pilot/map/ground_3_1.webp"
+dest_files=["res://.godot/imported/ground_3_1.webp-2bed6658ea9bf4bf5247a84e7da04c64.s3tc.ctex", "res://.godot/imported/ground_3_1.webp-2bed6658ea9bf4bf5247a84e7da04c64.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

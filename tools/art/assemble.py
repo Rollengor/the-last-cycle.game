@@ -8,14 +8,14 @@ import pathlib
 import re
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 
 SUPER = 2
 
 
-def shrink(path, size=None):
+def shrink(path):
     image = Image.open(path).convert("RGBA")
-    size = size or (image.width // SUPER, image.height // SUPER)
+    size = (image.width // SUPER, image.height // SUPER)
     # Premultiplied, so that transparent pixels do not darken the edges.
     small = image.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
     return small.filter(ImageFilter.UnsharpMask(radius=0.8, percent=60, threshold=2))
@@ -37,21 +37,6 @@ def main():
             sheet.paste(shrink(path), (column * 192, row * 192))
         sheet.save(folder / (name + ".png"), optimize=True)
 
-    world = art / "world"
-    world.mkdir(parents=True, exist_ok=True)
-    for path in (frames / "world").glob("*.png"):
-        if not path.stem.startswith("ground"):
-            shrink(path).save(world / path.name, optimize=True)
-    # Ground tiles are cut to the diamond, a little generously so that no seams show.
-    mask = Image.new("L", (128 * 4, 64 * 4), 0)
-    ImageDraw.Draw(mask).polygon([(252, 0), (260, 0), (512, 126), (512, 130), (260, 256), (252, 256), (0, 130), (0, 126)], fill=255)
-    mask = mask.resize((128, 64), Image.LANCZOS)
-    atlas = Image.new("RGBA", (128 * 5, 64))
-    for i in range(5):
-        tile = shrink(frames / "world" / ("ground%d.png" % i), (128, 64)).convert("RGB").convert("RGBA")
-        tile.putalpha(mask)
-        atlas.paste(tile, (i * 128, 0))
-    atlas.save(world / "ground.png", optimize=True)
     print("%d sheets written to %s" % (len(sheets), art))
 
 

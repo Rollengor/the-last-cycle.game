@@ -2,20 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dskyx3rwlbrgo"
-path="res://.godot/imported/house.png-82304bcbfb59c8e36e421887bee24e62.ctex"
+uid="uid://cgy53tquw5wpk"
+path.s3tc="res://.godot/imported/ground_1_1.webp-3eb612c84517d169244a8f87b2606c15.s3tc.ctex"
+path.etc2="res://.godot/imported/ground_1_1.webp-3eb612c84517d169244a8f87b2606c15.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/pilot/world/house.png"
-dest_files=["res://.godot/imported/house.png-82304bcbfb59c8e36e421887bee24e62.ctex"]
+source_file="res://assets/pilot/map/ground_1_1.webp"
+dest_files=["res://.godot/imported/ground_1_1.webp-3eb612c84517d169244a8f87b2606c15.s3tc.ctex", "res://.godot/imported/ground_1_1.webp-3eb612c84517d169244a8f87b2606c15.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

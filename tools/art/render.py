@@ -2,17 +2,21 @@
 
     blender --background --factory-startup --python tools/art/render.py -- WHAT OUT_DIR
 
-WHAT is hero, wolf, npc or world. tools/art/build.sh runs all of them and assembles the sheets.
+WHAT is hero, wolf or npc. tools/art/build.sh runs all of them and assembles the sheets.
 Geometry follows docs/ASSET_SPEC.md: 2:1 isometric, 128x64 px per square metre of ground.
 """
 
 import math
+import pathlib
 import random
 import sys
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from progress import Progress  # noqa: E402
 
 PPM = 64.0 * math.sqrt(2.0)  # Pixels per metre across the screen.
 SUPER = 2  # Rendered this many times larger, then scaled down.
@@ -444,70 +448,6 @@ def leaves(scene, center, radius, count, size, colors, rng, squash=0.8):
         scene.add(bm, material(color, mottle=0.12), smooth=False)
 
 
-def tree(scene, colors, seed):
-    rng = random.Random(seed)
-    bark = material("6b4c33", scale=14.0, mottle=0.35)
-    trunk = [((0, 0, 0.05), (0.02, -0.02, 0.8), 0.15, 0.11), ((0.02, -0.02, 0.8), (-0.03, 0.02, 1.7), 0.11, 0.075)]
-    for k in range(5):
-        a = math.tau * k / 5 + 0.3
-        trunk.append(((0, 0, 0.2), (math.cos(a) * 0.3, math.sin(a) * 0.3, 0.02), 0.085, 0.028))
-    trunk += [((0, 0, 1.25), (0.4, 0.3, 1.85), 0.065, 0.03), ((0, 0, 1.45), (-0.4, -0.25, 2.0), 0.06, 0.03)]
-    for a, b, ra, rb in trunk:
-        scene.add(capsule_bm(a, b, ra, rb), bark)
-    for center, radius in (((0, 0, 2.3), 0.62), ((0.38, 0.3, 1.95), 0.4), ((-0.42, -0.25, 2.05), 0.42),
-                           ((0.2, -0.38, 2.15), 0.38), ((-0.25, 0.35, 2.25), 0.4), ((0.02, 0.02, 2.72), 0.38)):
-        leaves(scene, center, radius, int(900 * radius), 0.085, colors, rng)
-
-
-def bush(scene, seed):
-    rng = random.Random(seed)
-    for center, radius in (((0, 0, 0.2), 0.3), ((0.2, -0.12, 0.14), 0.2), ((-0.2, 0.14, 0.15), 0.22)):
-        leaves(scene, center, radius, int(1100 * radius), 0.06, ("3c6b34", "4f8a40", "6fa84e", "93c262"), rng)
-
-
-def stone(scene, center, size, rng, color="8a8d90", moss=True):
-    bm = bmesh.new()
-    verts = _sphere(bm, Vector((0, 0, 0)), 1.0, 2)
-    for v in verts:
-        v.co *= rng.uniform(0.82, 1.18)
-    turn = Matrix.Rotation(rng.uniform(0, math.tau), 4, "Z")
-    bmesh.ops.transform(bm, verts=bm.verts, matrix=Matrix.Translation(center) @ turn @ Matrix.Diagonal((*size, 1.0)))
-    scene.add(bm, material(color, scale=7.0, mottle=0.28), smooth=False)
-    if moss:
-        cap = bmesh.new()
-        _sphere(cap, Vector(center) + Vector((0, 0, size[2] * 0.68)), 1.0, 3, (size[0] * 0.62, size[1] * 0.62, size[2] * 0.38))
-        scene.add(cap, material("6a8f46", scale=22.0, mottle=0.35))
-
-
-def rock(scene, seed):
-    rng = random.Random(seed)
-    stone(scene, (0, 0, 0.24), (0.42, 0.4, 0.36), rng)
-    stone(scene, (0.3, -0.18, 0.08), (0.17, 0.15, 0.13), rng, moss=False)
-    stone(scene, (-0.3, 0.2, 0.07), (0.13, 0.14, 0.11), rng, moss=False)
-
-
-def wall(scene, seed):
-    """One tile of ruined wall, built from separate blocks."""
-    rng = random.Random(seed)
-    scene.add(box_bm((0, 0, 0.36), (0.9, 0.9, 0.72)), material("55534b"), smooth=False)
-    for row in range(4):
-        z = 0.11 + row * 0.21
-        for k in range(3):
-            for face in (0, 1):
-                offset = -0.33 + k * 0.33 + (0.05 if row % 2 else -0.03)
-                size = (rng.uniform(0.3, 0.325), 0.14, 0.195)
-                shade = rng.choice(("96927f", "87847a", "a09b86"))
-                if face == 0:
-                    scene.add(box_bm((offset, -0.43, z), size), material(shade), smooth=False)
-                else:
-                    scene.add(box_bm((0.43, offset, z), (size[1], size[0], size[2])), material(shade), smooth=False)
-    for x in (-0.3, 0.02, 0.33):
-        for y in (-0.32, 0.0, 0.32):
-            scene.add(box_bm((x, y, 0.86 + rng.uniform(-0.04, 0.03)), (0.3, 0.3, 0.1)), material("a9a590"), smooth=False)
-    for _ in range(9):
-        stone(scene, (rng.uniform(-0.4, 0.45), rng.uniform(-0.45, 0.4), 0.9), (0.09, 0.08, 0.035), rng, "6a8f46", False)
-
-
 def house(scene, seed):
     """A timber-framed cottage on one tile: the south and east faces are seen."""
     rng = random.Random(seed)
@@ -558,78 +498,9 @@ def house(scene, seed):
     block((-0.2, 0.2, 1.89), (0.22, 0.22, 0.06), material("6f6b63"))
 
 
-# --- ground ----------------------------------------------------------------
-
-def ground(scene, kind, seed):
-    """One square metre. Everything is repeated on the neighbouring squares, so tiles join."""
-    rng = random.Random(seed)
-    base = {"grass": "517a3c", "flowers": "517a3c", "path": "94785a", "water": "3f8598"}[kind]
-    plane = box_bm((0, 0, -0.05), (3.0, 3.0, 0.1))
-    scene.add(plane, material(base, mottle=0.04, scale=2.0, roughness=0.3 if kind == "water" else 0.95), smooth=False)
-
-    def repeated(make):
-        for dx in (-1.0, 0.0, 1.0):
-            for dy in (-1.0, 0.0, 1.0):
-                make(Vector((dx, dy, 0.0)))
-
-    def point():
-        return Vector((rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), 0.0))
-
-    if kind in ("grass", "flowers"):
-        for color in ("4a6e37", "5a8542", "689649", "446632"):
-            tufts = [(point(), rng.uniform(0, math.tau), rng.uniform(0.045, 0.095)) for _ in range(60)]
-            bm = bmesh.new()
-
-            def make(shift):
-                for at, angle, length in tufts:
-                    for blade in (-1, 0, 1):
-                        a = angle + blade * 0.7
-                        root = at + shift + Vector((math.cos(a), math.sin(a), 0)) * 0.012 * blade
-                        side = Vector((-math.sin(a), math.cos(a), 0)) * 0.008
-                        top = root + Vector((math.cos(a) * 0.04, math.sin(a) * 0.04, length))
-                        bm.faces.new([bm.verts.new(root + side), bm.verts.new(root - side), bm.verts.new(top)])
-
-            repeated(make)
-            scene.add(bm, material(color, mottle=0.08), smooth=False)
-    if kind == "flowers":
-        for _ in range(2):
-            at, color = point(), rng.choice(("dcc6d2", "d8aec0", "e3c972"))
-
-            def make(shift, at=at, color=color):
-                for k in range(5):
-                    a = math.tau * k / 5
-                    petal = at + shift + Vector((math.cos(a) * 0.028, math.sin(a) * 0.028, 0.07))
-                    scene.add(capsule_bm(petal, petal + Vector((0, 0, 0.004)), 0.022, 0.018), material(color, mottle=0.05))
-                heart = at + shift + Vector((0, 0, 0.085))
-                scene.add(capsule_bm(heart, heart, 0.018, 0.018), material("f2b632"))
-
-            repeated(make)
-    if kind == "path":
-        for _ in range(42):
-            at, size = point(), rng.uniform(0.018, 0.075)
-            color = rng.choice(("a28963", "7f6648", "98815e", "8a7c69"))
-            squash = rng.uniform(0.25, 0.45)
-
-            def make(shift, at=at, size=size, color=color, squash=squash):
-                bm = bmesh.new()
-                _sphere(bm, at + shift, size, 2, (1.0, 0.8, squash))
-                scene.add(bm, material(color, scale=30.0), smooth=False)
-
-            repeated(make)
-    if kind == "water":
-        for _ in range(9):
-            at, length = point(), rng.uniform(0.06, 0.16)
-
-            def make(shift, at=at, length=length):
-                along = Vector((length, length, 0)) * 0.7
-                scene.add(capsule_bm(at + shift - along, at + shift + along, 0.003, 0.012), material("a7d8df", mottle=0.05))
-
-            repeated(make)
-
-
 # --- jobs ------------------------------------------------------------------
 
-def sheets(scene, out, prefix, animations, pose):
+def sheets(scene, out, prefix, animations, pose, progress):
     scene.frame(FRAME, FRAME, ANCHOR)
     for anim, count in animations.items():
         for row in range(8):
@@ -639,39 +510,23 @@ def sheets(scene, out, prefix, animations, pose):
                 pose(body, i, count, anim)
                 body.flush()
                 scene.render("%s/%s_%s.%d.%d.png" % (out, prefix, anim, row, i))
-
-
-def prop(scene, out, name, width, height, anchor_y, build, *args):
-    scene.clear()
-    scene.frame(width, height, (width / 2.0, anchor_y))
-    build(scene, *args)
-    scene.render("%s/%s.png" % (out, name))
+                progress.step()
 
 
 def main():
     what, out = sys.argv[sys.argv.index("--") + 1:][:2]
     scene = Scene()
+    frames = {"hero": sum(HERO.values()), "wolf": sum(WOLF.values()), "npc": 4 * len(NPCS)}
+    progress = Progress(what, 8 * frames[what])
     if what == "hero":
-        sheets(scene, out, "hero", HERO, person)
+        sheets(scene, out, "hero", HERO, person, progress)
     elif what == "wolf":
-        sheets(scene, out, "wolf", WOLF, wolf)
+        sheets(scene, out, "wolf", WOLF, wolf, progress)
     elif what == "npc":
         for name, (cloth, cloak, hair, height, extras) in NPCS.items():
             sheets(scene, out, name, {"idle": 4},
-                   lambda body, i, n, anim: person(body, i, n, anim, cloth, cloak, hair, height, False, extras))
-    elif what == "world":
-        # The anchor is where the game puts the prop's position: see DROPS in world/prototype.gd.
-        prop(scene, out, "tree_a", 190, 270, 244.0, tree, ("38682f", "4c853a", "6aa44a", "93c25c"), 3)
-        prop(scene, out, "tree_b", 190, 270, 244.0, tree, ("b9708c", "d892a9", "ecb4c6", "fbdde7"), 8)
-        prop(scene, out, "bush", 110, 96, 76.0, bush, 5)
-        prop(scene, out, "rock", 130, 100, 72.0, rock, 2)
-        prop(scene, out, "wall", 128, 152, 120.0, wall, 4)
-        prop(scene, out, "house", 150, 224, 192.0, house, 6)
-        for index, kind in enumerate(("grass", "grass", "flowers", "path", "water")):
-            scene.clear()
-            scene.frame(128, 64, (64.0, 32.0))
-            ground(scene, kind, 11 + index)
-            scene.render("%s/ground%d.png" % (out, index))
+                   lambda body, i, n, anim: person(body, i, n, anim, cloth, cloak, hair, height, False, extras),
+                   progress)
 
 
 if __name__ == "__main__":

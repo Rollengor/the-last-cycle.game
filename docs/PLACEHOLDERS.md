@@ -22,4 +22,12 @@ The attack warning (`combat/telegraph.gd`) is also drawn in code, but on purpose
 
 ## Pilot art (`assets/pilot/`)
 
-A first try at final graphics for the hero, townspeople, wolf, trees, bush, rock, wall, house and ground. The models are built in code and rendered with Blender 5.2: `tools/art/build.sh`. They are under review and not final; the matching placeholders are kept until the look is approved.
+A first try at final graphics, built in code and rendered with Blender 5.2 (`tools/art/build.sh`). Under review and not final; the placeholders it replaces are kept, except where the map no longer uses their format.
+
+| Files | Contents | Made by |
+| --- | --- | --- |
+| `hero/`, `npc/`, `wolf/` | character sheets | `tools/art/render.py` |
+| `map/ground_*.webp` | the test map's ground, with baked shadows | `tools/art/map.py` |
+| `world/` | trees, rock, bush, wall, house, gather points | `tools/art/map.py` |
+
+The ground pictures are lossy WebP, compressed for the GPU on import; they can always be rendered again.
