@@ -47,7 +47,9 @@ const LAYOUT: Array[String] = [
 	"BBBBBBBBBBBBBBBBBBBBBBBBBB",
 ]
 const WOLF: EnemyData = preload("res://data/enemies/corrupted_wolf.tres")
-const ART: String = "res://assets/placeholders/world/"
+const ART: String = "res://assets/pilot/world/"
+## Pixels each picture reaches below its ground position. Must match tools/art/render.py.
+const DROPS: Dictionary[String, float] = {"tree_a": 26.0, "tree_b": 26.0, "bush": 20.0, "rock": 28.0, "wall": 32.0, "house": 32.0}
 ## Columns of ground.png. Flowers, the third, appear less often.
 const GRASS_TILES: Array[int] = [0, 1, 0, 1, 2]
 const PATH_TILE: int = 3
@@ -242,7 +244,7 @@ func _add_prop(art: String, ground: Vector2, collision: PackedVector2Array) -> v
 	var prop: Prop = Prop.new()
 	prop.texture = load(ART + art + ".png")
 	prop.position = Iso.to_screen(ground)
-	prop.drop = Iso.HALF.y if art in ["wall", "house"] else 0.0
+	prop.drop = DROPS[art]
 	entities.add_child(prop)
 	if not collision.is_empty():
 		entities.add_child(_static_body(ground, collision, Iso.PHYSICS_SOLID))

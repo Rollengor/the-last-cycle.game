@@ -8,7 +8,7 @@
 script = ExtResource("1")
 id = &"corrupted_wolf"
 name_key = "ENEMY_CORRUPTED_WOLF"
-sheet_path = "res://assets/placeholders/wolf/wolf"
+sheet_path = "res://assets/pilot/wolf/wolf"
 max_health = 45.0
 radius = 0.4
 experience = 10

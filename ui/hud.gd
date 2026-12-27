@@ -173,7 +173,7 @@ func _update_progress() -> void:
 func _add_portrait() -> void:
 	portrait = Button.new()
 	var face: AtlasTexture = AtlasTexture.new()
-	face.atlas = load("res://assets/placeholders/hero/hero_idle.png")
+	face.atlas = load("res://assets/pilot/hero/hero_idle.png")
 	face.region = Rect2(56.0, 2.0 * SheetSprite.FRAME + 24.0, 80.0, 80.0)
 	portrait.icon = face
 	portrait.expand_icon = true

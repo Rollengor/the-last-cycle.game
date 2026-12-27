@@ -8,7 +8,7 @@ signal focus_changed(target: Interactable)
 
 enum State { MOVE, ATTACK, SKILL, DODGE, HIT, INTERACT, DEAD }
 
-const SHEETS: String = "res://assets/placeholders/hero/hero"
+const SHEETS: String = "res://assets/pilot/hero/hero"
 const HEAVY_HOLD: float = 0.25
 const INTERACT_TIME: float = 0.3
 const BASE_RADIUS: float = 0.32

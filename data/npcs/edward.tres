@@ -16,6 +16,6 @@ after_quest = &"heart_of_the_cycle"
 script = ExtResource("main")
 id = &"edward"
 name_key = "NPC_EDWARD"
-sheet_path = "res://assets/placeholders/npc/edward"
+sheet_path = "res://assets/pilot/npc/edward"
 greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1")])
 respec = true

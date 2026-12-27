@@ -19,3 +19,7 @@ Frame sizes and layout follow [ASSET_SPEC.md](ASSET_SPEC.md), so final sheets wi
 Also temporary, but drawn in code: the slash trail and burst (`combat/feedback.gd`), joystick and button frames (`ui/touch_controls.gd`), bars and defeat screen (`ui/hud.gd`), all menus (`ui/ui_theme.gd`), and Godot's default font.
 
 The attack warning (`combat/telegraph.gd`) is also drawn in code, but on purpose: it must match the hit area exactly.
+
+## Pilot art (`assets/pilot/`)
+
+A first try at final graphics for the hero, townspeople, wolf, trees, bush, rock, wall, house and ground. The models are built in code and rendered with Blender 5.2: `tools/art/build.sh`. They are under review and not final; the matching placeholders are kept until the look is approved.

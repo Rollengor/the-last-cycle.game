@@ -11,5 +11,5 @@ lines = PackedStringArray("NPC_TOM_HELLO0_0")
 script = ExtResource("main")
 id = &"tom"
 name_key = "NPC_TOM"
-sheet_path = "res://assets/placeholders/npc/tom"
+sheet_path = "res://assets/pilot/npc/tom"
 greetings = Array[ExtResource("entry")]([SubResource("hello0")])
