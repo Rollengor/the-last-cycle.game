@@ -51,6 +51,7 @@ func _ready() -> void:
 	EventBus.notice.connect(_show_message)
 	EventBus.leveled_up.connect(func(level: int) -> void: _show_message(tr("HUD_LEVEL_UP") % level))
 	EventBus.hero_changed.connect(_update_progress)
+	Settings.changed.connect(_update_progress)
 	_update_progress()
 	# A finger that was down when a menu opened will not report its release.
 	_menus.opened.connect(controls.reset)

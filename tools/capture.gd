@@ -1,7 +1,7 @@
 extends SceneTree
 ## Plays a short scripted fight and saves screenshots. Needs a display:
 ##   godot --path . --resolution 1600x720 -s tools/capture.gd -- --out=/some/folder
-## With --stress, measures frame times with 15 wolves instead.
+## Add --lang=uk for Ukrainian. With --stress, measures frame times with 15 wolves instead.
 
 const STRESS_WOLVES: int = 15
 const STRESS_FRAMES: int = 1200
@@ -15,10 +15,14 @@ func _run() -> void:
 	await process_frame
 	var out: String = OS.get_user_data_dir()
 	var stress: bool = false
+	var language: String = "en"
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--out="):
 			out = argument.trim_prefix("--out=")
 		stress = stress or argument == "--stress"
+		if argument.begins_with("--lang="):
+			language = argument.trim_prefix("--lang=")
+	TranslationServer.set_locale(language)
 	# A sample hero. Nothing is saved: autosave stays off.
 	var state: Node = root.get_node("GameState")
 	var progression: GDScript = load("res://systems/progression.gd")

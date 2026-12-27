@@ -23,7 +23,7 @@ func _ready() -> void:
 	column.custom_minimum_size.x = 440.0
 	column.add_theme_constant_override(&"separation", 16)
 	center.add_child(column)
-	var title: Label = UiTheme.label(tr("MENU_TITLE"), 60, UiTheme.ACCENT)
+	var title: Label = UiTheme.label("MENU_TITLE", 60, UiTheme.ACCENT)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 	_message = UiTheme.label("", 18, UiTheme.BAD)
@@ -32,7 +32,7 @@ func _ready() -> void:
 	buttons = VBoxContainer.new()
 	buttons.add_theme_constant_override(&"separation", 12)
 	column.add_child(buttons)
-	var notice: Label = UiTheme.label(tr("HUD_PLACEHOLDER"), 15, UiTheme.DIM)
+	var notice: Label = UiTheme.label("HUD_PLACEHOLDER", 15, UiTheme.DIM)
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(notice)
 	menus = Menus.new()
@@ -64,7 +64,7 @@ func _clear() -> void:
 
 
 func _add(key: String, pressed: Callable) -> void:
-	var button: Button = UiTheme.button(tr(key), pressed)
+	var button: Button = UiTheme.button(key, pressed)
 	button.name = key
 	buttons.add_child(button)
 
@@ -73,13 +73,13 @@ func _continue() -> void:
 	if GameState.load_game():
 		_start.call_deferred()
 	else:
-		_message.text = tr("MENU_LOAD_FAILED")
+		_message.text = "MENU_LOAD_FAILED"
 
 
 func _new_game() -> void:
 	if SaveService.exists(GameState.save_path) and not _confirming:
 		_confirming = true
-		_message.text = tr("MENU_OVERWRITE")
+		_message.text = "MENU_OVERWRITE"
 		(func() -> void:
 			_clear()
 			_add("MENU_OVERWRITE_YES", _new_game)

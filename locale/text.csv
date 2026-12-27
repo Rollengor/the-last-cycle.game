@@ -1,227 +1,228 @@
-keys,en
-HUD_PLACEHOLDER,Prototype: placeholder art and sound
-HUD_DEAD,You have fallen
-HUD_RESTART,Return to town
-HUD_GAINED,+%d %s
-HUD_LEVEL,Lv %d
-HUD_LEVEL_UP,Level %d!
-ENEMY_CORRUPTED_WOLF,Corrupted Wolf
-PROMPT_TALK,Talk
-PROMPT_GATHER,Gather
-SKILL_POWERFUL_STRIKE,Powerful Strike
-SKILL_POWERFUL_STRIKE_DESC,A crushing blow that throws enemies back.
-SKILL_WHIRLWIND,Whirlwind
-SKILL_WHIRLWIND_DESC,Strikes every enemy around you.
-SKILL_DEFENSIVE_STANCE,Defensive Stance
-SKILL_DEFENSIVE_STANCE_DESC,Take 25% less damage per rank for a while.
-SKILL_CRITICAL_BLOW,Critical Blow
-SKILL_CRITICAL_BLOW_DESC,Critical hits deal 20% more damage per rank.
-SKILL_HEAVY_IMPACT,Heavy Impact
-SKILL_HEAVY_IMPACT_DESC,Heavy attacks deal 15% more damage per rank.
-SKILL_QUICK_DODGE,Quick Dodge
-SKILL_QUICK_DODGE_DESC,Dodge recovers 15% faster per rank.
-SKILL_PIERCING_STRIKE,Piercing Strike
-SKILL_PIERCING_STRIKE_DESC,A lunge that passes through a line of enemies.
-SKILL_IMPROVED_CRITICAL,Improved Critical
-SKILL_IMPROVED_CRITICAL_DESC,5% more critical chance per rank.
-SKILL_SWIFT_MOVEMENT,Swift Movement
-SKILL_SWIFT_MOVEMENT_DESC,Move 5% faster per rank.
-SKILL_EVASION_MASTERY,Evasion Mastery
-SKILL_EVASION_MASTERY_DESC,6% chance per rank to avoid a hit.
-SKILL_FIREBALL,Fireball
-SKILL_FIREBALL_DESC,A burning orb that bursts on impact.
-SKILL_FROST_NOVA,Frost Nova
-SKILL_FROST_NOVA_DESC,Freezing wave that slows enemies around you.
-SKILL_ARCANE_EXPLOSION,Arcane Explosion
-SKILL_ARCANE_EXPLOSION_DESC,"A slow, powerful blast around you."
-SKILL_MANA_EFFICIENCY,Mana Efficiency
-SKILL_MANA_EFFICIENCY_DESC,Skills cost 10% less mana per rank.
-SKILL_ELEMENTAL_MASTERY,Elemental Mastery
-SKILL_ELEMENTAL_MASTERY_DESC,10% more magic damage per rank.
-ITEM_COIN,Coins
-ITEM_COIN_DESC,What merchants like best.
-ITEM_LIVING_WOOD,Living Wood
-ITEM_LIVING_WOOD_DESC,"Still warm, as if breathing."
-ITEM_POISONOUS_GLAND,Poisonous Gland
-ITEM_POISONOUS_GLAND_DESC,Handle with care.
-ITEM_MUSHROOM_SPORES,Mushroom Spores
-ITEM_MUSHROOM_SPORES_DESC,A fine golden dust.
-ITEM_ROOT_CORE,Root Core
-ITEM_ROOT_CORE_DESC,The knot where a root's magic gathers.
-ITEM_SWORD_SHARD,Sword Shard
-ITEM_SWORD_SHARD_DESC,A piece of the smith's family blade.
-ITEM_HEALTH_POTION,Health Potion
-ITEM_HEALTH_POTION_DESC,Restores 40 health.
-ITEM_MANA_POTION,Mana Potion
-ITEM_MANA_POTION_DESC,Restores 30 mana.
-ITEM_REGROWTH_TONIC,Regrowth Tonic
-ITEM_REGROWTH_TONIC_DESC,Restores 80 health and 20 mana.
-ITEM_WORN_SWORD,Worn Sword
-ITEM_WORN_SWORD_DESC,"Old, but it cuts."
-ITEM_LIVING_ROOT_SWORD,Living Root Sword
-ITEM_LIVING_ROOT_SWORD_DESC,A blade grown around a root core.
-ITEM_LIVING_ROOT_SWORD_1,Living Root Sword +1
-ITEM_LIVING_ROOT_SWORD_1_DESC,The roots have grown tighter.
-ITEM_FAMILY_BLADE,Bran's Family Blade
-ITEM_FAMILY_BLADE_DESC,Reforged after three generations.
-ITEM_PADDED_VEST,Padded Vest
-ITEM_PADDED_VEST_DESC,Better than a shirt.
-ITEM_LEATHER_ARMOR,Leather Armor
-ITEM_LEATHER_ARMOR_DESC,Stitched with gland thread.
-ITEM_HUNTERS_CHARM,Hunter's Charm
-ITEM_HUNTERS_CHARM_DESC,A wolf fang on a cord.
-ITEM_BLOSSOM_PENDANT,Blossom Pendant
-ITEM_BLOSSOM_PENDANT_DESC,A petal that never wilts.
-SET_SPRING,Spring set (2): +1 health per second
-QUEST_HEART_OF_THE_CYCLE_GOAL0,"Speak with Bran, the blacksmith"
-QUEST_HEART_OF_THE_CYCLE_OFFER0,That artifact... the Heart of the Cycle. It answered to you.
-QUEST_HEART_OF_THE_CYCLE_OFFER1,"The seasons have stopped, child. If you mean to wake them, you will need steel. Go and see Bran."
-QUEST_HEART_OF_THE_CYCLE_DONE0,Good. You will need every friend you can find. The first seal sleeps in the old forest.
-QUEST_HEART_OF_THE_CYCLE,The Heart of the Cycle
-QUEST_HEART_OF_THE_CYCLE_DESC,Edward wants you to prepare before the road ahead.
-QUEST_HEART_OF_THE_CYCLE_ACTIVE,Bran is at the forge. Do not set out unarmed.
-QUEST_WOLVES_AT_THE_DOOR_GOAL0,Find the clearing to the north
-QUEST_WOLVES_AT_THE_DOOR_GOAL1,Defeat Corrupted Wolves
-QUEST_WOLVES_AT_THE_DOOR_OFFER0,"Wolves. Only they aren't wolves any more. Green growth on their backs, eyes like lanterns."
-QUEST_WOLVES_AT_THE_DOOR_OFFER1,Five fewer would let me sleep. Will you go?
-QUEST_WOLVES_AT_THE_DOOR_DONE0,"Five! Take this charm. It brought me luck, mostly."
-QUEST_WOLVES_AT_THE_DOOR,Wolves at the Door
-QUEST_WOLVES_AT_THE_DOOR_DESC,Tom asks you to thin the corrupted pack north of town.
-QUEST_WOLVES_AT_THE_DOOR_ACTIVE,"North, past the trees. Watch for the red warning in their stance."
-QUEST_THE_OLD_SWORD_GOAL0,Recover the sword shards
-QUEST_THE_OLD_SWORD_OFFER0,"My grandfather's blade broke in the old ruins, north of here. Three pieces."
-QUEST_THE_OLD_SWORD_OFFER1,Bring them to me and I'll forge it anew. It should go to someone who'll swing it.
-QUEST_THE_OLD_SWORD_DONE0,Look at that steel. It's yours. He would have wanted it used.
-QUEST_THE_OLD_SWORD,The Old Sword
-QUEST_THE_OLD_SWORD_DESC,Find the three pieces of Bran's family blade in the ruins.
-QUEST_THE_OLD_SWORD_ACTIVE,Look near the broken walls.
-QUEST_SUPPLIES_FOR_MIRA_GOAL0,Gather Mushroom Spores
-QUEST_SUPPLIES_FOR_MIRA_GOAL1,Gather Poisonous Glands
-QUEST_SUPPLIES_FOR_MIRA_OFFER0,"Nothing grows as it should. It's spring, and it has been spring for years, and still I run out."
-QUEST_SUPPLIES_FOR_MIRA_OFFER1,Spores and spider glands. Could you?
-QUEST_SUPPLIES_FOR_MIRA_DONE0,"Perfect. Here, fresh from the pot."
-QUEST_SUPPLIES_FOR_MIRA,Empty Shelves
-QUEST_SUPPLIES_FOR_MIRA_DESC,Mira is running out of ingredients.
-QUEST_SUPPLIES_FOR_MIRA_ACTIVE,"Spores grow in damp places. Glands, in old webs."
-QUEST_A_COAT_WORTH_WEARING_GOAL0,Craft Leather Armor
-QUEST_A_COAT_WORTH_WEARING_OFFER0,You're going to fight in that shirt? Sit down.
-QUEST_A_COAT_WORTH_WEARING_OFFER1,Bring wood and gland thread to my bench and make yourself some leather armor.
-QUEST_A_COAT_WORTH_WEARING_DONE0,Now you look like someone who might come back.
-QUEST_A_COAT_WORTH_WEARING,A Coat Worth Wearing
-QUEST_A_COAT_WORTH_WEARING_DESC,Lina wants to see you properly protected.
-QUEST_A_COAT_WORTH_WEARING_ACTIVE,"Living wood from the wolves, glands from the webs. Then use my bench."
-NPC_EDWARD_HELLO0_0,The Tree is silent tonight. It has been silent for a long time.
-NPC_EDWARD_HELLO1_0,I used to hum a song about the seasons. I cannot remember where I learned it.
-NPC_EDWARD,Edward
-NPC_MIRA_HELLO0_0,"Potions, herbs, a kind word. Only the last is free."
-NPC_MIRA,Mira
-NPC_BRAN_HELLO0_0,"If it has an edge, I can better it."
-NPC_BRAN_HELLO1_0,That blade suits you.
-NPC_BRAN,Bran
-NPC_LINA_HELLO0_0,"Leather, stitching, patience. That's armor."
-NPC_LINA,Lina
-NPC_TOM_HELLO0_0,"Tracks everywhere, and none of them right."
-NPC_TOM,Tom
-MENU_TITLE,The Last Cycle
-MENU_CONTINUE,Continue
-MENU_NEW,New Game
-MENU_SETTINGS,Settings
-MENU_QUIT,Quit
-MENU_OVERWRITE,Start over? Your saved journey will be lost.
-MENU_OVERWRITE_YES,Start over
-MENU_LOAD_FAILED,The saved game could not be read.
-MENU_BACK,Back
-MENU_CLOSE,Close
-MENU_PAUSE,Paused
-MENU_RESUME,Resume
-MENU_CHARACTER,Character
-MENU_INVENTORY,Inventory
-MENU_SKILLS,Skills
-MENU_JOURNAL,Journal
-MENU_TO_TITLE,Save and quit
-CHARACTER_POINTS,Attribute points: %d
-CHARACTER_XP,Level %d  -  %d / %d XP
-ATTRIBUTE_STRENGTH,Strength
-ATTRIBUTE_AGILITY,Agility
-ATTRIBUTE_VITALITY,Vitality
-ATTRIBUTE_INTELLIGENCE,Intelligence
-STAT_MAX_HEALTH,Health
-STAT_MAX_MANA,Mana
-STAT_PHYSICAL_POWER,Physical damage
-STAT_HEAVY_POWER,Heavy attack
-STAT_MAGIC_POWER,Magic damage
-STAT_ATTACK_SPEED,Attack speed
-STAT_CRIT_CHANCE,Critical chance
-STAT_CRIT_DAMAGE,Critical damage
-STAT_MOVE_SPEED,Movement
-STAT_DODGE_COOLDOWN,Dodge recovery
-STAT_DAMAGE_REDUCTION,Damage reduction
-STAT_EVASION,Evasion
-STAT_MANA_COST,Mana cost
-STAT_MANA_REGEN,Mana per second
-STAT_HEALTH_REGEN,Health per second
-STAT_POTION_POWER,Potion strength
-INVENTORY_COINS,Coins: %d
-INVENTORY_EMPTY,Nothing here yet.
-INVENTORY_EQUIPPED,Worn
-INVENTORY_BAG,Bag
-INVENTORY_EQUIP,Equip
-INVENTORY_UNEQUIP,Take off
-INVENTORY_USE,Use
-INVENTORY_LEVEL,Requires level %d
-INVENTORY_SELECT,Choose an item.
-SLOT_WEAPON,Weapon
-SLOT_ARMOR,Armor
-SLOT_ACCESSORY,Accessory
-RARITY_0,Common
-RARITY_1,Uncommon
-RARITY_2,Rare
-RARITY_3,Epic
-RARITY_4,Legendary
-SKILLS_POINTS,Skill points: %d
-SKILLS_LEARN,Learn
-SKILLS_UPGRADE,Upgrade
-SKILLS_RANK,Rank %d / %d
-SKILLS_PASSIVE,Passive
-SKILLS_ACTIVE,"%d mana, %.1f s"
-SKILLS_SLOT,Slot %d
-SKILLS_SELECT,Choose a skill.
-BRANCH_WARRIOR,Warrior
-BRANCH_HUNTER,Hunter
-BRANCH_MAGE,Mage
-JOURNAL_EMPTY,No quests yet. Talk to people in Willowbrook.
-JOURNAL_ACTIVE,Active
-JOURNAL_DONE,Completed
-JOURNAL_RETURN,Return to %s
-JOURNAL_REWARD,Reward: %s
-REWARD_XP,%d XP
-REWARD_COINS,%d coins
-SHOP_TITLE,Trade
-SHOP_BUY,Buy
-SHOP_SELL,Sell
-SHOP_PRICE,%d coins
-SHOP_OWNED,owned: %d
-CRAFT_TITLE,Craft
-CRAFT_MAKE,Craft
-CRAFT_NEEDS,%s %d/%d
-PROBLEM_LEVEL,Your level is too low.
-PROBLEM_MATERIALS,Not enough materials.
-PROBLEM_COINS,Not enough coins.
-PROBLEM_CANNOT_WEAR,You cannot wear this.
-DIALOGUE_NEXT,Next
-DIALOGUE_ACCEPT,Accept
-DIALOGUE_DECLINE,Not now
-DIALOGUE_BYE,Goodbye
-DIALOGUE_QUEST,Quest: %s
-DIALOGUE_REPORT,Report: %s
-DIALOGUE_TRADE,Trade
-DIALOGUE_CRAFT,Craft
-DIALOGUE_RESPEC,Forget and relearn (%d coins)
-DIALOGUE_RESPEC_DONE,Your mind is clear. Choose again.
-NOTICE_QUEST_ACCEPTED,New quest: %s
-NOTICE_QUEST_DONE,Quest completed: %s
-NOTICE_SAVE_FAILED,The game could not be saved!
-SETTING_VOLUME,Sound volume
-SETTING_SCREEN_SHAKE,Screen shake
-SETTING_STICK_SENSITIVITY,Joystick sensitivity
-SETTING_AIM_ASSIST,Aim assist
+keys,en,uk
+HUD_PLACEHOLDER,Prototype: placeholder art and sound,Прототип: тимчасові графіка та звук
+HUD_DEAD,You have fallen,Поразка
+HUD_RESTART,Return to town,Повернутися в місто
+HUD_GAINED,+%d %s,+%d  %s
+HUD_LEVEL,Lv %d,Рів. %d
+HUD_LEVEL_UP,Level %d!,Рівень %d!
+ENEMY_CORRUPTED_WOLF,Corrupted Wolf,Спотворений вовк
+PROMPT_TALK,Talk,Говорити
+PROMPT_GATHER,Gather,Зібрати
+SKILL_POWERFUL_STRIKE,Powerful Strike,Нищівний удар
+SKILL_POWERFUL_STRIKE_DESC,A crushing blow that throws enemies back.,"Потужний удар, що відкидає ворогів."
+SKILL_WHIRLWIND,Whirlwind,Вихор
+SKILL_WHIRLWIND_DESC,Strikes every enemy around you.,Б'є всіх ворогів навколо.
+SKILL_DEFENSIVE_STANCE,Defensive Stance,Захисна стійка
+SKILL_DEFENSIVE_STANCE_DESC,Take 25% less damage per rank for a while.,На деякий час зменшує шкоду на 25% за кожен ранг.
+SKILL_CRITICAL_BLOW,Critical Blow,Смертельний удар
+SKILL_CRITICAL_BLOW_DESC,Critical hits deal 20% more damage per rank.,Критичні удари завдають на 20% більше шкоди за ранг.
+SKILL_HEAVY_IMPACT,Heavy Impact,Важка рука
+SKILL_HEAVY_IMPACT_DESC,Heavy attacks deal 15% more damage per rank.,Важкі атаки завдають на 15% більше шкоди за ранг.
+SKILL_QUICK_DODGE,Quick Dodge,Швидкий ухил
+SKILL_QUICK_DODGE_DESC,Dodge recovers 15% faster per rank.,Ухил відновлюється на 15% швидше за ранг.
+SKILL_PIERCING_STRIKE,Piercing Strike,Пронизливий удар
+SKILL_PIERCING_STRIKE_DESC,A lunge that passes through a line of enemies.,"Випад, що пронизує всіх ворогів на одній лінії."
+SKILL_IMPROVED_CRITICAL,Improved Critical,Влучність
+SKILL_IMPROVED_CRITICAL_DESC,5% more critical chance per rank.,+5% шансу критичного удару за ранг.
+SKILL_SWIFT_MOVEMENT,Swift Movement,Прудкість
+SKILL_SWIFT_MOVEMENT_DESC,Move 5% faster per rank.,Рух на 5% швидший за ранг.
+SKILL_EVASION_MASTERY,Evasion Mastery,Невловимість
+SKILL_EVASION_MASTERY_DESC,6% chance per rank to avoid a hit.,6% шансу уникнути удару за ранг.
+SKILL_FIREBALL,Fireball,Вогняна куля
+SKILL_FIREBALL_DESC,A burning orb that bursts on impact.,"Палаюча сфера, що вибухає при влучанні."
+SKILL_FROST_NOVA,Frost Nova,Крижана хвиля
+SKILL_FROST_NOVA_DESC,Freezing wave that slows enemies around you.,"Морозна хвиля, що сповільнює ворогів навколо."
+SKILL_ARCANE_EXPLOSION,Arcane Explosion,Чарівний вибух
+SKILL_ARCANE_EXPLOSION_DESC,"A slow, powerful blast around you.","Повільний, але потужний вибух навколо."
+SKILL_MANA_EFFICIENCY,Mana Efficiency,Ощадливість мани
+SKILL_MANA_EFFICIENCY_DESC,Skills cost 10% less mana per rank.,Навички витрачають на 10% менше мани за ранг.
+SKILL_ELEMENTAL_MASTERY,Elemental Mastery,Влада стихій
+SKILL_ELEMENTAL_MASTERY_DESC,10% more magic damage per rank.,+10% магічної шкоди за ранг.
+ITEM_COIN,Coins,Монети
+ITEM_COIN_DESC,What merchants like best.,"Те, що крамарі люблять понад усе."
+ITEM_LIVING_WOOD,Living Wood,Живе дерево
+ITEM_LIVING_WOOD_DESC,"Still warm, as if breathing.","Досі тепле, ніби дихає."
+ITEM_POISONOUS_GLAND,Poisonous Gland,Отруйна залоза
+ITEM_POISONOUS_GLAND_DESC,Handle with care.,Поводитися обережно.
+ITEM_MUSHROOM_SPORES,Mushroom Spores,Грибні спори
+ITEM_MUSHROOM_SPORES_DESC,A fine golden dust.,Дрібний золотистий пил.
+ITEM_ROOT_CORE,Root Core,Серцевина кореня
+ITEM_ROOT_CORE_DESC,The knot where a root's magic gathers.,"Вузол, де збирається магія кореня."
+ITEM_SWORD_SHARD,Sword Shard,Уламок меча
+ITEM_SWORD_SHARD_DESC,A piece of the smith's family blade.,Частина родинного клинка коваля.
+ITEM_HEALTH_POTION,Health Potion,Зілля здоров'я
+ITEM_HEALTH_POTION_DESC,Restores 40 health.,Відновлює 40 здоров'я.
+ITEM_MANA_POTION,Mana Potion,Зілля мани
+ITEM_MANA_POTION_DESC,Restores 30 mana.,Відновлює 30 мани.
+ITEM_REGROWTH_TONIC,Regrowth Tonic,Відвар відродження
+ITEM_REGROWTH_TONIC_DESC,Restores 80 health and 20 mana.,Відновлює 80 здоров'я та 20 мани.
+ITEM_WORN_SWORD,Worn Sword,Старий меч
+ITEM_WORN_SWORD_DESC,"Old, but it cuts.","Старий, але ріже."
+ITEM_LIVING_ROOT_SWORD,Living Root Sword,Меч живого кореня
+ITEM_LIVING_ROOT_SWORD_DESC,A blade grown around a root core.,"Клинок, що виріс навколо серцевини кореня."
+ITEM_LIVING_ROOT_SWORD_1,Living Root Sword +1,Меч живого кореня +1
+ITEM_LIVING_ROOT_SWORD_1_DESC,The roots have grown tighter.,Коріння переплелося ще тісніше.
+ITEM_FAMILY_BLADE,Bran's Family Blade,Родинний клинок Брана
+ITEM_FAMILY_BLADE_DESC,Reforged after three generations.,Перекований через три покоління.
+ITEM_PADDED_VEST,Padded Vest,Стьобаний жилет
+ITEM_PADDED_VEST_DESC,Better than a shirt.,"Краще, ніж сорочка."
+ITEM_LEATHER_ARMOR,Leather Armor,Шкіряна броня
+ITEM_LEATHER_ARMOR_DESC,Stitched with gland thread.,Прошита ниткою з отруйних залоз.
+ITEM_HUNTERS_CHARM,Hunter's Charm,Мисливський оберіг
+ITEM_HUNTERS_CHARM_DESC,A wolf fang on a cord.,Вовче ікло на шнурку.
+ITEM_BLOSSOM_PENDANT,Blossom Pendant,Квітковий кулон
+ITEM_BLOSSOM_PENDANT_DESC,A petal that never wilts.,"Пелюстка, що ніколи не в'яне."
+SET_SPRING,Spring set (2): +1 health per second,Весняний комплект (2): +1 здоров'я за секунду
+QUEST_HEART_OF_THE_CYCLE_GOAL0,"Speak with Bran, the blacksmith",Поговорити з ковалем Браном
+QUEST_HEART_OF_THE_CYCLE_OFFER0,That artifact... the Heart of the Cycle. It answered to you.,Цей артефакт... Серце Циклу. Воно відгукнулося тобі.
+QUEST_HEART_OF_THE_CYCLE_OFFER1,"The seasons have stopped, child. If you mean to wake them, you will need steel. Go and see Bran.","Пори року завмерли, дитя. Щоб їх розбудити, потрібна буде сталь. Сходи до Брана."
+QUEST_HEART_OF_THE_CYCLE_DONE0,Good. You will need every friend you can find. The first seal sleeps in the old forest.,"Добре. Тобі знадобляться всі друзі, яких вдасться знайти. Перша печатка спить у старому лісі."
+QUEST_HEART_OF_THE_CYCLE,The Heart of the Cycle,Серце Циклу
+QUEST_HEART_OF_THE_CYCLE_DESC,Edward wants you to prepare before the road ahead.,"Едвард хоче, щоб перед дорогою все було напоготові."
+QUEST_HEART_OF_THE_CYCLE_ACTIVE,Bran is at the forge. Do not set out unarmed.,Бран біля горна. Не вирушай без зброї.
+QUEST_WOLVES_AT_THE_DOOR_GOAL0,Find the clearing to the north,Знайти галявину на півночі
+QUEST_WOLVES_AT_THE_DOOR_GOAL1,Defeat Corrupted Wolves,Здолати спотворених вовків
+QUEST_WOLVES_AT_THE_DOOR_OFFER0,"Wolves. Only they aren't wolves any more. Green growth on their backs, eyes like lanterns.","Вовки. Тільки вже не вовки. Зелені нарости на спинах, очі як ліхтарі."
+QUEST_WOLVES_AT_THE_DOOR_OFFER1,Five fewer would let me sleep. Will you go?,"Якби їх стало на п'ять менше, я б нарешті виспався. Візьмешся?"
+QUEST_WOLVES_AT_THE_DOOR_DONE0,"Five! Take this charm. It brought me luck, mostly.",П'ятеро! Тримай оберіг. Він приносив мені удачу. Здебільшого.
+QUEST_WOLVES_AT_THE_DOOR,Wolves at the Door,Вовки біля порога
+QUEST_WOLVES_AT_THE_DOOR_DESC,Tom asks you to thin the corrupted pack north of town.,Том просить проредити спотворену зграю на північ від міста.
+QUEST_WOLVES_AT_THE_DOOR_ACTIVE,"North, past the trees. Watch for the red warning in their stance.","На північ, за деревами. Стеж за червоним попередженням, коли вони готуються стрибнути."
+QUEST_THE_OLD_SWORD_GOAL0,Recover the sword shards,Знайти уламки меча
+QUEST_THE_OLD_SWORD_OFFER0,"My grandfather's blade broke in the old ruins, north of here. Three pieces.","Дідів клинок зламався в старих руїнах, на півночі. Три уламки."
+QUEST_THE_OLD_SWORD_OFFER1,Bring them to me and I'll forge it anew. It should go to someone who'll swing it.,"Принеси їх, і я викую його наново. Нехай дістанеться тому, хто ним битиметься."
+QUEST_THE_OLD_SWORD_DONE0,Look at that steel. It's yours. He would have wanted it used.,"Глянь на цю сталь. Вона твоя. Дід хотів би, щоб нею користувалися."
+QUEST_THE_OLD_SWORD,The Old Sword,Старий меч
+QUEST_THE_OLD_SWORD_DESC,Find the three pieces of Bran's family blade in the ruins.,Знайти в руїнах три уламки родинного клинка Брана.
+QUEST_THE_OLD_SWORD_ACTIVE,Look near the broken walls.,Шукай біля зруйнованих стін.
+QUEST_SUPPLIES_FOR_MIRA_GOAL0,Gather Mushroom Spores,Зібрати грибні спори
+QUEST_SUPPLIES_FOR_MIRA_GOAL1,Gather Poisonous Glands,Зібрати отруйні залози
+QUEST_SUPPLIES_FOR_MIRA_OFFER0,"Nothing grows as it should. It's spring, and it has been spring for years, and still I run out.","Ніщо не росте як слід. Весна триває вже роками, а в мене все одно все закінчується."
+QUEST_SUPPLIES_FOR_MIRA_OFFER1,Spores and spider glands. Could you?,Спори та павучі залози. Допоможеш?
+QUEST_SUPPLIES_FOR_MIRA_DONE0,"Perfect. Here, fresh from the pot.","Чудово. Тримай, щойно з казана."
+QUEST_SUPPLIES_FOR_MIRA,Empty Shelves,Порожні полиці
+QUEST_SUPPLIES_FOR_MIRA_DESC,Mira is running out of ingredients.,У Міри закінчуються інгредієнти.
+QUEST_SUPPLIES_FOR_MIRA_ACTIVE,"Spores grow in damp places. Glands, in old webs.",Спори ростуть у вологих місцях. Залози шукай у старому павутинні.
+QUEST_A_COAT_WORTH_WEARING_GOAL0,Craft Leather Armor,Скрафтити шкіряну броню
+QUEST_A_COAT_WORTH_WEARING_OFFER0,You're going to fight in that shirt? Sit down.,І ти збираєшся битися в цій сорочці? Ану сядь.
+QUEST_A_COAT_WORTH_WEARING_OFFER1,Bring wood and gland thread to my bench and make yourself some leather armor.,Принеси дерево та нитку з залоз на мій верстат і зроби собі шкіряну броню.
+QUEST_A_COAT_WORTH_WEARING_DONE0,Now you look like someone who might come back.,"Тепер є надія, що ти повернешся."
+QUEST_A_COAT_WORTH_WEARING,A Coat Worth Wearing,Гідна одежина
+QUEST_A_COAT_WORTH_WEARING_DESC,Lina wants to see you properly protected.,Ліна хоче бачити на тобі надійний захист.
+QUEST_A_COAT_WORTH_WEARING_ACTIVE,"Living wood from the wolves, glands from the webs. Then use my bench.","Живе дерево з вовків, залози з павутиння. А тоді до мого верстата."
+NPC_EDWARD_HELLO0_0,The Tree is silent tonight. It has been silent for a long time.,Дерево мовчить сьогодні. Воно мовчить уже дуже давно.
+NPC_EDWARD_HELLO1_0,I used to hum a song about the seasons. I cannot remember where I learned it.,"Колись я наспівував пісню про пори року. Не пригадую, де її чув."
+NPC_EDWARD,Edward,Едвард
+NPC_MIRA_HELLO0_0,"Potions, herbs, a kind word. Only the last is free.","Зілля, трави, добре слово. Безкоштовне тільки останнє."
+NPC_MIRA,Mira,Міра
+NPC_BRAN_HELLO0_0,"If it has an edge, I can better it.","Якщо в цього є лезо, я зроблю його кращим."
+NPC_BRAN_HELLO1_0,That blade suits you.,Цей клинок тобі пасує.
+NPC_BRAN,Bran,Бран
+NPC_LINA_HELLO0_0,"Leather, stitching, patience. That's armor.","Шкіра, стібки, терпіння. Ось і вся броня."
+NPC_LINA,Lina,Ліна
+NPC_TOM_HELLO0_0,"Tracks everywhere, and none of them right.","Скрізь сліди, і жоден не такий, як треба."
+NPC_TOM,Tom,Том
+MENU_TITLE,The Last Cycle,Останній Цикл
+MENU_CONTINUE,Continue,Продовжити
+MENU_NEW,New Game,Нова гра
+MENU_SETTINGS,Settings,Налаштування
+MENU_QUIT,Quit,Вийти
+MENU_OVERWRITE,Start over? Your saved journey will be lost.,Почати спочатку? Збережену подорож буде втрачено.
+MENU_OVERWRITE_YES,Start over,Почати спочатку
+MENU_LOAD_FAILED,The saved game could not be read.,Не вдалося прочитати збереження.
+MENU_BACK,Back,Назад
+MENU_CLOSE,Close,Закрити
+MENU_PAUSE,Paused,Пауза
+MENU_RESUME,Resume,Грати далі
+MENU_CHARACTER,Character,Персонаж
+MENU_INVENTORY,Inventory,Інвентар
+MENU_SKILLS,Skills,Навички
+MENU_JOURNAL,Journal,Журнал
+MENU_TO_TITLE,Save and quit,Зберегти та вийти
+CHARACTER_POINTS,Attribute points: %d,Очки атрибутів: %d
+CHARACTER_XP,Level %d  -  %d / %d XP,Рівень %d  -  досвід %d / %d
+ATTRIBUTE_STRENGTH,Strength,Сила
+ATTRIBUTE_AGILITY,Agility,Спритність
+ATTRIBUTE_VITALITY,Vitality,Витривалість
+ATTRIBUTE_INTELLIGENCE,Intelligence,Інтелект
+STAT_MAX_HEALTH,Health,Здоров'я
+STAT_MAX_MANA,Mana,Мана
+STAT_PHYSICAL_POWER,Physical damage,Фізична шкода
+STAT_HEAVY_POWER,Heavy attack,Важка атака
+STAT_MAGIC_POWER,Magic damage,Магічна шкода
+STAT_ATTACK_SPEED,Attack speed,Швидкість атаки
+STAT_CRIT_CHANCE,Critical chance,Шанс критичного удару
+STAT_CRIT_DAMAGE,Critical damage,Критична шкода
+STAT_MOVE_SPEED,Movement,Швидкість руху
+STAT_DODGE_COOLDOWN,Dodge recovery,Час відновлення ухилу
+STAT_DAMAGE_REDUCTION,Damage reduction,Зменшення шкоди
+STAT_EVASION,Evasion,Ухилення
+STAT_MANA_COST,Mana cost,Витрата мани
+STAT_MANA_REGEN,Mana per second,Мани за секунду
+STAT_HEALTH_REGEN,Health per second,Здоров'я за секунду
+STAT_POTION_POWER,Potion strength,Сила зілля
+INVENTORY_COINS,Coins: %d,Монети: %d
+INVENTORY_EMPTY,Nothing here yet.,Тут поки порожньо.
+INVENTORY_EQUIPPED,Worn,Одягнуто
+INVENTORY_BAG,Bag,Торба
+INVENTORY_EQUIP,Equip,Одягти
+INVENTORY_UNEQUIP,Take off,Зняти
+INVENTORY_USE,Use,Використати
+INVENTORY_LEVEL,Requires level %d,Потрібен рівень %d
+INVENTORY_SELECT,Choose an item.,Оберіть предмет.
+SLOT_WEAPON,Weapon,Зброя
+SLOT_ARMOR,Armor,Броня
+SLOT_ACCESSORY,Accessory,Аксесуар
+RARITY_0,Common,Звичайний
+RARITY_1,Uncommon,Незвичайний
+RARITY_2,Rare,Рідкісний
+RARITY_3,Epic,Епічний
+RARITY_4,Legendary,Легендарний
+SKILLS_POINTS,Skill points: %d,Очки навичок: %d
+SKILLS_LEARN,Learn,Вивчити
+SKILLS_UPGRADE,Upgrade,Покращити
+SKILLS_RANK,Rank %d / %d,Ранг %d / %d
+SKILLS_PASSIVE,Passive,Пасивна
+SKILLS_ACTIVE,"%d mana, %.1f s","Мана: %d, перезарядка: %.1f с"
+SKILLS_SLOT,Slot %d,Слот %d
+SKILLS_SELECT,Choose a skill.,Оберіть навичку.
+BRANCH_WARRIOR,Warrior,Воїн
+BRANCH_HUNTER,Hunter,Мисливець
+BRANCH_MAGE,Mage,Маг
+JOURNAL_EMPTY,No quests yet. Talk to people in Willowbrook.,Квестів поки немає. Поговоріть із жителями Віллоубрука.
+JOURNAL_ACTIVE,Active,Активні
+JOURNAL_DONE,Completed,Виконані
+JOURNAL_RETURN,Return to %s,Здати квест: %s
+JOURNAL_REWARD,Reward: %s,Нагорода: %s
+REWARD_XP,%d XP,досвід %d
+REWARD_COINS,%d coins,монети %d
+SHOP_TITLE,Trade,Крамниця
+SHOP_BUY,Buy,Купити
+SHOP_SELL,Sell,Продати
+SHOP_PRICE,%d coins,%d мон.
+SHOP_OWNED,owned: %d,є %d
+CRAFT_TITLE,Craft,Майстерня
+CRAFT_MAKE,Craft,Створити
+CRAFT_NEEDS,%s %d/%d,%s %d/%d
+PROBLEM_LEVEL,Your level is too low.,Замалий рівень.
+PROBLEM_MATERIALS,Not enough materials.,Бракує матеріалів.
+PROBLEM_COINS,Not enough coins.,Бракує монет.
+PROBLEM_CANNOT_WEAR,You cannot wear this.,Це не можна одягти.
+DIALOGUE_NEXT,Next,Далі
+DIALOGUE_ACCEPT,Accept,Прийняти
+DIALOGUE_DECLINE,Not now,Не зараз
+DIALOGUE_BYE,Goodbye,Бувай
+DIALOGUE_QUEST,Quest: %s,Квест: %s
+DIALOGUE_REPORT,Report: %s,Здати: %s
+DIALOGUE_TRADE,Trade,Торгувати
+DIALOGUE_CRAFT,Craft,Майструвати
+DIALOGUE_RESPEC,Forget and relearn (%d coins),Перерозподілити очки (монет: %d)
+DIALOGUE_RESPEC_DONE,Your mind is clear. Choose again.,Розум чистий. Обирай наново.
+NOTICE_QUEST_ACCEPTED,New quest: %s,Новий квест: %s
+NOTICE_QUEST_DONE,Quest completed: %s,Квест виконано: %s
+NOTICE_SAVE_FAILED,The game could not be saved!,Не вдалося зберегти гру!
+SETTING_VOLUME,Sound volume,Гучність звуку
+SETTING_SCREEN_SHAKE,Screen shake,Тремтіння екрана
+SETTING_STICK_SENSITIVITY,Joystick sensitivity,Чутливість джойстика
+SETTING_AIM_ASSIST,Aim assist,Допомога прицілювання
+SETTING_LANGUAGE,Language,Мова

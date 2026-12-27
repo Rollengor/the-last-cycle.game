@@ -18,12 +18,12 @@ func _ready() -> void:
 	column.add_theme_constant_override(&"separation", 12)
 	add_child(column)
 	var header: HBoxContainer = HBoxContainer.new()
-	var title: Label = UiTheme.label(tr(title_key), 30, UiTheme.ACCENT)
+	var title: Label = UiTheme.label(title_key, 30, UiTheme.ACCENT)
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	if closable:
-		header.add_child(UiTheme.button(tr("MENU_CLOSE"), func() -> void: menus.back()))
+		header.add_child(UiTheme.button("MENU_CLOSE", func() -> void: menus.back()))
 	column.add_child(header)
 	body = VBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL

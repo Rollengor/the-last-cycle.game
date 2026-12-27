@@ -8,6 +8,11 @@ const DEFAULTS: Dictionary[StringName, float] = {
 	&"volume": 1.0, &"screen_shake": 1.0, &"stick_sensitivity": 1.15, &"aim_assist": 40.0,
 }
 
+## Language code to its own name.
+const LANGUAGES: Dictionary[String, String] = {"en": "English", "uk": "Українська"}
+
+## The language the player chose, or empty to follow the device.
+var chosen_language: String = ""
 var _values: Dictionary[StringName, float] = DEFAULTS.duplicate()
 
 
@@ -16,7 +21,22 @@ func _ready() -> void:
 	if file.load(PATH) == OK:
 		for key: StringName in DEFAULTS:
 			_values[key] = file.get_value("settings", key, DEFAULTS[key])
+		chosen_language = file.get_value("settings", "language", "")
 	_apply_volume()
+	_apply_language()
+
+
+func language() -> String:
+	if LANGUAGES.has(chosen_language):
+		return chosen_language
+	var device: String = OS.get_locale_language()
+	return device if LANGUAGES.has(device) else "en"
+
+
+func set_language(code: String) -> void:
+	chosen_language = code
+	_apply_language()
+	changed.emit()
 
 
 func value(key: StringName) -> float:
@@ -33,9 +53,14 @@ func store() -> void:
 	var file: ConfigFile = ConfigFile.new()
 	for key: StringName in _values:
 		file.set_value("settings", key, _values[key])
+	file.set_value("settings", "language", chosen_language)
 	var error: Error = file.save(PATH)
 	if error != OK:
 		push_error("Could not save settings: " + error_string(error))
+
+
+func _apply_language() -> void:
+	TranslationServer.set_locale(language())
 
 
 func _apply_volume() -> void:

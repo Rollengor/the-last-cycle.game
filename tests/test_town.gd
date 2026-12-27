@@ -154,6 +154,21 @@ func test_menus_pause_and_close() -> void:
 	check(not tree.paused and not world.menus.is_open(), "resumed")
 
 
+func test_language_changes_at_once() -> void:
+	var before: String = Settings.chosen_language
+	Settings.set_language("en")
+	var world: Prototype = await open_world()
+	world.menus.open(SettingsScreen.new())
+	await steps(2)
+	check(tr("MENU_PAUSE") == "Paused", "English first")
+	check(_click(world.menus.top(), "language_uk"), "Ukrainian can be chosen")
+	await steps(2)
+	check(tr("MENU_PAUSE") == "Пауза" and world.hud._level.text == "Рів. 1", "switched: %s" % world.hud._level.text)
+	check(not _click(world.menus.top(), "language_uk"), "the current language is not offered")
+	world.menus.close_all()
+	Settings.set_language(before)
+
+
 func test_character_and_skill_screens_spend_points() -> void:
 	var world: Prototype = await open_world(false)
 	GameState.hero.attribute_points = 1

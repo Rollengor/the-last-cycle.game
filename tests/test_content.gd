@@ -38,6 +38,24 @@ func _text_keys(resource: Resource) -> PackedStringArray:
 	return keys
 
 
+## Reads the source file, so that a missing cell cannot hide behind the English fallback.
+func test_every_text_is_translated() -> void:
+	var format: RegEx = RegEx.create_from_string("%(\\.\\d)?[dsf]")
+	var file: FileAccess = FileAccess.open("res://locale/text.csv", FileAccess.READ)
+	var header: PackedStringArray = file.get_csv_line()
+	check(header == PackedStringArray(["keys"] + Settings.LANGUAGES.keys()), "columns: %s" % header)
+	while not file.eof_reached():
+		var line: PackedStringArray = file.get_csv_line()
+		if line.size() < 2:
+			continue
+		check(line.size() == header.size(), "%s: wrong number of columns" % line[0])
+		for i: int in range(1, line.size()):
+			check(line[i] != "", "%s: no %s text" % [line[0], header[i]])
+			var wanted: Array = format.search_all(line[1]).map(func(m: RegExMatch) -> String: return m.get_string())
+			var got: Array = format.search_all(line[i]).map(func(m: RegExMatch) -> String: return m.get_string())
+			check(wanted == got, "%s: %s placeholders differ" % [line[0], header[i]])
+
+
 func test_stats_are_known() -> void:
 	var known: Array = Content.progression.base_stats.keys()
 	var sources: Array = [Content.progression.strength, Content.progression.agility, Content.progression.vitality, Content.progression.intelligence]

@@ -38,7 +38,7 @@ The first import after a clone logs errors about `text.en.translation`, because 
 ## Rules
 
 - Balance and content live in `data/*.tres`. The `id` must match the file name; `tests/test_content.gd` checks this.
-- Visible text uses keys from `locale/text.csv`.
+- Visible text uses keys from `locale/text.csv`, which has an English and a Ukrainian column; fill both. Prefer phrasings that need no plural or case forms ("Coins: 5"). Give a `Control` the key itself where possible, so that it follows a language change.
 - Type every variable and return value.
 - Pool anything created during combat (`core/node_pool.gd`).
 - Tests must use `open_world()` or `new_hero()`, which redirect the save file and turn autosave off.

@@ -71,6 +71,7 @@ Numbers live in `data/` and can be tuned without code.
 - **Respec:** from Edward, for a fee that grows with level.
 - **Death:** back to town, keeping everything.
 - **Saving:** one automatic save.
+- **Languages:** English and Ukrainian. The game follows the device and can be switched in settings.
 
 ## Balance targets
 

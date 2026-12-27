@@ -14,6 +14,7 @@ func _init() -> void:
 
 func build() -> void:
 	var list: VBoxContainer = scroll_list(body)
+	_build_languages(list)
 	for key: StringName in RANGES:
 		var slider: HSlider = HSlider.new()
 		slider.min_value = RANGES[key].x
@@ -25,6 +26,23 @@ func build() -> void:
 		var label: Label = UiTheme.label(tr("SETTING_" + String(key).to_upper()))
 		label.custom_minimum_size.x = 280.0
 		list.add_child(row([label, expanding(slider)]))
+
+
+## Each language is named in itself, so that it can be found from any other.
+func _build_languages(list: VBoxContainer) -> void:
+	var label: Label = UiTheme.label(tr("SETTING_LANGUAGE"))
+	label.custom_minimum_size.x = 280.0
+	var choices: Array[Control] = [label]
+	for code: String in Settings.LANGUAGES:
+		var button: Button = UiTheme.button(Settings.LANGUAGES[code], _choose_language.bind(code), code != Settings.language())
+		button.name = "language_" + code
+		choices.append(expanding(button))
+	list.add_child(row(choices))
+
+
+func _choose_language(code: String) -> void:
+	Settings.set_language(code)
+	refresh()
 
 
 func _exit_tree() -> void:
