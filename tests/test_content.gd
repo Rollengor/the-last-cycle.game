@@ -22,8 +22,8 @@ func test_all_content() -> void:
 
 func _text_keys(resource: Resource) -> PackedStringArray:
 	var keys: PackedStringArray = PackedStringArray()
-	for property: String in ["name_key", "desc_key", "active_line"]:
-		if property in resource:
+	for property: String in ["name_key", "desc_key", "active_line", "text_key"]:
+		if property in resource and resource.get(property) != "":
 			keys.append(resource.get(property))
 	if resource is QuestData:
 		var quest: QuestData = resource
@@ -77,7 +77,7 @@ func test_content_counts() -> void:
 	check(Content.skills.size() == 15, "15 skills")
 	for branch: int in 3:
 		check(Content.skills.values().filter(func(s: SkillData) -> bool: return s.branch == branch).size() == 5, "5 skills in branch %d" % branch)
-	check(Content.recipes.size() >= 8 and Content.quests.size() >= 4 and Content.npcs.size() == 5, "town content")
+	check(Content.recipes.size() >= 8 and Content.quests.size() >= 4 and Content.npcs.size() == 6, "town content")
 
 
 func _check_references(path: String, resource: Resource) -> void:
@@ -107,6 +107,12 @@ func _check_references(path: String, resource: Resource) -> void:
 		for id: StringName in npc.shop:
 			check(Content.items.has(id) and Content.items[id].price > 0, "%s: cannot sell %s" % [path, id])
 		check(ResourceLoader.exists(npc.sheet_path + "_idle.png"), "%s: no sprite" % path)
+	elif resource is FindData:
+		var find: FindData = resource
+		check(find.kind != FindData.Kind.CHEST or not find.items.is_empty(), "%s: an empty chest" % path)
+		check(find.kind == FindData.Kind.CHEST or find.text_key != "", "%s: nothing to read" % path)
+		for id: StringName in find.items:
+			check(Content.items.has(id), "%s: unknown item %s" % [path, id])
 	elif resource is GatherData:
 		check(Content.items.has((resource as GatherData).item), "%s: unknown item" % path)
 
@@ -139,3 +145,27 @@ func _files(folder: String) -> PackedStringArray:
 	for child: String in DirAccess.get_directories_at(folder):
 		result.append_array(_files(folder.path_join(child)))
 	return result
+
+
+## Every find, person and place that a zone or quest mentions is really somewhere.
+func test_zones_hold_what_quests_and_finds_need() -> void:
+	var finds: Array[StringName] = []
+	var people: String = ""
+	var places: Array[StringName] = []
+	for zone: ZoneData in Content.zones.values():
+		var all: String = "".join(zone.layout)
+		for id: StringName in zone.finds.values():
+			check(Content.finds.has(id), "%s: unknown find %s" % [zone.id, id])
+			finds.append(id)
+		var spots: int = all.count("C") + all.count("j") + all.count("i")
+		check(spots == zone.finds.size(), "%s: %d places for %d finds" % [zone.id, spots, zone.finds.size()])
+		people += all
+		places.append_array(zone.places.keys())
+	for id: StringName in Content.finds:
+		check(finds.count(id) == 1, "%s is in %d places" % [id, finds.count(id)])
+	for quest: QuestData in Content.quests.values():
+		for objective: ObjectiveData in quest.objectives:
+			if objective.type == ObjectiveData.Type.REACH:
+				check(objective.target in places, "%s: no such place %s" % [quest.id, objective.target])
+	for letter: String in Zone.NPCS:
+		check(people.contains(letter), "%s lives nowhere" % Zone.NPCS[letter])

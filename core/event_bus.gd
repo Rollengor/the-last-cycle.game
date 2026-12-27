@@ -15,5 +15,6 @@ signal leveled_up(level: int)
 signal npc_talked(id: StringName)
 signal place_reached(id: StringName)
 signal dialogue_requested(npc: NpcData)
+signal reading_requested(find: FindData)
 signal notice(text: String)
 signal before_save

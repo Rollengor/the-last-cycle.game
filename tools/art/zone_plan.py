@@ -24,7 +24,7 @@ CAMERA_EDGE = 5
 DEFAULTS = {
     "RIVERS": (), "DRY": (), "PATHS": (), "BRIDGES": (), "FALLS": (), "THINGS": {}, "SAFE": (0, 0, 0, 0),
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
-    "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (),
+    "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {},
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKk~^"
@@ -156,6 +156,8 @@ class Plan:
             "places = Dictionary[StringName, Vector3]({%s})" % ", ".join(
                 '&"%s": Vector3(%g, %g, %g)' % (name, *place) for name, place in self.PLACES.items()),
             'exits = Array[ExtResource("exit")]([%s])' % ", ".join('SubResource("exit%d")' % i for i in range(len(self.EXITS))),
+            "finds = Dictionary[Vector2i, StringName]({%s})" % ", ".join(
+                'Vector2i(%d, %d): &"%s"' % (*cell, name) for cell, name in self.FINDS.items()),
             'retreat = &"%s"' % self.RETREAT, "respawn = %.1f" % self.RESPAWN,
         ]
         return "\n".join(lines) + "\n"

@@ -8,27 +8,27 @@ script = ExtResource("goal")
 type = 1
 target = &"mushroom_spores"
 count = 4
-text_key = "QUEST_SUPPLIES_FOR_MIRA_GOAL0"
+text_key = "QUEST_THE_POISONED_WELL_GOAL0"
 
 [sub_resource type="Resource" id="goal1"]
 script = ExtResource("goal")
 type = 1
 target = &"poisonous_gland"
 count = 2
-text_key = "QUEST_SUPPLIES_FOR_MIRA_GOAL1"
+text_key = "QUEST_THE_POISONED_WELL_GOAL1"
 
 [resource]
 script = ExtResource("main")
-id = &"supplies_for_mira"
-name_key = "QUEST_SUPPLIES_FOR_MIRA"
-desc_key = "QUEST_SUPPLIES_FOR_MIRA_DESC"
+id = &"the_poisoned_well"
+name_key = "QUEST_THE_POISONED_WELL"
+desc_key = "QUEST_THE_POISONED_WELL_DESC"
 category = 2
 giver = &"mira"
-requires = Array[StringName]([])
+requires = Array[StringName]([&"the_first_seal"])
 objectives = Array[ExtResource("goal")]([SubResource("goal0"), SubResource("goal1")])
-experience = 60
+experience = 70
 coins = 20
-items = Dictionary[StringName, int]({&"health_potion": 3})
-offer_lines = PackedStringArray("QUEST_SUPPLIES_FOR_MIRA_OFFER0", "QUEST_SUPPLIES_FOR_MIRA_OFFER1")
-active_line = "QUEST_SUPPLIES_FOR_MIRA_ACTIVE"
-done_lines = PackedStringArray("QUEST_SUPPLIES_FOR_MIRA_DONE0")
+items = Dictionary[StringName, int]({&"health_potion": 3, &"mana_potion": 2})
+offer_lines = PackedStringArray("QUEST_THE_POISONED_WELL_OFFER0", "QUEST_THE_POISONED_WELL_OFFER1")
+active_line = "QUEST_THE_POISONED_WELL_ACTIVE"
+done_lines = PackedStringArray("QUEST_THE_POISONED_WELL_DONE0")

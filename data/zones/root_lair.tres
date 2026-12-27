@@ -21,5 +21,6 @@ ground_pieces = Vector2i(6, 4)
 safe_area = Rect2(0, 0, 0, 0)
 places = Dictionary[StringName, Vector3]({&"root_heart": Vector3(15, 12, 6.5)})
 exits = Array[ExtResource("exit")]([SubResource("exit0")])
+finds = Dictionary[Vector2i, StringName]({})
 retreat = &""
 respawn = 90.0

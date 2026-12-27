@@ -52,13 +52,18 @@ func _label(font_size: int, at: Vector2) -> Label:
 
 
 func _update_marker() -> void:
-	_marker.text = ""
+	_marker.text = marker(data.id)
+
+
+## "?" when there is a quest to report to this person, "!" when there is one to give.
+static func marker(npc: StringName) -> String:
+	var result: String = ""
 	for quest: QuestData in Content.quests.values():
-		if quest.giver != data.id:
+		if quest.giver != npc:
 			continue
 		match QuestLog.state(GameState.hero, quest):
 			QuestLog.State.READY:
-				_marker.text = "?"
-				return
+				return "?"
 			QuestLog.State.AVAILABLE:
-				_marker.text = "!"
+				result = "!"
+	return result

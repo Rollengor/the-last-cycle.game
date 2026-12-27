@@ -26,10 +26,30 @@ func build() -> void:
 			list.add_child(UiTheme.label(tr("JOURNAL_REWARD") % reward_text(quest), 17, UiTheme.DIM))
 	if not any:
 		list.add_child(UiTheme.label(tr("JOURNAL_EMPTY"), 20, UiTheme.DIM))
+	_build_writings(list)
 	if not done.is_empty():
 		list.add_child(UiTheme.label(tr("JOURNAL_DONE"), 22, UiTheme.DIM))
 		for quest: QuestData in done:
 			list.add_child(UiTheme.label(tr(quest.name_key), 18, UiTheme.DIM))
+
+
+## Pages and inscriptions found so far, to read again.
+func _build_writings(list: VBoxContainer) -> void:
+	var found: Array[FindData] = []
+	for find: FindData in Content.finds.values():
+		if find.kind != FindData.Kind.CHEST and hero_has(find):
+			found.append(find)
+	if found.is_empty():
+		return
+	list.add_child(UiTheme.label(tr("JOURNAL_WRITINGS"), 22, UiTheme.DIM))
+	for find: FindData in found:
+		var button: Button = UiTheme.button(tr(find.name_key), func() -> void: menus.open(ReadScreen.new(find)))
+		button.name = "read_" + find.id
+		list.add_child(button)
+
+
+func hero_has(find: FindData) -> bool:
+	return GameState.hero.flags.get(find.flag(), false)
 
 
 static func objective_text(quest: QuestData, index: int) -> String:

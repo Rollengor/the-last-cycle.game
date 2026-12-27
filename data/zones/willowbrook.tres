@@ -8,7 +8,7 @@ script = ExtResource("exit")
 area = Rect2(20, 0, 4, 1.2)
 zone = &"old_forest"
 arrival = Vector2(27, 47.6)
-quest = &""
+quest = &"the_first_seal"
 
 [resource]
 script = ExtResource("main")
@@ -21,5 +21,6 @@ ground_pieces = Vector2i(8, 5)
 safe_area = Rect2(0, 28, 30, 18)
 places = Dictionary[StringName, Vector3]({&"wolf_clearing": Vector3(12.5, 22.5, 4.5), &"old_chapel": Vector3(42.5, 6, 3)})
 exits = Array[ExtResource("exit")]([SubResource("exit0")])
+finds = Dictionary[Vector2i, StringName]({Vector2i(5, 6): &"grove_chest", Vector2i(38, 6): &"page_chapel", Vector2i(43, 3): &"inscription_chapel"})
 retreat = &""
 respawn = 90.0

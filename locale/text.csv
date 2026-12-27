@@ -95,14 +95,6 @@ QUEST_THE_OLD_SWORD_DONE0,Look at that steel. It's yours. He would have wanted i
 QUEST_THE_OLD_SWORD,The Old Sword,Старий меч
 QUEST_THE_OLD_SWORD_DESC,Find the three pieces of Bran's family blade in the ruins.,Знайти в руїнах три уламки родинного клинка Брана.
 QUEST_THE_OLD_SWORD_ACTIVE,Look near the broken walls.,Шукай біля зруйнованих стін.
-QUEST_SUPPLIES_FOR_MIRA_GOAL0,Gather Mushroom Spores,Зібрати грибні спори
-QUEST_SUPPLIES_FOR_MIRA_GOAL1,Gather Poisonous Glands,Зібрати отруйні залози
-QUEST_SUPPLIES_FOR_MIRA_OFFER0,"Nothing grows as it should. It's spring, and it has been spring for years, and still I run out.","Ніщо не росте як слід. Весна триває вже роками, а в мене все одно все закінчується."
-QUEST_SUPPLIES_FOR_MIRA_OFFER1,Spores and spider glands. Could you?,Спори та павучі залози. Допоможеш?
-QUEST_SUPPLIES_FOR_MIRA_DONE0,"Perfect. Here, fresh from the pot.","Чудово. Тримай, щойно з казана."
-QUEST_SUPPLIES_FOR_MIRA,Empty Shelves,Порожні полиці
-QUEST_SUPPLIES_FOR_MIRA_DESC,Mira is running out of ingredients.,У Міри закінчуються інгредієнти.
-QUEST_SUPPLIES_FOR_MIRA_ACTIVE,"Spores grow in damp places. Glands, in old webs.",Спори ростуть у вологих місцях. Залози шукай у старому павутинні.
 QUEST_A_COAT_WORTH_WEARING_GOAL0,Craft Leather Armor,Скрафтити шкіряну броню
 QUEST_A_COAT_WORTH_WEARING_OFFER0,You're going to fight in that shirt? Sit down.,І ти збираєшся битися в цій сорочці? Ану сядь.
 QUEST_A_COAT_WORTH_WEARING_OFFER1,Bring wood and gland thread to my bench and make yourself some leather armor.,Принеси дерево та нитку з залоз на мій верстат і зроби собі шкіряну броню.
@@ -240,3 +232,49 @@ ITEM_THORNHART_ANTLER_DESC,"Crystal grows through the bone.","Крізь кіс�
 ZONE_WILLOWBROOK,Willowbrook,Віллоубрук
 ZONE_OLD_FOREST,The Old Forest,Старий ліс
 ZONE_ROOT_LAIR,Lair of the Ancient Root,Лігво Прадавнього Кореня
+FIND_CHEST,Chest,Скриня
+FIND_PAGE_CHAPEL,A Guardian's page: the last spring,Сторінка Вартового: остання весна
+FIND_PAGE_CHAPEL_TEXT,"The blossom fell again today. Each year I tell myself it will not hurt, and each year it does. Edward says that this is what makes the next blossom worth seeing. I wish I were as sure as he is.","Сьогодні знову облетів цвіт. Щороку я кажу собі, що цього разу не болітиме, і щороку болить. Едвард каже, що саме тому наступний цвіт вартий того, щоб його побачити. Хотів би я мати його впевненість."
+FIND_PAGE_GROVE,A Guardian's page: the sapling,Сторінка Вартового: саджанець
+FIND_PAGE_GROVE_TEXT,We lost the old oak in the night. I planted its acorn where it stood. Our keeper of roots watched me and asked how long it must guard the little thing. I could not answer. I did not want to.,"Уночі ми втратили старий дуб. Я посадив його жолудь там, де він стояв. Наш охоронець коренів дивився й запитав, як довго йому берегти цей паросток. Я не зміг відповісти. Не хотів."
+FIND_PAGE_RUINS,A Guardian's page: the council,Сторінка Вартового: рада
+FIND_PAGE_RUINS_TEXT,"We meet at dawn to decide. Four of us, and one question: why must anything we love be given back? If we are wrong, may someone find the courage that we could not.","На світанку ми збираємося вирішувати. Нас четверо, а питання одне: чому все, що ми любимо, треба віддавати назад? Якщо ми помиляємося, хай комусь стане мужності, якої забракло нам."
+FIND_INSCRIPTION_CHAPEL,Chapel inscription,Напис у каплиці
+FIND_INSCRIPTION_CHAPEL_TEXT,Sow in the first light. Gather in the long light. Let go in the gold light. Rest in the white light. And begin.,Сій у першому світлі. Збирай у довгому світлі. Відпускай у золотому світлі. Спочивай у білому світлі. І починай.
+FIND_INSCRIPTION_RUINS,Weathered inscription,Стертий напис
+FIND_INSCRIPTION_RUINS_TEXT,"The Tree turns because four hands allow it. Should the hands close, five seals will open them.","Дерево обертається, бо чотири руки це дозволяють. Якщо руки стиснуться, п'ять печатей розімкнуть їх."
+QUEST_THE_FIRST_SEAL_GOAL0,Find the lair in the Old Forest,Знайти лігво в Старому лісі
+QUEST_THE_FIRST_SEAL,The First Seal,Перша печатка
+QUEST_THE_FIRST_SEAL_DESC,Edward asks you to find the lair of the Ancient Root.,Едвард просить знайти лігво Прадавнього Кореня.
+QUEST_THE_FIRST_SEAL_ACTIVE,"North, past the bridge. Look only.","На північ, за міст. Тільки подивись."
+QUEST_THE_FIRST_SEAL_OFFER0,"The first seal lies with the one who used to tend this forest. The Ancient Root. I remember that name, though not why it makes me sad.","Перша печатка в того, хто колись доглядав цей ліс. Прадавній Корінь. Я пам'ятаю це ім'я, хоч і не знаю, чому мені від нього сумно."
+QUEST_THE_FIRST_SEAL_OFFER1,"Follow the north road through the Old Forest and find where it sleeps. Look, and come back to me. Do not fight it yet.","Іди північною дорогою крізь Старий ліс і знайди, де він спить. Подивися й повертайся до мене. Поки що не бийся з ним."
+QUEST_THE_FIRST_SEAL_DONE0,"So the gate still stands, and the corruption with it. Rest, and gather your strength. What waits there was not always a monster.","Отже, брама ще стоїть, і скверна разом із нею. Відпочинь і наберися сил. Те, що там чекає, не завжди було чудовиськом."
+QUEST_THE_MISSING_HUNTER_GOAL0,Find Rowan in the Old Forest,Знайти Ровена в Старому лісі
+QUEST_THE_MISSING_HUNTER_GOAL1,Clear out forest spiders,Знищити лісових павуків
+QUEST_THE_MISSING_HUNTER,The Missing Hunter,Зниклий мисливець
+QUEST_THE_MISSING_HUNTER_DESC,Tom's friend Rowan has not come back from the Old Forest.,"Друг Тома, Ровен, не повернувся зі Старого лісу."
+QUEST_THE_MISSING_HUNTER_ACTIVE,West of the forest road. Look for his fire.,На захід від лісової дороги. Шукай його вогнище.
+QUEST_THE_MISSING_HUNTER_OFFER0,"Rowan went north to see what is turning the beasts. That was nine days ago. Or nine years, the way time goes now.","Ровен пішов на північ з'ясувати, що коїться зі звірами. Дев'ять днів тому. Або дев'ять років, так тепер тече час."
+QUEST_THE_MISSING_HUNTER_OFFER1,"He camps west of the old forest road. Find him, will you?",Він стає табором на захід від лісової дороги. Знайдеш його?
+QUEST_THE_MISSING_HUNTER_DONE0,"Alive! Stubborn fool. Here, you have earned this.","Живий! Упертий дурень. Тримай, ти це заслужив."
+QUEST_THE_POISONED_WELL_GOAL0,Gather Mushroom Spores,Зібрати грибні спори
+QUEST_THE_POISONED_WELL_GOAL1,Gather Poisonous Glands,Зібрати отруйні залози
+QUEST_THE_POISONED_WELL,The Poisoned Well,Отруєна криниця
+QUEST_THE_POISONED_WELL_DESC,Willowbrook's well has turned bitter. Mira can cleanse it.,Криниця у Віллоубруку згіркла. Міра може її очистити.
+QUEST_THE_POISONED_WELL_ACTIVE,"Spores in damp places, glands in old webs.","Спори в вологих місцях, залози в старому павутинні."
+QUEST_THE_POISONED_WELL_OFFER0,The well has turned bitter. Whatever is souring the forest has reached our water.,"Вода в криниці стала гіркою. Те, що труїть ліс, дісталося й до нашої води."
+QUEST_THE_POISONED_WELL_OFFER1,"I can draw it out, poison against poison. Bring me spores and spider glands.",Я можу це витягти: отрута проти отрути. Принеси мені спори та павучі залози.
+QUEST_THE_POISONED_WELL_DONE0,There. By morning it will be sweet enough to drink. For now.,Ось так. До ранку воду можна буде пити. Поки що.
+NPC_EDWARD_AFTER_THE_FIRST_SEAL,I dreamed of a gardener made of roots. He was singing. I wish I knew the tune.,"Мені снився садівник, сплетений із коріння. Він співав. Якби ж я знав ту мелодію."
+NPC_TOM_AFTER_THE_MISSING_HUNTER,Rowan says you saved his life. He also says he did not need saving.,"Ровен каже, що ти врятував йому життя. А ще каже, що рятувати його не треба було."
+NPC_MIRA_AFTER_THE_POISONED_WELL,The water is clear today. I check it every hour.,Сьогодні вода чиста. Перевіряю щогодини.
+NPC_ROWAN,Rowan,Ровен
+NPC_ROWAN_HELLO0_0,Quietly. The webs carry every sound. Clear the spiders out and I can walk home on this leg.,"Тихіше. Павутиння ловить кожен звук. Розчисти дорогу від павуків, і я на цій нозі дійду додому."
+NPC_ROWAN_AFTER,"Give me a day, and I will follow you back.","Дай мені день, і я піду слідом."
+ITEM_THORNHART_CHARM,Thornhart Talisman,Талісман Тернорога
+ITEM_THORNHART_CHARM_DESC,A crystal tine that hums when danger is near.,"Кристалевий відросток, що гуде, коли близько небезпека."
+PROMPT_OPEN,Open,Відкрити
+PROMPT_READ,Read,Читати
+MENU_MAP,Map,Карта
+JOURNAL_WRITINGS,Pages and inscriptions,Сторінки та написи

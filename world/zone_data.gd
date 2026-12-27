@@ -15,6 +15,8 @@ extends Resource
 ## Place id to centre (x, y) and radius (z), in metres.
 @export var places: Dictionary[StringName, Vector3] = {}
 @export var exits: Array[ZoneExit] = []
+## Tile to the id of the chest, page or inscription there.
+@export var finds: Dictionary[Vector2i, StringName] = {}
 ## The zone a fallen hero returns to. Empty means this one.
 @export var retreat: StringName
 ## Seconds until a defeated enemy comes back, once the hero is not near.

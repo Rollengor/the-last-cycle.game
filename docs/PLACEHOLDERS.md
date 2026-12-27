@@ -20,7 +20,7 @@ Also temporary, but drawn in code: the slash trail and burst (`combat/feedback.g
 
 The attack warning (`combat/telegraph.gd`) is also drawn in code, but on purpose: it must match the hit area exactly.
 
-The Thornhart Antler borrows the Living Wood icon.
+The Thornhart Antler borrows the Living Wood icon, and the Thornhart Talisman the Hunter's Charm icon. Rowan borrows Tom's sheet until Rowan has a model.
 
 ## Pilot art (`assets/pilot/`)
 

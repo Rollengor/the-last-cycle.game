@@ -7,6 +7,7 @@ const MESSAGE_TIME: float = 2.0
 var controls: TouchControls
 var menu_button: Button
 var tracker: Label
+var minimap: Button
 var portrait: Button
 var restart_button: Button
 var _player: Player
@@ -37,6 +38,7 @@ func _ready() -> void:
 	_mana = _add_bar(Vector2(112.0, 52.0), Vector2(220.0, 16.0), Color("3f7fc4"))
 	_experience = _add_bar(Vector2(112.0, 74.0), Vector2(220.0, 8.0), Color("d9b44a"))
 	_add_menu_button()
+	_add_minimap()
 	_messages = VBoxContainer.new()
 	_messages.position = Vector2(24.0, 112.0)
 	_messages.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -205,7 +207,26 @@ func _add_menu_button() -> void:
 	tracker.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	tracker.offset_left = -20.0
 	tracker.offset_right = -20.0
-	tracker.offset_top = 96.0
+	tracker.offset_top = 144.0
+
+
+## Left of the menu button. A touch opens the whole map.
+func _add_minimap() -> void:
+	if _menus.zone == null:
+		return
+	minimap = UiTheme.button("", func() -> void: _menus.open(MapScreen.new()))
+	minimap.theme = UiTheme.get_theme()
+	minimap.focus_mode = Control.FOCUS_NONE
+	minimap.custom_minimum_size = Vector2(196.0, 116.0)
+	_area.add_child(minimap)
+	minimap.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	minimap.offset_left = -308.0
+	minimap.offset_right = -112.0
+	minimap.offset_top = 16.0
+	minimap.offset_bottom = 132.0
+	var view: MapView = MapView.new(_menus.zone, _player, 4.0)
+	minimap.add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 4)
 
 
 func _show_message(text: String) -> void:

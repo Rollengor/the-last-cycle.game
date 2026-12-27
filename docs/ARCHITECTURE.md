@@ -69,6 +69,8 @@ A region is a few zones. Only one is loaded at a time.
 - `Zone` builds the zone that `HeroState.zone` names. `Travel` fades out, loads the next zone's pictures in the background, and swaps the scene. Nothing is saved while travelling.
 - An exit can stay closed until a quest is accepted. A fallen hero returns to the zone's `retreat`.
 - A save from before zones existed keeps its progress and starts in the first zone.
+- Chests, journal pages and inscriptions are `FindData` in `data/finds/`; a zone's plan says where each one lies (`FINDS`). What was found is a flag in `HeroState`.
+- The minimap and the map are drawn by `MapView` from the zone's layout, so they need no art of their own.
 
 ## Planned for later phases
 

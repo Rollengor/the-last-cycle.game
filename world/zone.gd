@@ -8,7 +8,9 @@ extends Node2D
 ## N forest tree   Q well   V tent   k campfire   c crystals of the corruption   K roots that block a way
 ## C chest   j journal page   i old inscription
 ## People, things to gather and enemies are listed below.
-const NPCS: Dictionary[String, StringName] = {"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom"}
+const NPCS: Dictionary[String, StringName] = {
+	"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom", "h": &"rowan",
+}
 const GATHER: Dictionary[String, StringName] = {
 	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
 }
@@ -85,6 +87,7 @@ func _ready() -> void:
 	camera = FollowCamera.new(player, data.size())
 	add_child(camera)
 	menus = Menus.new(player)
+	menus.zone = data
 	add_child(menus)
 	hud = Hud.new(player, menus)
 	add_child(hud)
@@ -251,11 +254,11 @@ func _build_objects() -> void:
 				"K":
 					_add_prop("roots0", center, Iso.box_polygon(Vector2.ONE))
 				"C":
-					_add_prop("chest0", center, Iso.box_polygon(Vector2(0.6, 0.45)))
+					_add_find(x, y, center, Iso.box_polygon(Vector2(0.6, 0.45)))
 				"j":
-					_add_prop("journal0", center, PackedVector2Array())
+					_add_find(x, y, center, PackedVector2Array())
 				"i":
-					_add_prop("stone0", center, Iso.box_polygon(Vector2(0.7, 0.3)))
+					_add_find(x, y, center, Iso.box_polygon(Vector2(0.7, 0.3)))
 				"Y":
 					_add_prop("tree_b%d" % (x % 2), center, Iso.circle_polygon(0.3))
 				"R":
@@ -298,6 +301,12 @@ func _build_objects() -> void:
 						spawn.id = ENEMIES[other]
 						spawn.ground = center
 						_spawns.append(spawn)
+
+
+func _add_find(x: int, y: int, ground: Vector2, collision: PackedVector2Array) -> void:
+	entities.add_child(Find.create(Content.finds[data.finds[Vector2i(x, y)]], ground))
+	if not collision.is_empty():
+		entities.add_child(_static_body(ground, collision, Iso.PHYSICS_SOLID))
 
 
 func _add_prop(art: String, ground: Vector2, collision: PackedVector2Array) -> void:

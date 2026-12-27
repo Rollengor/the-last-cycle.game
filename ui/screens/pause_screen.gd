@@ -15,6 +15,7 @@ func build() -> void:
 		["MENU_INVENTORY", func() -> void: menus.open(InventoryScreen.new())],
 		["MENU_SKILLS", func() -> void: menus.open(SkillScreen.new())],
 		["MENU_JOURNAL", func() -> void: menus.open(JournalScreen.new())],
+		["MENU_MAP", func() -> void: menus.open(MapScreen.new())],
 		["MENU_SETTINGS", func() -> void: menus.open(SettingsScreen.new())],
 		["MENU_TO_TITLE", _to_title],
 	]

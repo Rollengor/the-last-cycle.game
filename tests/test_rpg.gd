@@ -107,6 +107,7 @@ func test_quest_states_and_rewards() -> void:
 	check(QuestLog.state(hero, intro) == QuestLog.State.DONE and hero.coins == 15 and hero.experience == 30, "rewarded")
 	GameState.complete_quest(intro)
 	check(hero.coins == 15, "rewarded only once")
+	hero.quests[&"the_first_seal"] = {"done": true, "progress": []}
 	check(QuestLog.state(hero, sword) == QuestLog.State.AVAILABLE, "unlocked")
 	hero.add(&"sword_shard", 3)
 	GameState.accept_quest(sword)

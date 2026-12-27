@@ -12,10 +12,15 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_EDWARD_HELLO1_0")
 after_quest = &"heart_of_the_cycle"
 
+[sub_resource type="Resource" id="later0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_AFTER_THE_FIRST_SEAL")
+after_quest = &"the_first_seal"
+
 [resource]
 script = ExtResource("main")
 id = &"edward"
 name_key = "NPC_EDWARD"
 sheet_path = "res://assets/pilot/npc/edward"
-greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1")])
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0")])
 respec = true

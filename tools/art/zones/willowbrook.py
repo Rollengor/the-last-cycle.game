@@ -42,8 +42,9 @@ THINGS = {
     "c": [(17, 4), (25, 2), (47, 18), (6, 19), (44, 38)],
 }
 SAFE = (0, 28, 30, 18)
+FINDS = {(5, 6): "grove_chest", (38, 6): "page_chapel", (43, 3): "inscription_chapel"}
 PLACES = {"wolf_clearing": (12.5, 22.5, 4.5), "old_chapel": (42.5, 6.0, 3.0)}
-EXITS = (((20, 0, 4, 1.2), "old_forest", (27, 47.6), ""),)
+EXITS = (((20, 0, 4, 1.2), "old_forest", (27, 47.6), "the_first_seal"),)
 WOODS = (
     (12.5, 22.5, 5.0, 0.0, "T"),  # The wolves' clearing stays open.
     (42.5, 6.0, 5.5, 0.0, "T"),

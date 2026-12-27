@@ -6,6 +6,8 @@ signal opened
 signal closed
 
 var player: Player
+## The zone on screen, for the map.
+var zone: ZoneData
 var stack: Array[Screen] = []
 var _shade: ColorRect
 var _area: Control
@@ -28,6 +30,7 @@ func _ready() -> void:
 	add_child(_area)
 	_area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	EventBus.dialogue_requested.connect(func(npc: NpcData) -> void: open(DialogueScreen.new(npc)))
+	EventBus.reading_requested.connect(func(find: FindData) -> void: open(ReadScreen.new(find)))
 
 
 func is_open() -> bool:

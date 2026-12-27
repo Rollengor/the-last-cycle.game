@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FindData" format=3]
+
+[ext_resource type="Script" path="res://systems/find_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"grove_chest"
+kind = 0
+name_key = "FIND_CHEST"
+text_key = ""
+items = Dictionary[StringName, int]({&"coin": 40, &"regrowth_tonic": 2, &"living_wood": 4})

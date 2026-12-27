@@ -14,5 +14,6 @@ ground_pieces = Vector2i(7, 4)
 safe_area = Rect2(0, 27, 26, 11)
 places = Dictionary[StringName, Vector3]({&"wolf_clearing": Vector3(13.5, 13.5, 4)})
 exits = Array[ExtResource("exit")]([])
+finds = Dictionary[Vector2i, StringName]({})
 retreat = &""
 respawn = 6.0

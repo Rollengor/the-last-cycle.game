@@ -11,6 +11,7 @@ var npcs: Dictionary[StringName, NpcData] = {}
 var gathers: Dictionary[StringName, GatherData] = {}
 var enemies: Dictionary[StringName, EnemyData] = {}
 var zones: Dictionary[StringName, ZoneData] = {}
+var finds: Dictionary[StringName, FindData] = {}
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _ready() -> void:
 	_load("gather", gathers)
 	_load("enemies", enemies)
 	_load("zones", zones)
+	_load("finds", finds)
 
 
 func _load(folder: String, into: Dictionary) -> void:
