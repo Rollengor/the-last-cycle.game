@@ -1,0 +1,6 @@
+{
+  "name": "render-progress",
+  "version": "0.1.0",
+  "description": "A pane with the progress and time of this project's art renders",
+  "types": "./types/index.d.ts"
+}
