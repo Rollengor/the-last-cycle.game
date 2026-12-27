@@ -11,7 +11,7 @@ Frame sizes and layout follow [ASSET_SPEC.md](ASSET_SPEC.md), so final sheets wi
 | `world/ground.png` (grass, path, water) | Springlands ground tiles, including shore and path edges, which don't exist yet |
 | `world/tree_*`, `rock`, `bush`, `wall` | Springlands props |
 | `effects/fireball.png` | Fireball animation |
-| `ui/*.png` | Button and item icons |
+| `ui/*.png` | Button and item icons. `skill.png` is also the app icon. |
 | `audio/*.wav` | All sounds. There is no music or ambience yet. |
 
 Also temporary, but drawn in code: the slash trail and burst (`combat/feedback.gd`), joystick and button frames (`ui/touch_controls.gd`), bars and defeat screen (`ui/hud.gd`), and Godot's default font.

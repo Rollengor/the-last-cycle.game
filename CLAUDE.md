@@ -14,8 +14,11 @@ godot --headless --fixed-fps 60 --path . -s tests/run_tests.gd -- --filter=test_
 godot --headless --fixed-fps 60 --path . -s tests/run_tests.gd -- --filter=test_potion_heals   # one test
 godot --path . --resolution 1600x720 -s tools/capture.gd -- --out=DIR # screenshots of a scripted fight (needs a display)
 godot --path . -s tools/capture.gd -- --stress                        # frame times with 15 wolves
+godot --headless --path . --export-debug "Android debug" build/the-last-cycle-debug.apk  # arm64 test APK
 tools/make_placeholders.sh                                            # regenerate placeholder art and sound (needs a display)
 ```
+
+The Android export needs Godot's 4.8 export templates, JDK 17 and Android SDK build-tools 36.1.0, with their paths in Godot's editor settings. The package name `com.example.thelastcycle` is temporary.
 
 The first import after a clone logs errors about `text.en.translation`, because the import creates that file.
 
