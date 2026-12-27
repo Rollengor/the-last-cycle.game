@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Renders the pilot art with Blender and writes the sheets to assets/pilot/. Takes about half an hour.
+# Renders the pilot art with Blender and writes the sheets to assets/pilot/. Takes about an hour.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 work="${1:-$(mktemp -d)}"
 mkdir -p "$work/people" "$work/ground" "$work/props"
 render() {
-	blender --background --factory-startup --python-exit-code 1 --python "$root/tools/art/render.py" -- "$1" "$2" >"$work/$1.log" 2>&1
+	blender --background --factory-startup --python-exit-code 1 --python "$root/tools/art/characters.py" -- "$1" "$2" >"$work/$1.log" 2>&1
 }
 pids=()
 for what in hero wolf npc; do

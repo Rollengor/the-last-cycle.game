@@ -7,14 +7,17 @@ Every asset, from any source, must follow this. It exists so that art from diffe
 - Isometric 2:1. Ground tile **128×64 px**, equal to 1×1 metre in game rules.
 - 1 metre of height is about 78 px. The hero is about 125 px tall.
 - Camera angle 30° above the horizon. No perspective distortion.
-- Key light from the upper left, soft. Contact shadows are separate sprites; don't paint them into characters.
+- Warm key light from the left, low enough to shape forms; cool rim light from behind. The game draws contact shadows under characters; don't paint them into character sprites.
 
 ## Style
 
-- Hand-painted, moderate detail, readable silhouette at 50% size.
-- No black outlines. Edges are separated by value and a soft rim light.
+The detailed style of the test map is the reference (approved on a phone in version 0.6.0): `tools/art/map.py` for scenery, `tools/art/characters.py` for characters.
+
+- Detailed, grounded surfaces: visible grain on stone, cloth, leather, metal and fur, with bumps that catch the light. The style of Diablo 3 or Path of Exile 2, but not their dark mood: the colors stay alive.
+- Realistic proportions and layered equipment. The silhouette must still read at 50% size.
+- No black outlines. Edges are separated by value and the rim light.
 - Characters are lighter or more saturated than the ground behind them.
-- No pixel art, photorealism or flat cartoon shading.
+- No pixel art, toy-like smooth shapes or flat cartoon shading.
 
 | Region | Main colors | Accent |
 | --- | --- | --- |

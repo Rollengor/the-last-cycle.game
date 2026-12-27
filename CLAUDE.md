@@ -46,3 +46,4 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - Scripts run with `-s` must not name autoloads or classes that use them; load those at run time.
 - Never present anything in `assets/placeholders/` as final. Keep `docs/PLACEHOLDERS.md` current.
 - Mobile performance is unverified until it is measured on a phone.
+- Test changes on the PC first. Build an APK only when the user explicitly asks for one.

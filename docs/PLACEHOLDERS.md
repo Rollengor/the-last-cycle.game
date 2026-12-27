@@ -26,7 +26,7 @@ A first try at final graphics, built in code and rendered with Blender 5.2 (`too
 
 | Files | Contents | Made by |
 | --- | --- | --- |
-| `hero/`, `npc/`, `wolf/` | character sheets | `tools/art/render.py` |
+| `hero/`, `npc/`, `wolf/` | character sheets | `tools/art/characters.py` |
 | `map/ground_*.webp` | the test map's ground, with baked shadows | `tools/art/map.py` |
 | `world/` | trees, rock, bush, wall, house, gather points | `tools/art/map.py` |
 
