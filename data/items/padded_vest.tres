@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/padded_vest.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"padded_vest"
+name_key = "ITEM_PADDED_VEST"
+desc_key = "ITEM_PADDED_VEST_DESC"
+icon = ExtResource("icon")
+category = 1
+rarity = 0
+price = 50
+required_level = 1
+modifiers = Dictionary[StringName, float]({&"max_health": 12.0})

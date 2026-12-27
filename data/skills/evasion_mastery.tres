@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/skill_evasion_mastery.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"evasion_mastery"
+name_key = "SKILL_EVASION_MASTERY"
+desc_key = "SKILL_EVASION_MASTERY_DESC"
+icon = ExtResource("icon")
+branch = 1
+kind = 0
+modifiers = Dictionary[StringName, float]({&"evasion": 0.06})

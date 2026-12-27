@@ -1,15 +1,20 @@
 class_name Player
 extends Combatant
+## The hero. Lasting progress lives in GameState.hero, and this turns it into play.
 
 signal mana_changed(current: float, maximum: float)
-signal potions_changed(count: int)
+## The nearest thing that can be interacted with changed.
+signal focus_changed(target: Interactable)
 
-enum State { MOVE, ATTACK, SKILL, DODGE, HIT, DEAD }
+enum State { MOVE, ATTACK, SKILL, DODGE, HIT, INTERACT, DEAD }
 
 const SHEETS: String = "res://assets/placeholders/hero/hero"
+const HEAVY_HOLD: float = 0.25
+const INTERACT_TIME: float = 0.3
+const BASE_RADIUS: float = 0.32
 
 @export var basic_attack: AttackData = preload("res://data/attacks/hero_slash.tres")
-@export var skill: SkillData = preload("res://data/skills/fireball.tres")
+@export var heavy_attack: AttackData = preload("res://data/attacks/hero_heavy.tres")
 @export_group("Movement")
 @export var run_speed: float = 4.4
 @export_range(0.0, 1.0) var walk_threshold: float = 0.55
@@ -20,12 +25,8 @@ const SHEETS: String = "res://assets/placeholders/hero/hero"
 @export var dodge_immunity: float = 0.24
 @export var dodge_cooldown: float = 0.35
 @export_group("Vitals")
-@export var start_health: float = 100.0
-@export var max_mana: float = 50.0
-@export var mana_regeneration: float = 4.0
 @export var hit_stun: float = 0.18
 @export var hit_immunity: float = 0.5
-@export var potion_heal: float = 40.0
 @export var potion_cooldown: float = 1.0
 @export_group("Aim assist")
 @export var assist_degrees: float = 40.0
@@ -33,18 +34,22 @@ const SHEETS: String = "res://assets/placeholders/hero/hero"
 
 var intent: PlayerIntent = PlayerIntent.new()
 var state: State = State.MOVE
-var mana: float = 50.0
-var potions: int = 3
-var items: Dictionary[StringName, int] = {}
-var skill_cooldown_left: float = 0.0
+var stats: Dictionary[StringName, float] = {}
+var mana: float = 0.0
+var max_mana: float = 0.0
+var skill_cooldowns: Dictionary[StringName, float] = {}
+## Active buffs and the seconds they still last.
+var buffs: Dictionary[SkillData, float] = {}
 var potion_cooldown_left: float = 0.0
 var immunity_left: float = 0.0
+var focus: Interactable
 var projectiles: Projectiles
 var _runner: AttackRunner = AttackRunner.new()
+var _skill: SkillData
 var _state_time: float = 0.0
 var _dodge_cooldown_left: float = 0.0
 var _dodge_direction: Vector2
-var _skill_fired: bool = false
+var _skill_done: bool = false
 
 
 func _init() -> void:
@@ -52,24 +57,70 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	setup(SHEETS, start_health, 0.32)
+	setup(SHEETS, 1.0, BASE_RADIUS)
+	refresh_stats()
+	health = max_health
 	mana = max_mana
 	add_child(DeviceInput.new(intent))
+	EventBus.hero_changed.connect(refresh_stats)
+	EventBus.leveled_up.connect(_on_leveled_up)
+
+
+## Recomputes everything that depends on level, attributes, equipment, skills and buffs.
+func refresh_stats() -> void:
+	var active: Array[SkillData] = []
+	active.assign(buffs.keys())
+	stats = Stats.compute(GameState.hero, active)
+	max_health = stats[&"max_health"]
+	max_mana = stats[&"max_mana"]
+	damage_taken = 1.0 - stats[&"damage_reduction"]
+	health = minf(health, max_health)
+	mana = minf(mana, max_mana)
+	health_changed.emit(health, max_health)
+	mana_changed.emit(mana, max_mana)
 
 
 func can_be_hit() -> bool:
 	return is_alive() and immunity_left <= 0.0
 
 
+func receive_hit(hit: HitInfo) -> bool:
+	if can_be_hit() and rng.randf() < stats[&"evasion"]:
+		immunity_left = hit_immunity
+		EventBus.notice.emit(tr("STAT_EVASION") + "!")
+		return false
+	return super(hit)
+
+
+## The skill in a slot, or null.
+func skill_in(slot: int) -> SkillData:
+	var id: StringName = GameState.hero.slots[slot]
+	return null if id == &"" else Content.skills[id]
+
+
+func mana_cost(skill: SkillData) -> float:
+	return skill.mana_cost * stats[&"mana_cost"]
+
+
+func cooldown_share(skill: SkillData) -> float:
+	return skill_cooldowns.get(skill.id, 0.0) / skill.cooldown
+
+
 func _physics_process(delta: float) -> void:
 	_state_time += delta
 	immunity_left = maxf(0.0, immunity_left - delta)
-	skill_cooldown_left = maxf(0.0, skill_cooldown_left - delta)
 	potion_cooldown_left = maxf(0.0, potion_cooldown_left - delta)
 	_dodge_cooldown_left = maxf(0.0, _dodge_cooldown_left - delta)
+	for id: StringName in skill_cooldowns:
+		skill_cooldowns[id] = maxf(0.0, skill_cooldowns[id] - delta)
+	_tick_buffs(delta)
 	if state != State.DEAD:
-		_set_mana(mana + mana_regeneration * delta)
-		_try_potion()
+		_set_mana(mana + stats[&"mana_regen"] * delta)
+		if stats[&"health_regen"] > 0.0 and health < max_health:
+			heal(stats[&"health_regen"] * delta)
+		_try_potion(&"health_potion")
+		_try_potion(&"mana_potion")
+		_update_focus()
 	match state:
 		State.MOVE:
 			_move(delta)
@@ -81,19 +132,14 @@ func _physics_process(delta: float) -> void:
 			move_ground(Vector2.ZERO, delta)
 			if _state_time >= hit_stun:
 				_enter(State.MOVE)
+		State.INTERACT:
+			move_ground(Vector2.ZERO, delta)
+			if _state_time >= INTERACT_TIME:
+				_enter(State.MOVE)
 		State.DEAD:
 			move_ground(Vector2.ZERO, delta)
 	update_visuals(delta)
 	intent.tick(delta)
-
-
-func gain(item: ItemData, count: int) -> void:
-	if item.is_potion:
-		potions += count
-		potions_changed.emit(potions)
-	else:
-		items[item.id] = items.get(item.id, 0) + count
-	EventBus.item_gained.emit(item, count)
 
 
 func _enter(next: State) -> void:
@@ -102,7 +148,7 @@ func _enter(next: State) -> void:
 
 
 func _move(delta: float) -> void:
-	if _try_dodge() or _try_skill() or _try_attack():
+	if _try_dodge() or _try_skill() or _try_attack() or _try_interact():
 		return
 	var stick: Vector2 = intent.move()
 	if stick == Vector2.ZERO:
@@ -111,19 +157,21 @@ func _move(delta: float) -> void:
 		return
 	facing = Iso.stick_to_ground(stick)
 	sprite.play(&"walk" if stick.length() < walk_threshold else &"run")
-	move_ground(facing * run_speed * stick.length(), delta)
+	move_ground(facing * run_speed * stats[&"move_speed"] * stick.length(), delta)
 
 
 func _act(delta: float) -> void:
 	if _runner.can_cancel() and _try_dodge():
 		return
-	_runner.tick(delta)
+	_runner.tick(delta * stats[&"attack_speed"])
 	if state == State.ATTACK:
-		strike(_runner)
-	elif _runner.just_struck and not _skill_fired:
-		_skill_fired = true
-		projectiles.fire(skill, self, _runner.aim)
-		EventBus.skill_cast.emit(self, skill)
+		var power: float = stats[&"physical_power"]
+		if _runner.data == heavy_attack:
+			power *= stats[&"heavy_power"]
+		strike(_runner, power, stats[&"crit_chance"], stats[&"crit_damage"])
+	elif _runner.just_struck and not _skill_done:
+		_skill_done = true
+		_release_skill()
 	sprite.show_frame(_runner.data.animation, _runner.frame())
 	var stick: Vector2 = intent.move()
 	var drift: Vector2 = Vector2.ZERO
@@ -136,28 +184,76 @@ func _act(delta: float) -> void:
 		_enter(State.MOVE)
 
 
+## What a skill does at the moment its cast strikes.
+func _release_skill() -> void:
+	var rank: int = GameState.hero.skills.get(_skill.id, 1)
+	var power: float = stats[_skill.power_stat()] * (1.0 + _skill.damage_per_rank * (rank - 1))
+	match _skill.kind:
+		SkillData.Kind.PROJECTILE:
+			projectiles.fire(_skill, self, _runner.aim, power, stats[&"crit_chance"], stats[&"crit_damage"])
+		SkillData.Kind.MELEE, SkillData.Kind.AREA:
+			# A copy, because defeated targets leave the list while it is being read.
+			for target: Combatant in opponents().duplicate():
+				if not HitShape.touches(_skill.attack, ground_position, _runner.aim, target.ground_position, target.radius):
+					continue
+				var away: Vector2 = (target.ground_position - ground_position).normalized()
+				target.receive_hit(HitInfo.roll(_skill.attack, away, rng, power, stats[&"crit_chance"], stats[&"crit_damage"]))
+				if _skill.slow > 0.0 and target.is_alive():
+					target.apply_slow(_skill.slow, _skill.slow_time)
+			if _skill.kind == SkillData.Kind.AREA:
+				var color: Color = Color(0.45, 0.75, 1.0) if _skill.slow > 0.0 else Color(0.7, 0.4, 1.0)
+				EventBus.area_burst.emit(ground_position, _skill.attack.reach, color)
+			else:
+				EventBus.attack_struck.emit(self, _skill.attack, _runner.aim)
+		SkillData.Kind.BUFF:
+			buffs[_skill] = _skill.duration
+			refresh_stats()
+			EventBus.area_burst.emit(ground_position, 1.0, Color(0.9, 0.8, 0.4))
+	EventBus.skill_cast.emit(self, _skill)
+
+
+func _tick_buffs(delta: float) -> void:
+	for skill: SkillData in buffs.keys():
+		buffs[skill] -= delta
+		if buffs[skill] <= 0.0:
+			buffs.erase(skill)
+			refresh_stats()
+
+
 func _dodge(delta: float) -> void:
 	move_ground(_dodge_direction * dodge_speed, delta)
 	if _state_time >= dodge_time:
-		_dodge_cooldown_left = dodge_cooldown
+		_dodge_cooldown_left = dodge_cooldown * stats[&"dodge_cooldown"]
 		_enter(State.MOVE)
 
 
+## A press is a quick slash. Keeping it held turns the following swings into heavy ones.
 func _try_attack() -> bool:
-	if not intent.consume(&"attack") and not intent.is_held(&"attack"):
+	var tapped: bool = intent.consume(&"attack")
+	var held: bool = intent.held_time(&"attack") >= HEAVY_HOLD
+	if not tapped and not held:
 		return false
-	_start(basic_attack, State.ATTACK, basic_attack.reach + assist_extra_reach)
+	var attack: AttackData = heavy_attack if held else basic_attack
+	_start(attack, State.ATTACK, attack.reach + assist_extra_reach)
 	return true
 
 
 func _try_skill() -> bool:
-	if skill_cooldown_left > 0.0 or mana < skill.mana_cost or not intent.consume(&"skill"):
-		return false
-	_set_mana(mana - skill.mana_cost)
-	skill_cooldown_left = skill.cooldown
-	_skill_fired = false
-	_start(skill.attack, State.SKILL, skill.travel)
-	return true
+	for slot: int in HeroState.SKILL_SLOTS:
+		var action: StringName = &"skill%d" % (slot + 1)
+		var skill: SkillData = skill_in(slot)
+		if skill == null or skill_cooldowns.get(skill.id, 0.0) > 0.0 or mana < mana_cost(skill):
+			continue
+		if not intent.consume(action):
+			continue
+		_set_mana(mana - mana_cost(skill))
+		skill_cooldowns[skill.id] = skill.cooldown
+		_skill = skill
+		_skill_done = false
+		var reach: float = skill.travel if skill.kind == SkillData.Kind.PROJECTILE else skill.attack.reach
+		_start(skill.attack, State.SKILL, reach)
+		return true
+	return false
 
 
 func _start(attack: AttackData, next: State, assist_reach: float) -> void:
@@ -181,16 +277,51 @@ func _try_dodge() -> bool:
 	return true
 
 
-func _try_potion() -> void:
-	if potions <= 0 or potion_cooldown_left > 0.0 or health >= max_health:
+func _try_interact() -> bool:
+	if focus == null or not intent.consume(&"interact"):
+		return false
+	var toward: Vector2 = Iso.to_ground(focus.position) - ground_position
+	if not toward.is_zero_approx():
+		facing = toward.normalized()
+	sprite.play(&"interact", true)
+	_enter(State.INTERACT)
+	focus.interact()
+	return true
+
+
+func _update_focus() -> void:
+	var best: Interactable = null
+	var best_distance: float = INF
+	for node: Node in get_tree().get_nodes_in_group(Interactable.GROUP):
+		var candidate: Interactable = node
+		var distance: float = ground_position.distance_to(Iso.to_ground(candidate.position))
+		if candidate.can_interact() and distance <= candidate.reach and distance < best_distance:
+			best = candidate
+			best_distance = distance
+	if best != focus:
+		focus = best
+		focus_changed.emit(focus)
+
+
+func _try_potion(id: StringName) -> void:
+	var item: ItemData = Content.items[id]
+	var needed: bool = (item.heal > 0.0 and health < max_health) or (item.restore_mana > 0.0 and mana < max_mana)
+	if potion_cooldown_left > 0.0 or not needed or GameState.hero.count(id) <= 0 or not intent.consume(id):
 		return
-	if not intent.consume(&"potion"):
-		return
-	potions -= 1
+	drink(id)
+
+
+## Uses a consumable from the bag. Also called from the inventory screen.
+func drink(id: StringName) -> bool:
+	var item: ItemData = Content.items[id]
+	if not is_alive() or not GameState.hero.remove(id, 1):
+		return false
 	potion_cooldown_left = potion_cooldown
-	heal(potion_heal)
-	potions_changed.emit(potions)
+	heal(item.heal * stats[&"potion_power"])
+	_set_mana(mana + item.restore_mana * stats[&"potion_power"])
 	EventBus.potion_used.emit(self)
+	GameState.changed()
+	return true
 
 
 func _set_mana(value: float) -> void:
@@ -198,6 +329,13 @@ func _set_mana(value: float) -> void:
 	if next != mana:
 		mana = next
 		mana_changed.emit(mana, max_mana)
+
+
+func _on_leveled_up(_level: int) -> void:
+	if is_alive():
+		refresh_stats()
+		heal(max_health)
+		_set_mana(max_mana)
 
 
 func _on_hurt(_hit: HitInfo) -> void:
@@ -208,5 +346,9 @@ func _on_hurt(_hit: HitInfo) -> void:
 
 func _on_death() -> void:
 	intent.clear()
+	buffs.clear()
+	focus = null
+	focus_changed.emit(null)
 	sprite.play(&"death", true)
 	_enter(State.DEAD)
+	GameState.request_save()

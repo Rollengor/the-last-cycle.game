@@ -34,10 +34,9 @@ func _physics_process(delta: float) -> void:
 	if _age < SETTLE_TIME:
 		return
 	for member: Combatant in Combatant.members(Combatant.Team.PLAYER):
-		var player: Player = member as Player
-		var offset: Vector2 = player.ground_position - Iso.to_ground(position)
+		var offset: Vector2 = member.ground_position - Iso.to_ground(position)
 		if offset.length() <= COLLECT_RANGE:
-			player.gain(item, count)
+			GameState.give(item.id, count)
 			queue_free()
 			return
 		if offset.length() <= MAGNET_RANGE:

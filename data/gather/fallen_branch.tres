@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Script" path="res://systems/gather_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/world/branch.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"fallen_branch"
+item = &"living_wood"
+texture = ExtResource("icon")
+respawn = 45.0

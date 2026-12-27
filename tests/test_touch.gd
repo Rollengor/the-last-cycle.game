@@ -78,9 +78,13 @@ func test_buttons_do_not_overlap() -> void:
 	var buttons: Array[TouchControls.ActionButton] = world.hud.controls.buttons
 	var screen: Rect2 = Rect2(Vector2.ZERO, world.hud.controls.get_viewport_rect().size)
 	check(world.hud.controls.size.is_equal_approx(screen.size), "controls fill the screen")
+	var player: Player = world.player
+	player.focus = GatherNode.create(Content.gathers[&"spore_patch"], Vector2.ZERO)
 	for i: int in buttons.size():
 		check(screen.grow(-buttons[i].radius).has_point(world.hud.controls.button_center(buttons[i])), "%s is on screen" % buttons[i].action)
 		check(buttons[i].radius * 2.0 >= 80.0, "%s is large enough" % buttons[i].action)
 		for j: int in i:
 			var gap: float = buttons[i].offset.distance_to(buttons[j].offset) - buttons[i].radius - buttons[j].radius
 			check(gap >= 10.0, "%s and %s are %d px apart" % [buttons[i].action, buttons[j].action, gap])
+	player.focus.free()
+	player.focus = null

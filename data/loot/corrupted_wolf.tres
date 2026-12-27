@@ -5,6 +5,15 @@
 [ext_resource type="Resource" path="res://data/items/living_wood.tres" id="3"]
 [ext_resource type="Resource" path="res://data/items/health_potion.tres" id="4"]
 
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="5"]
+
+[sub_resource type="Resource" id="coins"]
+script = ExtResource("2")
+item = ExtResource("5")
+chance = 0.8
+min_count = 2
+max_count = 6
+
 [sub_resource type="Resource" id="wood"]
 script = ExtResource("2")
 item = ExtResource("3")
@@ -18,4 +27,4 @@ chance = 0.2
 
 [resource]
 script = ExtResource("1")
-entries = Array[ExtResource("2")]([SubResource("wood"), SubResource("potion")])
+entries = Array[ExtResource("2")]([SubResource("wood"), SubResource("potion"), SubResource("coins")])

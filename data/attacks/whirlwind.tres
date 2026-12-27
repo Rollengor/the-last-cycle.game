@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"whirlwind"
+animation = &"heavy"
+windup = 0.18
+active = 0.2
+recovery = 0.25
+shape = 1
+reach = 2.2
+damage = 20.0
+critical_chance = 0.1
+knockback = 5.0

@@ -1,21 +1,28 @@
 class_name Hud
 extends CanvasLayer
-## Health, mana, loot messages, touch controls and the defeat screen.
+## Vitals, level, quest tracker, messages, touch controls and the defeat screen.
 
 const MESSAGE_TIME: float = 2.0
 
 var controls: TouchControls
+var menu_button: Button
+var tracker: Label
+var portrait: Button
 var restart_button: Button
 var _player: Player
 var _area: Control
 var _health: ProgressBar
 var _mana: ProgressBar
 var _messages: VBoxContainer
+var _experience: ProgressBar
+var _level: Label
+var _menus: Menus
 var _defeat: Control
 
 
-func _init(player: Player) -> void:
+func _init(player: Player, menus: Menus) -> void:
 	_player = player
+	_menus = menus
 
 
 func _ready() -> void:
@@ -25,10 +32,13 @@ func _ready() -> void:
 	_area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	controls = TouchControls.new(_player)
 	_area.add_child(controls)
-	_health = _add_bar(Vector2(24.0, 22.0), Vector2(300.0, 24.0), Color("c8453b"))
-	_mana = _add_bar(Vector2(24.0, 52.0), Vector2(230.0, 16.0), Color("3f7fc4"))
+	_add_portrait()
+	_health = _add_bar(Vector2(112.0, 22.0), Vector2(280.0, 24.0), Color("c8453b"))
+	_mana = _add_bar(Vector2(112.0, 52.0), Vector2(220.0, 16.0), Color("3f7fc4"))
+	_experience = _add_bar(Vector2(112.0, 74.0), Vector2(220.0, 8.0), Color("d9b44a"))
+	_add_menu_button()
 	_messages = VBoxContainer.new()
-	_messages.position = Vector2(24.0, 82.0)
+	_messages.position = Vector2(24.0, 112.0)
 	_messages.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_area.add_child(_messages)
 	_add_notice()
@@ -38,6 +48,12 @@ func _ready() -> void:
 	_on_health_changed(_player.health, _player.max_health)
 	_fill(_mana, _player.mana, _player.max_mana)
 	EventBus.item_gained.connect(_on_item_gained)
+	EventBus.notice.connect(_show_message)
+	EventBus.leveled_up.connect(func(level: int) -> void: _show_message(tr("HUD_LEVEL_UP") % level))
+	EventBus.hero_changed.connect(_update_progress)
+	_update_progress()
+	# A finger that was down when a menu opened will not report its release.
+	_menus.opened.connect(controls.reset)
 	get_viewport().size_changed.connect(_fit_safe_area)
 	_fit_safe_area()
 
@@ -130,8 +146,72 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 
 func _on_item_gained(item: ItemData, count: int) -> void:
+	_show_message(tr("HUD_GAINED") % [count, tr(item.name_key)])
+
+
+func _update_progress() -> void:
+	var hero: HeroState = GameState.hero
+	_level.text = tr("HUD_LEVEL") % hero.level
+	_fill(_experience, hero.experience, Progression.experience_needed(hero.level))
+	tracker.text = ""
+	for quest: QuestData in Content.quests.values():
+		var state: QuestLog.State = QuestLog.state(hero, quest)
+		if state != QuestLog.State.ACTIVE and state != QuestLog.State.READY:
+			continue
+		tracker.text = tr(quest.name_key)
+		if state == QuestLog.State.READY:
+			tracker.text += "\n" + tr("JOURNAL_RETURN") % tr(Content.npcs[quest.giver].name_key)
+		else:
+			for i: int in quest.objectives.size():
+				tracker.text += "\n" + JournalScreen.objective_text(quest, i)
+		# The main quest is tracked before any other.
+		if quest.category == QuestData.Category.MAIN:
+			break
+
+
+func _add_portrait() -> void:
+	portrait = Button.new()
+	var face: AtlasTexture = AtlasTexture.new()
+	face.atlas = load("res://assets/placeholders/hero/hero_idle.png")
+	face.region = Rect2(56.0, 2.0 * SheetSprite.FRAME + 24.0, 80.0, 80.0)
+	portrait.icon = face
+	portrait.expand_icon = true
+	portrait.position = Vector2(20.0, 18.0)
+	portrait.size = Vector2(80.0, 80.0)
+	portrait.theme = UiTheme.get_theme()
+	portrait.pressed.connect(func() -> void: _menus.open(CharacterScreen.new()))
+	_area.add_child(portrait)
+	_level = UiTheme.label("", 16, UiTheme.ACCENT)
+	_level.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_level.add_theme_constant_override(&"outline_size", 6)
+	_level.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	_level.position = Vector2(28.0, 80.0)
+	_area.add_child(_level)
+
+
+func _add_menu_button() -> void:
+	menu_button = UiTheme.button("II", func() -> void: _menus.open(PauseScreen.new()))
+	menu_button.theme = UiTheme.get_theme()
+	menu_button.custom_minimum_size = Vector2(72.0, 64.0)
+	_area.add_child(menu_button)
+	menu_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 20)
+	tracker = UiTheme.label("", 18)
+	tracker.autowrap_mode = TextServer.AUTOWRAP_OFF
+	tracker.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tracker.add_theme_constant_override(&"outline_size", 7)
+	tracker.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	tracker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_area.add_child(tracker)
+	tracker.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	tracker.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	tracker.offset_left = -20.0
+	tracker.offset_right = -20.0
+	tracker.offset_top = 96.0
+
+
+func _show_message(text: String) -> void:
 	var label: Label = Label.new()
-	label.text = tr("HUD_GAINED") % [count, tr(item.name_key)]
+	label.text = text
 	label.add_theme_font_size_override(&"font_size", 20)
 	label.add_theme_constant_override(&"outline_size", 6)
 	label.add_theme_color_override(&"font_outline_color", Color.BLACK)
@@ -142,5 +222,8 @@ func _on_item_gained(item: ItemData, count: int) -> void:
 	fade.tween_callback(label.queue_free)
 
 
+## Back to town, keeping everything.
 func _restart() -> void:
+	GameState.hero.position = Vector2.ZERO
+	GameState.request_save()
 	get_tree().reload_current_scene()

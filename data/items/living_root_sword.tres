@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/living_root_sword.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"living_root_sword"
+name_key = "ITEM_LIVING_ROOT_SWORD"
+desc_key = "ITEM_LIVING_ROOT_SWORD_DESC"
+icon = ExtResource("icon")
+category = 0
+rarity = 2
+price = 120
+required_level = 2
+modifiers = Dictionary[StringName, float]({&"physical_power": 0.3, &"health_regen": 0.3})
+set_id = &"spring"

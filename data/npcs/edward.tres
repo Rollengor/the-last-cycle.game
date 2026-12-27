@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="hello0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_HELLO0_0")
+
+[sub_resource type="Resource" id="hello1"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_HELLO1_0")
+after_quest = &"heart_of_the_cycle"
+
+[resource]
+script = ExtResource("main")
+id = &"edward"
+name_key = "NPC_EDWARD"
+sheet_path = "res://assets/placeholders/npc/edward"
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1")])
+respec = true

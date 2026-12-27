@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/blossom_pendant.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"blossom_pendant"
+name_key = "ITEM_BLOSSOM_PENDANT"
+desc_key = "ITEM_BLOSSOM_PENDANT_DESC"
+icon = ExtResource("icon")
+category = 2
+rarity = 2
+price = 90
+required_level = 2
+modifiers = Dictionary[StringName, float]({&"max_mana": 15.0, &"magic_power": 0.1})
+set_id = &"spring"

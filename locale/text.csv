@@ -1,9 +1,227 @@
 keys,en
-ITEM_LIVING_WOOD,Living Wood
-ITEM_HEALTH_POTION,Health Potion
-SKILL_FIREBALL,Fireball
-ENEMY_CORRUPTED_WOLF,Corrupted Wolf
 HUD_PLACEHOLDER,Prototype: placeholder art and sound
 HUD_DEAD,You have fallen
-HUD_RESTART,Try again
+HUD_RESTART,Return to town
 HUD_GAINED,+%d %s
+HUD_LEVEL,Lv %d
+HUD_LEVEL_UP,Level %d!
+ENEMY_CORRUPTED_WOLF,Corrupted Wolf
+PROMPT_TALK,Talk
+PROMPT_GATHER,Gather
+SKILL_POWERFUL_STRIKE,Powerful Strike
+SKILL_POWERFUL_STRIKE_DESC,A crushing blow that throws enemies back.
+SKILL_WHIRLWIND,Whirlwind
+SKILL_WHIRLWIND_DESC,Strikes every enemy around you.
+SKILL_DEFENSIVE_STANCE,Defensive Stance
+SKILL_DEFENSIVE_STANCE_DESC,Take 25% less damage per rank for a while.
+SKILL_CRITICAL_BLOW,Critical Blow
+SKILL_CRITICAL_BLOW_DESC,Critical hits deal 20% more damage per rank.
+SKILL_HEAVY_IMPACT,Heavy Impact
+SKILL_HEAVY_IMPACT_DESC,Heavy attacks deal 15% more damage per rank.
+SKILL_QUICK_DODGE,Quick Dodge
+SKILL_QUICK_DODGE_DESC,Dodge recovers 15% faster per rank.
+SKILL_PIERCING_STRIKE,Piercing Strike
+SKILL_PIERCING_STRIKE_DESC,A lunge that passes through a line of enemies.
+SKILL_IMPROVED_CRITICAL,Improved Critical
+SKILL_IMPROVED_CRITICAL_DESC,5% more critical chance per rank.
+SKILL_SWIFT_MOVEMENT,Swift Movement
+SKILL_SWIFT_MOVEMENT_DESC,Move 5% faster per rank.
+SKILL_EVASION_MASTERY,Evasion Mastery
+SKILL_EVASION_MASTERY_DESC,6% chance per rank to avoid a hit.
+SKILL_FIREBALL,Fireball
+SKILL_FIREBALL_DESC,A burning orb that bursts on impact.
+SKILL_FROST_NOVA,Frost Nova
+SKILL_FROST_NOVA_DESC,Freezing wave that slows enemies around you.
+SKILL_ARCANE_EXPLOSION,Arcane Explosion
+SKILL_ARCANE_EXPLOSION_DESC,"A slow, powerful blast around you."
+SKILL_MANA_EFFICIENCY,Mana Efficiency
+SKILL_MANA_EFFICIENCY_DESC,Skills cost 10% less mana per rank.
+SKILL_ELEMENTAL_MASTERY,Elemental Mastery
+SKILL_ELEMENTAL_MASTERY_DESC,10% more magic damage per rank.
+ITEM_COIN,Coins
+ITEM_COIN_DESC,What merchants like best.
+ITEM_LIVING_WOOD,Living Wood
+ITEM_LIVING_WOOD_DESC,"Still warm, as if breathing."
+ITEM_POISONOUS_GLAND,Poisonous Gland
+ITEM_POISONOUS_GLAND_DESC,Handle with care.
+ITEM_MUSHROOM_SPORES,Mushroom Spores
+ITEM_MUSHROOM_SPORES_DESC,A fine golden dust.
+ITEM_ROOT_CORE,Root Core
+ITEM_ROOT_CORE_DESC,The knot where a root's magic gathers.
+ITEM_SWORD_SHARD,Sword Shard
+ITEM_SWORD_SHARD_DESC,A piece of the smith's family blade.
+ITEM_HEALTH_POTION,Health Potion
+ITEM_HEALTH_POTION_DESC,Restores 40 health.
+ITEM_MANA_POTION,Mana Potion
+ITEM_MANA_POTION_DESC,Restores 30 mana.
+ITEM_REGROWTH_TONIC,Regrowth Tonic
+ITEM_REGROWTH_TONIC_DESC,Restores 80 health and 20 mana.
+ITEM_WORN_SWORD,Worn Sword
+ITEM_WORN_SWORD_DESC,"Old, but it cuts."
+ITEM_LIVING_ROOT_SWORD,Living Root Sword
+ITEM_LIVING_ROOT_SWORD_DESC,A blade grown around a root core.
+ITEM_LIVING_ROOT_SWORD_1,Living Root Sword +1
+ITEM_LIVING_ROOT_SWORD_1_DESC,The roots have grown tighter.
+ITEM_FAMILY_BLADE,Bran's Family Blade
+ITEM_FAMILY_BLADE_DESC,Reforged after three generations.
+ITEM_PADDED_VEST,Padded Vest
+ITEM_PADDED_VEST_DESC,Better than a shirt.
+ITEM_LEATHER_ARMOR,Leather Armor
+ITEM_LEATHER_ARMOR_DESC,Stitched with gland thread.
+ITEM_HUNTERS_CHARM,Hunter's Charm
+ITEM_HUNTERS_CHARM_DESC,A wolf fang on a cord.
+ITEM_BLOSSOM_PENDANT,Blossom Pendant
+ITEM_BLOSSOM_PENDANT_DESC,A petal that never wilts.
+SET_SPRING,Spring set (2): +1 health per second
+QUEST_HEART_OF_THE_CYCLE_GOAL0,"Speak with Bran, the blacksmith"
+QUEST_HEART_OF_THE_CYCLE_OFFER0,That artifact... the Heart of the Cycle. It answered to you.
+QUEST_HEART_OF_THE_CYCLE_OFFER1,"The seasons have stopped, child. If you mean to wake them, you will need steel. Go and see Bran."
+QUEST_HEART_OF_THE_CYCLE_DONE0,Good. You will need every friend you can find. The first seal sleeps in the old forest.
+QUEST_HEART_OF_THE_CYCLE,The Heart of the Cycle
+QUEST_HEART_OF_THE_CYCLE_DESC,Edward wants you to prepare before the road ahead.
+QUEST_HEART_OF_THE_CYCLE_ACTIVE,Bran is at the forge. Do not set out unarmed.
+QUEST_WOLVES_AT_THE_DOOR_GOAL0,Find the clearing to the north
+QUEST_WOLVES_AT_THE_DOOR_GOAL1,Defeat Corrupted Wolves
+QUEST_WOLVES_AT_THE_DOOR_OFFER0,"Wolves. Only they aren't wolves any more. Green growth on their backs, eyes like lanterns."
+QUEST_WOLVES_AT_THE_DOOR_OFFER1,Five fewer would let me sleep. Will you go?
+QUEST_WOLVES_AT_THE_DOOR_DONE0,"Five! Take this charm. It brought me luck, mostly."
+QUEST_WOLVES_AT_THE_DOOR,Wolves at the Door
+QUEST_WOLVES_AT_THE_DOOR_DESC,Tom asks you to thin the corrupted pack north of town.
+QUEST_WOLVES_AT_THE_DOOR_ACTIVE,"North, past the trees. Watch for the red warning in their stance."
+QUEST_THE_OLD_SWORD_GOAL0,Recover the sword shards
+QUEST_THE_OLD_SWORD_OFFER0,"My grandfather's blade broke in the old ruins, north of here. Three pieces."
+QUEST_THE_OLD_SWORD_OFFER1,Bring them to me and I'll forge it anew. It should go to someone who'll swing it.
+QUEST_THE_OLD_SWORD_DONE0,Look at that steel. It's yours. He would have wanted it used.
+QUEST_THE_OLD_SWORD,The Old Sword
+QUEST_THE_OLD_SWORD_DESC,Find the three pieces of Bran's family blade in the ruins.
+QUEST_THE_OLD_SWORD_ACTIVE,Look near the broken walls.
+QUEST_SUPPLIES_FOR_MIRA_GOAL0,Gather Mushroom Spores
+QUEST_SUPPLIES_FOR_MIRA_GOAL1,Gather Poisonous Glands
+QUEST_SUPPLIES_FOR_MIRA_OFFER0,"Nothing grows as it should. It's spring, and it has been spring for years, and still I run out."
+QUEST_SUPPLIES_FOR_MIRA_OFFER1,Spores and spider glands. Could you?
+QUEST_SUPPLIES_FOR_MIRA_DONE0,"Perfect. Here, fresh from the pot."
+QUEST_SUPPLIES_FOR_MIRA,Empty Shelves
+QUEST_SUPPLIES_FOR_MIRA_DESC,Mira is running out of ingredients.
+QUEST_SUPPLIES_FOR_MIRA_ACTIVE,"Spores grow in damp places. Glands, in old webs."
+QUEST_A_COAT_WORTH_WEARING_GOAL0,Craft Leather Armor
+QUEST_A_COAT_WORTH_WEARING_OFFER0,You're going to fight in that shirt? Sit down.
+QUEST_A_COAT_WORTH_WEARING_OFFER1,Bring wood and gland thread to my bench and make yourself some leather armor.
+QUEST_A_COAT_WORTH_WEARING_DONE0,Now you look like someone who might come back.
+QUEST_A_COAT_WORTH_WEARING,A Coat Worth Wearing
+QUEST_A_COAT_WORTH_WEARING_DESC,Lina wants to see you properly protected.
+QUEST_A_COAT_WORTH_WEARING_ACTIVE,"Living wood from the wolves, glands from the webs. Then use my bench."
+NPC_EDWARD_HELLO0_0,The Tree is silent tonight. It has been silent for a long time.
+NPC_EDWARD_HELLO1_0,I used to hum a song about the seasons. I cannot remember where I learned it.
+NPC_EDWARD,Edward
+NPC_MIRA_HELLO0_0,"Potions, herbs, a kind word. Only the last is free."
+NPC_MIRA,Mira
+NPC_BRAN_HELLO0_0,"If it has an edge, I can better it."
+NPC_BRAN_HELLO1_0,That blade suits you.
+NPC_BRAN,Bran
+NPC_LINA_HELLO0_0,"Leather, stitching, patience. That's armor."
+NPC_LINA,Lina
+NPC_TOM_HELLO0_0,"Tracks everywhere, and none of them right."
+NPC_TOM,Tom
+MENU_TITLE,The Last Cycle
+MENU_CONTINUE,Continue
+MENU_NEW,New Game
+MENU_SETTINGS,Settings
+MENU_QUIT,Quit
+MENU_OVERWRITE,Start over? Your saved journey will be lost.
+MENU_OVERWRITE_YES,Start over
+MENU_LOAD_FAILED,The saved game could not be read.
+MENU_BACK,Back
+MENU_CLOSE,Close
+MENU_PAUSE,Paused
+MENU_RESUME,Resume
+MENU_CHARACTER,Character
+MENU_INVENTORY,Inventory
+MENU_SKILLS,Skills
+MENU_JOURNAL,Journal
+MENU_TO_TITLE,Save and quit
+CHARACTER_POINTS,Attribute points: %d
+CHARACTER_XP,Level %d  -  %d / %d XP
+ATTRIBUTE_STRENGTH,Strength
+ATTRIBUTE_AGILITY,Agility
+ATTRIBUTE_VITALITY,Vitality
+ATTRIBUTE_INTELLIGENCE,Intelligence
+STAT_MAX_HEALTH,Health
+STAT_MAX_MANA,Mana
+STAT_PHYSICAL_POWER,Physical damage
+STAT_HEAVY_POWER,Heavy attack
+STAT_MAGIC_POWER,Magic damage
+STAT_ATTACK_SPEED,Attack speed
+STAT_CRIT_CHANCE,Critical chance
+STAT_CRIT_DAMAGE,Critical damage
+STAT_MOVE_SPEED,Movement
+STAT_DODGE_COOLDOWN,Dodge recovery
+STAT_DAMAGE_REDUCTION,Damage reduction
+STAT_EVASION,Evasion
+STAT_MANA_COST,Mana cost
+STAT_MANA_REGEN,Mana per second
+STAT_HEALTH_REGEN,Health per second
+STAT_POTION_POWER,Potion strength
+INVENTORY_COINS,Coins: %d
+INVENTORY_EMPTY,Nothing here yet.
+INVENTORY_EQUIPPED,Worn
+INVENTORY_BAG,Bag
+INVENTORY_EQUIP,Equip
+INVENTORY_UNEQUIP,Take off
+INVENTORY_USE,Use
+INVENTORY_LEVEL,Requires level %d
+INVENTORY_SELECT,Choose an item.
+SLOT_WEAPON,Weapon
+SLOT_ARMOR,Armor
+SLOT_ACCESSORY,Accessory
+RARITY_0,Common
+RARITY_1,Uncommon
+RARITY_2,Rare
+RARITY_3,Epic
+RARITY_4,Legendary
+SKILLS_POINTS,Skill points: %d
+SKILLS_LEARN,Learn
+SKILLS_UPGRADE,Upgrade
+SKILLS_RANK,Rank %d / %d
+SKILLS_PASSIVE,Passive
+SKILLS_ACTIVE,"%d mana, %.1f s"
+SKILLS_SLOT,Slot %d
+SKILLS_SELECT,Choose a skill.
+BRANCH_WARRIOR,Warrior
+BRANCH_HUNTER,Hunter
+BRANCH_MAGE,Mage
+JOURNAL_EMPTY,No quests yet. Talk to people in Willowbrook.
+JOURNAL_ACTIVE,Active
+JOURNAL_DONE,Completed
+JOURNAL_RETURN,Return to %s
+JOURNAL_REWARD,Reward: %s
+REWARD_XP,%d XP
+REWARD_COINS,%d coins
+SHOP_TITLE,Trade
+SHOP_BUY,Buy
+SHOP_SELL,Sell
+SHOP_PRICE,%d coins
+SHOP_OWNED,owned: %d
+CRAFT_TITLE,Craft
+CRAFT_MAKE,Craft
+CRAFT_NEEDS,%s %d/%d
+PROBLEM_LEVEL,Your level is too low.
+PROBLEM_MATERIALS,Not enough materials.
+PROBLEM_COINS,Not enough coins.
+PROBLEM_CANNOT_WEAR,You cannot wear this.
+DIALOGUE_NEXT,Next
+DIALOGUE_ACCEPT,Accept
+DIALOGUE_DECLINE,Not now
+DIALOGUE_BYE,Goodbye
+DIALOGUE_QUEST,Quest: %s
+DIALOGUE_REPORT,Report: %s
+DIALOGUE_TRADE,Trade
+DIALOGUE_CRAFT,Craft
+DIALOGUE_RESPEC,Forget and relearn (%d coins)
+DIALOGUE_RESPEC_DONE,Your mind is clear. Choose again.
+NOTICE_QUEST_ACCEPTED,New quest: %s
+NOTICE_QUEST_DONE,Quest completed: %s
+NOTICE_SAVE_FAILED,The game could not be saved!
+SETTING_VOLUME,Sound volume
+SETTING_SCREEN_SHAKE,Screen shake
+SETTING_STICK_SENSITIVITY,Joystick sensitivity
+SETTING_AIM_ASSIST,Aim assist

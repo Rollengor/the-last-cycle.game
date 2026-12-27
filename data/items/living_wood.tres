@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
-[ext_resource type="Script" path="res://systems/item_data.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/ui/living_wood.png" id="2"]
+[ext_resource type="Script" path="res://systems/item_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/living_wood.png" id="icon"]
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("main")
 id = &"living_wood"
 name_key = "ITEM_LIVING_WOOD"
-icon = ExtResource("2")
-is_potion = false
+desc_key = "ITEM_LIVING_WOOD_DESC"
+icon = ExtResource("icon")
+category = 4
+rarity = 0
+price = 4

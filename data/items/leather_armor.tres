@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/leather_armor.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"leather_armor"
+name_key = "ITEM_LEATHER_ARMOR"
+desc_key = "ITEM_LEATHER_ARMOR_DESC"
+icon = ExtResource("icon")
+category = 1
+rarity = 1
+price = 110
+required_level = 2
+modifiers = Dictionary[StringName, float]({&"max_health": 25.0, &"damage_reduction": 0.08})
+set_id = &"spring"

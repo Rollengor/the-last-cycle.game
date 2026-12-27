@@ -42,7 +42,7 @@ Edward sacrificed his memories, so he guides the hero by instinct and fragments.
 | Input | Effect |
 | --- | --- |
 | Attack | Fast directional swing |
-| Heavy attack (hold) | Slower, wider, staggers (Phase 3) |
+| Heavy attack (hold) | A press slashes at once; held on, the next swings are slower, wider and stronger |
 | Dodge | Short dash with brief immunity |
 | 4 skill slots | Any unlocked active skill |
 | Potion | Restores health |
@@ -50,7 +50,7 @@ Edward sacrificed his memories, so he guides the hero by instinct and fragments.
 
 Attacks follow the stick or facing. A mild, configurable assist bends an attack toward an enemy already near the aim. A target is never required.
 
-Desktop keys: WASD or arrows to move, J attack, K or Space dodge, L skill, H potion, R restart after death.
+Desktop keys: WASD or arrows to move, J attack, K or Space dodge, L I O P skills, H health potion, G mana potion, E interact, Esc menu.
 
 ## Progression targets
 
@@ -59,6 +59,18 @@ Desktop keys: WASD or arrows to move, J attack, K or Space dodge, L skill, H pot
 - Four attributes: Strength, Agility, Vitality, Intelligence.
 - Three skill branches (Warrior, Hunter, Mage) with five skills each. A full playthrough unlocks about half.
 - Crafting is useful and optional. The main story is winnable with dropped equipment.
+
+## RPG rules
+
+Numbers live in `data/` and can be tuned without code.
+
+- **Levels:** 1–16. Each gives 2 attribute points, 1 skill point, a little health and mana, and a full heal. A new hero has 1 skill point.
+- **Skills:** 15, three ranks each. Active ones go in any of 4 slots.
+- **Equipment:** weapon, armor, accessory; five rarities; set bonuses.
+- **Coins** (not in the original brief) drop from enemies and come from quests and selling.
+- **Respec:** from Edward, for a fee that grows with level.
+- **Death:** back to town, keeping everything.
+- **Saving:** one automatic save.
 
 ## Balance targets
 

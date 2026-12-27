@@ -8,6 +8,9 @@ var skill: SkillData
 var caster: Combatant
 var direction: Vector2
 var ground_position: Vector2
+var power: float = 1.0
+var critical_bonus: float = 0.0
+var critical_multiplier: float = HitInfo.CRITICAL_MULTIPLIER
 var _travelled: float = 0.0
 var _trail: CPUParticles2D
 var _sprite: Sprite2D
@@ -75,5 +78,5 @@ func _burst() -> void:
 	for target: Combatant in caster.opponents().duplicate():
 		if HitShape.touches(skill.attack, ground_position, direction, target.ground_position, target.radius):
 			var away: Vector2 = (target.ground_position - ground_position + direction * 0.3).normalized()
-			target.receive_hit(HitInfo.roll(skill.attack, away, caster.rng))
+			target.receive_hit(HitInfo.roll(skill.attack, away, caster.rng, power, critical_bonus, critical_multiplier))
 	EventBus.projectile_burst.emit(ground_position, skill.attack.reach)

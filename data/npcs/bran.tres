@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="hello0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_BRAN_HELLO0_0")
+
+[sub_resource type="Resource" id="hello1"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_BRAN_HELLO1_0")
+after_quest = &"the_old_sword"
+
+[resource]
+script = ExtResource("main")
+id = &"bran"
+name_key = "NPC_BRAN"
+sheet_path = "res://assets/placeholders/npc/bran"
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1")])
+shop = Array[StringName]([&"worn_sword"])
+station = 0

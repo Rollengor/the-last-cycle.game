@@ -15,19 +15,92 @@ func test_all_content() -> void:
 			check(resource.get("id") == StringName(path.get_file().get_basename()), "%s: id does not match the file name" % path)
 			check(not ids.has(key), "%s: duplicate id, also in %s" % [path, ids.get(key, "")])
 			ids[key] = path
-		if "name_key" in resource:
-			check(translation.get_message(resource.get("name_key")) != &"", "%s: no text for its name" % path)
+		for key: String in _text_keys(resource):
+			check(translation.get_message(key) != &"", "%s: no text for %s" % [path, key])
 		_check_details(path, resource)
 
 
+func _text_keys(resource: Resource) -> PackedStringArray:
+	var keys: PackedStringArray = PackedStringArray()
+	for property: String in ["name_key", "desc_key", "active_line"]:
+		if property in resource:
+			keys.append(resource.get(property))
+	if resource is QuestData:
+		var quest: QuestData = resource
+		keys.append_array(quest.offer_lines)
+		keys.append_array(quest.done_lines)
+		for objective: ObjectiveData in quest.objectives:
+			keys.append(objective.text_key)
+	elif resource is NpcData:
+		for entry: DialogueEntry in (resource as NpcData).greetings:
+			keys.append_array(entry.lines)
+	return keys
+
+
+func test_stats_are_known() -> void:
+	var known: Array = Content.progression.base_stats.keys()
+	var sources: Array = [Content.progression.strength, Content.progression.agility, Content.progression.vitality, Content.progression.intelligence]
+	for skill: SkillData in Content.skills.values():
+		sources.append(skill.modifiers)
+	for item: ItemData in Content.items.values():
+		if item is EquipmentData:
+			sources.append((item as EquipmentData).modifiers)
+	for bonus: SetData in Content.sets.values():
+		sources.append(bonus.modifiers)
+	for source: Dictionary in sources:
+		for stat: StringName in source:
+			check(stat in known, "unknown stat %s" % stat)
+	for stat: StringName in known:
+		check(load("res://locale/text.en.translation").get_message("STAT_" + String(stat).to_upper()) != &"", "no name for %s" % stat)
+
+
+func test_content_counts() -> void:
+	check(Content.skills.size() == 15, "15 skills")
+	for branch: int in 3:
+		check(Content.skills.values().filter(func(s: SkillData) -> bool: return s.branch == branch).size() == 5, "5 skills in branch %d" % branch)
+	check(Content.recipes.size() >= 8 and Content.quests.size() >= 4 and Content.npcs.size() == 5, "town content")
+
+
+func _check_references(path: String, resource: Resource) -> void:
+	if resource is RecipeData:
+		var recipe: RecipeData = resource
+		check(Content.items.has(recipe.output), "%s: unknown output" % path)
+		for id: StringName in recipe.inputs:
+			check(Content.items.has(id), "%s: unknown input %s" % [path, id])
+	elif resource is QuestData:
+		var quest: QuestData = resource
+		check(Content.npcs.has(quest.giver), "%s: unknown giver" % path)
+		check(not quest.objectives.is_empty() and not quest.offer_lines.is_empty() and not quest.done_lines.is_empty(), "%s: incomplete" % path)
+		for id: StringName in quest.requires:
+			check(Content.quests.has(id), "%s: unknown requirement %s" % [path, id])
+		for id: StringName in quest.items:
+			check(Content.items.has(id), "%s: unknown reward %s" % [path, id])
+		for objective: ObjectiveData in quest.objectives:
+			match objective.type:
+				ObjectiveData.Type.COLLECT, ObjectiveData.Type.CRAFT:
+					check(Content.items.has(objective.target), "%s: unknown item %s" % [path, objective.target])
+				ObjectiveData.Type.TALK:
+					check(Content.npcs.has(objective.target), "%s: unknown npc %s" % [path, objective.target])
+				ObjectiveData.Type.KILL:
+					check(ResourceLoader.exists("res://data/enemies/%s.tres" % objective.target), "%s: unknown enemy" % path)
+	elif resource is NpcData:
+		var npc: NpcData = resource
+		for id: StringName in npc.shop:
+			check(Content.items.has(id) and Content.items[id].price > 0, "%s: cannot sell %s" % [path, id])
+		check(ResourceLoader.exists(npc.sheet_path + "_idle.png"), "%s: no sprite" % path)
+	elif resource is GatherData:
+		check(Content.items.has((resource as GatherData).item), "%s: unknown item" % path)
+
+
 func _check_details(path: String, resource: Resource) -> void:
+	_check_references(path, resource)
 	if resource is AttackData:
 		var attack: AttackData = resource
 		check(attack.windup > 0.0 and attack.active > 0.0 and attack.reach > 0.0, "%s: empty timing or shape" % path)
 	elif resource is ItemData:
 		check((resource as ItemData).icon != null, "%s: no icon" % path)
 	elif resource is SkillData:
-		check((resource as SkillData).attack != null, "%s: no attack" % path)
+		check((resource as SkillData).attack != null or not (resource as SkillData).is_active(), "%s: no attack" % path)
 	elif resource is LootTable:
 		for entry: LootEntry in (resource as LootTable).entries:
 			check(entry.item != null and entry.min_count <= entry.max_count, "%s: broken entry" % path)

@@ -6,7 +6,7 @@ const FRAME: int = 192
 const ROWS: int = 8
 const FEET: Vector2 = Vector2(0.5, 0.8)
 const FPS: Dictionary[StringName, float] = {
-	&"idle": 5.0, &"walk": 9.0, &"run": 13.0, &"dodge": 17.0, &"hit": 14.0, &"death": 10.0,
+	&"idle": 5.0, &"walk": 9.0, &"run": 13.0, &"dodge": 17.0, &"hit": 14.0, &"interact": 12.0, &"death": 10.0,
 }
 const LOOPS: Array[StringName] = [&"idle", &"walk", &"run"]
 

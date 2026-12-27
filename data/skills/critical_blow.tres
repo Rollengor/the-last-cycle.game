@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/skill_critical_blow.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"critical_blow"
+name_key = "SKILL_CRITICAL_BLOW"
+desc_key = "SKILL_CRITICAL_BLOW_DESC"
+icon = ExtResource("icon")
+branch = 0
+kind = 0
+modifiers = Dictionary[StringName, float]({&"crit_damage": 0.2})

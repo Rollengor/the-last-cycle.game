@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/skill_arcane_explosion.png" id="icon"]
+[ext_resource type="Resource" path="res://data/attacks/arcane_explosion.tres" id="attack"]
+
+[resource]
+script = ExtResource("main")
+id = &"arcane_explosion"
+name_key = "SKILL_ARCANE_EXPLOSION"
+desc_key = "SKILL_ARCANE_EXPLOSION_DESC"
+icon = ExtResource("icon")
+branch = 2
+kind = 3
+mana_cost = 24.0
+cooldown = 10.0
+attack = ExtResource("attack")

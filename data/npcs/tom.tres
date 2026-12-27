@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="hello0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_TOM_HELLO0_0")
+
+[resource]
+script = ExtResource("main")
+id = &"tom"
+name_key = "NPC_TOM"
+sheet_path = "res://assets/placeholders/npc/tom"
+greetings = Array[ExtResource("entry")]([SubResource("hello0")])

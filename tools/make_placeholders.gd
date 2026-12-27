@@ -5,7 +5,12 @@ const OUT: String = "res://assets/placeholders/"
 const FRAME: int = 192
 const FEET: Vector2 = Vector2(96.0, 153.6)
 const HERO: Dictionary[String, int] = {
-	"idle": 4, "walk": 8, "run": 8, "attack": 6, "skill": 6, "dodge": 5, "hit": 3, "death": 6,
+	"idle": 4, "walk": 8, "run": 8, "attack": 6, "heavy": 6, "skill": 6, "interact": 4, "dodge": 5, "hit": 3, "death": 6,
+}
+## Name to clothes, cloak, hair and height.
+const NPCS: Dictionary[String, Array] = {
+	"edward": ["8a8f9c", "4a4e68", "e8e6e0", 0.95], "mira": ["7b9e5a", "8c5a9c", "b5502f", 0.94],
+	"bran": ["6b5a4c", "3f3530", "2b211c", 1.06], "lina": ["b98a4a", "6e4b2c", "d9b45c", 0.96], "tom": ["5d7047", "4a5436", "6b4a2c", 1.0],
 }
 const WOLF: Dictionary[String, int] = {"idle": 4, "walk": 8, "run": 8, "attack": 6, "hit": 3, "death": 6}
 
@@ -65,12 +70,14 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for folder: String in ["hero", "wolf", "world", "effects", "ui", "audio"]:
+	for folder: String in ["hero", "wolf", "npc", "world", "effects", "ui", "audio"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT + folder))
 	for anim: String in HERO:
 		await _sheet("hero/hero_" + anim, HERO[anim], _hero.bind(anim))
 	for anim: String in WOLF:
 		await _sheet("wolf/wolf_" + anim, WOLF[anim], _wolf.bind(anim))
+	for npc: String in NPCS:
+		await _sheet("npc/%s_idle" % npc, 4, _npc.bind(npc))
 	await _world()
 	await _interface()
 	_sounds()
@@ -109,7 +116,13 @@ func _sheet(path: String, frames: int, pose: Callable) -> void:
 				puppet.flush())
 
 
-func _hero(p: Puppet, i: int, frames: int, anim: String) -> void:
+func _npc(p: Puppet, i: int, frames: int, npc: String) -> void:
+	var look: Array = NPCS[npc]
+	_hero(p, i, frames, "idle", Color(look[0] as String), Color(look[1] as String), Color(look[2] as String), look[3], false)
+
+
+func _hero(p: Puppet, i: int, frames: int, anim: String, cloth: Color = Color("4b7f8c"),
+		cloak: Color = Color("b5503c"), hair: Color = Color("5c3a22"), height: float = 1.0, armed: bool = true) -> void:
 	var t: float = float(i) / frames
 	var end: float = float(i) / maxf(1.0, frames - 1)
 	var stride: float = {"walk": 0.2, "run": 0.36}.get(anim, 0.0) * sin(TAU * t)
@@ -125,6 +138,13 @@ func _hero(p: Puppet, i: int, frames: int, anim: String) -> void:
 			swing = [1.7, 2.1, 0.7, -0.7, -1.1, -0.4][i]
 			raise = [0.25, 0.4, 0.2, 0.05, 0.0, 0.0][i]
 			lean = [-0.06, -0.1, 0.16, 0.2, 0.14, 0.05][i]
+		"heavy":
+			swing = [2.2, 2.8, 0.9, -1.2, -1.7, -0.8][i]
+			raise = [0.5, 0.75, 0.3, 0.0, 0.0, 0.0][i]
+			lean = [-0.1, -0.18, 0.22, 0.3, 0.2, 0.08][i]
+		"interact":
+			off_hand = Vector3([0.3, 0.55, 0.55, 0.3][i], -0.2, [0.8, 0.72, 0.72, 0.8][i])
+			lean = [0.06, 0.18, 0.18, 0.06][i]
 		"skill":
 			off_hand = Vector3([0.05, -0.05, 0.6, 0.62, 0.45, 0.25][i], -0.24, [0.95, 1.1, 1.12, 1.12, 1.0, 0.85][i])
 			lean = [-0.05, -0.1, 0.12, 0.14, 0.08, 0.02][i]
@@ -142,13 +162,11 @@ func _hero(p: Puppet, i: int, frames: int, anim: String) -> void:
 			return v
 		var angle: float = fall * fall * 1.45
 		return Vector3(v.x * cos(angle) - v.z * sin(angle), v.y, maxf(0.09, v.x * sin(angle) + v.z * cos(angle)))
-	var hip: Vector3 = Vector3(0.0, 0.0, 0.78 - crouch + bob)
-	var chest: Vector3 = Vector3(lean, 0.0, 1.2 - crouch * 1.4 + bob)
-	var head: Vector3 = Vector3(lean * 1.45, 0.0, 1.53 - crouch * 1.7 + bob)
-	var cloth: Color = Color("4b7f8c")
+	var hip: Vector3 = Vector3(0.0, 0.0, (0.78 - crouch + bob) * height)
+	var chest: Vector3 = Vector3(lean, 0.0, (1.2 - crouch * 1.4 + bob) * height)
+	var head: Vector3 = Vector3(lean * 1.45, 0.0, (1.53 - crouch * 1.7 + bob) * height)
 	var leather: Color = Color("7a5236")
 	var skin: Color = Color("e0ac7e")
-	var cloak: Color = Color("b5503c")
 	for side: float in [-1.0, 1.0]:
 		var step: float = stride * side
 		var knee: Vector3 = Vector3(step * 0.6 + crouch * 0.5, side * 0.12, 0.42 - crouch * 0.4)
@@ -158,16 +176,17 @@ func _hero(p: Puppet, i: int, frames: int, anim: String) -> void:
 	p.limb(tip.call(hip), tip.call(chest), 0.16, 0.2, cloth)
 	p.limb(tip.call(chest + Vector3(-0.13, 0.0, 0.08)), tip.call(hip + Vector3(-0.26 - absf(stride) * 0.5 - lean * 0.6, 0.0, -0.22)), 0.15, 0.2, cloak)
 	p.limb(tip.call(head), tip.call(head + Vector3(0.02, 0.0, 0.02)), 0.15, 0.15, skin)
-	p.limb(tip.call(head + Vector3(-0.05, 0.0, 0.06)), tip.call(head + Vector3(-0.03, 0.0, 0.1)), 0.16, 0.13, Color("5c3a22"))
+	p.limb(tip.call(head + Vector3(-0.05, 0.0, 0.06)), tip.call(head + Vector3(-0.03, 0.0, 0.1)), 0.16, 0.13, hair)
 	var left_shoulder: Vector3 = chest + Vector3(0.0, -0.22, 0.06)
 	p.limb(tip.call(left_shoulder), tip.call(Vector3(off_hand.x + lean, off_hand.y, off_hand.z - crouch)), 0.075, 0.06, cloth.lightened(0.1))
 	var shoulder: Vector3 = chest + Vector3(0.0, 0.22, 0.06)
 	var pointing: Vector3 = Vector3(cos(swing), sin(swing), 0.0)
 	var hand: Vector3 = shoulder + pointing * 0.36 + Vector3(stride * 0.4, 0.0, raise - 0.28)
-	var blade: Vector3 = pointing * 0.6 + Vector3(0.0, 0.0, 0.32 if anim != "attack" else 0.12)
+	var blade: Vector3 = pointing * 0.6 + Vector3(0.0, 0.0, 0.32 if anim not in ["attack", "heavy"] else 0.12)
 	p.limb(tip.call(shoulder), tip.call(hand), 0.075, 0.06, cloth.lightened(0.1))
-	p.limb(tip.call(hand), tip.call(hand + blade), 0.035, 0.02, Color("d9dde2"))
-	p.limb(tip.call(hand), tip.call(hand + blade * 0.08), 0.06, 0.06, Color("c79a3e"))
+	if armed:
+		p.limb(tip.call(hand), tip.call(hand + blade), 0.035, 0.02, Color("d9dde2"))
+		p.limb(tip.call(hand), tip.call(hand + blade * 0.08), 0.06, 0.06, Color("c79a3e"))
 
 
 func _wolf(p: Puppet, i: int, frames: int, anim: String) -> void:
@@ -272,6 +291,31 @@ func _world() -> void:
 		for i: int in 9:
 			c.draw_circle(Vector2(_rng.randf_range(28, 84), _rng.randf_range(24, 44)), _rng.randf_range(3, 6), Color(0.42, 0.58, 0.3, 0.7)))
 	await _save("world/wall", Vector2i(128, 152), _wall)
+	await _save("world/house", Vector2i(128, 176), _house)
+	await _save("world/spores", Vector2i(72, 56), func(c: CanvasItem) -> void:
+		for at: Vector2 in [Vector2(20, 34), Vector2(40, 24), Vector2(52, 40)]:
+			c.draw_line(at, at + Vector2(0, 16), Color("e8dcc0"), 6, true)
+			c.draw_circle(at, 12, Color("c9743f"), true, -1.0, true)
+			c.draw_circle(at + Vector2(-3, -3), 3, Color("ffe9b0"), true, -1.0, true))
+	await _save("world/web", Vector2i(80, 70), func(c: CanvasItem) -> void:
+		var middle: Vector2 = Vector2(40, 35)
+		for i: int in 8:
+			c.draw_line(middle, middle + Vector2.from_angle(TAU * i / 8.0) * 32.0, Color(0.92, 0.94, 0.96, 0.85), 1.5, true)
+		for ring: float in [10.0, 19.0, 28.0]:
+			c.draw_arc(middle, ring, 0, TAU, 9, Color(0.92, 0.94, 0.96, 0.8), 1.5, true)
+		c.draw_circle(middle, 7, Color("7fae3e"), true, -1.0, true))
+	await _save("world/root", Vector2i(80, 60), func(c: CanvasItem) -> void:
+		for end: Vector2 in [Vector2(6, 50), Vector2(30, 56), Vector2(74, 46), Vector2(62, 14)]:
+			c.draw_line(Vector2(40, 34), end, Color("6b4c30"), 9, true)
+		c.draw_circle(Vector2(40, 32), 13, Color("8d6b48"), true, -1.0, true)
+		c.draw_circle(Vector2(40, 30), 7, Color("9fe070"), true, -1.0, true))
+	await _save("world/shard", Vector2i(56, 56), func(c: CanvasItem) -> void:
+		c.draw_circle(Vector2(28, 28), 22, Color(1.0, 0.95, 0.6, 0.25), true, -1.0, true)
+		c.draw_colored_polygon(PackedVector2Array([Vector2(14, 44), Vector2(36, 8), Vector2(42, 30), Vector2(24, 46)]), Color("cfd6dc")))
+	await _save("world/branch", Vector2i(88, 48), func(c: CanvasItem) -> void:
+		c.draw_line(Vector2(8, 34), Vector2(78, 18), Color("8d6b48"), 9, true)
+		c.draw_line(Vector2(34, 28), Vector2(46, 8), Color("8d6b48"), 6, true)
+		c.draw_circle(Vector2(46, 9), 7, Color("9ccc55"), true, -1.0, true))
 
 
 func _leaves(c: CanvasItem, center: Vector2, spread: Vector2, size: float, count: int, color: Color) -> void:
@@ -303,7 +347,89 @@ func _wall(c: CanvasItem) -> void:
 		c.draw_circle(Vector2(64, top) + Vector2(_rng.randf_range(-34, 34), _rng.randf_range(-12, 12)), _rng.randf_range(3, 7), Color(0.42, 0.58, 0.3, 0.75), true, -1.0, true)
 
 
+func _house(c: CanvasItem) -> void:
+	var top: float = 88.0
+	c.draw_colored_polygon(PackedVector2Array([Vector2(0, top), Vector2(64, top + 32), Vector2(64, 176), Vector2(0, 144)]), Color("c9b08a"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(128, top), Vector2(64, top + 32), Vector2(64, 176), Vector2(128, 144)]), Color("a38a68"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(0, top), Vector2(64, top + 32), Vector2(64, 24), Vector2(24, 40)]), Color("a2503c"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(128, top), Vector2(64, top + 32), Vector2(64, 24), Vector2(104, 40)]), Color("7e3b2f"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(24, 40), Vector2(64, 24), Vector2(104, 40), Vector2(64, 56)]), Color("b9634b"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(20, 132), Vector2(38, 141), Vector2(38, 162), Vector2(20, 153)]), Color("5a4430"))
+
+
+## Flat icons: a shape and a color for each item and skill, until they are painted.
+func _icon(path: String, shape: String, color: Color) -> void:
+	await _save(path, Vector2i(128, 128), _draw_icon.bind(shape, color))
+
+
+func _draw_icon(c: CanvasItem, shape: String, color: Color) -> void:
+	var light: Color = color.lightened(0.45)
+	match shape:
+		"sword":
+			c.draw_line(Vector2(36, 92), Vector2(104, 24), color, 16, true)
+			c.draw_line(Vector2(30, 68), Vector2(60, 98), Color("c79a3e"), 11, true)
+			c.draw_line(Vector2(22, 106), Vector2(42, 86), Color("7a5236"), 12, true)
+		"armor":
+			c.draw_colored_polygon(PackedVector2Array([Vector2(24, 28), Vector2(50, 18), Vector2(64, 34), Vector2(78, 18), Vector2(104, 28), Vector2(94, 58), Vector2(92, 110), Vector2(36, 110), Vector2(34, 58)]), color)
+			c.draw_line(Vector2(64, 36), Vector2(64, 108), light, 5, true)
+		"charm":
+			c.draw_arc(Vector2(64, 48), 34, 0, TAU, 32, Color("7a5236"), 6, true)
+			c.draw_circle(Vector2(64, 86), 24, color, true, -1.0, true)
+			c.draw_circle(Vector2(56, 78), 7, light, true, -1.0, true)
+		"potion":
+			c.draw_rect(Rect2(52, 16, 24, 34), Color("cfdadd"))
+			c.draw_rect(Rect2(48, 10, 32, 13), Color("8a5f3a"))
+			c.draw_circle(Vector2(64, 78), 37, Color("cfdadd"), true, -1.0, true)
+			c.draw_circle(Vector2(64, 80), 30, color, true, -1.0, true)
+			c.draw_circle(Vector2(53, 69), 8, light, true, -1.0, true)
+		"coin":
+			for at: Vector2 in [Vector2(48, 82), Vector2(80, 76), Vector2(62, 48)]:
+				c.draw_circle(at, 27, color.darkened(0.25), true, -1.0, true)
+				c.draw_circle(at, 20, color, true, -1.0, true)
+		"gem":
+			c.draw_colored_polygon(PackedVector2Array([Vector2(64, 10), Vector2(106, 52), Vector2(64, 118), Vector2(22, 52)]), color)
+			c.draw_colored_polygon(PackedVector2Array([Vector2(64, 10), Vector2(84, 52), Vector2(64, 118), Vector2(44, 52)]), light)
+		"burst":
+			for i: int in 8:
+				var direction: Vector2 = Vector2.from_angle(TAU * i / 8.0)
+				c.draw_line(Vector2(64, 64) + direction * 22, Vector2(64, 64) + direction * 54, color, 12, true)
+			c.draw_circle(Vector2(64, 64), 24, light, true, -1.0, true)
+		"ring":
+			c.draw_arc(Vector2(64, 64), 42, 0.4, TAU, 40, color, 16, true)
+			c.draw_arc(Vector2(64, 64), 20, PI, TAU + 2.0, 24, light, 10, true)
+		"shield":
+			c.draw_colored_polygon(PackedVector2Array([Vector2(24, 20), Vector2(104, 20), Vector2(96, 80), Vector2(64, 116), Vector2(32, 80)]), color)
+			c.draw_line(Vector2(64, 28), Vector2(64, 104), light, 8, true)
+		"arrow":
+			for i: int in 3:
+				var x: float = 22.0 + i * 30.0
+				c.draw_polyline(PackedVector2Array([Vector2(x, 32), Vector2(x + 28, 64), Vector2(x, 96)]), color.lightened(i * 0.2), 12, true)
+
+
+func _icons() -> void:
+	var items: Dictionary[String, Array] = {
+		"coin": ["coin", "e6b93c"], "poisonous_gland": ["gem", "7fae3e"], "mushroom_spores": ["burst", "c9743f"],
+		"root_core": ["charm", "6fbf5a"], "sword_shard": ["gem", "aab4bd"], "mana_potion": ["potion", "3f7fc4"],
+		"regrowth_tonic": ["potion", "58a85a"], "worn_sword": ["sword", "9a9a94"], "living_root_sword": ["sword", "7fae3e"],
+		"living_root_sword_1": ["sword", "b8e05a"], "family_blade": ["sword", "c58bff"], "padded_vest": ["armor", "8a7a62"],
+		"leather_armor": ["armor", "8a5f3a"], "hunters_charm": ["charm", "d9d2c0"], "blossom_pendant": ["charm", "e79ab8"],
+	}
+	for id: String in items:
+		await _icon("ui/" + id, items[id][0], Color(items[id][1] as String))
+	var skills: Dictionary[String, Array] = {
+		"powerful_strike": ["sword", "e2733a"], "whirlwind": ["ring", "e2733a"], "defensive_stance": ["shield", "c79a3e"],
+		"critical_blow": ["burst", "d8483a"], "heavy_impact": ["gem", "b8562f"], "quick_dodge": ["arrow", "5fae7a"],
+		"piercing_strike": ["sword", "5fae7a"], "improved_critical": ["burst", "7fc45a"], "swift_movement": ["arrow", "9ccc55"],
+		"evasion_mastery": ["ring", "5fae7a"], "frost_nova": ["burst", "6cc0ee"], "arcane_explosion": ["burst", "a96cf0"],
+		"mana_efficiency": ["potion", "6a7ff0"], "elemental_mastery": ["gem", "a96cf0"],
+	}
+	for id: String in skills:
+		await _icon("ui/skill_" + id, skills[id][0], Color(skills[id][1] as String))
+	await _icon("ui/interact", "gem", Color("e6b93c"))
+
+
 func _interface() -> void:
+	await _icons()
 	await _save("effects/fireball", Vector2i(72, 48), func(c: CanvasItem) -> void:
 		c.draw_colored_polygon(PackedVector2Array([Vector2(2, 24), Vector2(46, 7), Vector2(46, 41)]), Color(1.0, 0.45, 0.12, 0.75))
 		c.draw_circle(Vector2(48, 24), 18, Color("ff7a26"), true, -1.0, true)
@@ -317,7 +443,7 @@ func _interface() -> void:
 		for i: int in 3:
 			var x: float = 22.0 + i * 30.0
 			c.draw_polyline(PackedVector2Array([Vector2(x, 32), Vector2(x + 28, 64), Vector2(x, 96)]), Color(0.75, 0.92, 0.85, 0.45 + i * 0.27), 12, true))
-	await _save("ui/skill", Vector2i(128, 128), func(c: CanvasItem) -> void:
+	await _save("ui/skill_fireball", Vector2i(128, 128), func(c: CanvasItem) -> void:
 		c.draw_colored_polygon(PackedVector2Array([Vector2(64, 8), Vector2(96, 54), Vector2(92, 98), Vector2(64, 118), Vector2(34, 98), Vector2(32, 60), Vector2(48, 66)]), Color("f0642a"))
 		c.draw_colored_polygon(PackedVector2Array([Vector2(66, 48), Vector2(82, 80), Vector2(64, 110), Vector2(46, 84)]), Color("ffcf56")))
 	await _save("ui/health_potion", Vector2i(128, 128), func(c: CanvasItem) -> void:
@@ -343,6 +469,7 @@ func _sounds() -> void:
 	_sound("pickup", 0.18, 620.0, 1150.0, 0.0, 0.4)
 	_sound("button", 0.22, 380.0, 640.0, 0.05, 0.4)
 	_sound("hurt", 0.22, 260.0, 110.0, 0.3, 0.7)
+	_sound("level", 0.6, 330.0, 990.0, 0.0, 0.6)
 
 
 func _sound(sound: String, length: float, from: float, to: float, noise: float, volume: float) -> void:

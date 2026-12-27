@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 3
+target = &"wolf_clearing"
+count = 1
+text_key = "QUEST_WOLVES_AT_THE_DOOR_GOAL0"
+
+[sub_resource type="Resource" id="goal1"]
+script = ExtResource("goal")
+type = 0
+target = &"corrupted_wolf"
+count = 5
+text_key = "QUEST_WOLVES_AT_THE_DOOR_GOAL1"
+
+[resource]
+script = ExtResource("main")
+id = &"wolves_at_the_door"
+name_key = "QUEST_WOLVES_AT_THE_DOOR"
+desc_key = "QUEST_WOLVES_AT_THE_DOOR_DESC"
+category = 3
+giver = &"tom"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0"), SubResource("goal1")])
+experience = 60
+coins = 30
+items = Dictionary[StringName, int]({&"hunters_charm": 1})
+offer_lines = PackedStringArray("QUEST_WOLVES_AT_THE_DOOR_OFFER0", "QUEST_WOLVES_AT_THE_DOOR_OFFER1")
+active_line = "QUEST_WOLVES_AT_THE_DOOR_ACTIVE"
+done_lines = PackedStringArray("QUEST_WOLVES_AT_THE_DOOR_DONE0")

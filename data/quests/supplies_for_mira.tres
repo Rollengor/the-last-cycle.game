@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 1
+target = &"mushroom_spores"
+count = 4
+text_key = "QUEST_SUPPLIES_FOR_MIRA_GOAL0"
+
+[sub_resource type="Resource" id="goal1"]
+script = ExtResource("goal")
+type = 1
+target = &"poisonous_gland"
+count = 2
+text_key = "QUEST_SUPPLIES_FOR_MIRA_GOAL1"
+
+[resource]
+script = ExtResource("main")
+id = &"supplies_for_mira"
+name_key = "QUEST_SUPPLIES_FOR_MIRA"
+desc_key = "QUEST_SUPPLIES_FOR_MIRA_DESC"
+category = 2
+giver = &"mira"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0"), SubResource("goal1")])
+experience = 60
+coins = 20
+items = Dictionary[StringName, int]({&"health_potion": 3})
+offer_lines = PackedStringArray("QUEST_SUPPLIES_FOR_MIRA_OFFER0", "QUEST_SUPPLIES_FOR_MIRA_OFFER1")
+active_line = "QUEST_SUPPLIES_FOR_MIRA_ACTIVE"
+done_lines = PackedStringArray("QUEST_SUPPLIES_FOR_MIRA_DONE0")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"piercing_strike"
+animation = &"attack"
+windup = 0.14
+active = 0.12
+recovery = 0.22
+shape = 2
+reach = 3.2
+width = 0.9
+damage = 22.0
+critical_chance = 0.2
+knockback = 3.0
+lunge_speed = 8.0

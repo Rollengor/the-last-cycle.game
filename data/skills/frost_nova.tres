@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/skill_frost_nova.png" id="icon"]
+[ext_resource type="Resource" path="res://data/attacks/frost_nova.tres" id="attack"]
+
+[resource]
+script = ExtResource("main")
+id = &"frost_nova"
+name_key = "SKILL_FROST_NOVA"
+desc_key = "SKILL_FROST_NOVA_DESC"
+icon = ExtResource("icon")
+branch = 2
+kind = 3
+mana_cost = 16.0
+cooldown = 8.0
+slow = 0.6
+slow_time = 3.0
+attack = ExtResource("attack")

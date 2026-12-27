@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2wp4dolfputj"
-path="res://.godot/imported/skill.png-230a45f58531876082b33c34053fc619.ctex"
+uid="uid://c8b3ex2svunga"
+path="res://.godot/imported/hunters_charm.png-1478e9c5a18aeefe53502fe6ff41da1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholders/ui/skill.png"
-dest_files=["res://.godot/imported/skill.png-230a45f58531876082b33c34053fc619.ctex"]
+source_file="res://assets/placeholders/ui/hunters_charm.png"
+dest_files=["res://.godot/imported/hunters_charm.png-1478e9c5a18aeefe53502fe6ff41da1c.ctex"]
 
 [params]
 

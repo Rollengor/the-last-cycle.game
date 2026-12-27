@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://systems/item_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/regrowth_tonic.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"regrowth_tonic"
+name_key = "ITEM_REGROWTH_TONIC"
+desc_key = "ITEM_REGROWTH_TONIC_DESC"
+icon = ExtResource("icon")
+category = 3
+rarity = 1
+price = 60
+heal = 80.0
+restore_mana = 20.0

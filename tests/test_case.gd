@@ -32,8 +32,9 @@ func until(condition: Callable, limit: int) -> bool:
 	return condition.call()
 
 
-## A test map without wolves.
-func open_world() -> Prototype:
+## A test map without wolves, and a new hero who already knows Fireball unless told otherwise.
+func open_world(with_fireball: bool = true) -> Prototype:
+	new_hero(with_fireball)
 	_world = Prototype.new()
 	_world.spawns_wolves = false
 	tree.root.add_child(_world)
@@ -41,7 +42,17 @@ func open_world() -> Prototype:
 	return _world
 
 
+func new_hero(with_fireball: bool = false) -> void:
+	GameState.autosave = false
+	GameState.save_path = "user://test_save_%d.json" % OS.get_process_id()
+	GameState.new_game()
+	if with_fireball:
+		Progression.learn(GameState.hero, &"fireball")
+
+
 func close() -> void:
+	tree.paused = false
+	SaveService.erase(GameState.save_path)
 	if _world != null:
 		_world.queue_free()
 		_world = null

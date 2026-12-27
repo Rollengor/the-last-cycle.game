@@ -25,14 +25,15 @@ class Trail extends Node2D:
 
 
 class Burst extends Node2D:
+	var color: Color = Color(1.0, 0.5, 0.15)
 	var radius: float = 1.0
 	var age: float = 0.0
 
 	func _draw() -> void:
 		var progress: float = age / BURST_TIME
 		var size: float = radius * (0.45 + 0.55 * sqrt(progress))
-		draw_colored_polygon(Iso.circle_polygon(size, 24), Color(1.0, 0.5, 0.15, 0.5 * (1.0 - progress)))
-		draw_colored_polygon(Iso.circle_polygon(size * 0.6, 24), Color(1.0, 0.85, 0.45, 0.7 * (1.0 - progress)))
+		draw_colored_polygon(Iso.circle_polygon(size, 24), Color(color, 0.5 * (1.0 - progress)))
+		draw_colored_polygon(Iso.circle_polygon(size * 0.6, 24), Color(color.lightened(0.55), 0.7 * (1.0 - progress)))
 
 
 var _numbers: NodePool
@@ -54,7 +55,8 @@ func _ready() -> void:
 	_bursts = NodePool.new(self, func() -> Burst: return Burst.new(), 4)
 	EventBus.hit_landed.connect(_on_hit_landed)
 	EventBus.attack_struck.connect(_on_attack_struck)
-	EventBus.projectile_burst.connect(_on_projectile_burst)
+	EventBus.projectile_burst.connect(_show_burst.bind(Color(1.0, 0.5, 0.15)))
+	EventBus.area_burst.connect(_show_burst)
 
 
 func _process(delta: float) -> void:
@@ -111,8 +113,9 @@ func _on_attack_struck(attacker: Combatant, attack: AttackData, aim: Vector2) ->
 	_live_trails.append(trail)
 
 
-func _on_projectile_burst(at: Vector2, radius: float) -> void:
+func _show_burst(at: Vector2, radius: float, color: Color) -> void:
 	var burst: Burst = _bursts.take()
+	burst.color = color
 	burst.position = Iso.to_screen(at)
 	burst.radius = radius
 	burst.age = 0.0

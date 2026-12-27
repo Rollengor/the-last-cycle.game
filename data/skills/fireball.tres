@@ -1,17 +1,17 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
-[ext_resource type="Script" path="res://combat/skill_data.gd" id="1"]
-[ext_resource type="Resource" path="res://data/attacks/fireball_cast.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/placeholders/ui/skill.png" id="3"]
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/skill_fireball.png" id="icon"]
+[ext_resource type="Resource" path="res://data/attacks/fireball_cast.tres" id="attack"]
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("main")
 id = &"fireball"
 name_key = "SKILL_FIREBALL"
-icon = ExtResource("3")
+desc_key = "SKILL_FIREBALL_DESC"
+icon = ExtResource("icon")
+branch = 2
+kind = 1
 mana_cost = 12.0
 cooldown = 1.5
-attack = ExtResource("2")
-speed = 11.0
-travel = 9.0
-radius = 0.25
+attack = ExtResource("attack")

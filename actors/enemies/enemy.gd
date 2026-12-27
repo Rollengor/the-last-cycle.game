@@ -10,6 +10,8 @@ const SEPARATION: float = 1.1
 const CORPSE_TIME: float = 1.6
 
 static var _attackers: Array[Enemy] = []
+## Ground area where enemies neither see nor follow. Set by the world.
+static var safe_zone: Rect2 = Rect2()
 
 var data: EnemyData
 var state: State = State.ROAM
@@ -88,11 +90,11 @@ func _enter(next: State) -> void:
 func _think() -> void:
 	if state == State.DEAD:
 		return
-	if target != null and (not is_instance_valid(target) or not target.is_alive()):
+	if target != null and (not is_instance_valid(target) or not target.is_alive() or safe_zone.has_point(target.ground_position)):
 		target = null
 	if target == null:
 		for candidate: Combatant in opponents():
-			if candidate.ground_position.distance_to(ground_position) <= data.notice_range:
+			if candidate.ground_position.distance_to(ground_position) <= data.notice_range and not safe_zone.has_point(candidate.ground_position):
 				_notice(candidate)
 	elif target.ground_position.distance_to(ground_position) > data.forget_range:
 		target = null
@@ -157,7 +159,7 @@ func _attack(delta: float) -> void:
 		if toward != Vector2.ZERO:
 			_runner.aim = toward
 			facing = toward
-	_runner.tick(delta)
+	_runner.tick(delta * time_scale())
 	strike(_runner)
 	if _runner.in_windup():
 		_telegraph.display(data.attack, _runner.aim, _runner.elapsed / data.attack.windup)

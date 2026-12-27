@@ -22,6 +22,10 @@ var health: float = 100.0
 var facing: Vector2 = Vector2(1.0, 1.0).normalized()
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var sprite: SheetSprite
+## Multiplies incoming damage.
+var damage_taken: float = 1.0
+var slow_amount: float = 0.0
+var _slow_left: float = 0.0
 ## True if something blocked the last movement.
 var bumped: bool = false
 var _push: Vector2 = Vector2.ZERO
@@ -84,6 +88,7 @@ func can_be_hit() -> bool:
 func receive_hit(hit: HitInfo) -> bool:
 	if not can_be_hit():
 		return false
+	hit.amount = maxi(1, roundi(hit.amount * damage_taken))
 	health = maxf(0.0, health - hit.amount)
 	_push = hit.direction * hit.knockback
 	_flash_left = FLASH_TIME
@@ -108,7 +113,7 @@ func heal(amount: float) -> void:
 ## Slides in ground space: move_and_slide() would use screen angles and drift along walls hit head-on.
 func move_ground(ground_velocity: Vector2, delta: float) -> void:
 	var from: Vector2 = position
-	var remaining: Vector2 = (ground_velocity + _push) * delta
+	var remaining: Vector2 = (ground_velocity * time_scale() + _push) * delta
 	bumped = false
 	for i: int in MAX_SLIDES:
 		if remaining.is_zero_approx():
@@ -122,7 +127,23 @@ func move_ground(ground_velocity: Vector2, delta: float) -> void:
 	_push = _push.move_toward(Vector2.ZERO, KNOCKBACK_FADE * delta)
 
 
+## Slows movement and attacks. The strongest slow wins.
+func apply_slow(amount: float, time: float) -> void:
+	slow_amount = maxf(slow_amount, amount)
+	_slow_left = maxf(_slow_left, time)
+	sprite.self_modulate = Color(0.6, 0.8, 1.3)
+
+
+func time_scale() -> float:
+	return 1.0 - slow_amount
+
+
 func update_visuals(delta: float) -> void:
+	if _slow_left > 0.0:
+		_slow_left -= delta
+		if _slow_left <= 0.0:
+			slow_amount = 0.0
+			sprite.self_modulate = Color.WHITE
 	sprite.row = Iso.direction_row(facing)
 	if _flash_left > 0.0:
 		_flash_left -= delta
@@ -131,12 +152,14 @@ func update_visuals(delta: float) -> void:
 
 
 ## Lands the current strike, if any.
-func strike(runner: AttackRunner) -> void:
+func strike(runner: AttackRunner, power: float = 1.0, critical_bonus: float = 0.0,
+		critical_multiplier: float = HitInfo.CRITICAL_MULTIPLIER) -> void:
 	if runner.just_struck:
 		EventBus.attack_struck.emit(self, runner.data, runner.aim)
 	for target: Combatant in runner.collect_hits(ground_position, opponents()):
 		var away: Vector2 = (target.ground_position - ground_position).normalized()
-		target.receive_hit(HitInfo.roll(runner.data, away if away != Vector2.ZERO else runner.aim, rng))
+		target.receive_hit(HitInfo.roll(runner.data, away if away != Vector2.ZERO else runner.aim, rng,
+				power, critical_bonus, critical_multiplier))
 
 
 func _on_hurt(_hit: HitInfo) -> void:

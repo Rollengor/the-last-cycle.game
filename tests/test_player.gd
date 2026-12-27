@@ -73,10 +73,15 @@ func test_basic_attack_kills_a_wolf_in_three_to_five_hits() -> void:
 	player.facing = Vector2.RIGHT
 	var hits: Array[int] = [0]
 	wolf.health_changed.connect(func(_c: float, _m: float) -> void: hits[0] += 1)
-	player.intent.press(&"attack")
-	var died: bool = await until(func() -> bool: return not wolf.is_alive(), 240)
-	player.intent.release(&"attack")
-	check(died, "holding attack kills the wolf")
+	var died: bool = false
+	for i: int in 8:
+		player.intent.press(&"attack")
+		player.intent.release(&"attack")
+		await steps(30)
+		died = not wolf.is_alive()
+		if died:
+			break
+	check(died, "slashes kill the wolf")
 	check(hits[0] >= 3 and hits[0] <= 5, "took %d hits" % hits[0])
 
 
@@ -111,15 +116,15 @@ func test_fireball_costs_mana_cools_down_and_hurts() -> void:
 	var wolf: Enemy = world.spawn_wolf(OPEN + Vector2(4.0, 0.0))
 	wolf.set_physics_process(false)
 	player.facing = Vector2.RIGHT
-	player.intent.press(&"skill")
+	player.intent.press(&"skill1")
 	await steps(3)
-	check(player.mana < player.max_mana - player.skill.mana_cost + 1.0, "mana was spent")
-	check(player.skill_cooldown_left > 1.0, "cooldown started")
+	check(player.mana < player.max_mana - player.skill_in(0).mana_cost + 1.0, "mana was spent")
+	check(player.skill_cooldowns[&"fireball"] > 1.0, "cooldown started")
 	check(await until(func() -> bool: return wolf.health < wolf.max_health, 90), "the wolf was burned")
 	await steps(5)
 	check(world.projectiles.active.is_empty(), "projectile was recycled")
 	var mana: float = player.mana
-	player.intent.press(&"skill")
+	player.intent.press(&"skill1")
 	await steps(3)
 	check(player.mana >= mana, "cannot cast during the cooldown")
 
@@ -129,7 +134,7 @@ func test_projectiles_reuse_nodes() -> void:
 	var player: Player = _place(world)
 	var before: int = world.projectiles.pool.created
 	for i: int in 20:
-		world.projectiles.fire(player.skill, player, Vector2.RIGHT)
+		world.projectiles.fire(player.skill_in(0), player, Vector2.RIGHT)
 		await until(func() -> bool: return world.projectiles.active.is_empty(), 120)
 	check(world.projectiles.pool.created == before, "no new nodes were made")
 
@@ -138,9 +143,10 @@ func test_potion_heals_once() -> void:
 	var world: Prototype = await open_world()
 	var player: Player = _place(world)
 	player.health = 30.0
-	player.intent.press(&"potion")
+	player.intent.press(&"health_potion")
 	await steps(20)
-	check(player.health == 70.0 and player.potions == 2, "health %s, potions %d" % [player.health, player.potions])
+	check_near(player.health, 70.0, 0.5, "healed")
+	check(GameState.hero.count(&"health_potion") == 2, "one potion used")
 
 
 func test_pickup_is_collected() -> void:
@@ -149,4 +155,4 @@ func test_pickup_is_collected() -> void:
 	var wood: ItemData = load("res://data/items/living_wood.tres")
 	world.entities.add_child(Pickup.create(wood, 2, OPEN + Vector2(1.0, 0.0)))
 	await steps(90)
-	check(player.items.get(&"living_wood", 0) == 2, "items: %s" % player.items)
+	check(GameState.hero.count(&"living_wood") == 2, "items: %s" % GameState.hero.items)

@@ -1,35 +1,50 @@
 class_name Prototype
 extends Node2D
-## The Phase 2 test map: a Springlands clearing with wolves. Real regions will be scenes made in the editor.
+## The test map: a Springlands clearing with wolves and a small Willowbrook to the south.
+## Real regions will be scenes made in the editor.
 
-## . grass   , path   ~ water   T tree   R rock   B bush   W ruin wall   P player   w wolf
+## . grass   , path   ~ water   T tree   R rock   B bush   W ruin wall   H house   w wolf
+## P clearing (on path)   S start in town   E M t L Npcs (Edward, Mira, Bran, Lina) and Z Tom
+## x sword shard   m spores   s web   r old root   n fallen branch   (M and m differ)
 const LAYOUT: Array[String] = [
 	"TTTTTTTTTTTTTTTTTTTTTTTTTT",
 	"TTT.TT..T....TT..~~.T..TTT",
-	"TT....B......,...~~....BTT",
-	"T..........T.,...~~......T",
+	"TT....B.x....,...~~....BTT",
+	"T.....m....T.,...~~......T",
 	"TT...WWW.....,...~~..T...T",
-	"T....W.....R.,...~~.....TT",
-	"T....W....w..,...~~..w...T",
+	"T..x.W.....R.,...~~.....TT",
+	"T....W....w..,...~~..wr..T",
 	"T.B..........,...~~......T",
 	"TT.......T...,...~~...R.TT",
-	"T............,,,,,,,,,...T",
-	"T..R.........,...~~..,...T",
+	"T..m.........,,,,,,,,,...T",
+	"T..R.........,...,,..,...T",
 	"TT.......B...,...~~..,..TT",
-	"T............,...~~..,...T",
+	"T.....n......,...~~..,...T",
 	"T....w.......P...~~..,.B.T",
-	"TT.......T...,...~~..,...T",
+	"TT.......T...,...~~..,s..T",
 	"T............,...~~..,..TT",
 	"T.,,,,,,,,,,,,...~~..,...T",
 	"T.,.......R......~~.w....T",
-	"TT,...WW.........~~......T",
-	"T.,...W....w..T..~~..T..TT",
+	"TT,...WW.........~~....n.T",
+	"T.,...W.x..w..T..~~..T..TT",
 	"T.,..............~~......T",
-	"T....B...T......~~~....B.T",
-	"TT..........R...~~~..T...T",
-	"TTT..T.....T..B.~~~.....TT",
-	"TTTT..TT..T..TT.~~~T.T.TTT",
-	"TTTTTTTTTTTTTTTTTTTTTTTTTT",
+	"T....B...T......~~~..s.B.T",
+	"TT..r.......R...~~~..T...T",
+	"TTT..T.....T.,,.~~~.....TT",
+	"TTTT..TT..T..,,.~~~T.T.TTT",
+	"TTTTTTTTTTTT,,,TTTTTTTTTTT",
+	"T..........,,,,.......s..T",
+	"T.HH......E.,......HH.s..T",
+	"T.HH....Z...,...L..HH....T",
+	"T...........,...........mT",
+	"T.....B.,,,,S,,,,,,....m.T",
+	"T.....M.,.........,..m..mT",
+	"T.......,....t....,......T",
+	"T.HH...,,.........,,..HH.T",
+	"T.HH..B.,..........,..HH.T",
+	"T.......,..........,.....T",
+	"T..n...................n.T",
+	"BBBBBBBBBBBBBBBBBBBBBBBBBB",
 ]
 const WOLF: EnemyData = preload("res://data/enemies/corrupted_wolf.tres")
 const ART: String = "res://assets/placeholders/world/"
@@ -40,10 +55,19 @@ const WATER_TILE: int = 4
 const RESPAWN_DELAY: float = 6.0
 const NAVIGATION_MARGIN: float = 34.0
 const EDGE_THICKNESS: float = 1.0
+## The town, where wolves do not come.
+const TOWN: Rect2 = Rect2(0.0, 26.0, 26.0, 13.0)
+const CLEARING: Vector2 = Vector2(13.5, 13.5)
+const CLEARING_RADIUS: float = 4.0
+const NPCS: Dictionary[String, StringName] = {"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom"}
+const GATHER: Dictionary[String, StringName] = {
+	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
+}
 
 var player: Player
 var camera: FollowCamera
 var hud: Hud
+var menus: Menus
 var entities: NavigationRegion2D
 var projectiles: Projectiles
 ## Set to false to place enemies by hand, as the tests do.
@@ -57,6 +81,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func _ready() -> void:
 	entities = NavigationRegion2D.new()
 	entities.y_sort_enabled = true
+	Enemy.safe_zone = TOWN
 	add_child(_build_ground())
 	add_child(entities)
 	_build_objects()
@@ -65,25 +90,67 @@ func _ready() -> void:
 	projectiles = Projectiles.new()
 	entities.add_child(projectiles)
 	player = Player.new()
-	player.ground_position = _start
+	player.ground_position = GameState.hero.position if _is_walkable(GameState.hero.position) else _start
 	player.projectiles = projectiles
 	entities.add_child(player)
 	add_child(Feedback.new())
 	camera = FollowCamera.new(player, map_size())
 	add_child(camera)
-	hud = Hud.new(player)
+	menus = Menus.new(player)
+	add_child(menus)
+	hud = Hud.new(player, menus)
 	add_child(hud)
+	Settings.changed.connect(_apply_settings)
+	_apply_settings()
+	EventBus.before_save.connect(_on_before_save)
 	EventBus.combatant_died.connect(_on_combatant_died)
 	if spawns_wolves:
 		_spawn_pack()
 
 
 func _physics_process(delta: float) -> void:
+	if player.ground_position.distance_to(CLEARING) < CLEARING_RADIUS:
+		var reached: bool = GameState.hero.flags.get(&"at_clearing", false)
+		if not reached or _needs_clearing():
+			GameState.hero.flags[&"at_clearing"] = true
+			EventBus.place_reached.emit(&"wolf_clearing")
 	if not spawns_wolves or not Combatant.members(Combatant.Team.ENEMY).is_empty() or not player.is_alive():
 		return
 	_respawn_left -= delta
 	if _respawn_left <= 0.0:
 		_spawn_pack()
+
+
+func _needs_clearing() -> bool:
+	for quest: QuestData in Content.quests.values():
+		if QuestLog.state(GameState.hero, quest) != QuestLog.State.ACTIVE:
+			continue
+		for i: int in quest.objectives.size():
+			var objective: ObjectiveData = quest.objectives[i]
+			if objective.type == ObjectiveData.Type.REACH and QuestLog.progress(GameState.hero, quest, i) < objective.count:
+				return true
+	return false
+
+
+func _is_walkable(ground: Vector2) -> bool:
+	var cell: Vector2i = Vector2i(ground.floor())
+	if ground == Vector2.ZERO or cell.y < 0 or cell.y >= LAYOUT.size() or cell.x < 0 or cell.x >= LAYOUT[0].length():
+		return false
+	return LAYOUT[cell.y][cell.x] not in ["T", "R", "W", "H", "~"]
+
+
+func _apply_settings() -> void:
+	camera.shake_strength = Settings.value(&"screen_shake")
+	hud.controls.sensitivity = Settings.value(&"stick_sensitivity")
+	player.assist_degrees = Settings.value(&"aim_assist")
+
+
+func _on_before_save() -> void:
+	player_position_to_hero()
+
+
+func player_position_to_hero() -> void:
+	GameState.hero.position = player.ground_position if player.is_alive() else Vector2.ZERO
 
 
 func map_size() -> Vector2:
@@ -99,7 +166,7 @@ func spawn_wolf(ground: Vector2) -> Enemy:
 func _spawn_pack() -> void:
 	_respawn_left = RESPAWN_DELAY
 	for spawn: Vector2 in _wolf_spawns:
-		if spawn.distance_to(player.ground_position) > WOLF.notice_range:
+		if spawn.distance_to(player.ground_position) > WOLF.notice_range and not TOWN.has_point(spawn):
 			spawn_wolf(spawn)
 
 
@@ -132,7 +199,7 @@ func _build_ground() -> TileMapLayer:
 		for x: int in LAYOUT[y].length():
 			var column: int = GRASS_TILES[hash(Vector2i(x, y)) % GRASS_TILES.size()]
 			match LAYOUT[y][x]:
-				",", "P":
+				",", "P", "S":
 					column = PATH_TILE
 				"~":
 					column = WATER_TILE
@@ -157,17 +224,25 @@ func _build_objects() -> void:
 				"~":
 					var water: StaticBody2D = _static_body(center, Iso.box_polygon(Vector2.ONE), Iso.PHYSICS_WATER)
 					entities.add_child(water)
-				"P":
+				"H":
+					_add_prop("house", center, Iso.box_polygon(Vector2.ONE))
+				"S":
 					_start = center
 				"w":
 					_wolf_spawns.append(center)
+				var other:
+					if NPCS.has(other):
+						entities.add_child(Npc.create(Content.npcs[NPCS[other]], center))
+						entities.add_child(_static_body(center, Iso.circle_polygon(0.35), Iso.PHYSICS_SOLID))
+					elif GATHER.has(other):
+						entities.add_child(GatherNode.create(Content.gathers[GATHER[other]], center))
 
 
 func _add_prop(art: String, ground: Vector2, collision: PackedVector2Array) -> void:
 	var prop: Prop = Prop.new()
 	prop.texture = load(ART + art + ".png")
 	prop.position = Iso.to_screen(ground)
-	prop.drop = Iso.HALF.y if art == "wall" else 0.0
+	prop.drop = Iso.HALF.y if art in ["wall", "house"] else 0.0
 	entities.add_child(prop)
 	if not collision.is_empty():
 		entities.add_child(_static_body(ground, collision, Iso.PHYSICS_SOLID))

@@ -19,6 +19,19 @@ func _run() -> void:
 		if argument.begins_with("--out="):
 			out = argument.trim_prefix("--out=")
 		stress = stress or argument == "--stress"
+	# A sample hero. Nothing is saved: autosave stays off.
+	var state: Node = root.get_node("GameState")
+	var progression: GDScript = load("res://systems/progression.gd")
+	state.call("new_game")
+	var hero: RefCounted = state.get("hero")
+	hero.set("level", 3)
+	hero.set("skill_points", 5)
+	hero.set("attribute_points", 3)
+	hero.set("coins", 140)
+	for id: StringName in [&"fireball", &"whirlwind", &"frost_nova"]:
+		progression.call("learn", hero, id)
+	for id: StringName in [&"worn_sword", &"leather_armor", &"living_wood", &"mushroom_spores", &"root_core", &"poisonous_gland"]:
+		hero.call("add", id, 6 if id in [&"living_wood", &"mushroom_spores"] else 2)
 	# Loaded by path, because this script is compiled before the autoloads exist.
 	var world: Node = (load("res://world/prototype.gd") as GDScript).new()
 	world.set("spawns_wolves", false)
@@ -27,6 +40,7 @@ func _run() -> void:
 		await _stress(world)
 	else:
 		await _tour(world, out)
+		await _menus(world, out)
 	quit()
 
 
@@ -34,6 +48,9 @@ func _tour(world: Node, out: String) -> void:
 	var player: Node = world.get("player")
 	var intent: RefCounted = player.get("intent")
 	await _wait(20)
+	await _shot(out, "0_town")
+	player.set("ground_position", Vector2(8.5, 12.5))
+	await _wait(60)
 	await _shot(out, "1_start")
 	player.set("facing", Vector2.RIGHT)
 	intent.call("press", &"attack")
@@ -52,7 +69,7 @@ func _tour(world: Node, out: String) -> void:
 	await _shot(out, "3_fight")
 	intent.call("release", &"attack")
 	await _wait(25)
-	intent.call("press", &"skill")
+	intent.call("press", &"skill1")
 	await _wait(20)
 	await _shot(out, "4_fireball")
 	await _wait(9)
@@ -65,6 +82,43 @@ func _tour(world: Node, out: String) -> void:
 	player.set("ground_position", Vector2(16.9, 9.5))
 	await _wait(80)
 	await _shot(out, "7_bridge")
+
+
+func _menus(world: Node, out: String) -> void:
+	var menus: Node = world.get("menus")
+	var npcs: Dictionary = root.get_node("Content").get("npcs")
+	var screens: Dictionary[String, Array] = {
+		"m1_pause": ["pause_screen"], "m2_character": ["character_screen"], "m3_inventory": ["inventory_screen"],
+		"m4_skills": ["skill_screen"], "m5_journal": ["journal_screen"], "m6_dialogue": ["dialogue_screen", &"mira"],
+		"m7_shop": ["shop_screen", &"mira"], "m8_craft": ["craft_screen", &"lina"], "m9_settings": ["settings_screen"],
+	}
+	var state: Node = root.get_node("GameState")
+	var quests: Dictionary = root.get_node("Content").get("quests")
+	state.call("accept_quest", quests[&"wolves_at_the_door"])
+	for title: String in screens:
+		var spec: Array = screens[title]
+		var script: GDScript = load("res://ui/screens/%s.gd" % spec[0])
+		var screen: Node = script.new(npcs[spec[1]]) if spec.size() > 1 else script.new()
+		menus.call("open", screen)
+		if title == "m3_inventory":
+			screen.call("choose", &"leather_armor", &"")
+		if title == "m4_skills":
+			screen.call("choose", &"whirlwind")
+		await _frames(6)
+		await _shot(out, title)
+		menus.call("close_all")
+		await _frames(2)
+	var menu: Node = (load("res://ui/main_menu.gd") as GDScript).new()
+	world.queue_free()
+	await _frames(2)
+	root.add_child(menu)
+	await _frames(6)
+	await _shot(out, "m0_title")
+
+
+func _frames(count: int) -> void:
+	for i: int in count:
+		await process_frame
 
 
 func _stress(world: Node) -> void:
@@ -84,8 +138,8 @@ func _stress(world: Node) -> void:
 	var last: int = Time.get_ticks_usec()
 	for i: int in STRESS_FRAMES + 60:
 		if i % 30 == 0:
-			player.set("skill_cooldown_left", 0.0)
-			intent.call("press", &"skill")
+			(player.get("skill_cooldowns") as Dictionary).clear()
+			intent.call("press", &"skill1")
 		await process_frame
 		var now: int = Time.get_ticks_usec()
 		if i >= 60:

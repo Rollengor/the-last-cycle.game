@@ -2,7 +2,7 @@ extends Node
 ## Plays sound effects in response to game events, from a fixed set of players.
 
 const FOLDER: String = "res://assets/placeholders/audio/"
-const NAMES: Array[String] = ["swing", "hit", "fireball", "burst", "wolf", "pickup", "button", "hurt"]
+const NAMES: Array[String] = ["swing", "hit", "fireball", "burst", "wolf", "pickup", "button", "hurt", "level"]
 const VOICES: int = 10
 
 var _streams: Dictionary[String, AudioStream] = {}
@@ -22,6 +22,8 @@ func _ready() -> void:
 	EventBus.skill_cast.connect(func(_c: Combatant, _s: SkillData) -> void: play("fireball"))
 	EventBus.projectile_burst.connect(func(_p: Vector2, _r: float) -> void: play("burst"))
 	EventBus.item_gained.connect(func(_i: ItemData, _n: int) -> void: play("pickup"))
+	EventBus.leveled_up.connect(func(_l: int) -> void: play("level"))
+	EventBus.area_burst.connect(func(_p: Vector2, _r: float, _c: Color) -> void: play("burst"))
 	EventBus.potion_used.connect(func(_c: Combatant) -> void: play("button"))
 
 

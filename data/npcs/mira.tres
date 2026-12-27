@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="hello0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_MIRA_HELLO0_0")
+
+[resource]
+script = ExtResource("main")
+id = &"mira"
+name_key = "NPC_MIRA"
+sheet_path = "res://assets/placeholders/npc/mira"
+greetings = Array[ExtResource("entry")]([SubResource("hello0")])
+shop = Array[StringName]([&"health_potion", &"mana_potion", &"regrowth_tonic"])
+station = 2

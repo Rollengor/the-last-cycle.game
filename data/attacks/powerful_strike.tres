@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"powerful_strike"
+animation = &"heavy"
+windup = 0.22
+active = 0.1
+recovery = 0.28
+reach = 2.0
+arc_degrees = 110.0
+damage = 30.0
+critical_chance = 0.15
+knockback = 7.0
+lunge_speed = 4.0

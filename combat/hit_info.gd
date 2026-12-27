@@ -12,12 +12,13 @@ var knockback: float
 var staggers: bool
 
 
-static func roll(attack: AttackData, hit_direction: Vector2, rng: RandomNumberGenerator) -> HitInfo:
+static func roll(attack: AttackData, hit_direction: Vector2, rng: RandomNumberGenerator,
+		power: float = 1.0, critical_bonus: float = 0.0, critical_multiplier: float = CRITICAL_MULTIPLIER) -> HitInfo:
 	var hit: HitInfo = HitInfo.new()
-	hit.critical = rng.randf() < attack.critical_chance
-	var value: float = attack.damage * rng.randf_range(1.0 - VARIANCE, 1.0 + VARIANCE)
+	hit.critical = rng.randf() < attack.critical_chance + critical_bonus
+	var value: float = attack.damage * power * rng.randf_range(1.0 - VARIANCE, 1.0 + VARIANCE)
 	if hit.critical:
-		value *= CRITICAL_MULTIPLIER
+		value *= critical_multiplier
 	hit.amount = maxi(1, roundi(value))
 	hit.direction = hit_direction
 	hit.knockback = attack.knockback

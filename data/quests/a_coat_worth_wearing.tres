@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 4
+target = &"leather_armor"
+count = 1
+text_key = "QUEST_A_COAT_WORTH_WEARING_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"a_coat_worth_wearing"
+name_key = "QUEST_A_COAT_WORTH_WEARING"
+desc_key = "QUEST_A_COAT_WORTH_WEARING_DESC"
+category = 5
+giver = &"lina"
+requires = Array[StringName]([&"heart_of_the_cycle"])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 50
+coins = 30
+items = Dictionary[StringName, int]({})
+offer_lines = PackedStringArray("QUEST_A_COAT_WORTH_WEARING_OFFER0", "QUEST_A_COAT_WORTH_WEARING_OFFER1")
+active_line = "QUEST_A_COAT_WORTH_WEARING_ACTIVE"
+done_lines = PackedStringArray("QUEST_A_COAT_WORTH_WEARING_DONE0")

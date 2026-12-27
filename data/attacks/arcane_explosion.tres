@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"arcane_explosion"
+animation = &"skill"
+windup = 0.4
+active = 0.08
+recovery = 0.3
+shape = 1
+reach = 3.0
+damage = 34.0
+critical_chance = 0.1
+knockback = 7.0

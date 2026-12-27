@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 2
+target = &"bran"
+count = 1
+text_key = "QUEST_HEART_OF_THE_CYCLE_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"heart_of_the_cycle"
+name_key = "QUEST_HEART_OF_THE_CYCLE"
+desc_key = "QUEST_HEART_OF_THE_CYCLE_DESC"
+category = 0
+giver = &"edward"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 30
+coins = 15
+items = Dictionary[StringName, int]({})
+offer_lines = PackedStringArray("QUEST_HEART_OF_THE_CYCLE_OFFER0", "QUEST_HEART_OF_THE_CYCLE_OFFER1")
+active_line = "QUEST_HEART_OF_THE_CYCLE_ACTIVE"
+done_lines = PackedStringArray("QUEST_HEART_OF_THE_CYCLE_DONE0")

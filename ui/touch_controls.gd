@@ -46,9 +46,19 @@ func _init(player: Player) -> void:
 	buttons = [
 		ActionButton.new(&"attack", Vector2(-120.0, -120.0), 68.0, load(art + "attack.png")),
 		ActionButton.new(&"dodge", Vector2(-275.0, -90.0), 50.0, load(art + "dodge.png")),
-		ActionButton.new(&"skill", Vector2(-240.0, -225.0), 50.0, player.skill.icon),
-		ActionButton.new(&"potion", Vector2(-90.0, -270.0), 44.0, load(art + "health_potion.png")),
+		ActionButton.new(&"skill1", Vector2(-245.0, -225.0), 46.0, null),
+		ActionButton.new(&"skill2", Vector2(-150.0, -270.0), 44.0, null),
+		ActionButton.new(&"skill3", Vector2(-365.0, -180.0), 44.0, null),
+		ActionButton.new(&"skill4", Vector2(-52.0, -248.0), 44.0, null),
+		ActionButton.new(&"health_potion", Vector2(-70.0, -375.0), 40.0, Content.items[&"health_potion"].icon),
+		ActionButton.new(&"mana_potion", Vector2(-165.0, -375.0), 40.0, Content.items[&"mana_potion"].icon),
+		ActionButton.new(&"interact", Vector2(-380.0, -320.0), 44.0, load(art + "interact.png")),
 	]
+
+
+## The interact button only exists while there is something to interact with.
+func is_shown(button: ActionButton) -> bool:
+	return button.action != &"interact" or _player.focus != null
 
 
 func _ready() -> void:
@@ -96,7 +106,7 @@ func _touch(finger: int, at: Vector2) -> void:
 		return
 	_lift(finger)
 	for button: ActionButton in buttons:
-		if at.distance_to(button_center(button)) <= button.radius + TOUCH_MARGIN:
+		if is_shown(button) and at.distance_to(button_center(button)) <= button.radius + TOUCH_MARGIN:
 			_fingers[finger] = button.action
 			button.fingers += 1
 			_intent.press(button.action)
@@ -142,29 +152,39 @@ func _draw() -> void:
 	draw_arc(base, STICK_RADIUS, 0.0, TAU, 48, Color(0.9, 0.8, 0.6, 0.55), 3.0, true)
 	draw_circle(base + (_stick_knob if held else Vector2.ZERO), KNOB_RADIUS, Color(0.9, 0.8, 0.6, 0.7 if held else 0.4))
 	for button: ActionButton in buttons:
-		_draw_button(button)
+		if is_shown(button):
+			_draw_button(button)
 
 
 func _draw_button(button: ActionButton) -> void:
 	var center: Vector2 = button_center(button)
 	var radius: float = button.radius * (0.93 if button.fingers > 0 else 1.0)
+	var icon: Texture2D = button.icon
 	var usable: bool = true
 	var waiting: float = 0.0
-	if button.action == &"skill":
-		usable = _player.mana >= _player.skill.mana_cost
-		waiting = _player.skill_cooldown_left / _player.skill.cooldown
-	elif button.action == &"potion":
-		usable = _player.potions > 0
+	var count: int = -1
+	if button.action.begins_with("skill"):
+		var skill: SkillData = _player.skill_in(String(button.action).to_int() - 1)
+		if skill == null:
+			draw_arc(center, radius, 0.0, TAU, 40, Color(0.9, 0.8, 0.6, 0.25), 2.0, true)
+			return
+		icon = skill.icon
+		usable = _player.mana >= _player.mana_cost(skill)
+		waiting = _player.cooldown_share(skill)
+	elif button.action.ends_with("potion"):
+		count = GameState.hero.count(button.action)
+		usable = count > 0
 		waiting = _player.potion_cooldown_left / _player.potion_cooldown
 	draw_circle(center, radius, Color(0.12, 0.1, 0.08, 0.75))
 	var icon_size: Vector2 = Vector2.ONE * radius * 1.3
-	draw_texture_rect(button.icon, Rect2(center - icon_size * 0.5, icon_size), false, Color.WHITE if usable else Color(0.5, 0.5, 0.6, 0.45))
+	draw_texture_rect(icon, Rect2(center - icon_size * 0.5, icon_size), false, Color.WHITE if usable else Color(0.5, 0.5, 0.6, 0.45))
 	if waiting > 0.0:
 		var pie: PackedVector2Array = PackedVector2Array([center])
 		for i: int in 25:
 			pie.append(center + Vector2.from_angle(-PI / 2.0 - TAU * waiting * i / 24.0) * radius)
 		draw_colored_polygon(pie, Color(0.0, 0.0, 0.0, 0.6))
 	draw_arc(center, radius, 0.0, TAU, 40, Color(0.9, 0.8, 0.6, 0.85), 3.0, true)
-	if button.action == &"potion":
-		draw_string_outline(ThemeDB.fallback_font, center + Vector2(14.0, 34.0), str(_player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 8, Color.BLACK)
-		draw_string(ThemeDB.fallback_font, center + Vector2(14.0, 34.0), str(_player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
+	if count >= 0:
+		var at: Vector2 = center + Vector2(12.0, radius * 0.8)
+		draw_string_outline(ThemeDB.fallback_font, at, str(count), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 8, Color.BLACK)
+		draw_string(ThemeDB.fallback_font, at, str(count), HORIZONTAL_ALIGNMENT_LEFT, -1, 22)
