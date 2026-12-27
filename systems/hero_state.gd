@@ -4,6 +4,8 @@ extends RefCounted
 
 const SKILL_SLOTS: int = 4
 const ATTRIBUTES: Array[StringName] = [&"strength", &"agility", &"vitality", &"intelligence"]
+## Where a new game begins.
+const START_ZONE: StringName = &"test_valley"
 const EQUIPMENT_SLOTS: Array[StringName] = [&"weapon", &"armor", &"accessory"]
 
 var level: int = 1
@@ -20,7 +22,8 @@ var coins: int = 0
 ## Quest id to {"done": bool, "progress": {objective index as text: count}}.
 var quests: Dictionary[StringName, Dictionary] = {}
 var flags: Dictionary[StringName, bool] = {}
-## Ground position. Zero means the start of the map.
+var zone: StringName = START_ZONE
+## Ground position. Zero means the start of the zone.
 var position: Vector2 = Vector2.ZERO
 
 
@@ -54,7 +57,7 @@ func to_dict() -> Dictionary:
 		"attribute_points": attribute_points, "skill_points": skill_points,
 		"attributes": attributes, "skills": skills, "slots": slots,
 		"items": items, "equipment": equipment, "coins": coins,
-		"quests": quests, "flags": flags, "position": [position.x, position.y],
+		"quests": quests, "flags": flags, "zone": zone, "position": [position.x, position.y],
 	}
 
 
@@ -92,6 +95,10 @@ static func from_dict(data: Dictionary) -> HeroState:
 			hero.quests[StringName(key)] = {"done": bool(saved.get("done", false)), "progress": progress}
 	for key: String in data.get("flags", {}):
 		hero.flags[StringName(key)] = bool(data["flags"][key])
-	var at: Array = data.get("position", [0.0, 0.0])
-	hero.position = Vector2(float(at[0]), float(at[1]))
+	# A position only means something in its own zone.
+	var saved_zone: StringName = StringName(data.get("zone", ""))
+	if Content.zones.has(saved_zone):
+		hero.zone = saved_zone
+		var at: Array = data.get("position", [0.0, 0.0])
+		hero.position = Vector2(float(at[0]), float(at[1]))
 	return hero

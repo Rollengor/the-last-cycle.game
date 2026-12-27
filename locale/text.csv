@@ -226,3 +226,8 @@ SETTING_SCREEN_SHAKE,Screen shake,Тремтіння екрана
 SETTING_STICK_SENSITIVITY,Joystick sensitivity,Чутливість джойстика
 SETTING_AIM_ASSIST,Aim assist,Допомога прицілювання
 SETTING_LANGUAGE,Language,Мова
+SETTING_SHOW_FPS,Show frame rate,Показувати частоту кадрів
+SETTING_ON,On,Увімкнено
+SETTING_OFF,Off,Вимкнено
+ZONE_TEST_VALLEY,Test Valley,Тестова долина
+NOTICE_ROAD_CLOSED,Not yet. Someone in town may need you first.,"Ще не час. Можливо, спершу ви потрібні комусь у місті."

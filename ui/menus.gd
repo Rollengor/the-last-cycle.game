@@ -92,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## The Android back button.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not Travel.busy:
 		if is_open() and stack.back().closable:
 			back()
 		elif not is_open() and player != null and player.is_alive():

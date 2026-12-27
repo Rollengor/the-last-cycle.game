@@ -1,8 +1,6 @@
 class_name MainMenu
 extends Control
 
-const WORLD: String = "res://world/prototype.tscn"
-
 var buttons: VBoxContainer
 var menus: Menus
 var _message: Label
@@ -42,7 +40,7 @@ func _ready() -> void:
 
 ## The Android back button leaves the game from the title, or closes a window first.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and menus != null and not menus.is_open():
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and menus != null and not menus.is_open() and not Travel.busy:
 		get_tree().quit()
 
 
@@ -95,4 +93,4 @@ func _new_game() -> void:
 func _start() -> void:
 	GameState.autosave = true
 	GameState.save_game()
-	get_tree().change_scene_to_file(WORLD)
+	Travel.go(GameState.hero.zone, GameState.hero.position)

@@ -5,7 +5,7 @@ extends RefCounted
 var tree: SceneTree
 var checks: int = 0
 var failures: PackedStringArray = PackedStringArray()
-var _world: Prototype
+var _world: Zone
 
 
 func check(condition: bool, message: String) -> void:
@@ -32,13 +32,14 @@ func until(condition: Callable, limit: int) -> bool:
 	return condition.call()
 
 
-## A test map without wolves, and a new hero who already knows Fireball unless told otherwise.
-func open_world(with_fireball: bool = true) -> Prototype:
+## A zone without enemies, and a new hero who already knows Fireball unless told otherwise.
+func open_world(with_fireball: bool = true, zone: StringName = &"test_valley") -> Zone:
 	new_hero(with_fireball)
+	GameState.hero.zone = zone
 	# The navigation map otherwise updates on another thread, which fast headless frames can outrun.
 	NavigationServer2D.map_set_use_async_iterations(tree.root.get_world_2d().navigation_map, false)
-	_world = Prototype.new()
-	_world.spawns_wolves = false
+	_world = Zone.new()
+	_world.spawns_enemies = false
 	tree.root.add_child(_world)
 	await steps(3)
 	return _world

@@ -26,6 +26,18 @@ func build() -> void:
 		var label: Label = UiTheme.label(tr("SETTING_" + String(key).to_upper()))
 		label.custom_minimum_size.x = 280.0
 		list.add_child(row([label, expanding(slider)]))
+	_build_switch(list, &"show_fps")
+
+
+func _build_switch(list: VBoxContainer, key: StringName) -> void:
+	var on: bool = Settings.value(key) > 0.5
+	var label: Label = UiTheme.label(tr("SETTING_" + String(key).to_upper()))
+	label.custom_minimum_size.x = 280.0
+	var button: Button = UiTheme.button(tr("SETTING_ON" if on else "SETTING_OFF"), func() -> void:
+		Settings.set_value(key, 0.0 if on else 1.0)
+		refresh())
+	button.name = "switch_" + key
+	list.add_child(row([label, expanding(button)]))
 
 
 ## Each language is named in itself, so that it can be found from any other.

@@ -1,7 +1,7 @@
-"""Renders the test map in the muted valley style: the ground in large pieces, and the things
-that stand on it as separate sprites. The plan comes from map_plan.py.
+"""Renders a zone in the muted valley style: the ground in large pieces, and the things that
+stand on it as separate sprites, which all zones share. The plan comes from zone_plan.py.
 
-    blender --background --factory-startup --python tools/art/map.py -- ground|props OUT_DIR
+    blender --background --factory-startup --python tools/art/map.py -- ground|props OUT_DIR [ZONE]
 
 The valley tools in ravine.py work in any flat coordinates; here they are game ground metres.
 """
@@ -16,7 +16,7 @@ import bpy
 from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import map_plan as plan  # noqa: E402
+import zone_plan  # noqa: E402
 import ravine  # noqa: E402
 import render as kit  # noqa: E402
 from progress import Progress  # noqa: E402
@@ -24,11 +24,10 @@ from progress import Progress  # noqa: E402
 land = ravine.land
 smooth = land.smooth
 
-# Screen area covered by ground pieces; must match world/prototype.gd.
-ORIGIN = (-3712, -480)
-PIECE = (1024, 800)  # In world pixels.
-PIECES = (7, 4)
-SCALE = 0.75  # Texture pixels per world pixel.
+plan = zone_plan.Plan((sys.argv[sys.argv.index("--") + 1:] + ["test_valley"])[2])
+# Screen area covered by ground pieces, in world pixels.
+ORIGIN, PIECES, PIECE = plan.ORIGIN, plan.PIECES, zone_plan.PIECE
+SCALE = 0.75  # Texture pixels per world pixel; must match world/zone.gd.
 BLEED = 16  # World pixels rendered past each edge and cut off, so that pieces join.
 
 
@@ -199,7 +198,7 @@ def make_models(study):
 
 
 def prop_names(c, x, y):
-    """Matches _build_objects in world/prototype.gd."""
+    """Matches _build_objects in world/zone.gd."""
     return {"T": "tree_a%d" % ((x + y * 2) % 3), "Y": "tree_b%d" % (x % 2), "R": "rock%d" % ((x + y) % 2), "B": "bush0",
             "W": "wall%d" % ((x + y) % 2), "H": "house0", "A": "arch0", "U": "altar0", "G": "grave%d" % (x // 2 % 2),
             "I": "lantern0", "F": "fence0", "f": "fence1", "O": "barrel0"}.get(c)
@@ -261,7 +260,7 @@ class Valley(ravine.Ravine):
         for j in range(int((south - north) / cell)):
             for i in range(int((east - west) / cell)):
                 u, v = west + i * cell, north + j * cell
-                if on_picture(u, v, 160.0) and min(plan.distance(p, u, v) - w for p, w, _ in plan.RIVERS[:2]) < 0.6:
+                if on_picture(u, v, 160.0) and min(zone_plan.distance(p, u, v) - w for p, w, _ in plan.RIVERS[:2]) < 0.6:
                     bm.faces.new((corner(i, j), corner(i, j + 1), corner(i + 1, j + 1), corner(i + 1, j)))
         self.put(self.mesh(bm, mat, True), (0, 0, 0))
 

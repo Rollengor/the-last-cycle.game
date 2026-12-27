@@ -28,6 +28,7 @@ func _run() -> void:
 	var progression: GDScript = load("res://systems/progression.gd")
 	state.call("new_game")
 	var hero: RefCounted = state.get("hero")
+	hero.set("zone", &"test_valley")
 	hero.set("level", 3)
 	hero.set("skill_points", 5)
 	hero.set("attribute_points", 3)
@@ -37,8 +38,8 @@ func _run() -> void:
 	for id: StringName in [&"worn_sword", &"leather_armor", &"living_wood", &"mushroom_spores", &"root_core", &"poisonous_gland"]:
 		hero.call("add", id, 6 if id in [&"living_wood", &"mushroom_spores"] else 2)
 	# Loaded by path, because this script is compiled before the autoloads exist.
-	var world: Node = (load("res://world/prototype.gd") as GDScript).new()
-	world.set("spawns_wolves", false)
+	var world: Node = (load("res://world/zone.gd") as GDScript).new()
+	world.set("spawns_enemies", false)
 	root.add_child(world)
 	if stress:
 		await _stress(world)
@@ -63,7 +64,7 @@ func _tour(world: Node, out: String) -> void:
 	await _shot(out, "1b_swing")
 	await _wait(30)
 	for offset: Vector2 in [Vector2(2.6, 0.0), Vector2(1.2, 1.0), Vector2(0.0, 3.5)]:
-		world.call("spawn_wolf", Vector2(8.5, 12.5) + offset)
+		world.call("spawn_enemy", &"corrupted_wolf", Vector2(8.5, 12.5) + offset)
 	player.set("ground_position", Vector2(8.5, 12.5))
 	player.set("facing", Vector2.RIGHT)
 	await _wait(50)
@@ -133,7 +134,7 @@ func _stress(world: Node) -> void:
 	player.set("max_mana", 1.0e9)
 	player.set("ground_position", Vector2(8.5, 12.5))
 	for i: int in STRESS_WOLVES:
-		var wolf: Node = world.call("spawn_wolf", Vector2(8.5, 12.5) + Vector2.from_angle(TAU * i / STRESS_WOLVES) * 4.0)
+		var wolf: Node = world.call("spawn_enemy", &"corrupted_wolf", Vector2(8.5, 12.5) + Vector2.from_angle(TAU * i / STRESS_WOLVES) * 4.0)
 		wolf.set("max_health", 1.0e9)
 		wolf.set("health", 1.0e9)
 	var intent: RefCounted = player.get("intent")

@@ -1,15 +1,4 @@
-"""The plan of the test map: water, paths, bridges and what stands where.
-
-    python3 tools/art/map_plan.py
-
-writes LAYOUT into world/prototype.gd, one character per square metre, for collision
-and for placing things. tools/art/map.py draws the same plan, so run it afterwards.
-Positions are game ground metres. Rivers and paths run on past the edge of the map.
-"""
-
-import math
-import pathlib
-import re
+"""The test map of the early phases. The tests rely on its positions, so leave it as it is."""
 
 WIDTH, HEIGHT = 34, 38
 
@@ -59,63 +48,13 @@ THINGS = {
           (33, 22), (9, 29 + 7), (14, 36), (19, 33), (25, 33), (33, 28), (4, 26), (16, 26), (20, 23), (22, 2 - 1)],
     "Y": [(10, 3), (11, 22), (23, 17), (29, 8), (33, 12), (26, 34), (6, 26), (15, 3), (3, 13), (33, 37)],
 }
-# Characters that nothing walks through.
-SOLID = "TYRWHAUGIFfO"
 
+# The rendered ground: its top left corner on screen, and its pieces. Other zones leave this to zone_plan.py.
+ORIGIN, PIECES = (-3712, -480), (7, 4)
+ART = "res://assets/pilot/map/"
 
-def distance(points, x, y):
-    best = 1e9
-    for (ax, ay), (bx, by) in zip(points, points[1:]):
-        dx, dy = bx - ax, by - ay
-        t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
-        best = min(best, math.hypot(x - ax - dx * t, y - ay - dy * t))
-    return best
-
-
-def bridge_tiles():
-    return {(x, y) for first, last, _, _ in BRIDGES for x in range(first[0], last[0] + 1) for y in range(first[1], last[1] + 1)}
-
-
-def edge_tree(x, y):
-    """The wood around the map, with gaps and dead trunks."""
-    if not (x == 0 or y == 0 or x == WIDTH - 1 or y == HEIGHT - 1):
-        return "."
-    pick = (x * 7 + y * 13) % 11
-    return {0: "T", 4: "T", 6: "Y", 8: "R", 2: "B"}.get(pick, ".")
-
-
-def layout():
-    bridges = bridge_tiles()
-    grid = []
-    for y in range(HEIGHT):
-        row = []
-        for x in range(WIDTH):
-            cx, cy = x + 0.5, y + 0.5
-            c = edge_tree(x, y)
-            if any(distance(points, cx, cy) < wide - 0.3 for points, wide in PATHS):
-                c = ","
-            for n, (points, wide, _) in enumerate(RIVERS):
-                if distance(points, cx, cy) < wide + 0.15:
-                    c = "^" if n == 2 else "~"
-            if (x, y) in bridges:
-                c = "="
-            row.append(c)
-        grid.append(row)
-    for char, places in THINGS.items():
-        for x, y in places:
-            assert grid[y][x] not in "~^=", "%s at %d,%d stands in water or on a bridge" % (char, x, y)
-            assert grid[y][x] in ".,TYRB", "two things at %d,%d" % (x, y)
-            grid[y][x] = char
-    return ["".join(row) for row in grid]
-
-
-def main():
-    path = pathlib.Path(__file__).resolve().parents[2] / "world/prototype.gd"
-    source = path.read_text()
-    block = "const LAYOUT: Array[String] = [\n" + "".join('\t"%s",\n' % row for row in layout()) + "]"
-    path.write_text(re.sub(r"const LAYOUT: Array\[String\] = \[\n.*?\n\]", lambda _: block, source, flags=re.S))
-    print("\n".join(layout()))
-
-
-if __name__ == "__main__":
-    main()
+NAME_KEY = "ZONE_TEST_VALLEY"
+SAFE = (0, 27, 26, 11)  # x, y, width, depth: enemies stay out.
+PLACES = {"wolf_clearing": (13.5, 13.5, 4.0)}  # Centre and radius.
+DRY = (2,)  # Indices of rivers without water.
+RESPAWN = 6.0

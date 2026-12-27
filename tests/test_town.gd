@@ -2,17 +2,18 @@ extends TestCase
 ## Skills in the running world, the town, its menus, and the whole loop from start to reload.
 
 const OPEN: Vector2 = Vector2(8.5, 12.5)
+const CLEARING: Vector2 = Vector2(13.5, 13.5)
 
 
-func _wolf(world: Prototype, at: Vector2) -> Enemy:
-	var wolf: Enemy = world.spawn_wolf(at)
+func _wolf(world: Zone, at: Vector2) -> Enemy:
+	var wolf: Enemy = world.spawn_enemy(&"corrupted_wolf", at)
 	wolf.set_physics_process(false)
 	wolf.max_health = 1000.0
 	wolf.health = 1000.0
 	return wolf
 
 
-func _npc(world: Prototype, id: StringName) -> Npc:
+func _npc(world: Zone, id: StringName) -> Npc:
 	for node: Node in world.entities.get_children():
 		if node is Npc and (node as Npc).data.id == id:
 			return node
@@ -20,7 +21,7 @@ func _npc(world: Prototype, id: StringName) -> Npc:
 
 
 ## Walks up to someone (by teleporting) and presses interact.
-func _use(world: Prototype, target: Interactable, offset: Vector2 = Vector2(0.0, 0.9)) -> void:
+func _use(world: Zone, target: Interactable, offset: Vector2 = Vector2(0.0, 0.9)) -> void:
 	# Let an earlier interaction finish first.
 	await steps(25)
 	world.player.ground_position = Iso.to_ground(target.position) + offset
@@ -48,7 +49,7 @@ func _read(screen: DialogueScreen) -> void:
 
 
 func test_holding_attack_swings_heavily() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	world.player.ground_position = OPEN
 	var wolf: Enemy = _wolf(world, OPEN + Vector2(1.3, 0.0))
 	world.player.facing = Vector2.RIGHT
@@ -63,7 +64,7 @@ func test_holding_attack_swings_heavily() -> void:
 
 
 func test_every_active_skill_works() -> void:
-	var world: Prototype = await open_world(false)
+	var world: Zone = await open_world(false)
 	var player: Player = world.player
 	for skill: SkillData in Content.skills.values():
 		if not skill.is_active():
@@ -92,9 +93,9 @@ func test_every_active_skill_works() -> void:
 
 
 func test_town_is_safe_and_death_returns_there() -> void:
-	var world: Prototype = await open_world()
-	check(Prototype.TOWN.has_point(world.player.ground_position), "a new game starts in town")
-	var wolf: Enemy = world.spawn_wolf(world.player.ground_position + Vector2(3.0, 0.0))
+	var world: Zone = await open_world()
+	check(world.data.safe_area.has_point(world.player.ground_position), "a new game starts in town")
+	var wolf: Enemy = world.spawn_enemy(&"corrupted_wolf", world.player.ground_position + Vector2(3.0, 0.0))
 	await steps(90)
 	check(wolf.target == null, "wolves ignore a hero in town")
 	var hit: HitInfo = HitInfo.new()
@@ -105,7 +106,7 @@ func test_town_is_safe_and_death_returns_there() -> void:
 
 
 func test_every_npc_and_resource_can_be_reached() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	await steps(5)
 	var map: RID = world.get_world_2d().navigation_map
 	var from: Vector2 = world.player.position
@@ -120,7 +121,7 @@ func test_every_npc_and_resource_can_be_reached() -> void:
 
 
 func test_gathering_grows_back_and_shards_do_not() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var spores: GatherNode
 	var shard: GatherNode
 	for node: Node in world.entities.get_children():
@@ -140,7 +141,7 @@ func test_gathering_grows_back_and_shards_do_not() -> void:
 
 
 func test_menus_pause_and_close() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	world.hud.menu_button.pressed.emit()
 	await steps(2)
 	check(world.menus.top() is PauseScreen and tree.paused, "paused")
@@ -157,7 +158,7 @@ func test_menus_pause_and_close() -> void:
 func test_language_changes_at_once() -> void:
 	var before: String = Settings.chosen_language
 	Settings.set_language("en")
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	world.menus.open(SettingsScreen.new())
 	await steps(2)
 	check(tr("MENU_PAUSE") == "Paused", "English first")
@@ -170,7 +171,7 @@ func test_language_changes_at_once() -> void:
 
 
 func test_character_and_skill_screens_spend_points() -> void:
-	var world: Prototype = await open_world(false)
+	var world: Zone = await open_world(false)
 	GameState.hero.attribute_points = 1
 	world.menus.open(CharacterScreen.new())
 	await steps(2)
@@ -187,7 +188,7 @@ func test_character_and_skill_screens_spend_points() -> void:
 
 
 func test_touching_the_menu_button_opens_the_menu() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	await steps(3)
 	var at: Vector2 = world.hud.menu_button.get_global_rect().get_center()
 	for pressed: bool in [true, false]:
@@ -213,7 +214,7 @@ func test_main_menu_asks_before_replacing_a_save() -> void:
 
 
 func test_full_loop_then_reload() -> void:
-	var world: Prototype = await open_world(false)
+	var world: Zone = await open_world(false)
 	GameState.autosave = true
 	var hero: HeroState = GameState.hero
 
@@ -248,11 +249,11 @@ func test_full_loop_then_reload() -> void:
 	check(QuestLog.is_done(hero, &"heart_of_the_cycle"), "intro done")
 
 	# Hunt in the clearing, collecting what drops.
-	world.player.ground_position = Prototype.CLEARING
+	world.player.ground_position = CLEARING
 	await steps(3)
 	check(QuestLog.progress(hero, Content.quests[&"wolves_at_the_door"], 0) == 1, "found the clearing")
 	for i: int in 5:
-		var wolf: Enemy = world.spawn_wolf(Prototype.CLEARING + Vector2(1.5, 0.0))
+		var wolf: Enemy = world.spawn_enemy(&"corrupted_wolf", CLEARING + Vector2(1.5, 0.0))
 		wolf.set_physics_process(false)
 		var hit: HitInfo = HitInfo.new()
 		hit.amount = 1000
@@ -302,8 +303,8 @@ func test_full_loop_then_reload() -> void:
 	GameState.new_game()
 	check(GameState.load_game(), "loaded")
 	check(GameState.hero.to_dict() == expected, "same progress")
-	var again: Prototype = Prototype.new()
-	again.spawns_wolves = false
+	var again: Zone = Zone.new()
+	again.spawns_enemies = false
 	tree.root.add_child(again)
 	await steps(3)
 	check(again.player.ground_position.distance_to(stood) < 0.2, "same place")

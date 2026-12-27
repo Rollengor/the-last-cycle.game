@@ -61,7 +61,16 @@ Folders are created when first needed.
 - **Saves** are versioned JSON in `user://`, written to a temporary file and swapped, with one backup. Only ids are stored, and Resource files are never loaded from a save, because they can contain code. Only version 1 exists so far; `SaveService._migrate` is where later formats are converted.
 - Autosave happens after any change to the hero, and when the app is paused, loses focus or closes.
 
+## Zones
+
+A region is a few zones. Only one is loaded at a time.
+
+- The plan in `tools/art/zones/` is the single source: it gives both the rendered ground and `ZoneData` (collision, things, people, enemies, exits), so the picture and the collision cannot drift apart.
+- `Zone` builds the zone that `HeroState.zone` names. `Travel` fades out, loads the next zone's pictures in the background, and swaps the scene. Nothing is saved while travelling.
+- An exit can stay closed until a quest is accepted. A fallen hero returns to the zone's `retreat`.
+- A save from before zones existed keeps its progress and starts in the first zone.
+
 ## Planned for later phases
 
 - **Bosses** share a phase runner driven by data. Only unique attacks get a script.
-- Region scenes, a world map and a minimap (Phase 4a).
+- A world map, once there is a second region.

@@ -1,83 +1,45 @@
-class_name Prototype
+class_name Zone
 extends Node2D
-## The test map: a Springlands clearing with wolves and a small Willowbrook to the south.
-## Real regions will be scenes made in the editor.
+## One place in the world, built from ZoneData: ground, things, people and enemies.
 
-## Written by tools/art/map_plan.py; change the map there.
-## . grass   , path   ~ water   ^ chasm   = bridge   T tree   Y dead tree   R rock   B bush   w wolf
-## W ruin wall   H house   A arch   U altar   G grave   I lantern   F f fence   O barrel
-## P clearing   S start in town   E M t L Npcs (Edward, Mira, Bran, Lina) and Z Tom
-## x sword shard   m spores   s web   r old root   n fallen branch   (M and m differ)
-const LAYOUT: Array[String] = [
-	"T...YB...RTT.,,YB~~.RTT...YB...RTT",
-	"B............,,..~~...T..........B",
-	"T...T.B.T....,,.~~~..f.WW...W....T",
-	"Y.....m...Y.R,.Y~~~..f.O..A..W...Y",
-	"R....WWW.....,..~~~.TfW.........RR",
-	"...T.W.......,..~~~...W...U...W...",
-	".....W......w,...~~...wr.,....W...",
-	"..B..........,...~~...I.,,........",
-	".........T...,.I.~~...,,.....Y.T..",
-	"...m.........,,,=====,R.........n.",
-	"...R.........,,,=====,,,...w......",
-	"T..........B.,...~~~..B.,,,......T",
-	"B.....n......,...~~~...B...,,..R.Y",
-	"T..Y.w.......P...~~~~~~.B....,...T",
-	"YR...........,...~~~~~~~~~...,...Y",
-	"R.T......T...,...~~....~~~~BI,...R",
-	".............,..~~~..s...~~~~==...",
-	"...FF.....R..,..~~~w.TwY...~~==~~~",
-	".....T.W....,,...~~.....R....==~~~",
-	"......WWx.w.,,...~~..........==...",
-	"...R.........,...~~.....T....==...",
-	"..B^^^.r.....,.f.~~..Bs......,....",
-	"^^^^^^^..R.Y.,.f~~~.......,,,,..wT",
-	"^^^^^^.......,..~~~.T....==......B",
-	"^^^..........,...~~~~....==~~....T",
-	"Y.........B..,....~~~~~~~==~~~~~~~",
-	"R...T.Y......,..T..~~~~~~==~~~~~~~",
-	"..HH.......E,,.....HH.~~.==....~~~",
-	"..HH....Z...,,.L...HH..sI==.....BT",
-	"....O,,,,,.I,........Osm,m........",
-	".,,,,.....,,S,,,,,,,,,,....FFF.FF.",
-	",.....M....,,..I.....mm.m..f.G.G.G",
-	"..........t,...............f......",
-	"T.....B..O.,...FFF.T.....T..G.G.GT",
-	"B.HH...B..,..........HH...Yf.....B",
-	"T.HH......,..........HH....f.G.G.T",
-	"Y.....n..T....T........n.........Y",
-	"RTT...YB.,.RTT...YB...RTT...YB...Y",
-]
-const WOLF: EnemyData = preload("res://data/enemies/corrupted_wolf.tres")
+## The characters of ZoneData.layout:
+## . grass   , path   ~ water   ^ chasm   = bridge   T tree   Y dead tree   R rock   B bush
+## W ruin wall   H house   A arch   U altar   G grave   I lantern   F f fence   O barrel   S start
+## People, things to gather and enemies are listed below.
+const NPCS: Dictionary[String, StringName] = {"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom"}
+const GATHER: Dictionary[String, StringName] = {
+	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
+}
+const ENEMIES: Dictionary[String, StringName] = {"w": &"corrupted_wolf"}
+## Layout characters that the hero cannot stand on.
+const BLOCKED: String = "TYRWHAUGIFfO~^"
 const ART: String = "res://assets/pilot/world/"
 ## Pixels each picture reaches below its ground position. Must match tools/art/map.py.
 const DROPS: Dictionary[String, float] = {
 	"tree": 48.0, "rock": 32.0, "bush": 24.0, "wall": 32.0, "house": 32.0, "arch": 40.0, "altar": 32.0, "grave": 22.0,
 	"lantern": 24.0, "fence": 30.0, "barrel": 20.0,
 }
-## Layout characters that the hero cannot stand on.
-const BLOCKED: String = "TYRWHAUGIFfO~^"
-## The rendered ground: its top left corner on screen, and the size and number of its pieces.
-const GROUND_ART: String = "res://assets/pilot/map/ground_%d_%d.webp"
-const GROUND_ORIGIN: Vector2 = Vector2(-3712.0, -480.0)
 const GROUND_PIECE: Vector2 = Vector2(1024.0, 800.0)
-const GROUND_PIECES: Vector2i = Vector2i(7, 4)
 ## Texture pixels per world pixel. The camera shows the world small enough for this to be sharp.
 const GROUND_SCALE: float = 0.75
 ## Pale air towards the top of the screen.
 const HAZE: Color = Color(0.69, 0.745, 0.737)
-const RESPAWN_DELAY: float = 6.0
+## Enemies only appear this far from the hero, in metres: out of sight.
+const SPAWN_DISTANCE: float = 14.0
 const NAVIGATION_MARGIN: float = 34.0
 const EDGE_THICKNESS: float = 1.0
-## The town, where wolves do not come.
-const TOWN: Rect2 = Rect2(0.0, 27.0, 26.0, 11.0)
-const CLEARING: Vector2 = Vector2(13.5, 13.5)
-const CLEARING_RADIUS: float = 4.0
-const NPCS: Dictionary[String, StringName] = {"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom"}
-const GATHER: Dictionary[String, StringName] = {
-	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
-}
 
+
+## A place where an enemy lives.
+class Spawn:
+	var id: StringName
+	var ground: Vector2
+	var enemy: Enemy
+	var wait: float = 0.0
+
+
+## Defaults to the zone the hero is in.
+var data: ZoneData
 var player: Player
 var camera: FollowCamera
 var hud: Hud
@@ -85,17 +47,20 @@ var menus: Menus
 var entities: NavigationRegion2D
 var projectiles: Projectiles
 ## Set to false to place enemies by hand, as the tests do.
-var spawns_wolves: bool = true
-var _wolf_spawns: Array[Vector2] = []
+var spawns_enemies: bool = true
+var _spawns: Array[Spawn] = []
 var _start: Vector2
-var _respawn_left: float = 0.0
+## The closed exit the hero is standing in, so that it is explained only once.
+var _refused: ZoneExit
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	if data == null:
+		data = Content.zones[GameState.hero.zone]
 	entities = NavigationRegion2D.new()
 	entities.y_sort_enabled = true
-	Enemy.safe_zone = TOWN
+	Enemy.safe_zone = data.safe_area
 	add_child(_build_ground())
 	add_child(entities)
 	_build_objects()
@@ -109,7 +74,7 @@ func _ready() -> void:
 	entities.add_child(player)
 	add_child(Feedback.new())
 	add_child(_build_haze())
-	camera = FollowCamera.new(player, map_size())
+	camera = FollowCamera.new(player, data.size())
 	add_child(camera)
 	menus = Menus.new(player)
 	add_child(menus)
@@ -119,39 +84,66 @@ func _ready() -> void:
 	_apply_settings()
 	EventBus.before_save.connect(_on_before_save)
 	EventBus.combatant_died.connect(_on_combatant_died)
-	if spawns_wolves:
-		_spawn_pack()
+	if spawns_enemies:
+		for spawn: Spawn in _spawns:
+			if spawn.ground.distance_to(player.ground_position) > Content.enemies[spawn.id].notice_range:
+				_fill(spawn)
 
 
 func _physics_process(delta: float) -> void:
-	if player.ground_position.distance_to(CLEARING) < CLEARING_RADIUS:
-		var reached: bool = GameState.hero.flags.get(&"at_clearing", false)
-		if not reached or _needs_clearing():
-			GameState.hero.flags[&"at_clearing"] = true
-			EventBus.place_reached.emit(&"wolf_clearing")
-	if not spawns_wolves or not Combatant.members(Combatant.Team.ENEMY).is_empty() or not player.is_alive():
+	if not player.is_alive() or Travel.busy:
 		return
-	_respawn_left -= delta
-	if _respawn_left <= 0.0:
-		_spawn_pack()
+	for id: StringName in data.places:
+		var place: Vector3 = data.places[id]
+		if player.ground_position.distance_to(Vector2(place.x, place.y)) < place.z and _is_wanted(id):
+			EventBus.place_reached.emit(id)
+	_check_exits()
+	if spawns_enemies:
+		_refill(delta)
 
 
-func _needs_clearing() -> bool:
-	for quest: QuestData in Content.quests.values():
-		if QuestLog.state(GameState.hero, quest) != QuestLog.State.ACTIVE:
-			continue
+## True while an active quest waits for the hero to reach the place.
+func _is_wanted(place: StringName) -> bool:
+	for id: StringName in GameState.hero.quests:
+		var quest: QuestData = Content.quests[id]
 		for i: int in quest.objectives.size():
 			var objective: ObjectiveData = quest.objectives[i]
-			if objective.type == ObjectiveData.Type.REACH and QuestLog.progress(GameState.hero, quest, i) < objective.count:
+			if objective.type == ObjectiveData.Type.REACH and objective.target == place \
+					and not QuestLog.is_done(GameState.hero, id) and QuestLog.progress(GameState.hero, quest, i) < objective.count:
 				return true
 	return false
 
 
+func _check_exits() -> void:
+	for exit: ZoneExit in data.exits:
+		if not exit.area.has_point(player.ground_position):
+			continue
+		if exit.is_open(GameState.hero):
+			Travel.go(exit.zone, exit.arrival)
+		elif _refused != exit:
+			_refused = exit
+			EventBus.notice.emit(tr("NOTICE_ROAD_CLOSED"))
+		return
+	_refused = null
+
+
+func _refill(delta: float) -> void:
+	for spawn: Spawn in _spawns:
+		if is_instance_valid(spawn.enemy):
+			continue
+		spawn.wait -= delta
+		if spawn.wait <= 0.0 and spawn.ground.distance_to(player.ground_position) > SPAWN_DISTANCE:
+			_fill(spawn)
+
+
+func _fill(spawn: Spawn) -> void:
+	spawn.enemy = spawn_enemy(spawn.id, spawn.ground)
+	spawn.wait = data.respawn
+
+
 func _is_walkable(ground: Vector2) -> bool:
-	var cell: Vector2i = Vector2i(ground.floor())
-	if ground == Vector2.ZERO or cell.y < 0 or cell.y >= LAYOUT.size() or cell.x < 0 or cell.x >= LAYOUT[0].length():
-		return false
-	return not BLOCKED.contains(LAYOUT[cell.y][cell.x])
+	var tile: String = data.tile(ground)
+	return ground != Vector2.ZERO and tile != "" and not BLOCKED.contains(tile)
 
 
 func _apply_settings() -> void:
@@ -164,25 +156,22 @@ func _on_before_save() -> void:
 	player_position_to_hero()
 
 
+## A fallen hero continues from the start of the zone to retreat to.
 func player_position_to_hero() -> void:
+	if Travel.busy:
+		return
+	GameState.hero.zone = data.id if player.is_alive() else retreat()
 	GameState.hero.position = player.ground_position if player.is_alive() else Vector2.ZERO
 
 
-func map_size() -> Vector2:
-	return Vector2(LAYOUT[0].length(), LAYOUT.size())
+func retreat() -> StringName:
+	return data.id if data.retreat == &"" else data.retreat
 
 
-func spawn_wolf(ground: Vector2) -> Enemy:
-	var wolf: Enemy = Enemy.create(WOLF, ground)
-	entities.add_child(wolf)
-	return wolf
-
-
-func _spawn_pack() -> void:
-	_respawn_left = RESPAWN_DELAY
-	for spawn: Vector2 in _wolf_spawns:
-		if spawn.distance_to(player.ground_position) > WOLF.notice_range and not TOWN.has_point(spawn):
-			spawn_wolf(spawn)
+func spawn_enemy(id: StringName, ground: Vector2) -> Enemy:
+	var enemy: Enemy = Enemy.create(Content.enemies[id], ground)
+	entities.add_child(enemy)
+	return enemy
 
 
 func _on_combatant_died(combatant: Combatant) -> void:
@@ -200,12 +189,12 @@ func _build_ground() -> Node2D:
 	var ground: Node2D = Node2D.new()
 	ground.name = "Ground"
 	ground.z_index = -10
-	for y: int in GROUND_PIECES.y:
-		for x: int in GROUND_PIECES.x:
+	for y: int in data.ground_pieces.y:
+		for x: int in data.ground_pieces.x:
 			var piece: Sprite2D = Sprite2D.new()
-			piece.texture = load(GROUND_ART % [x, y])
+			piece.texture = load(data.ground_path(x, y))
 			piece.centered = false
-			piece.position = GROUND_ORIGIN + Vector2(x, y) * GROUND_PIECE
+			piece.position = data.ground_origin + Vector2(x, y) * GROUND_PIECE
 			piece.scale = Vector2.ONE / GROUND_SCALE
 			ground.add_child(piece)
 	return ground
@@ -232,10 +221,10 @@ func _build_haze() -> CanvasLayer:
 
 
 func _build_objects() -> void:
-	for y: int in LAYOUT.size():
-		for x: int in LAYOUT[y].length():
+	for y: int in data.layout.size():
+		for x: int in data.layout[y].length():
 			var center: Vector2 = Vector2(x + 0.5, y + 0.5)
-			match LAYOUT[y][x]:
+			match data.layout[y][x]:
 				# The variants match prop_names in tools/art/map.py, which draws the shadows.
 				"T":
 					_add_prop("tree_a%d" % ((x + y * 2) % 3), center, Iso.circle_polygon(0.3))
@@ -270,14 +259,17 @@ func _build_objects() -> void:
 					entities.add_child(_static_body(center, Iso.box_polygon(Vector2.ONE), Iso.PHYSICS_WATER))
 				"S":
 					_start = center
-				"w":
-					_wolf_spawns.append(center)
 				var other:
 					if NPCS.has(other):
 						entities.add_child(Npc.create(Content.npcs[NPCS[other]], center))
 						entities.add_child(_static_body(center, Iso.circle_polygon(0.35), Iso.PHYSICS_SOLID))
 					elif GATHER.has(other):
-						entities.add_child(GatherNode.create(Content.gathers[GATHER[other]], center))
+						entities.add_child(GatherNode.create(Content.gathers[GATHER[other]], center, data.id))
+					elif ENEMIES.has(other):
+						var spawn: Spawn = Spawn.new()
+						spawn.id = ENEMIES[other]
+						spawn.ground = center
+						_spawns.append(spawn)
 
 
 func _add_prop(art: String, ground: Vector2, collision: PackedVector2Array) -> void:
@@ -302,7 +294,7 @@ func _static_body(ground: Vector2, polygon: PackedVector2Array, layer: int) -> S
 
 
 func _build_edges() -> void:
-	var size: Vector2 = map_size()
+	var size: Vector2 = data.size()
 	var half: float = EDGE_THICKNESS * 0.5
 	var along_x: PackedVector2Array = Iso.box_polygon(Vector2(size.x, EDGE_THICKNESS))
 	var along_y: PackedVector2Array = Iso.box_polygon(Vector2(EDGE_THICKNESS, size.y))
@@ -313,7 +305,7 @@ func _build_edges() -> void:
 
 
 func _bake_navigation() -> void:
-	var size: Vector2 = map_size()
+	var size: Vector2 = data.size()
 	var mesh: NavigationPolygon = NavigationPolygon.new()
 	mesh.agent_radius = NAVIGATION_MARGIN
 	mesh.parsed_geometry_type = NavigationPolygon.PARSED_GEOMETRY_STATIC_COLLIDERS

@@ -4,14 +4,14 @@ extends TestCase
 const OPEN: Vector2 = Vector2(8.5, 12.5)
 
 
-func _place(world: Prototype) -> Player:
+func _place(world: Zone) -> Player:
 	world.player.ground_position = OPEN
 	world.player.reset_physics_interpolation()
 	return world.player
 
 
 func test_runs_at_the_same_ground_speed_in_every_direction() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	for stick: Vector2 in [Vector2.RIGHT, Vector2.DOWN, Vector2(-1, -1).normalized()]:
 		var player: Player = _place(world)
 		await steps(2)
@@ -25,15 +25,15 @@ func test_runs_at_the_same_ground_speed_in_every_direction() -> void:
 
 
 func test_ground_pictures_cover_the_view() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var pieces: Array[Node] = world.get_node("Ground").get_children()
 	var covered: Rect2 = Rect2((pieces[0] as Sprite2D).position, Vector2.ZERO)
 	for piece: Sprite2D in pieces:
-		check(piece.texture.get_size() == Prototype.GROUND_PIECE * Prototype.GROUND_SCALE, "size of %s" % piece.texture.resource_path)
+		check(piece.texture.get_size() == Zone.GROUND_PIECE * Zone.GROUND_SCALE, "size of %s" % piece.texture.resource_path)
 		covered = covered.merge(Rect2(piece.position, piece.texture.get_size() * piece.scale))
 	# The furthest the camera can see on a 20:9 screen.
 	var half: Vector2 = Vector2(1600.0, 720.0) * 0.5 / FollowCamera.ZOOM
-	var size: Vector2 = world.map_size()
+	var size: Vector2 = world.data.size()
 	for x: float in [FollowCamera.EDGE, size.x - FollowCamera.EDGE]:
 		for y: float in [FollowCamera.EDGE, size.y - FollowCamera.EDGE]:
 			var middle: Vector2 = Iso.to_screen(Vector2(x, y)) + Vector2(0.0, -40.0)
@@ -41,7 +41,7 @@ func test_ground_pictures_cover_the_view() -> void:
 
 
 func test_walls_and_water_block() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = world.player
 	player.ground_position = Vector2(16.0, 12.5)
 	await steps(2)
@@ -59,9 +59,9 @@ func test_walls_and_water_block() -> void:
 
 
 func test_one_hit_per_swing() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
-	var wolf: Enemy = world.spawn_wolf(OPEN + Vector2(1.2, 0.0))
+	var wolf: Enemy = world.spawn_enemy(&"corrupted_wolf", OPEN + Vector2(1.2, 0.0))
 	wolf.set_physics_process(false)
 	player.facing = Vector2.RIGHT
 	var hits: Array[int] = [0]
@@ -74,9 +74,9 @@ func test_one_hit_per_swing() -> void:
 
 
 func test_basic_attack_kills_a_wolf_in_three_to_five_hits() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
-	var wolf: Enemy = world.spawn_wolf(OPEN + Vector2(1.2, 0.0))
+	var wolf: Enemy = world.spawn_enemy(&"corrupted_wolf", OPEN + Vector2(1.2, 0.0))
 	wolf.set_physics_process(false)
 	player.facing = Vector2.RIGHT
 	var hits: Array[int] = [0]
@@ -94,7 +94,7 @@ func test_basic_attack_kills_a_wolf_in_three_to_five_hits() -> void:
 
 
 func test_dodge_avoids_damage_and_then_ends() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
 	var hit: HitInfo = HitInfo.new()
 	hit.amount = 10
@@ -108,7 +108,7 @@ func test_dodge_avoids_damage_and_then_ends() -> void:
 
 
 func test_dodge_cancels_an_attack_windup() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
 	player.intent.press(&"attack")
 	await steps(3)
@@ -119,9 +119,9 @@ func test_dodge_cancels_an_attack_windup() -> void:
 
 
 func test_fireball_costs_mana_cools_down_and_hurts() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
-	var wolf: Enemy = world.spawn_wolf(OPEN + Vector2(4.0, 0.0))
+	var wolf: Enemy = world.spawn_enemy(&"corrupted_wolf", OPEN + Vector2(4.0, 0.0))
 	wolf.set_physics_process(false)
 	player.facing = Vector2.RIGHT
 	player.intent.press(&"skill1")
@@ -138,7 +138,7 @@ func test_fireball_costs_mana_cools_down_and_hurts() -> void:
 
 
 func test_projectiles_reuse_nodes() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
 	var before: int = world.projectiles.pool.created
 	for i: int in 20:
@@ -148,7 +148,7 @@ func test_projectiles_reuse_nodes() -> void:
 
 
 func test_potion_heals_once() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
 	player.health = 30.0
 	player.intent.press(&"health_potion")
@@ -158,7 +158,7 @@ func test_potion_heals_once() -> void:
 
 
 func test_pickup_is_collected() -> void:
-	var world: Prototype = await open_world()
+	var world: Zone = await open_world()
 	var player: Player = _place(world)
 	var wood: ItemData = load("res://data/items/living_wood.tres")
 	world.entities.add_child(Pickup.create(wood, 2, OPEN + Vector2(1.0, 0.0)))

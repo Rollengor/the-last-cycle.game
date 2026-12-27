@@ -6,6 +6,7 @@ signal changed
 const PATH: String = "user://settings.cfg"
 const DEFAULTS: Dictionary[StringName, float] = {
 	&"volume": 1.0, &"screen_shake": 1.0, &"stick_sensitivity": 1.15, &"aim_assist": 40.0,
+	&"show_fps": 0.0,
 }
 
 ## Language code to its own name.

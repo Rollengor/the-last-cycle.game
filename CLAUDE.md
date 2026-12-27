@@ -31,11 +31,12 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - `Combatant.members(team)` lists the living fighters.
 - **Progress:** `GameState.hero` (`HeroState`) is the only lasting state; call `GameState.changed()` after altering it. Rules are in `systems/`, and `Stats.compute` is the only place bonuses add up. See `docs/ARCHITECTURE.md`.
 - **UI:** `Menus` stacks `Screen`s over a paused game. A screen rebuilds itself from state in `build()`; call `refresh()`, never rebuild inside a button press.
-- The test map is planned in `tools/art/map_plan.py`, which writes `LAYOUT` in `world/prototype.gd`; don't edit `LAYOUT` by hand. After changing the plan, run `python3 tools/art/map_plan.py`, then `tools/art/build.sh` (Blender 5.2; it reports progress in `build/progress/`) to draw it.
+- **Zones:** each place is planned in `tools/art/zones/ID.py`. `python3 tools/art/zone_plan.py` turns the plans into `data/zones/ID.tres`, and `tools/art/build.sh` (Blender 5.2; it reports progress in `build/progress/`) draws them. Don't edit the `.tres` by hand. `world/zone.gd` builds the running zone, and `Travel` moves the hero between zones.
+- Leave the `test_valley` zone as it is: the tests depend on its positions.
 - The camera shows the world small (`FollowCamera.ZOOM`). Text placed in the world needs `FollowCamera.TEXT_SCALE`, and pictures need mipmaps.
 - Keep `editor/export/convert_text_resources_to_binary` off: the conversion emptied every `PackedStringArray` property in the exported game. Tests run from the project, so they cannot see export-only faults.
 - Load data folders with `ResourceLoader.list_directory`, not `DirAccess`, which sees different names in an exported game.
-- `world/prototype.gd` is a temporary test map built from text. Real regions will be editor scenes. Enemies can't navigate corridors one tile wide.
+- Enemies can't navigate corridors one tile wide.
 
 ## Rules
 
@@ -43,7 +44,7 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - Visible text uses keys from `locale/text.csv`, which has an English and a Ukrainian column; fill both. Prefer phrasings that need no plural or case forms ("Coins: 5"). Give a `Control` the key itself where possible, so that it follows a language change.
 - Type every variable and return value.
 - Pool anything created during combat (`core/node_pool.gd`).
-- Tests must use `open_world()` or `new_hero()`, which redirect the save file and turn autosave off.
+- Tests must use `open_world()` (the test valley, unless given a zone) or `new_hero()`, which redirect the save file and turn autosave off.
 - Scripts run with `-s` must not name autoloads or classes that use them; load those at run time.
 - Never present anything in `assets/placeholders/` as final. Keep `docs/PLACEHOLDERS.md` current.
 - Mobile performance is unverified until it is measured on a phone.

@@ -42,6 +42,7 @@ func _ready() -> void:
 	_messages.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_area.add_child(_messages)
 	_add_notice()
+	_area.add_child(FrameCounter.new())
 	_build_defeat_screen()
 	_player.health_changed.connect(_on_health_changed)
 	_player.mana_changed.connect(func(current: float, maximum: float) -> void: _fill(_mana, current, maximum))
@@ -220,8 +221,7 @@ func _show_message(text: String) -> void:
 	fade.tween_callback(label.queue_free)
 
 
-## Back to town, keeping everything.
+## Back to safety, keeping everything. The zone has already set where that is.
 func _restart() -> void:
-	GameState.hero.position = Vector2.ZERO
-	GameState.request_save()
-	get_tree().reload_current_scene()
+	EventBus.before_save.emit()
+	Travel.go(GameState.hero.zone, Vector2.ZERO)

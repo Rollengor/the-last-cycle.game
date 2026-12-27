@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://world/zone_data.gd" id="main"]
+[ext_resource type="Script" path="res://world/zone_exit.gd" id="exit"]
+
+[resource]
+script = ExtResource("main")
+id = &"test_valley"
+name_key = "ZONE_TEST_VALLEY"
+layout = PackedStringArray("T...YB...RTT.,,YB~~.RTT...YB...RTT", "B............,,..~~...T..........B", "T...T.B.T....,,.~~~..f.WW...W....T", "Y.....m...Y.R,.Y~~~..f.O..A..W...Y", "R....WWW.....,..~~~.TfW.........RR", "...T.W.......,..~~~...W...U...W...", ".....W......w,...~~...wr.,....W...", "..B..........,...~~...I.,,........", ".........T...,.I.~~...,,.....Y.T..", "...m.........,,,=====,R.........n.", "...R.........,,,=====,,,...w......", "T..........B.,...~~~..B.,,,......T", "B.....n......,...~~~...B...,,..R.Y", "T..Y.w.......P...~~~~~~.B....,...T", "YR...........,...~~~~~~~~~...,...Y", "R.T......T...,...~~....~~~~BI,...R", ".............,..~~~..s...~~~~==...", "...FF.....R..,..~~~w.TwY...~~==~~~", ".....T.W....,,...~~.....R....==~~~", "......WWx.w.,,...~~..........==...", "...R.........,...~~.....T....==...", "..B^^^.r.....,.f.~~..Bs......,....", "^^^^^^^..R.Y.,.f~~~.......,,,,..wT", "^^^^^^.......,..~~~.T....==......B", "^^^..........,...~~~~....==~~....T", "Y.........B..,....~~~~~~~==~~~~~~~", "R...T.Y......,..T..~~~~~~==~~~~~~~", "..HH.......E,,.....HH.~~.==....~~~", "..HH....Z...,,.L...HH..sI==.....BT", "....O,,,,,.I,........Osm,m........", ".,,,,.....,,S,,,,,,,,,,....FFF.FF.", ",.....M....,,..I.....mm.m..f.G.G.G", "..........t,...............f......", "T.....B..O.,...FFF.T.....T..G.G.GT", "B.HH...B..,..........HH...Yf.....B", "T.HH......,..........HH....f.G.G.T", "Y.....n..T....T........n.........Y", "RTT...YB.,.RTT...YB...RTT...YB...Y")
+art = "res://assets/pilot/map/"
+ground_origin = Vector2(-3712, -480)
+ground_pieces = Vector2i(7, 4)
+safe_area = Rect2(0, 27, 26, 11)
+places = Dictionary[StringName, Vector3]({&"wolf_clearing": Vector3(13.5, 13.5, 4)})
+exits = Array[ExtResource("exit")]([])
+retreat = &""
+respawn = 6.0
