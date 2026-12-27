@@ -6,14 +6,16 @@ Frame sizes and layout follow [ASSET_SPEC.md](ASSET_SPEC.md), so final sheets wi
 
 | Files | Stands in for |
 | --- | --- |
-| `hero/hero_*.png` | Hero: idle, walk, run, attack, skill, dodge, hit, death |
+| `hero/hero_*.png` | Hero: idle, walk, run, attack, heavy, skill, interact, dodge, hit, death |
+| `npc/*.png` | Willowbrook townspeople: idle |
 | `wolf/wolf_*.png` | Corrupted Wolf: idle, walk, run, attack (includes the wind-up), hit, death |
 | `world/ground.png` (grass, path, water) | Springlands ground tiles, including shore and path edges, which don't exist yet |
-| `world/tree_*`, `rock`, `bush`, `wall` | Springlands props |
+| `world/tree_*`, `rock`, `bush`, `wall`, `house` | Springlands props |
+| `world/spores`, `web`, `root`, `shard`, `branch` | Gather points |
 | `effects/fireball.png` | Fireball animation |
-| `ui/*.png` | Button and item icons. `skill.png` is also the app icon. |
+| `ui/*.png` | Button, item and skill icons. `skill_fireball.png` is also the app icon. |
 | `audio/*.wav` | All sounds. There is no music or ambience yet. |
 
-Also temporary, but drawn in code: the slash trail and burst (`combat/feedback.gd`), joystick and button frames (`ui/touch_controls.gd`), bars and defeat screen (`ui/hud.gd`), and Godot's default font.
+Also temporary, but drawn in code: the slash trail and burst (`combat/feedback.gd`), joystick and button frames (`ui/touch_controls.gd`), bars and defeat screen (`ui/hud.gd`), all menus (`ui/ui_theme.gd`), and Godot's default font.
 
 The attack warning (`combat/telegraph.gd`) is also drawn in code, but on purpose: it must match the hit area exactly.

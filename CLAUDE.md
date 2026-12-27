@@ -8,11 +8,11 @@ The Last Cycle is an isometric 2D action RPG for Android and iOS. **Godot 4.8, t
 
 ```sh
 godot --headless --path . --import                                    # after a clone, or after adding assets, translations or class_name scripts
-godot --path .                                                        # play
+godot --path .                                                        # play (starts at the title screen)
 godot --headless --fixed-fps 60 --path . -s tests/run_tests.gd        # all tests
 godot --headless --fixed-fps 60 --path . -s tests/run_tests.gd -- --filter=test_wolf/          # one file
 godot --headless --fixed-fps 60 --path . -s tests/run_tests.gd -- --filter=test_potion_heals   # one test
-godot --path . --resolution 1600x720 -s tools/capture.gd -- --out=DIR # screenshots of a scripted fight (needs a display)
+godot --path . --resolution 1600x720 -s tools/capture.gd -- --out=DIR # screenshots of town, a scripted fight and every menu (needs a display)
 godot --path . -s tools/capture.gd -- --stress                        # frame times with 15 wolves
 godot --headless --path . --export-debug "Android debug" build/the-last-cycle-debug.apk  # arm64 test APK
 tools/make_placeholders.sh                                            # regenerate placeholder art and sound (needs a display)
@@ -28,7 +28,10 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - **Combat flow:** devices fill `PlayerIntent` → `Player` state machine → `AttackRunner` steps through `AttackData` timing → `HitShape` geometry → `Combatant.receive_hit()` → `EventBus`. Feedback, audio and camera only listen; they never change an outcome.
 - `Player` and `Enemy` share `Combatant` and `AttackRunner`. Enemies are configured by `EnemyData`, not subclasses.
 - `Combatant.members(team)` lists the living fighters.
-- `world/prototype.gd` is a temporary test map built from text. Real regions will be editor scenes.
+- **Progress:** `GameState.hero` (`HeroState`) is the only lasting state; call `GameState.changed()` after altering it. Rules are in `systems/`, and `Stats.compute` is the only place bonuses add up. See `docs/ARCHITECTURE.md`.
+- **UI:** `Menus` stacks `Screen`s over a paused game. A screen rebuilds itself from state in `build()`; call `refresh()`, never rebuild inside a button press.
+- Load data folders with `ResourceLoader.list_directory`, not `DirAccess`, which sees different names in an exported game.
+- `world/prototype.gd` is a temporary test map built from text. Real regions will be editor scenes. Enemies can't navigate corridors one tile wide.
 
 ## Rules
 
@@ -36,6 +39,7 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - Visible text uses keys from `locale/text.csv`.
 - Type every variable and return value.
 - Pool anything created during combat (`core/node_pool.gd`).
+- Tests must use `open_world()` or `new_hero()`, which redirect the save file and turn autosave off.
 - Scripts run with `-s` must not name autoloads or classes that use them; load those at run time.
 - Never present anything in `assets/placeholders/` as final. Keep `docs/PLACEHOLDERS.md` current.
 - Mobile performance is unverified until it is measured on a phone.

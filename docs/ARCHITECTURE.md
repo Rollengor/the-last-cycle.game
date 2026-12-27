@@ -31,12 +31,12 @@ touch / keyboard / gamepad -> PlayerIntent -> Player state machine
 
 | Folder | Contents |
 | --- | --- |
-| `core/` | coordinates, event bus, audio |
+| `core/` | coordinates, event bus, audio, content database, game state, saves, settings, input |
 | `actors/` | combatant base, player, enemies |
 | `combat/` | attacks, hit shapes, projectiles, pools, feedback |
-| `systems/` | loot; later progression, inventory, crafting, quests, dialogue, saves |
-| `world/` | regions and props |
-| `ui/` | HUD and touch controls |
+| `systems/` | hero state, stats, progression, equipment, crafting, trade, quests, data classes |
+| `world/` | map, props, NPCs, gather points, pickups, camera |
+| `ui/` | HUD, touch controls, theme, menu stack and `screens/`, main menu |
 | `data/` | `.tres` content |
 | `assets/placeholders/` | generated temporary assets |
 | `locale/` | translations |
@@ -52,8 +52,16 @@ Folders are created when first needed.
 - Files and functions use `snake_case`, classes `PascalCase`. Every variable is typed.
 - Effects, projectiles and damage numbers are pooled.
 
+## Progress and saving
+
+- `GameState` (autoload) owns `HeroState`: everything that outlives the world. It reacts to world events (kills, talking, reaching places) and announces `hero_changed`.
+- The classes in `systems/` are the rules. They change a `HeroState` and nothing else, so they are tested without a world.
+- `Stats.compute` is the only place where level, attributes, equipment, passives, sets and buffs add up. Resources in `data/` are never changed at run time.
+- **Quests** are data. Objectives advance through `QuestLog.record`; enemies and items know nothing about quests. Dialogue lines live in the quest and NPC files.
+- **Saves** are versioned JSON in `user://`, written to a temporary file and swapped, with one backup. Only ids are stored, and Resource files are never loaded from a save, because they can contain code. Only version 1 exists so far; `SaveService._migrate` is where later formats are converted.
+- Autosave happens after any change to the hero, and when the app is paused, loses focus or closes.
+
 ## Planned for later phases
 
-- **Quests** listen to events such as `enemy_killed` and `item_gained`. No quest logic in enemies or items.
 - **Bosses** share a phase runner driven by data. Only unique attacks get a script.
-- **Saves** are versioned JSON in `user://`, written to a temporary file and swapped, with one backup and migrations. Autosave on region change, quest progress, boss defeat and app pause. Resource files are never loaded from saves, because they can contain code.
+- Region scenes, a world map and a minimap (Phase 4a).

@@ -1,8 +1,8 @@
 # The Last Cycle
 
-An isometric 2D action RPG for Android and iOS, made with Godot 4.8. Currently a combat prototype with placeholder art and sound.
+An isometric 2D action RPG for Android and iOS, made with Godot 4.8. Currently the RPG systems with a small test town, using placeholder art and sound.
 
-## Play the prototype
+## Play
 
 Install [Godot 4.8](https://godotengine.org/download), then:
 
@@ -14,13 +14,14 @@ godot --path .
 | Action | Touch | Keyboard | Gamepad |
 | --- | --- | --- | --- |
 | Move | Left stick | WASD or arrows | Left stick |
-| Attack | Sword | J (hold to repeat) | X |
+| Attack, hold for heavy | Sword | J | X |
 | Dodge | Arrows | K or Space | A |
-| Fireball | Flame | L | Y |
-| Potion | Bottle | H | Left shoulder |
-| Restart after death | Button | R | Start |
+| Skills 1-4 | Skill buttons | L I O P | Y, B, right shoulder, D-pad up |
+| Health / mana potion | Bottles | H / G | Left shoulder / D-pad down |
+| Talk or gather | Gold button, when shown | E | D-pad right |
+| Menu | II | Esc | Start |
 
-On a desktop, the mouse acts as one finger.
+Menus are used by touch or mouse; gamepad menu navigation is not done yet. On a desktop, the mouse acts as one finger.
 
 ## Documents
 

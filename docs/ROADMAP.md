@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Phase 1: planning | These documents | Approved |
 | **Phase 2: prototype** | Movement, combat, one wolf, loot, touch controls | Combat feels responsive in a playtest; art and audio sources chosen |
-| Phase 3: RPG systems | Levels, skills, inventory, equipment, crafting, quests, dialogue, saves | Systems work together and survive save/load |
+| **Phase 3: RPG systems** (built, awaiting playtest) | Levels, skills, inventory, equipment, crafting, quests, dialogue, saves | Systems work together and survive save/load |
 | Phase 4a: Springlands | One finished region with final art, Willowbrook, 3 quests, the Ancient Root | Quality approved; frame rate measured on a phone |
 | Phases 4b–5: content | Four more regions, bosses, full story, both endings | Playable start to finish in 2–3 hours |
 | Phase 6: polish | Animation, effects, lighting, music | No placeholders left |
