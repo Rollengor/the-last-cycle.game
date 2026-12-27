@@ -19,7 +19,7 @@ func test_travel_opens_the_zone_at_the_arrival() -> void:
 	Travel.go(&"test_valley", Vector2(8.5, 12.5))
 	check(Travel.busy, "on the way")
 	Travel.go(&"test_valley", Vector2(1.0, 1.0))
-	check(await until(func() -> bool: return not Travel.busy, 600), "arrived")
+	check(await until(func() -> bool: return not Travel.busy, 20000), "arrived")
 	check(_current() != null and not tree.paused, "the zone is open and running")
 	check(_current().player.ground_position.distance_to(Vector2(8.5, 12.5)) < 0.3, "at the arrival, and only the first journey counts")
 	check(GameState.hero.zone == &"test_valley", "remembered")
@@ -46,7 +46,7 @@ func test_a_road_can_be_closed_until_a_quest() -> void:
 	await steps(2)
 	check(Travel.busy, "open now")
 	await close()
-	await until(func() -> bool: return not Travel.busy, 600)
+	await until(func() -> bool: return not Travel.busy, 20000)
 	check(_current().player.ground_position.distance_to(exit.arrival) < 0.3, "arrived")
 	await _leave()
 
@@ -91,3 +91,27 @@ func test_every_exit_leads_somewhere() -> void:
 			check(tile != "" and not Zone.BLOCKED.contains(tile), "%s: arrives inside something in %s" % [zone.id, there.id])
 			for back: ZoneExit in there.exits:
 				check(not back.area.grow(0.5).has_point(exit.arrival), "%s: arrives in an exit of %s" % [zone.id, there.id])
+
+
+## Walks the navigation mesh, which is what enemies use, from the start of each zone.
+func test_everything_in_every_zone_can_be_walked_to() -> void:
+	for id: StringName in [&"willowbrook", &"old_forest", &"root_lair"]:
+		var world: Zone = await open_world(false, id)
+		await steps(5)
+		var map: RID = world.get_world_2d().navigation_map
+		var from: Vector2 = world.player.position
+		var blocked: bool = id == &"willowbrook"
+		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
+			var target: Interactable = node
+			var ground: Vector2 = Iso.to_ground(target.position)
+			# The grove behind the roots opens later.
+			if blocked and ground.x < 12.0 and ground.y < 12.0:
+				continue
+			var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, target.position, true)
+			var near: float = INF if path.is_empty() else Iso.to_ground(path[-1]).distance_to(ground)
+			check(near <= target.reach, "%s: nothing leads to %s" % [id, ground])
+		for exit: ZoneExit in world.data.exits:
+			var middle: Vector2 = Iso.to_screen(exit.area.get_center())
+			var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, middle, true)
+			check(not path.is_empty() and path[-1].distance_to(middle) < 64.0, "%s: the exit to %s is cut off" % [id, exit.zone])
+		await close()

@@ -11,6 +11,7 @@ import sys
 from PIL import Image, ImageEnhance, ImageFilter
 
 SUPER = 2
+NPCS = ("edward", "mira", "bran", "lina", "tom")
 
 
 def shrink(path):
@@ -40,7 +41,7 @@ def main():
         sheets[name][(int(column), int(row))] = path
     for name, cells in sheets.items():
         character = name.split("_")[0]
-        folder = art / (character if character in ("hero", "wolf") else "npc")
+        folder = art / ("npc" if character in NPCS else character)
         folder.mkdir(parents=True, exist_ok=True)
         columns = 1 + max(column for column, _ in cells)
         sheet = Image.new("RGBA", (columns * 192, 8 * 192))
@@ -48,9 +49,11 @@ def main():
             sheet.paste(shrink(path), (column * 192, row * 192))
         sheet.save(folder / (name + ".png"), optimize=True)
 
-    (art / "hero").mkdir(parents=True, exist_ok=True)
-    shrink(frames / "people" / "portrait" / "hero.png").save(art / "hero" / "portrait.png", optimize=True)
-    print("%d sheets and the portrait written to %s" % (len(sheets), art))
+    portrait = frames / "people" / "portrait" / "hero.png"
+    if portrait.exists():
+        (art / "hero").mkdir(parents=True, exist_ok=True)
+        shrink(portrait).save(art / "hero" / "portrait.png", optimize=True)
+    print("%d sheets written to %s" % (len(sheets), art))
 
 
 main()

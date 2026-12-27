@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://world/zone_data.gd" id="main"]
+[ext_resource type="Script" path="res://world/zone_exit.gd" id="exit"]
+
+[sub_resource type="Resource" id="exit0"]
+script = ExtResource("exit")
+area = Rect2(13, 27.8, 4, 1.2)
+zone = &"old_forest"
+arrival = Vector2(23.8, 2.8)
+quest = &""
+
+[resource]
+script = ExtResource("main")
+id = &"root_lair"
+name_key = "ZONE_ROOT_LAIR"
+layout = PackedStringArray("N.N.YBTT.R.^^^^^^^^.R.N.N.YBTT", "B.......^^^^^^^^^^^^^^........", "......^^^^^^^^^^^^^^^^^^.....T", "Y....^^^^^^........^^^^^^....N", "R..^^^^^^............^^^^^^..B", "..^^^^^................^^^^^..", ".^^^^^..................^^^^^Y", "^^^^^..........D.........^^^^^", "^^^^......................^^^^", "^^^..c..................c..^^^", "^^..........................^^", "N............................T", "B...R.........,,.........R....", "..............,,.............T", "Y....Y........,,........Y....N", "R.............,,.............B", "..............,,..............", "...R..Y.......,,.......Y.....Y", "N.............,,..........N..R", "T.......Y.....,,.....Y........", "..............,.......R.......", "T..Y...R...Y..,...Y.c....Y...N", "N........c...I,..I...........T", "B.........R...,....R..........", "..............,,........R....T", "Y..R..Y.....c.,S.............N", "R.............,,..c..........B", "..............,,..............", ".R.N.N.YBTT.R.,,N.YBTT.R.N.N.Y")
+art = "res://assets/zones/root_lair/"
+ground_origin = Vector2(-2776, -400)
+ground_pieces = Vector2i(6, 4)
+safe_area = Rect2(0, 0, 0, 0)
+places = Dictionary[StringName, Vector3]({&"root_heart": Vector3(15, 12, 6.5)})
+exits = Array[ExtResource("exit")]([SubResource("exit0")])
+retreat = &""
+respawn = 90.0

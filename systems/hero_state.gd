@@ -5,7 +5,7 @@ extends RefCounted
 const SKILL_SLOTS: int = 4
 const ATTRIBUTES: Array[StringName] = [&"strength", &"agility", &"vitality", &"intelligence"]
 ## Where a new game begins.
-const START_ZONE: StringName = &"test_valley"
+const START_ZONE: StringName = &"willowbrook"
 const EQUIPMENT_SLOTS: Array[StringName] = [&"weapon", &"armor", &"accessory"]
 
 var level: int = 1

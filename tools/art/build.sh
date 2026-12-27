@@ -11,6 +11,9 @@ pids=()
 for what in hero wolf npc; do
 	render "$what" "$work/people" & pids+=($!)
 done
+for what in mushroom spider golem thornhart; do
+	blender --background --factory-startup --python-exit-code 1 --python "$root/tools/art/monsters.py" -- "$what" "$work/people" >"$work/$what.log" 2>&1 & pids+=($!)
+done
 for pid in "${pids[@]}"; do wait "$pid"; done
 python3 "$root/tools/art/zone_plan.py" >/dev/null
 for what in props ground; do
