@@ -1,0 +1,367 @@
+extends SceneTree
+## Generates every placeholder image and sound. Needs a display. Run it through tools/make_placeholders.sh.
+
+const OUT: String = "res://assets/placeholders/"
+const FRAME: int = 192
+const FEET: Vector2 = Vector2(96.0, 153.6)
+const HERO: Dictionary[String, int] = {
+	"idle": 4, "walk": 8, "run": 8, "attack": 6, "skill": 6, "dodge": 5, "hit": 3, "death": 6,
+}
+const WOLF: Dictionary[String, int] = {"idle": 4, "walk": 8, "run": 8, "attack": 6, "hit": 3, "death": 6}
+
+
+## Draws rounded limbs given in metres (x forward, y to the character's right, z up), sorted by depth.
+class Puppet:
+	var canvas: CanvasItem
+	var origin: Vector2
+	var yaw: float
+	var parts: Array[Array] = []
+
+	func at(p: Vector3) -> Vector2:
+		var g: Vector2 = Vector2(p.x, p.y).rotated(yaw)
+		return origin + Vector2((g.x - g.y) * 64.0, (g.x + g.y) * 32.0 - p.z * 78.0)
+
+	func depth(p: Vector3) -> float:
+		var g: Vector2 = Vector2(p.x, p.y).rotated(yaw)
+		return g.x + g.y + p.z * 0.35
+
+	func limb(a: Vector3, b: Vector3, ra: float, rb: float, color: Color) -> void:
+		parts.append([(depth(a) + depth(b)) * 0.5, a, b, ra, rb, color])
+
+	func flush() -> void:
+		parts.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+		for p: Array in parts:
+			var color: Color = p[5]
+			for layer: Array in [[0.0, 1.0, color.darkened(0.42)], [0.12, 0.84, color], [0.36, 0.42, color.lightened(0.22)]]:
+				var ra: float = p[3] * 78.0
+				var rb: float = p[4] * 78.0
+				var shift: Vector2 = Vector2(-0.7, -0.7) * layer[0]
+				_capsule(at(p[1]) + shift * ra, at(p[2]) + shift * rb, ra * layer[1], rb * layer[1], layer[2])
+		parts.clear()
+
+	func _capsule(a: Vector2, b: Vector2, ra: float, rb: float, color: Color) -> void:
+		canvas.draw_circle(a, ra, color, true, -1.0, true)
+		canvas.draw_circle(b, rb, color, true, -1.0, true)
+		if a.distance_to(b) < 0.5:
+			return
+		var side: Vector2 = (b - a).normalized().orthogonal()
+		canvas.draw_colored_polygon(PackedVector2Array([a + side * ra, b + side * rb, b - side * rb, a - side * ra]), color)
+
+
+class Painter extends Node2D:
+	var job: Callable
+
+	func _draw() -> void:
+		job.call(self)
+
+
+## Top left of the tile being drawn in the atlas.
+var _corner: Vector2 = Vector2.ZERO
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	for folder: String in ["hero", "wolf", "world", "effects", "ui", "audio"]:
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT + folder))
+	for anim: String in HERO:
+		await _sheet("hero/hero_" + anim, HERO[anim], _hero.bind(anim))
+	for anim: String in WOLF:
+		await _sheet("wolf/wolf_" + anim, WOLF[anim], _wolf.bind(anim))
+	await _world()
+	await _interface()
+	_sounds()
+	print("Placeholders written to ", OUT)
+	quit()
+
+
+func _save(path: String, size: Vector2i, job: Callable) -> void:
+	_rng.seed = hash(path)
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = size
+	viewport.transparent_bg = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var painter: Painter = Painter.new()
+	painter.job = job
+	viewport.add_child(painter)
+	root.add_child(viewport)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var image: Image = viewport.get_texture().get_image()
+	var error: Error = image.save_png(ProjectSettings.globalize_path(OUT + path + ".png"))
+	if error != OK:
+		push_error("Could not save %s: %s" % [path, error_string(error)])
+	viewport.queue_free()
+
+
+func _sheet(path: String, frames: int, pose: Callable) -> void:
+	await _save(path, Vector2i(FRAME * frames, FRAME * 8), func(canvas: CanvasItem) -> void:
+		for row: int in 8:
+			for i: int in frames:
+				var puppet: Puppet = Puppet.new()
+				puppet.canvas = canvas
+				puppet.origin = Vector2(i * FRAME, row * FRAME) + FEET
+				puppet.yaw = row * PI / 4.0 - PI / 4.0
+				pose.call(puppet, i, frames)
+				puppet.flush())
+
+
+func _hero(p: Puppet, i: int, frames: int, anim: String) -> void:
+	var t: float = float(i) / frames
+	var end: float = float(i) / maxf(1.0, frames - 1)
+	var stride: float = {"walk": 0.2, "run": 0.36}.get(anim, 0.0) * sin(TAU * t)
+	var bob: float = {"idle": 0.012, "walk": 0.02, "run": 0.045}.get(anim, 0.0) * sin(TAU * t * (1.0 if anim == "idle" else 2.0))
+	var lean: float = {"run": 0.16, "walk": 0.05}.get(anim, 0.0)
+	var crouch: float = 0.0
+	# Sword arm: horizontal swing angle, and how far the hand is raised.
+	var swing: float = 0.5
+	var raise: float = 0.0
+	var off_hand: Vector3 = Vector3(0.12 - stride, -0.32, 0.78)
+	match anim:
+		"attack":
+			swing = [1.7, 2.1, 0.7, -0.7, -1.1, -0.4][i]
+			raise = [0.25, 0.4, 0.2, 0.05, 0.0, 0.0][i]
+			lean = [-0.06, -0.1, 0.16, 0.2, 0.14, 0.05][i]
+		"skill":
+			off_hand = Vector3([0.05, -0.05, 0.6, 0.62, 0.45, 0.25][i], -0.24, [0.95, 1.1, 1.12, 1.12, 1.0, 0.85][i])
+			lean = [-0.05, -0.1, 0.12, 0.14, 0.08, 0.02][i]
+		"dodge":
+			crouch = sin(PI * (0.15 + 0.7 * end)) * 0.36
+			lean = 0.42
+			stride = 0.34
+			swing = 2.4
+		"hit":
+			lean = [-0.24, -0.18, -0.08][i]
+			crouch = 0.06
+	var fall: float = end if anim == "death" else 0.0
+	var tip: Callable = func(v: Vector3) -> Vector3:
+		if fall == 0.0:
+			return v
+		var angle: float = fall * fall * 1.45
+		return Vector3(v.x * cos(angle) - v.z * sin(angle), v.y, maxf(0.09, v.x * sin(angle) + v.z * cos(angle)))
+	var hip: Vector3 = Vector3(0.0, 0.0, 0.78 - crouch + bob)
+	var chest: Vector3 = Vector3(lean, 0.0, 1.2 - crouch * 1.4 + bob)
+	var head: Vector3 = Vector3(lean * 1.45, 0.0, 1.53 - crouch * 1.7 + bob)
+	var cloth: Color = Color("4b7f8c")
+	var leather: Color = Color("7a5236")
+	var skin: Color = Color("e0ac7e")
+	var cloak: Color = Color("b5503c")
+	for side: float in [-1.0, 1.0]:
+		var step: float = stride * side
+		var knee: Vector3 = Vector3(step * 0.6 + crouch * 0.5, side * 0.12, 0.42 - crouch * 0.4)
+		var foot: Vector3 = Vector3(step, side * 0.12, 0.07 + maxf(0.0, -step) * 0.35)
+		p.limb(tip.call(hip + Vector3(0.0, side * 0.1, 0.0)), tip.call(knee), 0.095, 0.08, leather.darkened(0.2))
+		p.limb(tip.call(knee), tip.call(foot), 0.08, 0.07, leather)
+	p.limb(tip.call(hip), tip.call(chest), 0.16, 0.2, cloth)
+	p.limb(tip.call(chest + Vector3(-0.13, 0.0, 0.08)), tip.call(hip + Vector3(-0.26 - absf(stride) * 0.5 - lean * 0.6, 0.0, -0.22)), 0.15, 0.2, cloak)
+	p.limb(tip.call(head), tip.call(head + Vector3(0.02, 0.0, 0.02)), 0.15, 0.15, skin)
+	p.limb(tip.call(head + Vector3(-0.05, 0.0, 0.06)), tip.call(head + Vector3(-0.03, 0.0, 0.1)), 0.16, 0.13, Color("5c3a22"))
+	var left_shoulder: Vector3 = chest + Vector3(0.0, -0.22, 0.06)
+	p.limb(tip.call(left_shoulder), tip.call(Vector3(off_hand.x + lean, off_hand.y, off_hand.z - crouch)), 0.075, 0.06, cloth.lightened(0.1))
+	var shoulder: Vector3 = chest + Vector3(0.0, 0.22, 0.06)
+	var pointing: Vector3 = Vector3(cos(swing), sin(swing), 0.0)
+	var hand: Vector3 = shoulder + pointing * 0.36 + Vector3(stride * 0.4, 0.0, raise - 0.28)
+	var blade: Vector3 = pointing * 0.6 + Vector3(0.0, 0.0, 0.32 if anim != "attack" else 0.12)
+	p.limb(tip.call(shoulder), tip.call(hand), 0.075, 0.06, cloth.lightened(0.1))
+	p.limb(tip.call(hand), tip.call(hand + blade), 0.035, 0.02, Color("d9dde2"))
+	p.limb(tip.call(hand), tip.call(hand + blade * 0.08), 0.06, 0.06, Color("c79a3e"))
+
+
+func _wolf(p: Puppet, i: int, frames: int, anim: String) -> void:
+	var t: float = float(i) / frames
+	var end: float = float(i) / maxf(1.0, frames - 1)
+	var stride: float = {"walk": 0.12, "run": 0.27}.get(anim, 0.0) * sin(TAU * t)
+	var body: float = 0.52 + {"idle": 0.012, "walk": 0.015, "run": 0.06}.get(anim, 0.0) * sin(TAU * t)
+	var pitch: float = {"run": 0.05}.get(anim, 0.0) * cos(TAU * t)
+	var reach: float = 0.0
+	var shift: float = 0.0
+	match anim:
+		"attack":
+			body = [0.42, 0.34, 0.66, 0.6, 0.42, 0.5][i]
+			pitch = [-0.1, -0.14, 0.16, 0.02, -0.08, 0.0][i]
+			reach = [0.0, -0.05, 0.3, 0.3, 0.08, 0.0][i]
+			shift = [-0.08, -0.16, 0.05, 0.05, 0.0, 0.0][i]
+		"hit":
+			shift = [-0.16, -0.1, -0.04][i]
+			pitch = 0.1
+		"death":
+			body = lerpf(0.5, 0.17, end)
+	var side_fall: float = end * 0.28 if anim == "death" else 0.0
+	var fur: Color = Color("6d6672")
+	var rot: Color = Color("7fae3e")
+	var rear: Vector3 = Vector3(-0.36 + shift, side_fall, body - pitch)
+	var front: Vector3 = Vector3(0.3 + shift, side_fall, body + 0.05 + pitch)
+	var head: Vector3 = front + Vector3(0.32 + reach * 0.3, 0.0, 0.14 + pitch * 0.5)
+	for side: float in [-1.0, 1.0]:
+		var spread: Vector3 = Vector3(0.0, side * 0.13, -0.06)
+		var front_foot: Vector3 = Vector3(front.x + stride * side + reach, side * 0.14 + side_fall * 1.8, 0.05 + maxf(0.0, reach) * 0.9)
+		var rear_foot: Vector3 = Vector3(rear.x - stride * side - reach * 0.7, side * 0.14 + side_fall * 1.8, 0.05 + maxf(0.0, reach) * 0.3)
+		p.limb(front + spread, front_foot, 0.085, 0.05, fur.darkened(0.15))
+		p.limb(rear + spread, rear_foot, 0.1, 0.05, fur.darkened(0.15))
+		p.limb(head + Vector3(-0.06, side * 0.08, 0.1), head + Vector3(-0.09, side * 0.1, 0.22), 0.05, 0.02, fur.darkened(0.25))
+		p.limb(head + Vector3(0.1, side * 0.075, 0.05), head + Vector3(0.11, side * 0.075, 0.05), 0.024, 0.024, Color("ffd04a"))
+	p.limb(rear, front, 0.18, 0.22, fur)
+	p.limb(front, head, 0.17, 0.12, fur.lightened(0.06))
+	p.limb(head, head + Vector3(0.22, 0.0, -0.06), 0.12, 0.055, fur.lightened(0.12))
+	p.limb(rear, rear + Vector3(-0.36, 0.0, 0.1 + stride * 0.3), 0.08, 0.04, fur)
+	for spike: float in [0.1, 0.45, 0.8]:
+		var base: Vector3 = rear.lerp(front, spike) + Vector3(0.0, 0.0, 0.15)
+		p.limb(base, base + Vector3(-0.09, 0.0, 0.22), 0.05, 0.012, rot)
+
+
+func _diamond(canvas: CanvasItem, color: Color) -> void:
+	canvas.draw_set_transform(_corner)
+	canvas.draw_colored_polygon(PackedVector2Array([Vector2(63, 0), Vector2(65, 0), Vector2(128, 31.5), Vector2(128, 32.5), Vector2(65, 64), Vector2(63, 64), Vector2(0, 32.5), Vector2(0, 31.5)]), color)
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
+func _inside_diamond() -> Vector2:
+	var g: Vector2 = Vector2(_rng.randf_range(0.08, 0.92), _rng.randf_range(0.08, 0.92))
+	return _corner + Vector2(64.0 + (g.x - g.y) * 64.0, (g.x + g.y) * 32.0)
+
+
+func _grass(c: CanvasItem, flowers: bool) -> void:
+	_diamond(c, Color("557d42"))
+	for i: int in 26:
+		var at: Vector2 = _inside_diamond()
+		var shade: Color = Color("6d9a4e") if i % 2 else Color("496f3b")
+		c.draw_line(at, at + Vector2(_rng.randf_range(-3, 3), _rng.randf_range(-7, -3)), shade, 1.6, true)
+	if flowers:
+		for i: int in 3:
+			c.draw_circle(_inside_diamond(), 2.2, Color("f2d7e2"))
+
+
+func _path(c: CanvasItem) -> void:
+	_diamond(c, Color("94795a"))
+	for i: int in 16:
+		c.draw_set_transform(_inside_diamond(), 0.0, Vector2(1.0, 0.5))
+		c.draw_circle(Vector2.ZERO, _rng.randf_range(2, 6), Color("a78c69") if i % 2 else Color("80674b"))
+	c.draw_set_transform(Vector2.ZERO)
+
+
+func _water(c: CanvasItem) -> void:
+	_diamond(c, Color("3d7f93"))
+	for i: int in 7:
+		var at: Vector2 = _inside_diamond()
+		c.draw_line(at - Vector2(9, 0), at + Vector2(9, 0), Color(0.65, 0.88, 0.92, 0.45), 1.8, true)
+
+
+func _world() -> void:
+	# One atlas for all ground tiles, so that the whole ground is drawn in a few calls.
+	await _save("world/ground", Vector2i(128 * 5, 64), func(c: CanvasItem) -> void:
+		for i: int in 5:
+			_corner = Vector2(i * 128.0, 0.0)
+			if i < 3:
+				_grass(c, i == 2)
+			elif i == 3:
+				_path(c)
+			else:
+				_water(c))
+	await _save("world/tree_a", Vector2i(190, 270), _tree.bind(Color("4f8a45"), 95.0))
+	await _save("world/tree_b", Vector2i(190, 270), _tree.bind(Color("d59db4"), 95.0))
+	await _save("world/bush", Vector2i(110, 80), func(c: CanvasItem) -> void:
+		_leaves(c, Vector2(55, 48), Vector2(34, 18), 16.0, 14, Color("4c7d40")))
+	await _save("world/rock", Vector2i(130, 100), func(c: CanvasItem) -> void:
+		var base: PackedVector2Array = PackedVector2Array([Vector2(8, 74), Vector2(24, 34), Vector2(58, 10), Vector2(98, 24), Vector2(122, 66), Vector2(92, 94), Vector2(40, 96)])
+		c.draw_colored_polygon(base, Color("5d6167"))
+		c.draw_colored_polygon(PackedVector2Array([Vector2(24, 34), Vector2(58, 10), Vector2(98, 24), Vector2(66, 48)]), Color("a3a8a6"))
+		c.draw_colored_polygon(PackedVector2Array([Vector2(8, 74), Vector2(24, 34), Vector2(66, 48), Vector2(56, 95), Vector2(40, 96)]), Color("7f858a"))
+		for i: int in 9:
+			c.draw_circle(Vector2(_rng.randf_range(28, 84), _rng.randf_range(24, 44)), _rng.randf_range(3, 6), Color(0.42, 0.58, 0.3, 0.7)))
+	await _save("world/wall", Vector2i(128, 152), _wall)
+
+
+func _leaves(c: CanvasItem, center: Vector2, spread: Vector2, size: float, count: int, color: Color) -> void:
+	for layer: int in 3:
+		for i: int in count:
+			var at: Vector2 = center + Vector2.from_angle(TAU * i / count + layer) * spread * _rng.randf_range(0.35, 1.0)
+			var tone: Color = [color.darkened(0.35), color, color.lightened(0.16)][layer]
+			c.draw_circle(at + Vector2(-6, -7) * layer, size * [1.0, 0.8, 0.42][layer], tone, true, -1.0, true)
+
+
+func _tree(c: CanvasItem, color: Color, x: float) -> void:
+	c.draw_colored_polygon(PackedVector2Array([Vector2(x - 9, 120), Vector2(x + 9, 120), Vector2(x + 13, 246), Vector2(x + 28, 262), Vector2(x, 268), Vector2(x - 28, 262), Vector2(x - 13, 246)]), Color("5a4430"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(x - 8, 120), Vector2(x - 1, 120), Vector2(x - 2, 250), Vector2(x - 12, 250)]), Color("7a6248"))
+	_leaves(c, Vector2(x, 92), Vector2(52, 52), 34.0, 16, color)
+
+
+## One solid block of ruined wall: the front corner of its base is at the bottom centre, half a tile low.
+func _wall(c: CanvasItem) -> void:
+	# The prop stands on the tile centre, so the base reaches 32 px lower; the art is raised to match.
+	var top: float = 56.0
+	c.draw_colored_polygon(PackedVector2Array([Vector2(0, top), Vector2(64, top + 32), Vector2(64, 152), Vector2(0, 120)]), Color("8b8877"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(128, top), Vector2(64, top + 32), Vector2(64, 152), Vector2(128, 120)]), Color("66655b"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(64, top - 32), Vector2(128, top), Vector2(64, top + 32), Vector2(0, top)]), Color("a9a690"))
+	for row: int in 3:
+		var y: float = top + 20.0 * (row + 1)
+		c.draw_line(Vector2(0, y), Vector2(64, y + 32), Color(0.25, 0.24, 0.2, 0.55), 2.0, true)
+		c.draw_line(Vector2(128, y), Vector2(64, y + 32), Color(0.2, 0.19, 0.17, 0.55), 2.0, true)
+	for i: int in 12:
+		c.draw_circle(Vector2(64, top) + Vector2(_rng.randf_range(-34, 34), _rng.randf_range(-12, 12)), _rng.randf_range(3, 7), Color(0.42, 0.58, 0.3, 0.75), true, -1.0, true)
+
+
+func _interface() -> void:
+	await _save("effects/fireball", Vector2i(72, 48), func(c: CanvasItem) -> void:
+		c.draw_colored_polygon(PackedVector2Array([Vector2(2, 24), Vector2(46, 7), Vector2(46, 41)]), Color(1.0, 0.45, 0.12, 0.75))
+		c.draw_circle(Vector2(48, 24), 18, Color("ff7a26"), true, -1.0, true)
+		c.draw_circle(Vector2(50, 23), 12, Color("ffc24a"), true, -1.0, true)
+		c.draw_circle(Vector2(52, 22), 6, Color("fff4cf"), true, -1.0, true))
+	await _save("ui/attack", Vector2i(128, 128), func(c: CanvasItem) -> void:
+		c.draw_line(Vector2(38, 90), Vector2(102, 26), Color("dfe4e8"), 14, true)
+		c.draw_line(Vector2(30, 68), Vector2(60, 98), Color("c79a3e"), 11, true)
+		c.draw_line(Vector2(24, 104), Vector2(42, 86), Color("7a5236"), 12, true))
+	await _save("ui/dodge", Vector2i(128, 128), func(c: CanvasItem) -> void:
+		for i: int in 3:
+			var x: float = 22.0 + i * 30.0
+			c.draw_polyline(PackedVector2Array([Vector2(x, 32), Vector2(x + 28, 64), Vector2(x, 96)]), Color(0.75, 0.92, 0.85, 0.45 + i * 0.27), 12, true))
+	await _save("ui/skill", Vector2i(128, 128), func(c: CanvasItem) -> void:
+		c.draw_colored_polygon(PackedVector2Array([Vector2(64, 8), Vector2(96, 54), Vector2(92, 98), Vector2(64, 118), Vector2(34, 98), Vector2(32, 60), Vector2(48, 66)]), Color("f0642a"))
+		c.draw_colored_polygon(PackedVector2Array([Vector2(66, 48), Vector2(82, 80), Vector2(64, 110), Vector2(46, 84)]), Color("ffcf56")))
+	await _save("ui/health_potion", Vector2i(128, 128), func(c: CanvasItem) -> void:
+		c.draw_rect(Rect2(52, 16, 24, 34), Color("cfdadd"))
+		c.draw_rect(Rect2(48, 10, 32, 13), Color("8a5f3a"))
+		c.draw_circle(Vector2(64, 78), 37, Color("cfdadd"), true, -1.0, true)
+		c.draw_circle(Vector2(64, 80), 30, Color("c8453b"), true, -1.0, true)
+		c.draw_circle(Vector2(53, 69), 8, Color("f2a097"), true, -1.0, true))
+	await _save("ui/living_wood", Vector2i(128, 128), func(c: CanvasItem) -> void:
+		c.draw_line(Vector2(24, 98), Vector2(98, 34), Color("5a4430"), 26, true)
+		c.draw_line(Vector2(24, 92), Vector2(94, 32), Color("8d6b48"), 12, true)
+		c.draw_circle(Vector2(98, 28), 15, Color("7fae3e"), true, -1.0, true)
+		c.draw_circle(Vector2(62, 42), 11, Color("9ccc55"), true, -1.0, true))
+
+
+func _sounds() -> void:
+	# Each: length, start pitch, end pitch, noise share, volume.
+	_sound("swing", 0.16, 500.0, 160.0, 0.95, 0.35)
+	_sound("hit", 0.14, 190.0, 60.0, 0.45, 0.8)
+	_sound("fireball", 0.35, 170.0, 420.0, 0.7, 0.5)
+	_sound("burst", 0.45, 130.0, 35.0, 0.6, 0.9)
+	_sound("wolf", 0.32, 210.0, 105.0, 0.35, 0.6)
+	_sound("pickup", 0.18, 620.0, 1150.0, 0.0, 0.4)
+	_sound("button", 0.22, 380.0, 640.0, 0.05, 0.4)
+	_sound("hurt", 0.22, 260.0, 110.0, 0.3, 0.7)
+
+
+func _sound(sound: String, length: float, from: float, to: float, noise: float, volume: float) -> void:
+	const RATE: int = 22050
+	_rng.seed = hash(sound)
+	var data: PackedByteArray = PackedByteArray()
+	var count: int = int(length * RATE)
+	data.resize(count * 2)
+	var phase: float = 0.0
+	var smooth: float = 0.0
+	for i: int in count:
+		var t: float = float(i) / count
+		phase += TAU * lerpf(from, to, t) / RATE
+		smooth = lerpf(smooth, _rng.randf_range(-1.0, 1.0), 0.35)
+		var envelope: float = minf(t * 25.0, 1.0) * pow(1.0 - t, 2.0)
+		var value: float = lerpf(sin(phase), smooth * 1.6, noise) * envelope * volume
+		data.encode_s16(i * 2, int(clampf(value, -1.0, 1.0) * 32000.0))
+	var wav: AudioStreamWAV = AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = RATE
+	wav.data = data
+	wav.save_to_wav(ProjectSettings.globalize_path(OUT + "audio/" + sound + ".wav"))

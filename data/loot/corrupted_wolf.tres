@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/living_wood.tres" id="3"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="4"]
+
+[sub_resource type="Resource" id="wood"]
+script = ExtResource("2")
+item = ExtResource("3")
+chance = 0.7
+max_count = 2
+
+[sub_resource type="Resource" id="potion"]
+script = ExtResource("2")
+item = ExtResource("4")
+chance = 0.2
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("wood"), SubResource("potion")])

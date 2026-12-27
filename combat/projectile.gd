@@ -1,0 +1,79 @@
+class_name Projectile
+extends Node2D
+## A pooled projectile that bursts on the first enemy, wall, or at the end of its travel.
+
+const CHEST_HEIGHT: float = 0.7
+
+var skill: SkillData
+var caster: Combatant
+var direction: Vector2
+var ground_position: Vector2
+var _travelled: float = 0.0
+var _trail: CPUParticles2D
+var _sprite: Sprite2D
+
+
+func _init() -> void:
+	_sprite = Sprite2D.new()
+	_sprite.texture = preload("res://assets/placeholders/effects/fireball.png")
+	_sprite.position.y = -CHEST_HEIGHT * Iso.HEIGHT
+	add_child(_sprite)
+	_trail = CPUParticles2D.new()
+	_trail.position = _sprite.position
+	_trail.amount = 16
+	_trail.lifetime = 0.35
+	_trail.local_coords = false
+	_trail.gravity = Vector2(0.0, -60.0)
+	_trail.spread = 180.0
+	_trail.initial_velocity_max = 25.0
+	_trail.scale_amount_min = 3.0
+	_trail.scale_amount_max = 7.0
+	_trail.color = Color(1.0, 0.55, 0.2, 0.7)
+	_trail.show_behind_parent = true
+	add_child(_trail)
+
+
+func launch(from_skill: SkillData, from: Combatant, aim: Vector2) -> void:
+	skill = from_skill
+	caster = from
+	direction = aim
+	ground_position = from.ground_position + aim * 0.4
+	_travelled = 0.0
+	position = Iso.to_screen(ground_position)
+	_sprite.rotation = Iso.to_screen(aim).angle()
+	_trail.restart()
+	reset_physics_interpolation()
+
+
+## Moves one tick. Returns true when the projectile is finished.
+func advance(delta: float) -> bool:
+	var step: Vector2 = direction * skill.speed * delta
+	var next: Vector2 = ground_position + step
+	var ray: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
+			Iso.to_screen(ground_position), Iso.to_screen(next), Iso.PHYSICS_SOLID)
+	ray.hit_from_inside = true
+	var blocked: bool = not get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
+	if not blocked:
+		ground_position = next
+		position = Iso.to_screen(next)
+		_travelled += step.length()
+	if blocked or _travelled >= skill.travel or _touches_target():
+		_burst()
+		return true
+	return false
+
+
+func _touches_target() -> bool:
+	for target: Combatant in caster.opponents():
+		if target.can_be_hit() and target.ground_position.distance_to(ground_position) <= skill.radius + target.radius:
+			return true
+	return false
+
+
+func _burst() -> void:
+	# A copy, because defeated targets leave the list while it is being read.
+	for target: Combatant in caster.opponents().duplicate():
+		if HitShape.touches(skill.attack, ground_position, direction, target.ground_position, target.radius):
+			var away: Vector2 = (target.ground_position - ground_position + direction * 0.3).normalized()
+			target.receive_hit(HitInfo.roll(skill.attack, away, caster.rng))
+	EventBus.projectile_burst.emit(ground_position, skill.attack.reach)

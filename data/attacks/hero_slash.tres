@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hero_slash"
+windup = 0.1
+active = 0.08
+recovery = 0.2
+cancel_after = 0.05
+reach = 1.7
+arc_degrees = 120.0
+damage = 12.0
+critical_chance = 0.1
+knockback = 3.0
+lunge_speed = 3.0

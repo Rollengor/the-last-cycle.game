@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://systems/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/health_potion.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"health_potion"
+name_key = "ITEM_HEALTH_POTION"
+icon = ExtResource("2")
+is_potion = true

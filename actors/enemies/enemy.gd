@@ -1,0 +1,228 @@
+class_name Enemy
+extends Combatant
+## A melee enemy driven entirely by EnemyData.
+
+enum State { ROAM, CHASE, ATTACK, HIT, DEAD }
+
+const MAX_ATTACKERS: int = 2
+const THINK_INTERVAL: float = 0.25
+const SEPARATION: float = 1.1
+const CORPSE_TIME: float = 1.6
+
+static var _attackers: Array[Enemy] = []
+
+var data: EnemyData
+var state: State = State.ROAM
+var target: Combatant
+var _runner: AttackRunner = AttackRunner.new()
+var _telegraph: Telegraph
+var _home: Vector2
+var _goal: Vector2
+var _path: PackedVector2Array = PackedVector2Array()
+var _clear_line: bool = true
+var _state_time: float = 0.0
+var _think_left: float = 0.0
+var _cooldown_left: float = 0.0
+var _stagger_immunity_left: float = 0.0
+var _circle_side: float = 1.0
+
+
+static func create(enemy_data: EnemyData, ground: Vector2) -> Enemy:
+	var enemy: Enemy = Enemy.new()
+	enemy.data = enemy_data
+	enemy.health = enemy_data.max_health
+	enemy.ground_position = ground
+	return enemy
+
+
+func _ready() -> void:
+	setup(data.sheet_path, data.max_health, data.radius)
+	_home = ground_position
+	_goal = _home
+	_circle_side = 1.0 if rng.randf() < 0.5 else -1.0
+	# Spread the thinking of a group over different frames.
+	_think_left = rng.randf() * THINK_INTERVAL
+	_telegraph = Telegraph.new()
+	add_child(_telegraph)
+	add_child(EnemyHealthBar.new(self))
+
+
+func _exit_tree() -> void:
+	super()
+	_attackers.erase(self)
+
+
+func _physics_process(delta: float) -> void:
+	_state_time += delta
+	_cooldown_left = maxf(0.0, _cooldown_left - delta)
+	_stagger_immunity_left = maxf(0.0, _stagger_immunity_left - delta)
+	_think_left -= delta
+	if _think_left <= 0.0:
+		_think_left = THINK_INTERVAL
+		_think()
+	match state:
+		State.ROAM:
+			_roam(delta)
+		State.CHASE:
+			_chase(delta)
+		State.ATTACK:
+			_attack(delta)
+		State.HIT:
+			move_ground(Vector2.ZERO, delta)
+			if _state_time >= data.hit_stun:
+				_enter(State.CHASE)
+		State.DEAD:
+			_fade_out(delta)
+	update_visuals(delta)
+
+
+func _enter(next: State) -> void:
+	if state == State.ATTACK and next != State.ATTACK:
+		_attackers.erase(self)
+		_telegraph.stop()
+	state = next
+	_state_time = 0.0
+
+
+## Slower decisions: whom to chase and how to get there.
+func _think() -> void:
+	if state == State.DEAD:
+		return
+	if target != null and (not is_instance_valid(target) or not target.is_alive()):
+		target = null
+	if target == null:
+		for candidate: Combatant in opponents():
+			if candidate.ground_position.distance_to(ground_position) <= data.notice_range:
+				_notice(candidate)
+	elif target.ground_position.distance_to(ground_position) > data.forget_range:
+		target = null
+	if target == null:
+		if state == State.CHASE:
+			_enter(State.ROAM)
+			_goal = _home
+		return
+	_clear_line = _can_walk_straight(target.position)
+	if _clear_line:
+		_path.clear()
+	else:
+		_path = NavigationServer2D.map_get_path(get_world_2d().navigation_map, position, target.position, true)
+
+
+func _notice(candidate: Combatant) -> void:
+	target = candidate
+	if state == State.ROAM:
+		_enter(State.CHASE)
+
+
+func _roam(delta: float) -> void:
+	var offset: Vector2 = _goal - ground_position
+	if offset.length() < 0.2 or _state_time > 4.0:
+		sprite.play(&"idle")
+		move_ground(Vector2.ZERO, delta)
+		if _state_time > 5.5:
+			_goal = _home + Vector2.from_angle(rng.randf() * TAU) * rng.randf() * data.roam_radius
+			_state_time = 0.0
+		return
+	_walk(offset.normalized(), data.roam_speed, delta)
+
+
+func _chase(delta: float) -> void:
+	if target == null or not is_instance_valid(target):
+		move_ground(Vector2.ZERO, delta)
+		return
+	var offset: Vector2 = target.ground_position - ground_position
+	var distance: float = offset.length()
+	var toward: Vector2 = offset.normalized()
+	if distance <= data.attack_range and _clear_line and _cooldown_left <= 0.0 and _attackers.size() < MAX_ATTACKERS:
+		_attackers.append(self)
+		facing = toward
+		_runner.start(data.attack, toward)
+		_enter(State.ATTACK)
+		return
+	if _clear_line and distance < data.circle_range + 0.4:
+		# Waiting for a turn: circle, and drift back to the preferred distance.
+		var sideways: Vector2 = toward.orthogonal() * _circle_side
+		var correction: Vector2 = toward * clampf(distance - data.circle_range, -1.0, 1.0)
+		_walk((sideways * 0.7 + correction).normalized(), data.chase_speed * 0.5, delta)
+		facing = toward
+		if bumped:
+			_circle_side = -_circle_side
+		return
+	_walk(toward if _clear_line else _next_path_direction(), data.chase_speed, delta)
+
+
+func _attack(delta: float) -> void:
+	if _runner.in_windup() and not _runner.aim_is_locked() and is_instance_valid(target):
+		var toward: Vector2 = (target.ground_position - ground_position).normalized()
+		if toward != Vector2.ZERO:
+			_runner.aim = toward
+			facing = toward
+	_runner.tick(delta)
+	strike(_runner)
+	if _runner.in_windup():
+		_telegraph.display(data.attack, _runner.aim, _runner.elapsed / data.attack.windup)
+	else:
+		_telegraph.stop()
+	sprite.show_frame(data.attack.animation, _runner.frame())
+	move_ground(_runner.aim * data.attack.lunge_speed if _runner.active else Vector2.ZERO, delta)
+	if _runner.is_done():
+		_cooldown_left = data.attack_cooldown * rng.randf_range(0.85, 1.3)
+		_enter(State.CHASE)
+
+
+func _walk(direction: Vector2, speed: float, delta: float) -> void:
+	var steering: Vector2 = direction
+	for other: Combatant in members(team):
+		var apart: Vector2 = ground_position - other.ground_position
+		var distance: float = apart.length()
+		if other != self and distance < SEPARATION and distance > 0.001:
+			steering += apart / distance * (1.0 - distance / SEPARATION) * 1.5
+	steering = steering.limit_length(1.0)
+	if direction != Vector2.ZERO:
+		facing = direction
+	sprite.play(&"run" if speed > 2.0 else &"walk")
+	move_ground(steering * speed, delta)
+
+
+func _next_path_direction() -> Vector2:
+	while _path.size() > 0 and position.distance_to(_path[0]) < 14.0:
+		_path.remove_at(0)
+	if _path.is_empty():
+		return Vector2.ZERO
+	return Iso.to_ground(_path[0] - position).normalized()
+
+
+## Checks both sides of the body, so that it does not get caught on corners.
+func _can_walk_straight(to: Vector2) -> bool:
+	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var side: Vector2 = Iso.to_screen(Iso.to_ground(to - position).normalized().orthogonal() * radius)
+	for shift: Vector2 in [side, -side]:
+		var ray: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(position + shift, to + shift, collision_mask)
+		if not space.intersect_ray(ray).is_empty():
+			return false
+	return true
+
+
+func _on_hurt(hit: HitInfo) -> void:
+	if target == null and not opponents().is_empty():
+		target = opponents()[0]
+	if state == State.ATTACK and _runner.active:
+		return
+	if hit.staggers and _stagger_immunity_left <= 0.0:
+		_stagger_immunity_left = data.stagger_immunity
+		sprite.play(&"hit", true)
+		_enter(State.HIT)
+	elif state == State.ROAM:
+		_enter(State.CHASE)
+
+
+func _on_death() -> void:
+	_enter(State.DEAD)
+	sprite.play(&"death", true)
+
+
+func _fade_out(delta: float) -> void:
+	move_ground(Vector2.ZERO, delta)
+	modulate.a = clampf((CORPSE_TIME - _state_time) / 0.5, 0.0, 1.0)
+	if _state_time >= CORPSE_TIME:
+		queue_free()

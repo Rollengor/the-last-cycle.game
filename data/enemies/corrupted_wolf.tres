@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/wolf_lunge.tres" id="2"]
+[ext_resource type="Resource" path="res://data/loot/corrupted_wolf.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"corrupted_wolf"
+name_key = "ENEMY_CORRUPTED_WOLF"
+sheet_path = "res://assets/placeholders/wolf/wolf"
+max_health = 45.0
+radius = 0.4
+experience = 10
+loot = ExtResource("3")
+attack = ExtResource("2")

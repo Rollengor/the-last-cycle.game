@@ -1,0 +1,9 @@
+keys,en
+ITEM_LIVING_WOOD,Living Wood
+ITEM_HEALTH_POTION,Health Potion
+SKILL_FIREBALL,Fireball
+ENEMY_CORRUPTED_WOLF,Corrupted Wolf
+HUD_PLACEHOLDER,Prototype: placeholder art and sound
+HUD_DEAD,You have fallen
+HUD_RESTART,Try again
+HUD_GAINED,+%d %s

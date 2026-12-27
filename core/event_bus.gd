@@ -1,0 +1,11 @@
+extends Node
+## Game-wide events. Emitters never depend on who listens.
+
+@warning_ignore_start("unused_signal")
+signal attack_struck(attacker: Combatant, attack: AttackData, aim: Vector2)
+signal hit_landed(target: Combatant, hit: HitInfo)
+signal combatant_died(combatant: Combatant)
+signal skill_cast(caster: Combatant, skill: SkillData)
+signal projectile_burst(ground_position: Vector2, radius: float)
+signal item_gained(item: ItemData, count: int)
+signal potion_used(combatant: Combatant)
