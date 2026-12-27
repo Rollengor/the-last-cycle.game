@@ -25,6 +25,9 @@ func _run() -> void:
 			filter = argument.trim_prefix("--filter=")
 	var errors: ErrorCounter = ErrorCounter.new()
 	OS.add_logger(errors)
+	# The navigation map otherwise updates on another thread, which fast headless frames can outrun.
+	# Set once, before any zone exists: changing it during an update leaves the map stuck.
+	NavigationServer2D.map_set_use_async_iterations(root.get_world_2d().navigation_map, false)
 	var passed: int = 0
 	var failed: int = 0
 	for file: String in DirAccess.get_files_at("res://tests"):

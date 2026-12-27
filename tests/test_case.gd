@@ -36,8 +36,6 @@ func until(condition: Callable, limit: int) -> bool:
 func open_world(with_fireball: bool = true, zone: StringName = &"test_valley") -> Zone:
 	new_hero(with_fireball)
 	GameState.hero.zone = zone
-	# The navigation map otherwise updates on another thread, which fast headless frames can outrun.
-	NavigationServer2D.map_set_use_async_iterations(tree.root.get_world_2d().navigation_map, false)
 	_world = Zone.new()
 	_world.spawns_enemies = false
 	tree.root.add_child(_world)
