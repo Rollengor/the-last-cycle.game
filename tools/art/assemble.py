@@ -8,7 +8,7 @@ import pathlib
 import re
 import sys
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 
 SUPER = 2
 
@@ -18,7 +18,18 @@ def shrink(path):
     size = (image.width // SUPER, image.height // SUPER)
     # Premultiplied, so that transparent pixels do not darken the edges.
     small = image.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
-    return small.filter(ImageFilter.UnsharpMask(radius=0.8, percent=60, threshold=2))
+    return painted(small)
+
+
+def painted(image):
+    """The finish of the map, gentler, so that small figures keep their features."""
+    alpha = image.getchannel("A")
+    color = image.convert("RGB")
+    color = Image.blend(color, color.filter(ImageFilter.MedianFilter(3)), 0.5)
+    color = color.filter(ImageFilter.UnsharpMask(radius=0.8, percent=80, threshold=2))
+    color = ImageEnhance.Color(color).enhance(0.92).point(lambda v: int(10 + v * 0.96))
+    color.putalpha(alpha)
+    return color
 
 
 def main():
@@ -37,7 +48,9 @@ def main():
             sheet.paste(shrink(path), (column * 192, row * 192))
         sheet.save(folder / (name + ".png"), optimize=True)
 
-    print("%d sheets written to %s" % (len(sheets), art))
+    (art / "hero").mkdir(parents=True, exist_ok=True)
+    shrink(frames / "people" / "portrait" / "hero.png").save(art / "hero" / "portrait.png", optimize=True)
+    print("%d sheets and the portrait written to %s" % (len(sheets), art))
 
 
 main()

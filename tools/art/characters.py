@@ -26,6 +26,8 @@ from progress import Progress  # noqa: E402
 FRAME = kit.FRAME
 ANCHOR = kit.ANCHOR
 SAMPLES = 24
+# How large people and animals are drawn against the metres of the game.
+SIZE = 0.75
 
 HERO = {"idle": 4, "walk": 8, "run": 8, "attack": 6, "heavy": 6, "skill": 6, "interact": 4, "dodge": 5, "hit": 3, "death": 6}
 WOLF = {"idle": 4, "walk": 8, "run": 8, "attack": 6, "hit": 3, "death": 6}
@@ -113,7 +115,7 @@ def mix(a, b, t):
 class Figure:
     """One pose of one character. `tip` bends every point, to lay a falling body down."""
 
-    def __init__(self, scene, yaw, tip=None, size=1.0):
+    def __init__(self, scene, yaw, tip=None, size=SIZE):
         self.size = size
         self.scene = scene
         self.yaw = yaw
@@ -309,10 +311,10 @@ def falling(fall):
     return tip
 
 
-def person(scene, yaw, i, frames, anim, who="hero"):
+def person(scene, yaw, i, frames, anim, who="hero", size=SIZE):
     look = LOOKS[who]
     p = pose(i, frames, anim)
-    f = Figure(scene, yaw, falling(p["fall"]))
+    f = Figure(scene, yaw, falling(p["fall"]), size)
     stride, bob, lean, crouch = p["stride"], p["bob"], p["lean"], p["crouch"]
     tall = look["height"]
     broad = 1.16 if who == "bran" else (0.9 if who in ("mira", "lina") else 1.0)
@@ -558,7 +560,7 @@ def pose_sheet(who):
 # --- wolf ------------------------------------------------------------------
 
 def wolf(scene, yaw, i, frames, anim):
-    f = Figure(scene, yaw, size=0.9)
+    f = Figure(scene, yaw, size=SIZE * 0.9)
     t = i / frames
     end = i / max(1.0, frames - 1)
     stride = {"walk": 0.14, "run": 0.3}.get(anim, 0.0) * math.sin(math.tau * t)
@@ -579,7 +581,7 @@ def wolf(scene, yaw, i, frames, anim):
         drop = end
     roll = end * 0.28 if anim == "death" else 0.0
 
-    coat, back, belly = surface("857b96", "fur"), surface("4b4260", "fur"), surface("c2b6b4", "fur")
+    coat, back, belly = surface("736b86", "fur"), surface("403853", "fur"), surface("b0a4a2", "fur")
     black = surface("17121a", "leather")
     rot = surface("a6e63c", "metal", 1.3)
 
@@ -671,7 +673,7 @@ def wolf(scene, yaw, i, frames, anim):
 # --- jobs ------------------------------------------------------------------
 
 def make_scene():
-    """The light of the detailed map: a warm low sun from the left and a cool one behind."""
+    """The light of the valley map: a warm, soft sun from the left and a cool one behind."""
     scene = kit.Scene()
     _materials.clear()
     r = scene.scene.render
@@ -686,10 +688,10 @@ def make_scene():
     key, rim = bpy.data.objects["key"], bpy.data.objects["rim"]
     key.rotation_euler = (-0.7 * right + 0.3 * near + 0.6 * up).normalized().to_track_quat("Z", "Y").to_euler()
     rim.rotation_euler = (0.7 * right - 0.55 * near + 0.45 * up).normalized().to_track_quat("Z", "Y").to_euler()
-    key.data.color, key.data.energy, key.data.angle = (1.0, 0.87, 0.68), 6.2, math.radians(4)
+    key.data.color, key.data.energy, key.data.angle = (1.0, 0.87, 0.64), 6.0, math.radians(9)
     rim.data.color, rim.data.energy = (0.62, 0.78, 1.0), 5.0
     sky = scene.scene.world.node_tree.nodes["Background"]
-    sky.inputs["Color"].default_value = (0.45, 0.55, 0.75, 1.0)
+    sky.inputs["Color"].default_value = (0.55, 0.62, 0.7, 1.0)
     sky.inputs["Strength"].default_value = 1.0
     scene.frame(FRAME, FRAME, ANCHOR)
     return scene
@@ -707,6 +709,15 @@ def sheets(scene, out, prefix, animations, pose_of, progress):
             for i in range(count):
                 frame(scene, out, prefix, pose_of, anim, count, row, i)
                 progress.step()
+
+
+def portrait(scene, out):
+    """The hero's head and shoulders for the interface, rendered close up."""
+    scene.clear()
+    person(scene, math.pi / 4.0, 0, 4, "idle", "hero", size=2.0)
+    scene.frame(FRAME, FRAME, (FRAME / 2.0, 318.0))
+    scene.render("%s/portrait/hero.png" % out)
+    scene.frame(FRAME, FRAME, ANCHOR)
 
 
 def sample(scene, out):
@@ -727,10 +738,12 @@ def main():
     scene = make_scene()
     if what == "sample":
         sample(scene, out)
+        portrait(scene, out)
         return
     frames = {"hero": sum(HERO.values()), "wolf": sum(WOLF.values()), "npc": 4 * len(NPCS)}
     progress = Progress(what, 8 * frames[what])
     if what == "hero":
+        portrait(scene, out)
         sheets(scene, out, "hero", HERO, pose_sheet("hero"), progress)
     elif what == "wolf":
         sheets(scene, out, "wolf", WOLF, wolf, progress)

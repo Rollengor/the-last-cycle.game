@@ -2,7 +2,7 @@ class_name Projectile
 extends Node2D
 ## A pooled projectile that bursts on the first enemy, wall, or at the end of its travel.
 
-const CHEST_HEIGHT: float = 0.7
+const CHEST_HEIGHT: float = 0.52
 
 var skill: SkillData
 var caster: Combatant

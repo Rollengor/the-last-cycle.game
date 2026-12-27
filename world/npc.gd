@@ -16,7 +16,7 @@ static func create(npc: NpcData, ground: Vector2) -> Npc:
 
 func _ready() -> void:
 	var shadow: Polygon2D = Polygon2D.new()
-	shadow.polygon = Iso.circle_polygon(0.4, 20)
+	shadow.polygon = Iso.circle_polygon(0.3, 20)
 	shadow.color = Color(0.0, 0.0, 0.0, 0.28)
 	shadow.z_index = -1
 	add_child(shadow)
@@ -24,9 +24,9 @@ func _ready() -> void:
 	sprite.sheet_path = data.sheet_path
 	sprite.row = 2
 	add_child(sprite)
-	var title: Label = _label(17, Vector2(-90.0, -150.0))
+	var title: Label = _label(17, Vector2(-90.0, -119.0))
 	title.text = data.name_key
-	_marker = _label(40, Vector2(-90.0, -198.0))
+	_marker = _label(40, Vector2(-90.0, -167.0))
 	_marker.modulate = Color("ffd35c")
 	EventBus.hero_changed.connect(_update_marker)
 	_update_marker()

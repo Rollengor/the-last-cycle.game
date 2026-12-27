@@ -58,7 +58,7 @@ func setup(sheet_path: String, health_points: float, body_radius: float) -> void
 	body.polygon = Iso.circle_polygon(body_radius)
 	add_child(body)
 	var shadow: Polygon2D = Polygon2D.new()
-	shadow.polygon = Iso.circle_polygon(body_radius * 1.15, 20)
+	shadow.polygon = Iso.circle_polygon(body_radius * 0.9, 20)
 	shadow.color = Color(0.0, 0.0, 0.0, 0.28)
 	shadow.z_index = -1
 	add_child(shadow)

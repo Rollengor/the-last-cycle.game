@@ -36,3 +36,8 @@ The Ancient Root is built in 4a so that the boss system is proven before four mo
 - **Art volume.** 31 animated characters plus about 25 NPCs. Prove the pipeline on the hero, the wolf and one scene first.
 - **Mobile performance is unverified** until it is measured on a phone.
 - **Texture memory.** One region loaded at a time, one atlas set per region, capped frame counts.
+
+## Noted for later
+
+- **Full map:** add 3 to 4 more tree variants, so that woods don't repeat.
+- **Final polish stage:** finish the graphics then. Until that stage, the current test map and models stay as they are.

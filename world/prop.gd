@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 
 func _hides_player() -> bool:
 	for player: Combatant in Combatant.members(Combatant.Team.PLAYER):
-		var chest: Vector2 = player.position - position + Vector2(0.0, -50.0)
+		var chest: Vector2 = player.position - position + Vector2(0.0, -38.0)
 		if player.position.y < position.y and get_rect().grow(-18.0).has_point(chest):
 			return true
 	return false

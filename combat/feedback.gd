@@ -92,10 +92,10 @@ func _on_hit_landed(target: Combatant, hit: HitInfo) -> void:
 	if target.team == Combatant.Team.PLAYER:
 		label.modulate = Color("ff7a66")
 	label.scale = Vector2.ONE * (1.35 if hit.critical else 1.0)
-	label.position = target.position + Vector2(randf_range(-22.0, 10.0), -125.0)
+	label.position = target.position + Vector2(randf_range(-22.0, 10.0), -95.0)
 	_live_numbers.append(label)
 	var sparks: CPUParticles2D = _sparks.take()
-	sparks.position = target.position + Vector2(0.0, -45.0)
+	sparks.position = target.position + Vector2(0.0, -34.0)
 	sparks.direction = Iso.to_screen(hit.direction).normalized()
 	sparks.restart()
 	_live_sparks.append(sparks)
@@ -105,7 +105,7 @@ func _on_attack_struck(attacker: Combatant, attack: AttackData, aim: Vector2) ->
 	if attack.shape != AttackData.Shape.ARC:
 		return
 	var trail: Trail = _trails.take()
-	trail.position = attacker.position + Vector2(0.0, -40.0)
+	trail.position = attacker.position + Vector2(0.0, -30.0)
 	trail.attack = attack
 	trail.aim = aim
 	trail.age = 0.0
