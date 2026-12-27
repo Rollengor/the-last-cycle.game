@@ -338,8 +338,11 @@ func _on_leveled_up(_level: int) -> void:
 		_set_mana(max_mana)
 
 
-func _on_hurt(_hit: HitInfo) -> void:
+func _on_hurt(hit: HitInfo) -> void:
 	immunity_left = hit_immunity
+	# A patch of bad ground hurts without stopping the hero.
+	if not hit.staggers:
+		return
 	sprite.play(&"hit", true)
 	_enter(State.HIT)
 

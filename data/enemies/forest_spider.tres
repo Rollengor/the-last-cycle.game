@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/web_spit.tres" id="attack"]
+[ext_resource type="Resource" path="res://data/loot/forest_spider.tres" id="loot"]
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="skill_script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+[ext_resource type="Texture2D" path="res://assets/pilot/world/web.png" id="web"]
+
+[sub_resource type="Resource" id="burst"]
+script = ExtResource("attack_script")
+id = &"web_burst"
+shape = 1
+reach = 0.5
+damage = 10.0
+knockback = 0.0
+staggers = false
+
+[sub_resource type="Resource" id="shot"]
+script = ExtResource("skill_script")
+kind = 1
+attack = SubResource("burst")
+slow = 0.45
+slow_time = 2.0
+speed = 8.0
+travel = 7.0
+radius = 0.25
+projectile_texture = ExtResource("web")
+trail_color = Color(0.9, 0.93, 0.95, 0.5)
+
+[resource]
+script = ExtResource("1")
+id = &"forest_spider"
+name_key = "ENEMY_FOREST_SPIDER"
+sheet_path = "res://assets/pilot/wolf/wolf"
+max_health = 36.0
+radius = 0.4
+experience = 14
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+shot = SubResource("shot")
+roam_speed = 1.4
+chase_speed = 3.8
+notice_range = 8.0
+attack_range = 6.5
+attack_cooldown = 2.2
+circle_range = 4.6
+tint = Color(0.62, 0.42, 0.95, 1)
+sprite_scale = 0.85

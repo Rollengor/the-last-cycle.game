@@ -28,6 +28,9 @@ enum Kind { PASSIVE, PROJECTILE, MELEE, AREA, BUFF }
 @export var speed: float = 11.0
 @export var travel: float = 9.0
 @export var radius: float = 0.25
+## Empty means the fireball.
+@export var projectile_texture: Texture2D
+@export var trail_color: Color = Color(1.0, 0.55, 0.2, 0.7)
 
 
 func is_active() -> bool:

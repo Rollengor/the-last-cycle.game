@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/thornhart_antler.tres" id="thornhart_antler"]
+[ext_resource type="Resource" path="res://data/items/root_core.tres" id="root_core"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="coin"]
+
+[sub_resource type="Resource" id="thornhart_antler"]
+script = ExtResource("2")
+item = ExtResource("thornhart_antler")
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="root_core"]
+script = ExtResource("2")
+item = ExtResource("root_core")
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="coin"]
+script = ExtResource("2")
+item = ExtResource("coin")
+chance = 1.0
+min_count = 40
+max_count = 60
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("thornhart_antler"), SubResource("root_core"), SubResource("coin")])

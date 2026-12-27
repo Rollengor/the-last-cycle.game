@@ -1,6 +1,6 @@
 class_name Enemy
 extends Combatant
-## A melee enemy driven entirely by EnemyData.
+## An enemy driven entirely by EnemyData.
 
 enum State { ROAM, CHASE, ATTACK, HIT, DEAD }
 
@@ -16,6 +16,9 @@ static var safe_zone: Rect2 = Rect2()
 var data: EnemyData
 var state: State = State.ROAM
 var target: Combatant
+## Set by the world. Needed only by enemies that shoot or leave something behind.
+var projectiles: Projectiles
+var hazards: Hazards
 var _runner: AttackRunner = AttackRunner.new()
 var _telegraph: Telegraph
 var _home: Vector2
@@ -39,6 +42,8 @@ static func create(enemy_data: EnemyData, ground: Vector2) -> Enemy:
 
 func _ready() -> void:
 	setup(data.sheet_path, data.max_health, data.radius)
+	sprite.scale = Vector2.ONE * data.sprite_scale
+	modulate = data.tint
 	_home = ground_position
 	_goal = _home
 	_circle_side = 1.0 if rng.randf() < 0.5 else -1.0
@@ -135,10 +140,11 @@ func _chase(delta: float) -> void:
 	var offset: Vector2 = target.ground_position - ground_position
 	var distance: float = offset.length()
 	var toward: Vector2 = offset.normalized()
-	if distance <= data.attack_range and _clear_line and _cooldown_left <= 0.0 and _attackers.size() < MAX_ATTACKERS:
+	var chosen: AttackData = _choose_attack(distance)
+	if chosen != null and _clear_line and _cooldown_left <= 0.0 and _attackers.size() < MAX_ATTACKERS:
 		_attackers.append(self)
 		facing = toward
-		_runner.start(data.attack, toward)
+		_runner.start(chosen, toward)
 		_enter(State.ATTACK)
 		return
 	if _clear_line and distance < data.circle_range + 0.4:
@@ -153,6 +159,12 @@ func _chase(delta: float) -> void:
 	_walk(toward if _clear_line else _next_path_direction(), data.chase_speed, delta)
 
 
+func _choose_attack(distance: float) -> AttackData:
+	if data.close_attack != null and distance <= data.close_range:
+		return data.close_attack
+	return data.attack if distance <= data.attack_range else null
+
+
 func _attack(delta: float) -> void:
 	if _runner.in_windup() and not _runner.aim_is_locked() and is_instance_valid(target):
 		var toward: Vector2 = (target.ground_position - ground_position).normalized()
@@ -160,13 +172,18 @@ func _attack(delta: float) -> void:
 			_runner.aim = toward
 			facing = toward
 	_runner.tick(delta * time_scale())
-	strike(_runner)
+	var attack: AttackData = _runner.data
+	if data.shot == null:
+		strike(_runner)
+	elif _runner.just_struck:
+		EventBus.attack_struck.emit(self, attack, _runner.aim)
+		projectiles.fire(data.shot, self, _runner.aim)
 	if _runner.in_windup():
-		_telegraph.display(data.attack, _runner.aim, _runner.elapsed / data.attack.windup)
+		_telegraph.display(attack, _runner.aim, _runner.elapsed / attack.windup)
 	else:
 		_telegraph.stop()
-	sprite.show_frame(data.attack.animation, _runner.frame())
-	move_ground(_runner.aim * data.attack.lunge_speed if _runner.active else Vector2.ZERO, delta)
+	sprite.show_frame(attack.animation, _runner.frame())
+	move_ground(_runner.aim * attack.lunge_speed if _runner.active else Vector2.ZERO, delta)
 	if _runner.is_done():
 		_cooldown_left = data.attack_cooldown * rng.randf_range(0.85, 1.3)
 		_enter(State.CHASE)
@@ -208,9 +225,11 @@ func _can_walk_straight(to: Vector2) -> bool:
 func _on_hurt(hit: HitInfo) -> void:
 	if target == null and not opponents().is_empty():
 		target = opponents()[0]
-	if state == State.ATTACK and _runner.active:
+	if data.unstoppable:
+		_push = Vector2.ZERO
+	if state == State.ATTACK and (_runner.active or data.unstoppable):
 		return
-	if hit.staggers and _stagger_immunity_left <= 0.0:
+	if hit.staggers and not data.unstoppable and _stagger_immunity_left <= 0.0:
 		_stagger_immunity_left = data.stagger_immunity
 		sprite.play(&"hit", true)
 		_enter(State.HIT)
@@ -221,6 +240,8 @@ func _on_hurt(hit: HitInfo) -> void:
 func _on_death() -> void:
 	_enter(State.DEAD)
 	sprite.play(&"death", true)
+	if data.death_hazard != null and hazards != null:
+		hazards.add(data.death_hazard, ground_position, team)
 
 
 func _fade_out(delta: float) -> void:

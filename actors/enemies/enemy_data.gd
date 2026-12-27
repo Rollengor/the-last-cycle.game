@@ -21,7 +21,23 @@ extends Resource
 @export var attack_cooldown: float = 1.4
 ## Distance kept while waiting for a turn to attack.
 @export var circle_range: float = 2.8
+## Used instead when the target is within close_range.
+@export var close_attack: AttackData
+@export var close_range: float = 0.0
+## If set, the attack launches this instead of striking.
+@export var shot: SkillData
+@export_group("Death")
+## Left on the ground where it falls.
+@export var death_hazard: HazardData
+## False for a rare monster, which returns only when its zone is entered again.
+@export var respawns: bool = true
+@export_group("Temporary look")
+## Colour and size laid over borrowed art, until the enemy has its own.
+@export var tint: Color = Color.WHITE
+@export var sprite_scale: float = 1.0
 @export_group("Reactions")
 @export var hit_stun: float = 0.28
 ## Time after a stagger during which hits no longer interrupt it.
 @export var stagger_immunity: float = 1.2
+## Hits neither interrupt nor push it.
+@export var unstoppable: bool = false

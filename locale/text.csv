@@ -231,3 +231,12 @@ SETTING_ON,On,Увімкнено
 SETTING_OFF,Off,Вимкнено
 ZONE_TEST_VALLEY,Test Valley,Тестова долина
 NOTICE_ROAD_CLOSED,Not yet. Someone in town may need you first.,"Ще не час. Можливо, спершу ви потрібні комусь у місті."
+ENEMY_MUSHROOM_CREATURE,Mushroom Creature,Грибна істота
+ENEMY_FOREST_SPIDER,Forest Spider,Лісовий павук
+ENEMY_ROOT_GOLEM,Root Golem,Кореневий ґолем
+ENEMY_THORNHART,Thornhart,Терноріг
+ITEM_THORNHART_ANTLER,Thornhart Antler,Ріг Тернорога
+ITEM_THORNHART_ANTLER_DESC,"Crystal grows through the bone.","Крізь кістку проріс кристал."
+ZONE_WILLOWBROOK,Willowbrook,Віллоубрук
+ZONE_OLD_FOREST,The Old Forest,Старий ліс
+ZONE_ROOT_LAIR,Lair of the Ancient Root,Лігво Прадавнього Кореня

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/spore_cloud.tres" id="attack"]
+[ext_resource type="Resource" path="res://data/loot/mushroom_creature.tres" id="loot"]
+[ext_resource type="Script" path="res://combat/hazard_data.gd" id="hazard_script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("attack_script")
+id = &"spore_patch_bite"
+windup = 0.6
+active = 0.1
+shape = 1
+reach = 1.3
+damage = 7.0
+knockback = 0.0
+staggers = false
+
+[sub_resource type="Resource" id="hazard"]
+script = ExtResource("hazard_script")
+attack = SubResource("bite")
+duration = 3.0
+interval = 0.7
+
+[resource]
+script = ExtResource("1")
+id = &"mushroom_creature"
+name_key = "ENEMY_MUSHROOM_CREATURE"
+sheet_path = "res://assets/pilot/wolf/wolf"
+max_health = 55.0
+radius = 0.45
+experience = 14
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+death_hazard = SubResource("hazard")
+roam_speed = 0.7
+chase_speed = 2.0
+attack_range = 1.4
+attack_cooldown = 1.8
+circle_range = 1.5
+tint = Color(1, 0.62, 0.25, 1)
+sprite_scale = 0.9

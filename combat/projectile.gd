@@ -3,9 +3,12 @@ extends Node2D
 ## A pooled projectile that bursts on the first enemy, wall, or at the end of its travel.
 
 const CHEST_HEIGHT: float = 0.52
+const FIREBALL: Texture2D = preload("res://assets/placeholders/effects/fireball.png")
 
 var skill: SkillData
-var caster: Combatant
+## Only the side is kept, because whoever fired may be gone before the projectile lands.
+var team: Combatant.Team
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var direction: Vector2
 var ground_position: Vector2
 var power: float = 1.0
@@ -18,7 +21,6 @@ var _sprite: Sprite2D
 
 func _init() -> void:
 	_sprite = Sprite2D.new()
-	_sprite.texture = preload("res://assets/placeholders/effects/fireball.png")
 	_sprite.position.y = -CHEST_HEIGHT * Iso.HEIGHT
 	add_child(_sprite)
 	_trail = CPUParticles2D.new()
@@ -31,14 +33,15 @@ func _init() -> void:
 	_trail.initial_velocity_max = 25.0
 	_trail.scale_amount_min = 3.0
 	_trail.scale_amount_max = 7.0
-	_trail.color = Color(1.0, 0.55, 0.2, 0.7)
 	_trail.show_behind_parent = true
 	add_child(_trail)
 
 
 func launch(from_skill: SkillData, from: Combatant, aim: Vector2) -> void:
 	skill = from_skill
-	caster = from
+	team = from.team
+	_sprite.texture = skill.projectile_texture if skill.projectile_texture != null else FIREBALL
+	_trail.color = skill.trail_color
 	direction = aim
 	ground_position = from.ground_position + aim * 0.4
 	_travelled = 0.0
@@ -67,16 +70,22 @@ func advance(delta: float) -> bool:
 
 
 func _touches_target() -> bool:
-	for target: Combatant in caster.opponents():
+	for target: Combatant in _targets():
 		if target.can_be_hit() and target.ground_position.distance_to(ground_position) <= skill.radius + target.radius:
 			return true
 	return false
 
 
+func _targets() -> Array[Combatant]:
+	return Combatant.members(Combatant.Team.ENEMY if team == Combatant.Team.PLAYER else Combatant.Team.PLAYER)
+
+
 func _burst() -> void:
 	# A copy, because defeated targets leave the list while it is being read.
-	for target: Combatant in caster.opponents().duplicate():
+	for target: Combatant in _targets().duplicate():
 		if HitShape.touches(skill.attack, ground_position, direction, target.ground_position, target.radius):
 			var away: Vector2 = (target.ground_position - ground_position + direction * 0.3).normalized()
-			target.receive_hit(HitInfo.roll(skill.attack, away, caster.rng, power, critical_bonus, critical_multiplier))
+			var landed: bool = target.receive_hit(HitInfo.roll(skill.attack, away, _rng, power, critical_bonus, critical_multiplier))
+			if landed and skill.slow > 0.0 and target.is_alive():
+				target.apply_slow(skill.slow, skill.slow_time)
 	EventBus.projectile_burst.emit(ground_position, skill.attack.reach)

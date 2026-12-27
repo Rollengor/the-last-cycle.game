@@ -20,6 +20,8 @@ Also temporary, but drawn in code: the slash trail and burst (`combat/feedback.g
 
 The attack warning (`combat/telegraph.gd`) is also drawn in code, but on purpose: it must match the hit area exactly.
 
+Until their models are approved and rendered, the Mushroom Creature, Forest Spider, Root Golem and Thornhart borrow the wolf's sheets, tinted and resized (`tint` and `sprite_scale` in `data/enemies/`). The Thornhart Antler borrows the Living Wood icon.
+
 ## Pilot art (`assets/pilot/`)
 
 A first try at final graphics, built in code and rendered with Blender 5.2 (`tools/art/build.sh`). Under review and not final; the placeholders it replaces are kept, except where the map no longer uses their format.

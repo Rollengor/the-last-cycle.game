@@ -12,7 +12,9 @@ const NPCS: Dictionary[String, StringName] = {"E": &"edward", "M": &"mira", "t":
 const GATHER: Dictionary[String, StringName] = {
 	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
 }
-const ENEMIES: Dictionary[String, StringName] = {"w": &"corrupted_wolf"}
+const ENEMIES: Dictionary[String, StringName] = {
+	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart",
+}
 ## Layout characters that the hero cannot stand on.
 const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKk~^"
 const ART: String = "res://assets/pilot/world/"
@@ -49,6 +51,7 @@ var hud: Hud
 var menus: Menus
 var entities: NavigationRegion2D
 var projectiles: Projectiles
+var hazards: Hazards
 ## Set to false to place enemies by hand, as the tests do.
 var spawns_enemies: bool = true
 var _spawns: Array[Spawn] = []
@@ -71,6 +74,8 @@ func _ready() -> void:
 	_bake_navigation()
 	projectiles = Projectiles.new()
 	entities.add_child(projectiles)
+	hazards = Hazards.new()
+	entities.add_child(hazards)
 	player = Player.new()
 	player.ground_position = GameState.hero.position if _is_walkable(GameState.hero.position) else _start
 	player.projectiles = projectiles
@@ -141,7 +146,7 @@ func _refill(delta: float) -> void:
 
 func _fill(spawn: Spawn) -> void:
 	spawn.enemy = spawn_enemy(spawn.id, spawn.ground)
-	spawn.wait = data.respawn
+	spawn.wait = data.respawn if Content.enemies[spawn.id].respawns else INF
 
 
 func _is_walkable(ground: Vector2) -> bool:
@@ -173,6 +178,8 @@ func retreat() -> StringName:
 
 func spawn_enemy(id: StringName, ground: Vector2) -> Enemy:
 	var enemy: Enemy = Enemy.create(Content.enemies[id], ground)
+	enemy.projectiles = projectiles
+	enemy.hazards = hazards
 	entities.add_child(enemy)
 	return enemy
 
