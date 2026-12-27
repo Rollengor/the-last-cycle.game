@@ -31,10 +31,9 @@ extends Resource
 @export var death_hazard: HazardData
 ## False for a rare monster, which returns only when its zone is entered again.
 @export var respawns: bool = true
-@export_group("Temporary look")
-## Colour and size laid over borrowed art, until the enemy has its own.
-@export var tint: Color = Color.WHITE
-@export var sprite_scale: float = 1.0
+@export_group("Look")
+## Pixels from the feet to its health bar.
+@export var bar_height: float = 72.0
 @export_group("Reactions")
 @export var hit_stun: float = 0.28
 ## Time after a stagger during which hits no longer interrupt it.

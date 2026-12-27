@@ -42,8 +42,6 @@ static func create(enemy_data: EnemyData, ground: Vector2) -> Enemy:
 
 func _ready() -> void:
 	setup(data.sheet_path, data.max_health, data.radius)
-	sprite.scale = Vector2.ONE * data.sprite_scale
-	modulate = data.tint
 	_home = ground_position
 	_goal = _home
 	_circle_side = 1.0 if rng.randf() < 0.5 else -1.0

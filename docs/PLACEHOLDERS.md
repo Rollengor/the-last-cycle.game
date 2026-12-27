@@ -20,7 +20,7 @@ Also temporary, but drawn in code: the slash trail and burst (`combat/feedback.g
 
 The attack warning (`combat/telegraph.gd`) is also drawn in code, but on purpose: it must match the hit area exactly.
 
-Until their models are approved and rendered, the Mushroom Creature, Forest Spider, Root Golem and Thornhart borrow the wolf's sheets, tinted and resized (`tint` and `sprite_scale` in `data/enemies/`). The Thornhart Antler borrows the Living Wood icon.
+The Thornhart Antler borrows the Living Wood icon.
 
 ## Pilot art (`assets/pilot/`)
 
@@ -29,6 +29,8 @@ A first try at final graphics, built in code and rendered with Blender 5.2 (`too
 | Files | Contents | Made by |
 | --- | --- | --- |
 | `hero/`, `npc/`, `wolf/` | character sheets | `tools/art/characters.py` |
+| `mushroom/`, `spider/`, `golem/`, `thornhart/` | creature sheets | `tools/art/monsters.py` |
+| `zones/*/ground_*.webp` (in `assets/`) | the ground of the Springlands zones | `tools/art/map.py` |
 | `map/ground_*.webp` | the test map's ground, with baked shadows | `tools/art/map.py` |
 | `world/` | trees, rock, bush, wall, house, gather points | `tools/art/map.py` |
 

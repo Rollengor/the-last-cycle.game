@@ -8,7 +8,7 @@ var _fraction: float = 1.0
 
 
 func _init(enemy: Enemy) -> void:
-	position = Vector2(0.0, -72.0 * enemy.data.sprite_scale)
+	position = Vector2(0.0, -enemy.data.bar_height)
 	z_index = 1
 	hide()
 	enemy.health_changed.connect(_on_health_changed)
