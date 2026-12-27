@@ -2,6 +2,8 @@ class_name FollowCamera
 extends Camera2D
 ## Smooth follow with a little look-ahead. Shake is a separate offset.
 
+## Below 1 shows more of the world. The interface is not affected.
+const ZOOM: float = 0.8
 const FOLLOW_SPEED: float = 7.0
 const LOOK_AHEAD: float = 0.9
 const LOOK_SPEED: float = 2.5
@@ -23,6 +25,7 @@ func _init(target: Combatant, map_size: Vector2) -> void:
 
 
 func _ready() -> void:
+	zoom = Vector2.ONE * ZOOM
 	position = _goal()
 	make_current()
 	EventBus.hit_landed.connect(_on_hit_landed)
