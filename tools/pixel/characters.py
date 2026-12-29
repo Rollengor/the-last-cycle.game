@@ -2,8 +2,8 @@
 
     python3 tools/pixel/characters.py
 
-The spider is the art kit's, and golem_model.py draws the golem. boar_model.py the boar. The mushroom, the Thornhart and the townspeople
-are stand-ins until each of them is drawn properly. Every creature is drawn facing down the screen
+golem_model.py draws the golem, boar_model.py the boar and spider_model.py the spider. The mushroom,
+the Thornhart and the townspeople are stand-ins until each of them is drawn properly. Every creature is drawn facing down the screen
 and turned. A sheet is NAME_ANIMATION.png (a row per direction, clockwise from east; a column per
 frame) with NAME.json beside the set.
 """
@@ -19,7 +19,6 @@ from hero import part, tone
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/topdown"
-KIT = ROOT / "art-kit/assets/characters"
 CANVAS = 128
 DIRECTIONS = 8
 
@@ -73,22 +72,6 @@ def creature(name, stills, walk, attack, death):
     """The six animations the game asks of an enemy."""
     write(name, {"idle": (5, True, stills), "walk": (9, True, walk), "run": (13, True, walk),
                  "attack": (12, False, attack), "hit": (12, False, [death[0]]), "death": (9, False, death)})
-
-
-def from_kit(name):
-    meta = json.loads((KIT / ("%s_sheet.json" % name)).read_text())
-    sheet = Image.open(KIT / ("%s_noshadow.png" % name)).convert("RGBA")
-    w, h = meta["frameWidth"], meta["frameHeight"]
-
-    def frames(animation):
-        info = meta["animations"][animation]
-        return [squared(sheet.crop((i * w, info["row"] * h, (i + 1) * w, (info["row"] + 1) * h)), meta["anchor"])
-                for i in range(info["frames"])]
-
-    attack = frames("attack")
-    # Six frames for the game: two of warning, the blow (the kit's frame 4) in the third and fourth.
-    picked = [attack[min(i, len(attack) - 1)] for i in (0, 2, 4, 5, 6, len(attack) - 1)]
-    creature(name, frames("idle"), frames("walk"), picked, frames("death"))
 
 
 # ---------- stand-ins ----------
@@ -228,7 +211,6 @@ def portrait():
 
 
 def main():
-    from_kit("spider")
     beast("thornhart", (120, 86, 58), (72, 92, 56), 1.55, antlers=True)
     mushroom()
     townsfolk()

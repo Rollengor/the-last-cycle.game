@@ -1,17 +1,17 @@
 {
- "frame": 104,
- "directions": 8,
+ "frame": 108,
+ "directions": 1,
  "animations": {
   "idle": {
    "fps": 5,
    "loop": true
   },
   "walk": {
-   "fps": 9,
+   "fps": 10,
    "loop": true
   },
   "run": {
-   "fps": 13,
+   "fps": 14,
    "loop": true
   },
   "attack": {
@@ -23,8 +23,9 @@
    "loop": false
   },
   "death": {
-   "fps": 9,
+   "fps": 10,
    "loop": false
   }
- }
+ },
+ "rotate": true
 }

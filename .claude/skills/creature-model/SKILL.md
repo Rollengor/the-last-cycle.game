@@ -54,7 +54,9 @@ Add `tools/pixel/NAME_model.py`, which imports from `model.py`:
 - `run(sys.argv[1:], NAME, scene, ANIMATIONS, TIMING, PICKS, frame=..., origin=...)` renders and writes.
 - `scatter(names, heaps, radius)` places the pieces of a crumbled body.
 
-`model.py` has two shapes: `mesh()` makes stones, and `tube()` makes a faceted body along a line of points (trunk, limbs, horns, ears, tail), registered with `solid()`. `boar_model.py` shows an animal built from them. For anything they cannot make, add a primitive that returns the same `(face, normal)` list, and ramps in `RAMPS`; `TEXTURE` speckles fur and moss. A creature on legs passes a low `contact` to `run()`, or its body blots the ground. Keep the look above. A change to the shared renderer must leave the golem's sheets byte for byte the same (`md5sum` before and after), unless the user asked to change the golem too.
+`model.py` has two shapes: `mesh()` makes stones, and `tube()` makes a faceted body along a line of points (trunk, limbs, horns, ears, tail), registered with `solid()`. `boar_model.py` shows an animal built from them. For anything they cannot make, add a primitive that returns the same `(face, normal)` list, and ramps in `RAMPS`; `TEXTURE` speckles fur and moss. A creature on legs passes a low `contact` to `run()`, or its body blots the ground; `scale` resizes the whole creature and `shadow` lightens its shadow.
+
+Thin limbs run together where they leave the body (the user's correction on the spider): make them thin at the base and joints and full between, lighter than the body, spread their roots, and carry neighbours at different heights (`spider_model.py`). Keep the look above. A change to the shared renderer must leave the golem's sheets byte for byte the same (`md5sum` before and after), unless the user asked to change the golem too.
 
 The hero is built from layers so that equipment shows (`actors/hero_sprite.gd`, `tools/pixel/hero.py`). This pipeline does not make those layers: plan them with the user before redrawing the hero.
 

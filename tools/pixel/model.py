@@ -20,6 +20,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 FRAME = 192                  # pixels, square; each creature sets its own through run()
 CONTACT = 16                 # parts lower than this press a dark shadow under themselves
+SHADOW = 1.0                 # how strong the shadow is, against the golem's
 ORIGIN = (96, 124)           # where the ground point under the creature lands in a frame
 SS = 3                       # samples per pixel, each way
 ELEVATION = math.radians(48)
@@ -200,7 +201,7 @@ def extent(shape):
 
 
 # ---------------------------------------------------------------- materials and parts
-STONE, DARK, MOSS, CORE, IRIS, HIDE, BRISTLE, SNOUT, TUSK, HOOF = range(10)
+STONE, DARK, MOSS, CORE, IRIS, HIDE, BRISTLE, SNOUT, TUSK, HOOF, CHITIN, MARK, WEB, LIMB = range(14)
 RAMPS = {
     STONE: ["1d1c23", "2b2a32", "3c3a42", "504d53", "666266", "7e7979", "97918d", "b0a9a0"],
     DARK: ["18171e", "23222a", "302e37", "403d45", "524e54", "656064", "7a7475", "8f8886"],
@@ -212,9 +213,13 @@ RAMPS = {
     SNOUT: ["241519", "361f23", "4a2c2f", "603b3c", "774c4a", "8d605a", "a2746b", "b68a7e"],
     TUSK: ["4a3f36", "665847", "83735b", "a08f70", "bbaa87", "d2c29f", "e5d8b8", "f3ead0"],
     HOOF: ["0e0c10", "151217", "1e1a1f", "282327", "332d30", "40383a", "4e4546", "5e5453"],
+    CHITIN: ["0e0d13", "16141d", "201c28", "2b2634", "383141", "473e4e", "584d5c", "6c5f6c"],
+    LIMB: ["141119", "201c28", "2e2938", "3e3849", "51495a", "665c6c", "7d7280", "958995"],
+    MARK: ["2e1012", "4a1716", "6a211a", "8a2e1e", "a84224", "c25c2c", "d67c3c", "e8a054"],
+    WEB: ["6a6a78", "85858f", "a0a0a8", "babcc0", "d0d2d4", "e2e4e4", "f0f0ee", "fbfbf8"],
 }
 # how much a material is speckled: in patches of two pixels, and pixel by pixel
-TEXTURE = {MOSS: (.30, .14), HIDE: (.12, .10), BRISTLE: (.20, .16)}
+TEXTURE = {MOSS: (.30, .14), HIDE: (.12, .10), BRISTLE: (.20, .16), CHITIN: (.10, .08), LIMB: (.08, .06)}
 EMISSIVE = {CORE, IRIS}
 
 ROCKS = {}      # name -> (material, mesh)
@@ -281,11 +286,12 @@ def scatter(names, heaps, radius):
 
 # ---------------------------------------------------------------- rendering
 def render(job):
-    global FRAME, ORIGIN, SE, CE, VIEW
-    scene, FRAME, ORIGIN, contact_below, directions, elevation, anim, i, row = job
+    global FRAME, ORIGIN, SE, CE, VIEW, SHADOW
+    scene, FRAME, ORIGIN, contact_below, directions, elevation, scale, SHADOW, anim, i, row = job
     SE, CE = math.sin(elevation), math.cos(elevation)
     VIEW = (0.0, CE, SE)
     placed, extra = scene(anim, i)
+    extra["dust"] = [(mul(at, scale), radius * scale) for at, radius in extra["dust"]]
     # a single row faces down the screen and is turned by the game
     yaw = rot((0, 0, 1), math.tau * row / directions - math.pi / 2) if directions > 1 else IDENTITY
     size = FRAME * SS
@@ -324,7 +330,7 @@ def render(job):
                      + .07 * max(0.0, -n[2]) + tone + grain.uniform(-rough, rough))
             points = []
             for v in face:
-                w = add(apply(full, v), centre)
+                w = mul(add(apply(full, v), centre), scale)
                 lowest = min(lowest, w[2])
                 points.append(((ORIGIN[0] + w[0]) * SS, (ORIGIN[1] + w[1] * SE - w[2] * CE) * SS,
                                w[1] * CE + w[2] * SE))
@@ -356,7 +362,7 @@ def render(job):
                             mat[at] = material
                             lum[at] = shade
                             part[at] = group
-        if material not in (CORE, IRIS):
+        if material not in (CORE, IRIS, WEB):       # light and thread cast no shadow
             weight = int(255 * max(.25, 1 - max(0.0, lowest) / 90))
             pen.polygon(hull(ground), fill=weight)
             if lowest < contact_below:
@@ -462,7 +468,7 @@ def compose(depth, mat, lum, part, shadow, contact, extra, yaw):
     soft = shadow.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(4.5))
     dark = contact.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2.2))
     soft = ImageChops.add(soft.point(lambda v: v * 115 // 255), dark.point(lambda v: v * 90 // 255))
-    soft = soft.point(lambda v: min(176, (v + 8) // 16 * 16))
+    soft = soft.point(lambda v: round(min(176, (v + 8) // 16 * 16) * SHADOW))
     out = Image.new("RGBA", body.size, (6, 4, 10, 0))
     out.putalpha(soft)
     out.alpha_composite(edged)
@@ -500,7 +506,7 @@ def rgb(text):
 
 # ---------------------------------------------------------------- output
 def run(args, name, scene, animations, timing, picks, frame, origin, contact=CONTACT, directions=DIRECTIONS,
-        elevation=ELEVATION):
+        elevation=ELEVATION, scale=1.0, shadow=1.0):
     """Renders every frame and writes the sheets and NAME.json into assets/topdown/NAME, or, after
     --preview DIR, into DIR with GIFs.
 
@@ -513,7 +519,7 @@ def run(args, name, scene, animations, timing, picks, frame, origin, contact=CON
     out.mkdir(parents=True, exist_ok=True)
     keys = [(a, i, row) for a, (n, _, _) in animations.items() for i in range(n) for row in range(directions)]
     with multiprocessing.Pool() as pool:
-        made = pool.map(render, [(scene, frame, origin, contact, directions, elevation) + key for key in keys], chunksize=2)
+        made = pool.map(render, [(scene, frame, origin, contact, directions, elevation, scale, shadow) + key for key in keys], chunksize=2)
     frames = {k: Image.frombytes("RGBA", (frame, frame), v) for k, v in made}
     meta = {"frame": frame, "directions": directions, "animations": {}}
     if directions == 1:
