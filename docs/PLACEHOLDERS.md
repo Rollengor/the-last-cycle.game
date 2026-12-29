@@ -38,8 +38,10 @@ The ground pictures are lossy WebP, compressed for the GPU on import; they can a
 
 ## Top-down trial (`assets/topdown/`)
 
-A test location for the top-down view that is to replace the isometric one. Under review and not final. `godot --path . res://trial/trial.tscn` walks a marker round it; no characters yet.
+A test location for the top-down view that is to replace the isometric one. Under review and not final. `godot --path . res://trial/trial.tscn` walks the hero round it (J attacks, K blocks, L falls).
 
 The picture is the painted map `tools/pixel/source/map.jpg`, supplied by the user, reduced to 64 colors by `tools/pixel/camp_map.py`. Obstacles, tree crowns and fires are traced over it by hand in that script; `tools/pixel/build.sh` writes the result, and `--check FILE` shows the tracing over the map. It holds 24 picture pixels to the metre. The figures painted in the camp are part of the picture and still to be removed.
+
+The hero is the art kit's ranger (`tools/pixel/source/hero/`, turned into 16 directions by `tools/pixel/hero.py`), under review: it has no run, heavy, skill, dodge, interact or hit animation yet.
 
 Characters are added one at a time, each after its animations are approved, at whatever pixel density suits their drawing.

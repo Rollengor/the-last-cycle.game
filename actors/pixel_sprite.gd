@@ -23,6 +23,14 @@ func _ready() -> void:
 	play(&"idle")
 
 
+## Seconds an animation takes to play once.
+func length(name_of_animation: StringName) -> float:
+	var info: Dictionary = _animations[String(name_of_animation)]
+	var sheet: Texture2D = load("%s_%s.png" % [sheet_path, name_of_animation])
+	@warning_ignore("integer_division")
+	return float(sheet.get_width() / _frame_size) / float(info["fps"])
+
+
 func face(direction: Vector2) -> void:
 	row = posmod(roundi(direction.angle() / (TAU / _directions)), _directions)
 

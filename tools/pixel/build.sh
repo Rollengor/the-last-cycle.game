@@ -3,3 +3,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 camp_map.py
+python3 hero.py

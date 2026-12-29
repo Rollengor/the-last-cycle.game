@@ -1,11 +1,12 @@
 extends Node2D
-## The painted camp as a location, to try how it looks and walks. No characters yet: the marker only
-## shows the size of one and runs into what blocks the way.
+## The painted camp as a location, with the art kit's hero in it, to try how they look together.
 ##   godot --path . res://trial/trial.tscn
-## Walk with WASD, the arrows, or by holding the mouse button. Esc leaves.
+## Walk with WASD, the arrows, or by holding the mouse button. J attacks, K blocks, L falls. Esc leaves.
 
 const ART: String = "res://assets/topdown/"
-## Metres per second and radius of the marker, as the hero has them.
+## Keys that play an animation once. Falling lasts until the hero walks again.
+const ACTIONS: Dictionary[Key, StringName] = {KEY_J: &"attack", KEY_K: &"block", KEY_L: &"death"}
+## Metres per second and radius of the hero, as the hero has them.
 const SPEED: float = 4.4
 const BODY: float = 0.32
 const METRE: float = 48.0
@@ -14,6 +15,10 @@ const UNDER: float = 1.05
 const FADED: float = 0.55
 
 var marker: CharacterBody2D
+var sprite: PixelSprite
+## The action being played, and how long it still lasts.
+var _action: StringName
+var _busy: float = 0.0
 var _data: Dictionary
 var _scale: float
 var _crowns: Array[Polygon2D] = []
@@ -61,8 +66,25 @@ func _physics_process(_delta: float) -> void:
 	walk(move)
 
 
-## Moves the marker in a direction for one physics step.
+## Plays an animation once, standing still.
+func act(animation: StringName) -> void:
+	_action = animation
+	sprite.play(animation, true)
+	_busy = sprite.length(animation)
+	if animation == &"death":
+		_busy = INF
+
+
+## Moves the hero in a direction for one physics step.
 func walk(direction: Vector2) -> void:
+	if _busy > 0.0:
+		if _action != &"death" or direction == Vector2.ZERO:
+			_busy -= get_physics_process_delta_time()
+			return
+		_busy = 0.0
+	if direction != Vector2.ZERO:
+		sprite.face(direction)
+	sprite.play(&"walk" if direction != Vector2.ZERO else &"idle")
 	marker.velocity = direction.limit_length(1.0) * SPEED * METRE
 	marker.move_and_slide()
 
@@ -78,6 +100,9 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	if key != null and key.pressed and not key.echo and ACTIONS.has(key.physical_keycode) and _busy <= 0.0:
+		act(ACTIONS[key.physical_keycode])
 	if event.is_action_pressed(&"ui_cancel"):
 		get_tree().quit()
 
@@ -98,13 +123,8 @@ func _add_marker() -> void:
 	var collision: CollisionShape2D = CollisionShape2D.new()
 	collision.shape = circle
 	marker.add_child(collision)
-	for dot: Array in [[Vector2(5, 7), BODY * METRE, Color(0, 0, 0, 0.45)], [Vector2.ZERO, BODY * METRE, Color(0.08, 0.06, 0.08)],
-			[Vector2.ZERO, BODY * METRE - 3.0, Color(0.92, 0.86, 0.68)]]:
-		var disc: Polygon2D = Polygon2D.new()
-		disc.polygon = _oval(Vector2.ONE * dot[1])
-		disc.position = dot[0]
-		disc.color = dot[2]
-		marker.add_child(disc)
+	sprite = SheetSprite.create(ART + "hero") as PixelSprite
+	marker.add_child(sprite)
 	var camera: Camera2D = Camera2D.new()
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	camera.limit_left = 0
@@ -113,6 +133,7 @@ func _add_marker() -> void:
 	camera.limit_bottom = int(_data["size"][1] * _scale)
 	marker.add_child(camera)
 	add_child(marker)
+	sprite.face(Vector2.DOWN)
 
 
 func _oval(radii: Vector2) -> PackedVector2Array:
