@@ -8,7 +8,8 @@
 script = ExtResource("1")
 id = &"root_golem"
 name_key = "ENEMY_ROOT_GOLEM"
-sheet_path = "res://assets/pilot/golem/golem"
+sheet_path = "res://assets/topdown/golem/golem"
+bar_height = 54.0
 max_health = 60.0
 radius = 0.6
 experience = 22
@@ -20,4 +21,3 @@ attack_range = 3.2
 attack_cooldown = 2.0
 circle_range = 2.4
 unstoppable = true
-bar_height = 115.0

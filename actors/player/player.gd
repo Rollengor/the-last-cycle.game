@@ -8,7 +8,7 @@ signal focus_changed(target: Interactable)
 
 enum State { MOVE, ATTACK, SKILL, BLOCK, HIT, INTERACT, DEAD }
 
-const SHEETS: String = "res://assets/pilot/hero/hero"
+const SHEETS: String = "res://assets/topdown/hero/hero"
 const HEAVY_HOLD: float = 0.25
 const INTERACT_TIME: float = 0.3
 const BASE_RADIUS: float = 0.32
@@ -52,8 +52,6 @@ var _runner: AttackRunner = AttackRunner.new()
 var _skill: SkillData
 var _state_time: float = 0.0
 var _sparks_left: float = 0.0
-## Stands in for a block animation, for sheets that have none.
-var _guard: Line2D
 var _skill_done: bool = false
 
 
@@ -67,11 +65,6 @@ func _ready() -> void:
 	health = max_health
 	mana = max_mana
 	add_child(DeviceInput.new(intent))
-	if not sprite.has_animation(&"block"):
-		_guard = Line2D.new()
-		_guard.width = 4.0
-		_guard.visible = false
-		add_child(_guard)
 	EventBus.hero_changed.connect(refresh_stats)
 	EventBus.leveled_up.connect(_on_leveled_up)
 
@@ -88,6 +81,21 @@ func refresh_stats() -> void:
 	mana = minf(mana, max_mana)
 	health_changed.emit(health, max_health)
 	mana_changed.emit(mana, max_mana)
+	_dress()
+
+
+## Shows what is worn on the hero.
+func _dress() -> void:
+	var hero_sprite: HeroSprite = sprite as HeroSprite
+	if hero_sprite != null:
+		hero_sprite.equip(_look(&"armor", "ranger"), _look(&"weapon", "steel"), _look(&"shield", "round"))
+
+
+func _look(slot: StringName, bare: String) -> String:
+	if not GameState.hero.equipment.has(slot):
+		return bare
+	var item: EquipmentData = Content.items[GameState.hero.equipment[slot]]
+	return bare if item.look == "" else item.look
 
 
 func can_be_hit() -> bool:
@@ -161,8 +169,6 @@ func _physics_process(delta: float) -> void:
 		State.DEAD:
 			move_ground(Vector2.ZERO, delta)
 	update_visuals(delta)
-	if _guard != null:
-		_draw_guard()
 	intent.tick(delta)
 
 
@@ -179,7 +185,7 @@ func _move(delta: float) -> void:
 		sprite.play(&"idle")
 		move_ground(Vector2.ZERO, delta)
 		return
-	facing = Iso.stick_to_ground(stick)
+	facing = WorldSpace.stick_to_ground(stick)
 	sprite.play(&"walk" if stick.length() < walk_threshold else &"run")
 	move_ground(facing * run_speed * stats[&"move_speed"] * stick.length(), delta)
 
@@ -200,7 +206,7 @@ func _act(delta: float) -> void:
 	var stick: Vector2 = intent.move()
 	var drift: Vector2 = Vector2.ZERO
 	if stick != Vector2.ZERO:
-		drift = Iso.stick_to_ground(stick) * run_speed * stick.length() * attack_move_factor
+		drift = WorldSpace.stick_to_ground(stick) * run_speed * stick.length() * attack_move_factor
 	if _runner.active:
 		drift += _runner.aim * _runner.data.lunge_speed
 	move_ground(drift, delta)
@@ -254,28 +260,13 @@ func _block(delta: float) -> void:
 		return
 	var stick: Vector2 = intent.move()
 	if stick != Vector2.ZERO:
-		facing = Iso.stick_to_ground(stick)
+		facing = WorldSpace.stick_to_ground(stick)
 	move_ground(Vector2.ZERO, delta)
-	if _guard == null:
-		# Frames: raising, held, two of sparks.
-		var frame: int = 0 if _state_time < BLOCK_RAISE else 1
-		if _sparks_left > 0.0:
-			frame = 2 if _sparks_left > BLOCK_SPARKS * 0.5 else 3
-		sprite.show_frame(&"block", frame)
-	else:
-		sprite.play(&"idle")
-
-
-func _draw_guard() -> void:
-	_guard.visible = state == State.BLOCK
-	if not _guard.visible:
-		return
-	var points: PackedVector2Array = PackedVector2Array()
-	for i: int in 13:
-		var angle: float = deg_to_rad(block_degrees) * (i / 12.0 - 0.5)
-		points.append(Iso.to_screen(facing.rotated(angle) * 0.7))
-	_guard.points = points
-	_guard.default_color = Color(1.0, 0.92, 0.6) if _sparks_left > 0.0 else Color(0.65, 0.78, 0.95, 0.8)
+	# Frames: raising, held, two of sparks.
+	var frame: int = 0 if _state_time < BLOCK_RAISE else 1
+	if _sparks_left > 0.0:
+		frame = 2 if _sparks_left > BLOCK_SPARKS * 0.5 else 3
+	sprite.show_frame(&"block", frame)
 
 
 ## A press is a quick slash. Keeping it held turns the following swings into heavy ones.
@@ -309,7 +300,7 @@ func _try_skill() -> bool:
 
 func _start(attack: AttackData, next: State, assist_reach: float) -> void:
 	var stick: Vector2 = intent.move()
-	var aim: Vector2 = facing if stick == Vector2.ZERO else Iso.stick_to_ground(stick)
+	var aim: Vector2 = facing if stick == Vector2.ZERO else WorldSpace.stick_to_ground(stick)
 	facing = HitShape.assist(ground_position, aim, opponents(), assist_reach, assist_degrees)
 	_runner.start(attack, facing)
 	_enter(next)
@@ -323,7 +314,7 @@ func _try_block() -> bool:
 		return false
 	var stick: Vector2 = intent.move()
 	if stick != Vector2.ZERO:
-		facing = Iso.stick_to_ground(stick)
+		facing = WorldSpace.stick_to_ground(stick)
 	_enter(State.BLOCK)
 	return true
 
@@ -331,7 +322,7 @@ func _try_block() -> bool:
 func _try_interact() -> bool:
 	if focus == null or not intent.consume(&"interact"):
 		return false
-	var toward: Vector2 = Iso.to_ground(focus.position) - ground_position
+	var toward: Vector2 = WorldSpace.to_ground(focus.position) - ground_position
 	if not toward.is_zero_approx():
 		facing = toward.normalized()
 	sprite.play(&"interact", true)
@@ -345,7 +336,7 @@ func _update_focus() -> void:
 	var best_distance: float = INF
 	for node: Node in get_tree().get_nodes_in_group(Interactable.GROUP):
 		var candidate: Interactable = node
-		var distance: float = ground_position.distance_to(Iso.to_ground(candidate.position))
+		var distance: float = ground_position.distance_to(WorldSpace.to_ground(candidate.position))
 		if candidate.can_interact() and distance <= candidate.reach and distance < best_distance:
 			best = candidate
 			best_distance = distance

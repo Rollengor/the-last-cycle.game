@@ -33,28 +33,28 @@ func _area(attack: AttackData, aim: Vector2, fraction: float) -> PackedVector2Ar
 			return _sector(attack, aim, fraction)
 	# A circle that does not move grows from the middle.
 	if attack.lunge_speed <= 0.0:
-		return Iso.circle_polygon(attack.reach * fraction, 24)
+		return WorldSpace.circle_polygon(attack.reach * fraction, 24)
 	# Otherwise it is the hit circle swept along the lunge.
 	var end: Vector2 = aim * attack.lunge_speed * attack.active * fraction
 	var points: PackedVector2Array = PackedVector2Array()
 	for i: int in 9:
-		points.append(Iso.to_screen(end + aim.rotated(-PI / 2.0 + PI * i / 8.0) * attack.reach))
+		points.append(WorldSpace.to_screen(end + aim.rotated(-PI / 2.0 + PI * i / 8.0) * attack.reach))
 	for i: int in 9:
-		points.append(Iso.to_screen(aim.rotated(PI / 2.0 + PI * i / 8.0) * attack.reach))
+		points.append(WorldSpace.to_screen(aim.rotated(PI / 2.0 + PI * i / 8.0) * attack.reach))
 	return points
 
 
 func _line(attack: AttackData, aim: Vector2, fraction: float) -> PackedVector2Array:
 	var side: Vector2 = aim.orthogonal() * attack.width * 0.5
 	var end: Vector2 = aim * attack.reach * fraction
-	return PackedVector2Array([Iso.to_screen(side), Iso.to_screen(end + side), Iso.to_screen(end - side), Iso.to_screen(-side)])
+	return PackedVector2Array([WorldSpace.to_screen(side), WorldSpace.to_screen(end + side), WorldSpace.to_screen(end - side), WorldSpace.to_screen(-side)])
 
 
 func _sector(attack: AttackData, aim: Vector2, fraction: float) -> PackedVector2Array:
 	var half: float = deg_to_rad(attack.arc_degrees) * 0.5
 	var points: PackedVector2Array = PackedVector2Array([Vector2.ZERO])
 	for i: int in 13:
-		points.append(Iso.to_screen(aim.rotated(lerpf(-half, half, i / 12.0)) * attack.reach * fraction))
+		points.append(WorldSpace.to_screen(aim.rotated(lerpf(-half, half, i / 12.0)) * attack.reach * fraction))
 	return points
 
 

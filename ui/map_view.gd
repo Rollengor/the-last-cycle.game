@@ -1,13 +1,7 @@
 class_name MapView
 extends Control
-## The zone drawn from its layout, turned the same way as the world, with the hero and the
-## places worth walking to.
+## The zone's ground picture made small, with the hero and the places worth walking to.
 
-const COLORS: Dictionary[String, Color] = {
-	".": Color("5d6b40"), ",": Color("a89c82"), "=": Color("8b6a47"), "~": Color("4d8794"), "^": Color("23262c"),
-}
-const TREES: Color = Color("34462c")
-const STONE: Color = Color("8f9089")
 const REFRESH: float = 0.1
 const NAMES: int = 16
 
@@ -17,7 +11,7 @@ var player: Player
 var scale_per_metre: float = 0.0
 ## Names of people and exits, for the large map.
 var labelled: bool = false
-var _texture: ImageTexture
+var _texture: Texture2D
 var _wait: float = 0.0
 
 
@@ -28,27 +22,7 @@ func _init(zone_data: ZoneData, hero: Player, pixels_per_metre: float = 0.0) -> 
 	labelled = pixels_per_metre == 0.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_texture = ImageTexture.create_from_image(picture(zone_data))
-
-
-static func picture(data: ZoneData) -> Image:
-	var size: Vector2i = Vector2i(data.size())
-	var image: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
-	for y: int in size.y:
-		for x: int in size.x:
-			image.set_pixel(x, y, _color(data.layout[y][x]))
-	return image
-
-
-static func _color(tile: String) -> Color:
-	if COLORS.has(tile):
-		return COLORS[tile]
-	if "TNY".contains(tile):
-		return TREES
-	if "WRHAUFf".contains(tile):
-		return STONE
-	return COLORS["."]
+	_texture = load(zone_data.ground)
 
 
 ## Ground metres to pixels of this control.
@@ -61,9 +35,9 @@ func _transform() -> Transform2D:
 	var pixels: float = scale_per_metre
 	var focus: Vector2 = player.ground_position
 	if pixels == 0.0:
-		pixels = minf(size.x / (area.x + area.y), size.y * 2.0 / (area.x + area.y))
+		pixels = minf(size.x / area.x, size.y / area.y)
 		focus = area * 0.5
-	var turned: Transform2D = Transform2D(Vector2(pixels, pixels * 0.5), Vector2(-pixels, pixels * 0.5), Vector2.ZERO)
+	var turned: Transform2D = Transform2D(0.0, Vector2.ONE * pixels, 0.0, Vector2.ZERO)
 	turned.origin = size * 0.5 - turned * focus
 	return turned
 
@@ -77,7 +51,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_set_transform_matrix(_transform())
-	draw_texture(_texture, Vector2.ZERO)
+	draw_texture_rect(_texture, Rect2(Vector2.ZERO, zone.size()), false)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	for exit: ZoneExit in zone.exits:
 		var at: Vector2 = to_map(exit.area.get_center())
@@ -91,7 +65,7 @@ func _draw() -> void:
 		var npc: Npc = node as Npc
 		if npc == null:
 			continue
-		var at: Vector2 = to_map(Iso.to_ground(npc.position))
+		var at: Vector2 = to_map(WorldSpace.to_ground(npc.position))
 		var mark: String = Npc.marker(npc.data.id)
 		draw_circle(at, 4.0, Color("f0e2a0"))
 		if mark != "":

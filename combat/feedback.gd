@@ -17,10 +17,10 @@ class Trail extends Node2D:
 		var half: float = deg_to_rad(attack.arc_degrees) * 0.5
 		var points: PackedVector2Array = PackedVector2Array()
 		for i: int in 13:
-			points.append(Iso.to_screen(aim.rotated(lerpf(-half, half, i / 12.0)) * attack.reach))
+			points.append(WorldSpace.to_screen(aim.rotated(lerpf(-half, half, i / 12.0)) * attack.reach))
 		for i: int in 13:
 			var thickness: float = sin(PI * (12 - i) / 12.0) * 0.45 * fade + 0.02
-			points.append(Iso.to_screen(aim.rotated(lerpf(half, -half, i / 12.0)) * (attack.reach - thickness)))
+			points.append(WorldSpace.to_screen(aim.rotated(lerpf(half, -half, i / 12.0)) * (attack.reach - thickness)))
 		draw_colored_polygon(points, Color(1.0, 0.97, 0.85, 0.75 * fade))
 
 
@@ -32,8 +32,8 @@ class Burst extends Node2D:
 	func _draw() -> void:
 		var progress: float = age / BURST_TIME
 		var size: float = radius * (0.45 + 0.55 * sqrt(progress))
-		draw_colored_polygon(Iso.circle_polygon(size, 24), Color(color, 0.5 * (1.0 - progress)))
-		draw_colored_polygon(Iso.circle_polygon(size * 0.6, 24), Color(color.lightened(0.55), 0.7 * (1.0 - progress)))
+		draw_colored_polygon(WorldSpace.circle_polygon(size, 24), Color(color, 0.5 * (1.0 - progress)))
+		draw_colored_polygon(WorldSpace.circle_polygon(size * 0.6, 24), Color(color.lightened(0.55), 0.7 * (1.0 - progress)))
 
 
 var _numbers: NodePool
@@ -92,20 +92,21 @@ func _on_hit_landed(target: Combatant, hit: HitInfo) -> void:
 	if target.team == Combatant.Team.PLAYER:
 		label.modulate = Color("9fc4ff") if hit.blocked else Color("ff7a66")
 	label.scale = Vector2.ONE * (1.35 if hit.critical else 1.0)
-	label.position = target.position + Vector2(randf_range(-22.0, 10.0), -95.0)
+	label.position = target.position + Vector2(randf_range(-22.0, 10.0), -52.0)
 	_live_numbers.append(label)
 	var sparks: CPUParticles2D = _sparks.take()
-	sparks.position = target.position + Vector2(0.0, -34.0)
-	sparks.direction = Iso.to_screen(hit.direction).normalized()
+	sparks.position = target.position
+	sparks.direction = WorldSpace.to_screen(hit.direction).normalized()
 	sparks.restart()
 	_live_sparks.append(sparks)
 
 
 func _on_attack_struck(attacker: Combatant, attack: AttackData, aim: Vector2) -> void:
-	if attack.shape != AttackData.Shape.ARC:
+	# The hero's own sheet has the trail of the sword.
+	if attack.shape != AttackData.Shape.ARC or attacker is Player:
 		return
 	var trail: Trail = _trails.take()
-	trail.position = attacker.position + Vector2(0.0, -30.0)
+	trail.position = attacker.position
 	trail.attack = attack
 	trail.aim = aim
 	trail.age = 0.0
@@ -116,7 +117,7 @@ func _on_attack_struck(attacker: Combatant, attack: AttackData, aim: Vector2) ->
 func _show_burst(at: Vector2, radius: float, color: Color) -> void:
 	var burst: Burst = _bursts.take()
 	burst.color = color
-	burst.position = Iso.to_screen(at)
+	burst.position = WorldSpace.to_screen(at)
 	burst.radius = radius
 	burst.age = 0.0
 	burst.queue_redraw()

@@ -101,7 +101,7 @@ func test_warnings_cover_what_they_hit() -> void:
 			var wrong: int = 0
 			for i: int in 600:
 				var point: Vector2 = Vector2(rng.randf_range(-8.0, 8.0), rng.randf_range(-8.0, 8.0))
-				var shown: bool = Geometry2D.is_point_in_polygon(Iso.to_screen(point), area)
+				var shown: bool = Geometry2D.is_point_in_polygon(WorldSpace.to_screen(point), area)
 				var hit: bool = HitShape.touches(attack, Vector2.ZERO, aim, point, 0.0)
 				# A line also reaches half its width past both ends.
 				if shown != hit and (attack.shape != AttackData.Shape.LINE or shown):

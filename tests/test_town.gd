@@ -24,7 +24,7 @@ func _npc(world: Zone, id: StringName) -> Npc:
 func _use(world: Zone, target: Interactable, offset: Vector2 = Vector2(0.0, 0.9)) -> void:
 	# Let an earlier interaction finish first.
 	await steps(25)
-	world.player.ground_position = Iso.to_ground(target.position) + offset
+	world.player.ground_position = WorldSpace.to_ground(target.position) + offset
 	world.player.reset_physics_interpolation()
 	await steps(3)
 	world.player.intent.press(&"interact")
@@ -114,8 +114,8 @@ func test_every_npc_and_resource_can_be_reached() -> void:
 	for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
 		var target: Interactable = node
 		var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, target.position, true)
-		var near: float = INF if path.is_empty() else Iso.to_ground(path[-1]).distance_to(Iso.to_ground(target.position))
-		check(near <= target.reach, "%s at %s is out of reach" % [target.get_script().get_global_name(), Iso.to_ground(target.position)])
+		var near: float = INF if path.is_empty() else WorldSpace.to_ground(path[-1]).distance_to(WorldSpace.to_ground(target.position))
+		check(near <= target.reach, "%s at %s is out of reach" % [target.get_script().get_global_name(), WorldSpace.to_ground(target.position)])
 		count += 1
 	check(count >= 15, "found %d" % count)
 

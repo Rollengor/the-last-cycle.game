@@ -14,3 +14,4 @@ rarity = 3
 price = 200
 required_level = 2
 modifiers = Dictionary[StringName, float]({&"physical_power": 0.35, &"crit_chance": 0.08})
+look = "flame"

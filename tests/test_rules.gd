@@ -6,17 +6,14 @@ const SLASH: AttackData = preload("res://data/attacks/hero_slash.tres")
 
 func test_iso_round_trip() -> void:
 	for point: Vector2 in [Vector2.ZERO, Vector2(3.0, 7.5), Vector2(-4.0, 2.0)]:
-		check(Iso.to_ground(Iso.to_screen(point)).is_equal_approx(point), "round trip of %s" % point)
+		check(WorldSpace.to_ground(WorldSpace.to_screen(point)).is_equal_approx(point), "round trip of %s" % point)
 
 
 func test_direction_rows() -> void:
-	var sticks: Array[Vector2] = [
-		Vector2(1, 0), Vector2(2, 1), Vector2(0, 1), Vector2(-2, 1),
-		Vector2(-1, 0), Vector2(-2, -1), Vector2(0, -1), Vector2(2, -1),
-	]
 	for row: int in 8:
-		var got: int = Iso.direction_row(Iso.stick_to_ground(sticks[row]))
-		check(got == row, "stick %s should be row %d, got %d" % [sticks[row], row, got])
+		var stick: Vector2 = Vector2.from_angle(TAU * row / 8.0 + 0.3)
+		var got: int = WorldSpace.direction_row(WorldSpace.stick_to_ground(stick), 8)
+		check(got == row, "stick %s should be row %d, got %d" % [stick, row, got])
 
 
 func test_arc_reaches_equally_in_all_directions() -> void:

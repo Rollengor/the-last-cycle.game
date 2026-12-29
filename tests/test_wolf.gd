@@ -33,7 +33,7 @@ func test_lunge_can_be_blocked_facing_it() -> void:
 	await until(func() -> bool: return wolf.state == Enemy.State.ATTACK, 240)
 	var struck: Array[HitInfo] = []
 	EventBus.hit_landed.connect(func(_target: Combatant, hit: HitInfo) -> void: struck.append(hit))
-	player.intent.touch_move = Iso.to_screen(wolf.ground_position - player.ground_position).normalized() * 0.2
+	player.intent.touch_move = WorldSpace.to_screen(wolf.ground_position - player.ground_position).normalized() * 0.2
 	player.intent.press(&"block")
 	await until(func() -> bool: return wolf.state != Enemy.State.ATTACK, 120)
 	check(struck.size() == 1 and struck[0].blocked, "the lunge met the shield")

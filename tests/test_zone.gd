@@ -79,8 +79,7 @@ func test_every_exit_leads_somewhere() -> void:
 	for zone: ZoneData in Content.zones.values():
 		check(zone.retreat == &"" or Content.zones.has(zone.retreat), "%s: unknown retreat" % zone.id)
 		check("S" in "".join(zone.layout), "%s: no start" % zone.id)
-		for path: String in zone.ground_paths():
-			check(ResourceLoader.exists(path), "%s: no picture %s" % [zone.id, path])
+		check(ResourceLoader.exists(zone.ground), "%s: no picture %s" % [zone.id, zone.ground])
 		for exit: ZoneExit in zone.exits:
 			check(Content.zones.has(exit.zone), "%s: exit to unknown %s" % [zone.id, exit.zone])
 			check(exit.quest == &"" or Content.quests.has(exit.quest), "%s: unknown quest %s" % [zone.id, exit.quest])
@@ -100,18 +99,14 @@ func test_everything_in_every_zone_can_be_walked_to() -> void:
 		await steps(5)
 		var map: RID = world.get_world_2d().navigation_map
 		var from: Vector2 = world.player.position
-		var blocked: bool = id == &"willowbrook"
 		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
 			var target: Interactable = node
-			var ground: Vector2 = Iso.to_ground(target.position)
-			# The grove behind the roots opens later.
-			if blocked and ground.x < 12.0 and ground.y < 12.0:
-				continue
+			var ground: Vector2 = WorldSpace.to_ground(target.position)
 			var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, target.position, true)
-			var near: float = INF if path.is_empty() else Iso.to_ground(path[-1]).distance_to(ground)
-			check(near <= target.reach, "%s: nothing leads to %s" % [id, ground])
+			var near: float = INF if path.is_empty() else WorldSpace.to_ground(path[-1]).distance_to(ground)
+			check(near <= target.reach, "%s: nothing leads to %s, path %s from %s" % [id, ground, path.slice(-2), from])
 		for exit: ZoneExit in world.data.exits:
-			var middle: Vector2 = Iso.to_screen(exit.area.get_center())
+			var middle: Vector2 = WorldSpace.to_screen(exit.area.get_center())
 			var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, middle, true)
 			check(not path.is_empty() and path[-1].distance_to(middle) < 64.0, "%s: the exit to %s is cut off" % [id, exit.zone])
 		await close()

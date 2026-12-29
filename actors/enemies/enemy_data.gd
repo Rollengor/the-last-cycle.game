@@ -33,7 +33,7 @@ extends Resource
 @export var respawns: bool = true
 @export_group("Look")
 ## Pixels from the feet to its health bar.
-@export var bar_height: float = 72.0
+@export var bar_height: float = 40.0
 @export_group("Reactions")
 @export var hit_stun: float = 0.28
 ## Time after a stagger during which hits no longer interrupt it.

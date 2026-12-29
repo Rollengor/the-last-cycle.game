@@ -6,7 +6,7 @@ extends Node2D
 ## . grass   , path   ~ water   ^ chasm   = bridge   T tree   Y dead tree   R rock   B bush
 ## W ruin wall   H house   A arch   U altar   G grave   I lantern   F f fence   O barrel   S start
 ## N forest tree   Q well   V tent   k campfire   c crystals of the corruption   K roots that block a way
-## C chest   j journal page   i old inscription
+## C chest   j journal page   i old inscription   # blocked in a painted picture
 ## People, things to gather and enemies are listed below.
 const NPCS: Dictionary[String, StringName] = {
 	"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom", "h": &"rowan",
@@ -18,22 +18,14 @@ const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart",
 }
 ## Layout characters that the hero cannot stand on.
-const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKk~^"
-const ART: String = "res://assets/pilot/world/"
-## Pixels each picture reaches below its ground position. Must match tools/art/map.py.
-const DROPS: Dictionary[String, float] = {
-	"tree": 48.0, "rock": 32.0, "bush": 24.0, "wall": 32.0, "house": 32.0, "arch": 40.0, "altar": 32.0, "grave": 22.0,
-	"lantern": 24.0, "fence": 30.0, "barrel": 20.0, "well": 38.0, "tent": 42.0, "fire": 30.0, "crystal": 30.0,
-	"roots": 40.0, "chest": 22.0, "journal": 15.0, "stone": 28.0,
-}
-const GROUND_PIECE: Vector2 = Vector2(1024.0, 800.0)
-## Texture pixels per world pixel. The camera shows the world small enough for this to be sharp.
-const GROUND_SCALE: float = 0.75
-## Pale air towards the top of the screen.
-const HAZE: Color = Color(0.69, 0.745, 0.737)
+const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKk~^#"
+## World pixels per pixel of the ground picture.
+const GROUND_SCALE: float = 2.0
+## Radius of a trunk in a painted picture, in metres.
+const TRUNK: float = 0.33
 ## Enemies only appear this far from the hero, in metres: out of sight.
-const SPAWN_DISTANCE: float = 14.0
-const NAVIGATION_MARGIN: float = 34.0
+const SPAWN_DISTANCE: float = 17.0
+const NAVIGATION_MARGIN: float = 20.0
 const EDGE_THICKNESS: float = 1.0
 
 
@@ -82,8 +74,8 @@ func _ready() -> void:
 	player.ground_position = GameState.hero.position if _is_walkable(GameState.hero.position) else _start
 	player.projectiles = projectiles
 	entities.add_child(player)
+	_build_above()
 	add_child(Feedback.new())
-	add_child(_build_haze())
 	camera = FollowCamera.new(player, data.size())
 	add_child(camera)
 	menus = Menus.new(player)
@@ -197,103 +189,77 @@ func _on_combatant_died(combatant: Combatant) -> void:
 		entities.add_child(Pickup.create(item, drops[item], enemy.ground_position + scatter))
 
 
-## The ground is pictures of the whole map, drawn below everything.
+## One picture of the whole map, drawn below everything.
 func _build_ground() -> Node2D:
-	var ground: Node2D = Node2D.new()
+	var ground: Sprite2D = Sprite2D.new()
 	ground.name = "Ground"
 	ground.z_index = -10
-	for y: int in data.ground_pieces.y:
-		for x: int in data.ground_pieces.x:
-			var piece: Sprite2D = Sprite2D.new()
-			piece.texture = load(data.ground_path(x, y))
-			piece.centered = false
-			piece.position = data.ground_origin + Vector2(x, y) * GROUND_PIECE
-			piece.scale = Vector2.ONE / GROUND_SCALE
-			ground.add_child(piece)
+	ground.texture = load(data.ground)
+	ground.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ground.centered = false
+	ground.scale = Vector2.ONE * GROUND_SCALE
 	return ground
 
 
-func _build_haze() -> CanvasLayer:
-	var layer: CanvasLayer = CanvasLayer.new()
-	layer.layer = 0
-	var gradient: Gradient = Gradient.new()
-	gradient.colors = PackedColorArray([Color(HAZE, 0.32), Color(HAZE, 0.0)])
-	var texture: GradientTexture2D = GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.fill_to = Vector2(0.0, 1.0)
-	texture.width = 4
-	texture.height = 64
-	var haze: TextureRect = TextureRect.new()
-	haze.texture = texture
-	haze.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	haze.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	haze.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	haze.offset_bottom = 300.0
-	layer.add_child(haze)
-	return layer
+## Crowns and firelight, above whoever walks.
+func _build_above() -> void:
+	var picture: Texture2D = load(data.ground)
+	for crown: Vector4 in data.crowns:
+		add_child(Crown.create(picture, GROUND_SCALE, crown))
+	for light: Vector3 in data.lights:
+		add_child(FireLight.create(light))
 
 
 func _build_objects() -> void:
+	for shape: PackedVector2Array in data.walls:
+		_add_shape(shape, WorldSpace.PHYSICS_SOLID)
+	for shape: PackedVector2Array in data.water:
+		_add_shape(shape, WorldSpace.PHYSICS_WATER)
+	for trunk: Vector2 in data.trunks:
+		entities.add_child(_static_body(trunk, WorldSpace.circle_polygon(TRUNK), WorldSpace.PHYSICS_SOLID))
 	for y: int in data.layout.size():
 		for x: int in data.layout[y].length():
 			var center: Vector2 = Vector2(x + 0.5, y + 0.5)
-			match data.layout[y][x]:
-				# The variants match prop_names in tools/art/map.py, which draws the shadows.
-				"T":
-					_add_prop("tree_a%d" % ((x + y * 2) % 3), center, Iso.circle_polygon(0.3))
-				"N":
-					_add_prop("tree_c%d" % ((x * 3 + y) % 4), center, Iso.circle_polygon(0.3))
+			var tile: String = data.layout[y][x]
+			match tile:
+				# The pictures of these are part of the ground; only their bodies are made here.
+				"T", "N", "Y", "f", "k", "O", "c":
+					if tile == "f":
+						_add_solid(center, WorldSpace.box_polygon(Vector2(0.2, 1.0)))
+					else:
+						_add_solid(center, WorldSpace.circle_polygon(0.3))
 				"Q":
-					_add_prop("well0", center, Iso.circle_polygon(0.46))
-				"V":
-					_add_prop("tent0", center, Iso.box_polygon(Vector2.ONE))
-				"k":
-					_add_prop("fire0", center, Iso.circle_polygon(0.3))
-				"c":
-					_add_prop("crystal%d" % (x % 2), center, Iso.circle_polygon(0.28))
-				"K":
-					_add_prop("roots0", center, Iso.box_polygon(Vector2.ONE))
+					_add_solid(center, WorldSpace.circle_polygon(0.46))
+				"R":
+					_add_solid(center, WorldSpace.circle_polygon(0.48))
+				"G":
+					_add_solid(center, WorldSpace.circle_polygon(0.25))
+				"I":
+					_add_solid(center, WorldSpace.circle_polygon(0.18))
+				"V", "W", "H", "K":
+					_add_solid(center, WorldSpace.box_polygon(Vector2.ONE))
+				"U":
+					_add_solid(center, WorldSpace.box_polygon(Vector2(0.9, 0.9)))
+				"F":
+					_add_solid(center, WorldSpace.box_polygon(Vector2(1.0, 0.2)))
+				"A":
+					# Only the two pillars block; the way through stays open.
+					for side: float in [-0.67, 0.67]:
+						_add_solid(center + Vector2(side, -side), WorldSpace.circle_polygon(0.3))
 				"C":
-					_add_find(x, y, center, Iso.box_polygon(Vector2(0.6, 0.45)))
+					_add_find(x, y, center, WorldSpace.box_polygon(Vector2(0.6, 0.45)))
 				"j":
 					_add_find(x, y, center, PackedVector2Array())
 				"i":
-					_add_find(x, y, center, Iso.box_polygon(Vector2(0.7, 0.3)))
-				"Y":
-					_add_prop("tree_b%d" % (x % 2), center, Iso.circle_polygon(0.3))
-				"R":
-					_add_prop("rock%d" % ((x + y) % 2), center, Iso.circle_polygon(0.48))
-				"B":
-					_add_prop("bush0", center, PackedVector2Array())
-				"W":
-					_add_prop("wall%d" % ((x + y) % 2), center, Iso.box_polygon(Vector2.ONE))
-				"H":
-					_add_prop("house0", center, Iso.box_polygon(Vector2.ONE))
-				"A":
-					_add_prop("arch0", center, PackedVector2Array())
-					# Only the two pillars block; the way through stays open.
-					for side: float in [-0.67, 0.67]:
-						entities.add_child(_static_body(center + Vector2(side, -side), Iso.circle_polygon(0.3), Iso.PHYSICS_SOLID))
-				"U":
-					_add_prop("altar0", center, Iso.box_polygon(Vector2(0.9, 0.9)))
-				"G":
-					_add_prop("grave%d" % ((x >> 1) % 2), center, Iso.circle_polygon(0.25))
-				"I":
-					_add_prop("lantern0", center, Iso.circle_polygon(0.18))
-				"F":
-					_add_prop("fence0", center, Iso.box_polygon(Vector2(1.0, 0.2)))
-				"f":
-					_add_prop("fence1", center, Iso.box_polygon(Vector2(0.2, 1.0)))
-				"O":
-					_add_prop("barrel0", center, Iso.circle_polygon(0.3))
+					_add_find(x, y, center, WorldSpace.box_polygon(Vector2(0.7, 0.3)))
 				"~", "^":
-					entities.add_child(_static_body(center, Iso.box_polygon(Vector2.ONE), Iso.PHYSICS_WATER))
+					entities.add_child(_static_body(center, WorldSpace.box_polygon(Vector2.ONE), WorldSpace.PHYSICS_WATER))
 				"S":
 					_start = center
 				var other:
 					if NPCS.has(other):
 						entities.add_child(Npc.create(Content.npcs[NPCS[other]], center))
-						entities.add_child(_static_body(center, Iso.circle_polygon(0.35), Iso.PHYSICS_SOLID))
+						_add_solid(center, WorldSpace.circle_polygon(0.35))
 					elif GATHER.has(other):
 						entities.add_child(GatherNode.create(Content.gathers[GATHER[other]], center, data.id))
 					elif ENEMIES.has(other):
@@ -303,27 +269,29 @@ func _build_objects() -> void:
 						_spawns.append(spawn)
 
 
+func _add_solid(ground: Vector2, polygon: PackedVector2Array) -> void:
+	entities.add_child(_static_body(ground, polygon, WorldSpace.PHYSICS_SOLID))
+
+
+## A traced shape, given in ground metres.
+func _add_shape(shape: PackedVector2Array, layer: int) -> void:
+	var polygon: PackedVector2Array = PackedVector2Array()
+	for point: Vector2 in shape:
+		polygon.append(WorldSpace.to_screen(point))
+	entities.add_child(_static_body(Vector2.ZERO, polygon, layer))
+
+
 func _add_find(x: int, y: int, ground: Vector2, collision: PackedVector2Array) -> void:
 	entities.add_child(Find.create(Content.finds[data.finds[Vector2i(x, y)]], ground))
 	if not collision.is_empty():
-		entities.add_child(_static_body(ground, collision, Iso.PHYSICS_SOLID))
-
-
-func _add_prop(art: String, ground: Vector2, collision: PackedVector2Array) -> void:
-	var prop: Prop = Prop.new()
-	prop.texture = load(ART + art + ".png")
-	prop.position = Iso.to_screen(ground)
-	prop.drop = DROPS[art.get_slice("_", 0).rstrip("0123456789")]
-	entities.add_child(prop)
-	if not collision.is_empty():
-		entities.add_child(_static_body(ground, collision, Iso.PHYSICS_SOLID))
+		entities.add_child(_static_body(ground, collision, WorldSpace.PHYSICS_SOLID))
 
 
 func _static_body(ground: Vector2, polygon: PackedVector2Array, layer: int) -> StaticBody2D:
 	var body: StaticBody2D = StaticBody2D.new()
 	body.collision_layer = layer
 	body.collision_mask = 0
-	body.position = Iso.to_screen(ground)
+	body.position = WorldSpace.to_screen(ground)
 	var shape: CollisionPolygon2D = CollisionPolygon2D.new()
 	shape.polygon = polygon
 	body.add_child(shape)
@@ -333,12 +301,12 @@ func _static_body(ground: Vector2, polygon: PackedVector2Array, layer: int) -> S
 func _build_edges() -> void:
 	var size: Vector2 = data.size()
 	var half: float = EDGE_THICKNESS * 0.5
-	var along_x: PackedVector2Array = Iso.box_polygon(Vector2(size.x, EDGE_THICKNESS))
-	var along_y: PackedVector2Array = Iso.box_polygon(Vector2(EDGE_THICKNESS, size.y))
-	add_child(_static_body(Vector2(size.x * 0.5, -half), along_x, Iso.PHYSICS_SOLID))
-	add_child(_static_body(Vector2(size.x * 0.5, size.y + half), along_x, Iso.PHYSICS_SOLID))
-	add_child(_static_body(Vector2(-half, size.y * 0.5), along_y, Iso.PHYSICS_SOLID))
-	add_child(_static_body(Vector2(size.x + half, size.y * 0.5), along_y, Iso.PHYSICS_SOLID))
+	var along_x: PackedVector2Array = WorldSpace.box_polygon(Vector2(size.x, EDGE_THICKNESS))
+	var along_y: PackedVector2Array = WorldSpace.box_polygon(Vector2(EDGE_THICKNESS, size.y))
+	add_child(_static_body(Vector2(size.x * 0.5, -half), along_x, WorldSpace.PHYSICS_SOLID))
+	add_child(_static_body(Vector2(size.x * 0.5, size.y + half), along_x, WorldSpace.PHYSICS_SOLID))
+	add_child(_static_body(Vector2(-half, size.y * 0.5), along_y, WorldSpace.PHYSICS_SOLID))
+	add_child(_static_body(Vector2(size.x + half, size.y * 0.5), along_y, WorldSpace.PHYSICS_SOLID))
 
 
 func _bake_navigation() -> void:
@@ -346,9 +314,9 @@ func _bake_navigation() -> void:
 	var mesh: NavigationPolygon = NavigationPolygon.new()
 	mesh.agent_radius = NAVIGATION_MARGIN
 	mesh.parsed_geometry_type = NavigationPolygon.PARSED_GEOMETRY_STATIC_COLLIDERS
-	mesh.parsed_collision_mask = Iso.PHYSICS_SOLID | Iso.PHYSICS_WATER
+	mesh.parsed_collision_mask = WorldSpace.PHYSICS_SOLID | WorldSpace.PHYSICS_WATER
 	mesh.add_outline(PackedVector2Array([
-		Vector2.ZERO, Iso.to_screen(Vector2(size.x, 0.0)), Iso.to_screen(size), Iso.to_screen(Vector2(0.0, size.y)),
+		Vector2.ZERO, WorldSpace.to_screen(Vector2(size.x, 0.0)), WorldSpace.to_screen(size), WorldSpace.to_screen(Vector2(0.0, size.y)),
 	]))
 	entities.navigation_polygon = mesh
 	entities.bake_navigation_polygon(false)

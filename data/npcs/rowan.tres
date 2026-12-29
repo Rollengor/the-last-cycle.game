@@ -16,5 +16,5 @@ after_quest = &"the_missing_hunter"
 script = ExtResource("main")
 id = &"rowan"
 name_key = "NPC_ROWAN"
-sheet_path = "res://assets/pilot/npc/tom"
+sheet_path = "res://assets/topdown/npc/tom/tom"
 greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("later0")])

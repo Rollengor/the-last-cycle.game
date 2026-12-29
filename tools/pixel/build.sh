@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Redraws the top-down pixel art in assets/topdown/. Needs python3 with Pillow; takes a few seconds.
+# Draws all the art in assets/topdown and writes data/zones. Needs Python with Pillow.
 set -euo pipefail
 cd "$(dirname "$0")"
-python3 camp_map.py
 python3 hero.py
+python3 characters.py
+python3 zone_plan.py

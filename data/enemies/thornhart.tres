@@ -9,7 +9,8 @@
 script = ExtResource("1")
 id = &"thornhart"
 name_key = "ENEMY_THORNHART"
-sheet_path = "res://assets/pilot/thornhart/thornhart"
+sheet_path = "res://assets/topdown/thornhart/thornhart"
+bar_height = 66.0
 max_health = 240.0
 radius = 0.65
 experience = 80
@@ -25,5 +26,4 @@ close_range = 2.0
 attack_cooldown = 1.6
 circle_range = 1.8
 respawns = false
-bar_height = 135.0
 stagger_immunity = 5.0

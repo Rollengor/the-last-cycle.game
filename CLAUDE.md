@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-The Last Cycle is an isometric 2D action RPG for Android and iOS. **Godot 4.8, typed GDScript, Compatibility renderer, no add-ons.** See `docs/ROADMAP.md` for the current phase; do not start a later phase before its gate is approved.
+The Last Cycle is a top-down 2D pixel art action RPG for Android and iOS. **Godot 4.8, typed GDScript, Compatibility renderer, no add-ons.** See `docs/ROADMAP.md` for the current phase; do not start a later phase before its gate is approved.
 
 ## Commands
 
@@ -16,7 +16,8 @@ godot --path . --resolution 1600x720 -s tools/capture.gd -- --out=DIR # screensh
 godot --path . -s tools/capture.gd -- --stress                        # frame times with 15 wolves
 godot --headless --path . --export-debug "Android debug" build/the-last-cycle-debug.apk  # arm64 test APK
 tools/check_export.sh                                                 # the exported pack has the same data and working dialogue; run after changing data
-tools/make_placeholders.sh                                            # regenerate placeholder art and sound (needs a display)
+tools/make_placeholders.sh                                            # regenerate placeholder icons and sound (needs a display)
+tools/pixel/build.sh                                                  # redraw assets/topdown and the zone data
 ```
 
 The Android export needs Godot's 4.8 export templates, JDK 17 and Android SDK build-tools 36.1.0, with their paths in Godot's editor settings. The package name `com.example.thelastcycle` is temporary.
@@ -25,15 +26,17 @@ The first import after a clone logs errors about `text.en.translation`, because 
 
 ## Architecture
 
-- **Two coordinate spaces.** Node positions, collision and navigation are in screen pixels. Speeds, ranges, hit shapes and AI are in ground metres. Convert only through `core/iso.gd`. Don't use `move_and_slide()` for characters: it slides by screen angles. Use `Combatant.move_ground()`.
+- **Two coordinate spaces.** Node positions, collision and navigation are in screen pixels (48 to a metre). Speeds, ranges, hit shapes and AI are in ground metres. Convert only through `core/world_space.gd`. Move characters with `Combatant.move_ground()`.
 - **Combat flow:** devices fill `PlayerIntent` → `Player` state machine → `AttackRunner` steps through `AttackData` timing → `HitShape` geometry → `Combatant.receive_hit()` → `EventBus`. Feedback, audio and camera only listen; they never change an outcome.
 - `Player` and `Enemy` share `Combatant` and `AttackRunner`. Enemies are configured by `EnemyData`, not subclasses.
 - `Combatant.members(team)` lists the living fighters.
 - **Progress:** `GameState.hero` (`HeroState`) is the only lasting state; call `GameState.changed()` after altering it. Rules are in `systems/`, and `Stats.compute` is the only place bonuses add up. See `docs/ARCHITECTURE.md`.
 - **UI:** `Menus` stacks `Screen`s over a paused game. A screen rebuilds itself from state in `build()`; call `refresh()`, never rebuild inside a button press.
-- **Zones:** each place is planned in `tools/art/zones/ID.py`. `python3 tools/art/zone_plan.py` turns the plans into `data/zones/ID.tres`, and `tools/art/build.sh` (Blender 5.2; it reports progress in `build/progress/`) draws them. Don't edit the `.tres` by hand. `world/zone.gd` builds the running zone, and `Travel` moves the hero between zones.
+- **Art:** `tools/pixel/build.sh` (Python with Pillow) draws everything in `assets/topdown/` and writes `data/zones/*.tres`. Don't edit either by hand.
+- **Zones:** each place is planned in `tools/pixel/zones/ID.py`, either tile by tile (drawn by `draw.py`) or traced over a painted picture (`painted.py`). `world/zone.gd` builds the running zone, and `Travel` moves the hero between zones.
 - Leave the `test_valley` zone as it is: the tests depend on its positions.
-- The camera shows the world small (`FollowCamera.ZOOM`). Text placed in the world needs `FollowCamera.TEXT_SCALE`, and pictures need mipmaps.
+- **Characters:** sheets have a row per direction and a JSON file beside them (`actors/sheet_sprite.gd`). The hero is built from layers so that equipment shows (`actors/hero_sprite.gd`, `tools/pixel/hero.py`). One sprite pixel is one world pixel, filtered nearest.
+- Characters and monsters are drawn one at a time, and replace a stand-in only after approval. `art-kit/CLAUDE.md` describes the style.
 - Keep `editor/export/convert_text_resources_to_binary` off: the conversion emptied every `PackedStringArray` property in the exported game. Tests run from the project, so they cannot see export-only faults.
 - Load data folders with `ResourceLoader.list_directory`, not `DirAccess`, which sees different names in an exported game.
 - Enemies can't navigate corridors one tile wide.

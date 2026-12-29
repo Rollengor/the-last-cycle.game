@@ -175,7 +175,7 @@ func _update_progress() -> void:
 
 func _add_portrait() -> void:
 	portrait = Button.new()
-	portrait.icon = load("res://assets/pilot/hero/portrait.png")
+	portrait.icon = load("res://assets/topdown/hero/portrait.png")
 	portrait.expand_icon = true
 	portrait.position = Vector2(20.0, 18.0)
 	portrait.size = Vector2(80.0, 80.0)

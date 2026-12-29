@@ -24,20 +24,10 @@ func test_runs_at_the_same_ground_speed_in_every_direction() -> void:
 		await steps(2)
 
 
-func test_ground_pictures_cover_the_view() -> void:
-	var world: Zone = await open_world()
-	var pieces: Array[Node] = world.get_node("Ground").get_children()
-	var covered: Rect2 = Rect2((pieces[0] as Sprite2D).position, Vector2.ZERO)
-	for piece: Sprite2D in pieces:
-		check(piece.texture.get_size() == Zone.GROUND_PIECE * Zone.GROUND_SCALE, "size of %s" % piece.texture.resource_path)
-		covered = covered.merge(Rect2(piece.position, piece.texture.get_size() * piece.scale))
-	# The furthest the camera can see on a 20:9 screen.
-	var half: Vector2 = Vector2(1600.0, 720.0) * 0.5 / FollowCamera.ZOOM
-	var size: Vector2 = world.data.size()
-	for x: float in [FollowCamera.EDGE, size.x - FollowCamera.EDGE]:
-		for y: float in [FollowCamera.EDGE, size.y - FollowCamera.EDGE]:
-			var middle: Vector2 = Iso.to_screen(Vector2(x, y)) + Vector2(0.0, -40.0)
-			check(covered.encloses(Rect2(middle - half, half * 2.0)), "camera at %s, %s" % [x, y])
+func test_ground_picture_covers_every_zone() -> void:
+	for zone: ZoneData in Content.zones.values():
+		var picture: Vector2 = (load(zone.ground) as Texture2D).get_size() * Zone.GROUND_SCALE
+		check(picture == WorldSpace.to_screen(zone.size()), "%s: %s" % [zone.id, picture])
 
 
 func test_walls_and_water_block() -> void:
@@ -45,15 +35,15 @@ func test_walls_and_water_block() -> void:
 	var player: Player = world.player
 	player.ground_position = Vector2(16.0, 12.5)
 	await steps(2)
-	player.intent.touch_move = Iso.to_screen(Vector2.RIGHT).normalized()
+	player.intent.touch_move = WorldSpace.to_screen(Vector2.RIGHT).normalized()
 	await steps(90)
 	check(player.ground_position.x < 17.0, "water stops the player, got %s" % player.ground_position)
 	check_near(player.ground_position.y, 12.5, 0.05, "no sideways drift when walking straight at the bank")
-	player.intent.touch_move = Iso.to_screen(Vector2(1.0, -1.0)).normalized()
+	player.intent.touch_move = WorldSpace.to_screen(Vector2(1.0, -1.0)).normalized()
 	await steps(20)
 	check(player.ground_position.y < 12.0, "slides along the bank when walking at an angle")
 	player.ground_position = Vector2(12.0, 3.0)
-	player.intent.touch_move = Iso.to_screen(Vector2.UP).normalized()
+	player.intent.touch_move = WorldSpace.to_screen(Vector2.UP).normalized()
 	await steps(120)
 	check(player.ground_position.y > 0.0, "the edge of the map stops the player, got %s" % player.ground_position)
 

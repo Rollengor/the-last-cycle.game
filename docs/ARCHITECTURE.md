@@ -2,16 +2,16 @@
 
 **Godot 4.8, typed GDScript, Compatibility renderer (OpenGL ES 3).** No add-ons.
 
-Godot has native isometric tile maps, Y-sorting, navigation and UI, and its scenes are text files that can be reviewed and tested from the command line. Take 4.8.x patches only between phases.
+Godot has native 2D, Y-sorting, navigation and UI, and its scenes are text files that can be reviewed and tested from the command line. Take 4.8.x patches only between phases.
 
 ## Rules of play versus the screen
 
-There are two coordinate spaces, and `core/iso.gd` is the only code that converts between them.
+There are two coordinate spaces, and `core/world_space.gd` is the only code that converts between them.
 
 - **Screen space** (pixels): node positions, collision, navigation, Y-sorting.
 - **Ground space** (metres): speeds, ranges, hit shapes, AI distances.
 
-A 2 m swing therefore reaches 2 m in every direction, although the screen compresses depth by half.
+The world is seen straight from above, 48 screen pixels to a metre.
 
 ## Combat flow
 
@@ -65,12 +65,12 @@ Folders are created when first needed.
 
 A region is a few zones. Only one is loaded at a time.
 
-- The plan in `tools/art/zones/` is the single source: it gives both the rendered ground and `ZoneData` (collision, things, people, enemies, exits), so the picture and the collision cannot drift apart.
+- The plan in `tools/pixel/zones/` is the single source: it gives both the ground picture and `ZoneData` (collision, things, people, enemies, exits), so the picture and the collision cannot drift apart.
 - `Zone` builds the zone that `HeroState.zone` names. `Travel` fades out, loads the next zone's pictures in the background, and swaps the scene. Nothing is saved while travelling.
 - An exit can stay closed until a quest is accepted. A fallen hero returns to the zone's `retreat`.
 - A save from before zones existed keeps its progress and starts in the first zone.
 - Chests, journal pages and inscriptions are `FindData` in `data/finds/`; a zone's plan says where each one lies (`FINDS`). What was found is a flag in `HeroState`.
-- The minimap and the map are drawn by `MapView` from the zone's layout, so they need no art of their own.
+- The minimap and the map are the zone's ground picture made small (`MapView`).
 
 ## Planned for later phases
 

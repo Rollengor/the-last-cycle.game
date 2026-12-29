@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://data/loot/forest_spider.tres" id="loot"]
 [ext_resource type="Script" path="res://combat/skill_data.gd" id="skill_script"]
 [ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
-[ext_resource type="Texture2D" path="res://assets/pilot/world/web.png" id="web"]
+[ext_resource type="Texture2D" path="res://assets/topdown/world/web.png" id="web"]
 
 [sub_resource type="Resource" id="burst"]
 script = ExtResource("attack_script")
@@ -32,7 +32,8 @@ trail_color = Color(0.9, 0.93, 0.95, 0.5)
 script = ExtResource("1")
 id = &"forest_spider"
 name_key = "ENEMY_FOREST_SPIDER"
-sheet_path = "res://assets/pilot/spider/spider"
+sheet_path = "res://assets/topdown/spider/spider"
+bar_height = 34.0
 max_health = 36.0
 radius = 0.4
 experience = 14

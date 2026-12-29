@@ -15,3 +15,4 @@ price = 180
 required_level = 2
 modifiers = Dictionary[StringName, float]({&"physical_power": 0.42, &"health_regen": 0.3})
 set_id = &"spring"
+look = "flame"

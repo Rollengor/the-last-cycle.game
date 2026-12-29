@@ -33,9 +33,9 @@ var _flash_left: float = 0.0
 
 var ground_position: Vector2:
 	get:
-		return Iso.to_ground(position)
+		return WorldSpace.to_ground(position)
 	set(value):
-		position = Iso.to_screen(value)
+		position = WorldSpace.to_screen(value)
 
 
 ## Living members of a team.
@@ -53,18 +53,11 @@ func setup(sheet_path: String, health_points: float, body_radius: float) -> void
 	radius = body_radius
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	collision_layer = 0
-	collision_mask = Iso.PHYSICS_SOLID | Iso.PHYSICS_WATER
+	collision_mask = WorldSpace.PHYSICS_SOLID | WorldSpace.PHYSICS_WATER
 	var body: CollisionPolygon2D = CollisionPolygon2D.new()
-	body.polygon = Iso.circle_polygon(body_radius)
+	body.polygon = WorldSpace.circle_polygon(body_radius)
 	add_child(body)
 	sprite = SheetSprite.create(sheet_path)
-	# Pixel art has its shadow painted in.
-	if not sprite is PixelSprite:
-		var shadow: Polygon2D = Polygon2D.new()
-		shadow.polygon = Iso.circle_polygon(body_radius * 0.9, 20)
-		shadow.color = Color(0.0, 0.0, 0.0, 0.28)
-		shadow.z_index = -1
-		add_child(shadow)
 	add_child(sprite)
 
 
@@ -119,11 +112,11 @@ func move_ground(ground_velocity: Vector2, delta: float) -> void:
 	for i: int in MAX_SLIDES:
 		if remaining.is_zero_approx():
 			break
-		var collision: KinematicCollision2D = move_and_collide(Iso.to_screen(remaining))
+		var collision: KinematicCollision2D = move_and_collide(WorldSpace.to_screen(remaining))
 		if collision == null:
 			break
 		bumped = true
-		remaining = Iso.to_ground(collision.get_remainder()).slide(Iso.normal_to_ground(collision.get_normal()))
+		remaining = WorldSpace.to_ground(collision.get_remainder()).slide(collision.get_normal())
 	velocity = (position - from) / delta
 	_push = _push.move_toward(Vector2.ZERO, KNOCKBACK_FADE * delta)
 

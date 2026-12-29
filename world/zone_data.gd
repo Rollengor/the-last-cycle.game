@@ -1,15 +1,22 @@
 class_name ZoneData
 extends Resource
-## One place the hero can be in. Written by tools/art/zone_plan.py; change the plan in tools/art/zones/.
+## One place the hero can be in. Written by tools/pixel/zone_plan.py; change the plan in tools/pixel/zones/.
 
 @export var id: StringName
 @export var name_key: String
 ## One character per square metre; Zone explains them.
 @export var layout: PackedStringArray = []
-## Folder of the rendered ground, its top left corner on screen, and the number of its pieces.
-@export var art: String
-@export var ground_origin: Vector2
-@export var ground_pieces: Vector2i
+## The picture of the ground, shown at Zone.GROUND_SCALE.
+@export var ground: String
+## Shapes in ground metres that block the way, traced over a painted picture. Shots fly over water.
+@export var walls: Array[PackedVector2Array] = []
+@export var water: Array[PackedVector2Array] = []
+## Trunks of the trees in a painted picture.
+@export var trunks: PackedVector2Array = PackedVector2Array()
+## Tree crowns: centre (x, y) and radii (z, w), in metres.
+@export var crowns: Array[Vector4] = []
+## Fires and lanterns: centre (x, y) and reach (z).
+@export var lights: Array[Vector3] = []
 ## Ground area where enemies neither see nor follow.
 @export var safe_area: Rect2
 ## Place id to centre (x, y) and radius (z), in metres.
@@ -33,15 +40,3 @@ func tile(ground: Vector2) -> String:
 	if not Rect2i(Vector2i.ZERO, Vector2i(size())).has_point(cell):
 		return ""
 	return layout[cell.y][cell.x]
-
-
-func ground_path(x: int, y: int) -> String:
-	return art + "ground_%d_%d.webp" % [x, y]
-
-
-func ground_paths() -> PackedStringArray:
-	var result: PackedStringArray = PackedStringArray()
-	for y: int in ground_pieces.y:
-		for x: int in ground_pieces.x:
-			result.append(ground_path(x, y))
-	return result

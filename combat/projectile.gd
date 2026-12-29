@@ -2,7 +2,6 @@ class_name Projectile
 extends Node2D
 ## A pooled projectile that bursts on the first enemy, wall, or at the end of its travel.
 
-const CHEST_HEIGHT: float = 0.52
 const FIREBALL: Texture2D = preload("res://assets/placeholders/effects/fireball.png")
 
 var skill: SkillData
@@ -21,10 +20,8 @@ var _sprite: Sprite2D
 
 func _init() -> void:
 	_sprite = Sprite2D.new()
-	_sprite.position.y = -CHEST_HEIGHT * Iso.HEIGHT
 	add_child(_sprite)
 	_trail = CPUParticles2D.new()
-	_trail.position = _sprite.position
 	_trail.amount = 16
 	_trail.lifetime = 0.35
 	_trail.local_coords = false
@@ -45,8 +42,8 @@ func launch(from_skill: SkillData, from: Combatant, aim: Vector2) -> void:
 	direction = aim
 	ground_position = from.ground_position + aim * 0.4
 	_travelled = 0.0
-	position = Iso.to_screen(ground_position)
-	_sprite.rotation = Iso.to_screen(aim).angle()
+	position = WorldSpace.to_screen(ground_position)
+	_sprite.rotation = WorldSpace.to_screen(aim).angle()
 	_trail.restart()
 	reset_physics_interpolation()
 
@@ -56,12 +53,12 @@ func advance(delta: float) -> bool:
 	var step: Vector2 = direction * skill.speed * delta
 	var next: Vector2 = ground_position + step
 	var ray: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
-			Iso.to_screen(ground_position), Iso.to_screen(next), Iso.PHYSICS_SOLID)
+			WorldSpace.to_screen(ground_position), WorldSpace.to_screen(next), WorldSpace.PHYSICS_SOLID)
 	ray.hit_from_inside = true
 	var blocked: bool = not get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 	if not blocked:
 		ground_position = next
-		position = Iso.to_screen(next)
+		position = WorldSpace.to_screen(next)
 		_travelled += step.length()
 	if blocked or _travelled >= skill.travel or _touches_target():
 		_burst()

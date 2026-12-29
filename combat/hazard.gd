@@ -18,7 +18,7 @@ func place(hazard: HazardData, ground: Vector2, owner_team: Combatant.Team) -> v
 	data = hazard
 	team = owner_team
 	ground_position = ground
-	position = Iso.to_screen(ground)
+	position = WorldSpace.to_screen(ground)
 	_age = 0.0
 	_next = hazard.attack.windup
 	queue_redraw()
@@ -48,7 +48,7 @@ func _draw() -> void:
 	var warming: float = clampf(_age / data.attack.windup, 0.0, 1.0)
 	var left: float = data.attack.windup + data.duration - _age
 	var alpha: float = (0.15 + 0.3 * float(_age >= data.attack.windup)) * clampf(left / 0.5, 0.0, 1.0)
-	var area: PackedVector2Array = Iso.circle_polygon(data.attack.reach, 24)
+	var area: PackedVector2Array = WorldSpace.circle_polygon(data.attack.reach, 24)
 	draw_colored_polygon(area, Color(data.color, alpha))
 	area.append(area[0])
 	draw_polyline(area, Color(data.color, warming), 2.5, true)

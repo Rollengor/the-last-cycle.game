@@ -21,6 +21,6 @@ after_quest = &"the_first_seal"
 script = ExtResource("main")
 id = &"edward"
 name_key = "NPC_EDWARD"
-sheet_path = "res://assets/pilot/npc/edward"
+sheet_path = "res://assets/topdown/npc/edward/edward"
 greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0")])
 respec = true

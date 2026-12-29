@@ -9,24 +9,17 @@ var _marker: Label
 static func create(npc: NpcData, ground: Vector2) -> Npc:
 	var node: Npc = Npc.new()
 	node.data = npc
-	node.position = Iso.to_screen(ground)
+	node.position = WorldSpace.to_screen(ground)
 	node.reach = 1.6
 	return node
 
 
 func _ready() -> void:
-	var shadow: Polygon2D = Polygon2D.new()
-	shadow.polygon = Iso.circle_polygon(0.3, 20)
-	shadow.color = Color(0.0, 0.0, 0.0, 0.28)
-	shadow.z_index = -1
-	add_child(shadow)
-	var sprite: SheetSprite = SheetSprite.new()
-	sprite.sheet_path = data.sheet_path
-	sprite.row = 2
+	var sprite: SheetSprite = SheetSprite.create(data.sheet_path)
 	add_child(sprite)
-	var title: Label = _label(17, Vector2(-90.0, -119.0))
+	var title: Label = _label(17, Vector2(-90.0, -58.0))
 	title.text = data.name_key
-	_marker = _label(40, Vector2(-90.0, -167.0))
+	_marker = _label(40, Vector2(-90.0, -104.0))
 	_marker.modulate = Color("ffd35c")
 	EventBus.hero_changed.connect(_update_marker)
 	_update_marker()

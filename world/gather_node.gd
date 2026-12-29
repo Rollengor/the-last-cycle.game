@@ -12,7 +12,7 @@ var _sprite: Sprite2D
 static func create(gather: GatherData, ground: Vector2, zone: StringName) -> GatherNode:
 	var node: GatherNode = GatherNode.new()
 	node.data = gather
-	node.position = Iso.to_screen(ground)
+	node.position = WorldSpace.to_screen(ground)
 	node.prompt_key = "PROMPT_GATHER"
 	node.flag = StringName("taken_%s_%s_%d_%d" % [zone, gather.id, floori(ground.x), floori(ground.y)])
 	return node
@@ -21,7 +21,7 @@ static func create(gather: GatherData, ground: Vector2, zone: StringName) -> Gat
 func _ready() -> void:
 	_sprite = Sprite2D.new()
 	_sprite.texture = data.texture
-	_sprite.position.y = -data.texture.get_height() * 0.35
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_sprite)
 	if data.respawn <= 0.0 and GameState.hero.flags.get(flag, false):
 		queue_free()

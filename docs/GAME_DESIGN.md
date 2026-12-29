@@ -1,6 +1,6 @@
 # Game design
 
-A compact 2–3 hour isometric 2D action RPG for Android and iOS. Real-time combat, five regions, offline, two endings.
+A compact 2–3 hour top-down 2D action RPG for Android and iOS. Real-time combat, five regions, offline, two endings.
 
 ## Pillars
 

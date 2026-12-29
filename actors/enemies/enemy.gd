@@ -206,13 +206,13 @@ func _next_path_direction() -> Vector2:
 		_path.remove_at(0)
 	if _path.is_empty():
 		return Vector2.ZERO
-	return Iso.to_ground(_path[0] - position).normalized()
+	return WorldSpace.to_ground(_path[0] - position).normalized()
 
 
 ## Checks both sides of the body, so that it does not get caught on corners.
 func _can_walk_straight(to: Vector2) -> bool:
 	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
-	var side: Vector2 = Iso.to_screen(Iso.to_ground(to - position).normalized().orthogonal() * radius)
+	var side: Vector2 = WorldSpace.to_screen(WorldSpace.to_ground(to - position).normalized().orthogonal() * radius)
 	for shift: Vector2 in [side, -side]:
 		var ray: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(position + shift, to + shift, collision_mask)
 		if not space.intersect_ray(ray).is_empty():

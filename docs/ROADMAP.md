@@ -25,6 +25,10 @@ The Ancient Root is built in 4a so that the boss system is proven before four mo
 
 The basic graphics and models are settled: models built in code and rendered to sprites with Blender, in the muted valley style. This test map and the zoom of 0.55 have been checked on a PC only.
 
+## Art restart, 2026-12-29
+
+The isometric view and the Blender renders are replaced by a top-down view in pixel art. Phase 4a continues on it: final places, characters and monsters, drawn one at a time, then the Ancient Root.
+
 ## Open decisions
 
 | Decision | Needed by |

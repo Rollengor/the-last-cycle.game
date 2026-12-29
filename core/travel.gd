@@ -33,7 +33,7 @@ func go(zone: StringName, ground: Vector2) -> void:
 	tree.paused = true
 	await _fade(1.0)
 	# Held here until the zone uses them.
-	var loaded: Array[Resource] = await _load(Content.zones[zone].ground_paths())
+	var loaded: Array[Resource] = await _load(PackedStringArray([Content.zones[zone].ground]))
 	GameState.hero.zone = zone
 	GameState.hero.position = ground
 	var error: Error = tree.change_scene_to_file(WORLD)

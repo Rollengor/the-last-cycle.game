@@ -2,23 +2,13 @@
 
 Every asset, from any source, must follow this. It exists so that art from different sessions or people still matches.
 
-## Projection and scale
+## View and scale
 
-- Isometric 2:1. Ground tile **128×64 px**, equal to 1×1 metre in game rules.
-- 1 metre of height is about 78 px. The hero is about 125 px tall.
-- Camera angle 30° above the horizon. No perspective distortion.
-- Warm key light from the left, low enough to shape forms; cool rim light from behind. The game draws contact shadows under characters; don't paint them into character sprites.
-
-## Style
-
-The muted valley of the test map is the reference for scenery: `tools/art/map.py`, with the look study in `tools/art/ravine.py`. Its painted finish is `tools/art/ravine_finish.py`. Characters follow `tools/art/characters.py`.
-
-- A muted, slightly hazy palette of olive grass, grey rock and worn paving. Painterly, with soft edges to the detail.
-- Detailed, grounded surfaces: visible grain on stone, cloth, leather, metal and fur, with bumps that catch the light. The style of Diablo 3 or Path of Exile 2, but not their dark mood: the colors stay alive.
-- Realistic proportions and layered equipment. The silhouette must still read at 50% size.
-- No black outlines. Edges are separated by value and the rim light.
-- Characters are lighter or more saturated than the ground behind them.
-- No pixel art, toy-like smooth shapes or flat cartoon shading.
+- Seen from above, pixel art. One sprite pixel is one world pixel; 48 world pixels are one metre. Characters are never scaled in the engine, and are filtered nearest.
+- A painted picture used as ground is pixelated and shown at twice its size (`tools/pixel/painted.py`).
+- Characters are drawn facing down the screen. 1 px near-black outline, lit from the top left, shadow down and to the right as a translucent layer.
+- A muted, warm palette. Bright only for eyes, crystals, fire and effects.
+- The style of `art-kit/` is the reference.
 
 | Region | Main colors | Accent |
 | --- | --- | --- |
@@ -32,34 +22,16 @@ Interface colors: health `#C8453B`, mana `#3F7FC4`, experience `#D9B44A`. Danger
 
 ## Character sheets
 
-- One PNG per animation: `<character>_<animation>.png`.
-- **Rows are directions**, in this order: E, SE, S, SW, W, NW, N, NE (on screen, clockwise).
-- **Columns are frames**, left to right.
-- The point between the feet is at 50% width and 80% height of each frame.
-- Transparent background, straight alpha, at least 2 px empty margin.
-
-| Type | Frame size |
-| --- | --- |
-| Hero, humanoids, wolf-sized enemies | 192×192 |
-| Large enemies | 256×256 |
-| Bosses | 512×512, may be split into parts |
-
-| Animation | Frames | Loops |
-| --- | ---: | --- |
-| idle | 4 | yes |
-| walk, run | 8 | yes |
-| attack, heavy, skill | 6 | no |
-| interact | 4 | no |
-| block | 5 | no (raising, held, two of sparks) |
-| hit | 3 | no |
-| death | 6 | no |
-
-Attack playback speed is set by game data. Frames 1–2 are wind-up, 3–4 the strike, 5–6 the recovery.
+- One PNG per animation, `<character>_<animation>.png`, with `<character>.json` beside the set: `{"frame": px, "directions": n, "animations": {name: {"fps": f, "loop": bool}}}`.
+- **Rows are directions**, clockwise from east. **Columns are frames.** Frames are square, with the anchor in the middle.
+- Enemies need idle, walk, run, attack, hit and death. `attack` has 6 frames: 1–2 wind-up, 3–4 the strike, 5–6 the recovery.
+- A missing run, heavy, skill, interact or hit is stood in for (`SheetSprite.FALLBACKS`).
+- The hero is layered instead (`tools/pixel/hero.py`): armor atlases, one picture per sword and shield, and where they are held in every frame.
 
 ## Environment and interface
 
-- Props are single PNGs with the ground contact point at the bottom center.
-- Ground tiles must tile seamlessly within the 128×64 diamond.
+- Things lying in the world are single PNGs, anchored in the middle.
+- The ground of a zone is one picture at 24 px per metre. Tree crowns are listed so that they can cover the hero.
 - Interface icons are 128×128 and readable at 48 px.
 
 ## Import and memory

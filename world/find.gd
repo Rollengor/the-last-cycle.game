@@ -2,7 +2,7 @@ class_name Find
 extends Interactable
 ## A chest, page or inscription in the world. What was found stays found.
 
-const ART: String = "res://assets/pilot/world/"
+const ART: String = "res://assets/topdown/world/"
 
 var data: FindData
 var _sprite: Sprite2D
@@ -11,14 +11,14 @@ var _sprite: Sprite2D
 static func create(find: FindData, ground: Vector2) -> Find:
 	var node: Find = Find.new()
 	node.data = find
-	node.position = Iso.to_screen(ground)
+	node.position = WorldSpace.to_screen(ground)
 	node.prompt_key = "PROMPT_OPEN" if find.kind == FindData.Kind.CHEST else "PROMPT_READ"
 	return node
 
 
 func _ready() -> void:
 	_sprite = Sprite2D.new()
-	_sprite.centered = false
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_sprite)
 	_show_state()
 
@@ -45,15 +45,11 @@ func _is_found() -> bool:
 
 
 func _show_state() -> void:
-	var art: String = "stone0"
-	var drop: float = 28.0
+	var art: String = "stone"
 	match data.kind:
 		FindData.Kind.CHEST:
 			art = "chest1" if _is_found() else "chest0"
-			drop = 22.0
 		FindData.Kind.PAGE:
-			art = "journal0"
-			drop = 15.0
+			art = "journal"
 			visible = not _is_found()
 	_sprite.texture = load(ART + art + ".png")
-	_sprite.offset = Vector2(-_sprite.texture.get_width() * 0.5, -_sprite.texture.get_height() + drop)
