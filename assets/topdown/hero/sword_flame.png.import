@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://np6cnr4imn5r"
-path="res://.godot/imported/hero_noshadow.png-6768fc4f9bc8c121858935bbac165f0e.ctex"
+uid="uid://c1ol2iong788w"
+path="res://.godot/imported/sword_flame.png-e87099546000092281ff56c3fceb6d23.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tools/pixel/source/hero/hero_noshadow.png"
-dest_files=["res://.godot/imported/hero_noshadow.png-6768fc4f9bc8c121858935bbac165f0e.ctex"]
+source_file="res://assets/topdown/hero/sword_flame.png"
+dest_files=["res://.godot/imported/sword_flame.png-e87099546000092281ff56c3fceb6d23.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnh6l531pvf1i"
-path="res://.godot/imported/hero_death.png-e2888ea9d4f6b46eab7596737bcbbfae.ctex"
+uid="uid://bqfeww7fnrbnt"
+path="res://.godot/imported/sword_steel.png-5cf367d71f5a809e7f20af07c5268787.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/hero_death.png"
-dest_files=["res://.godot/imported/hero_death.png-e2888ea9d4f6b46eab7596737bcbbfae.ctex"]
+source_file="res://assets/topdown/hero/sword_steel.png"
+dest_files=["res://.godot/imported/sword_steel.png-5cf367d71f5a809e7f20af07c5268787.ctex"]
 
 [params]
 

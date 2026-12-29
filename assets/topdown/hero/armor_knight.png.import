@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cow0xvpcgucmm"
-path="res://.godot/imported/hero_block.png-b663e10ff07707126bd393d372a049c8.ctex"
+uid="uid://dwrdmnbdi0gmu"
+path="res://.godot/imported/armor_knight.png-fa9de6cef99582232a23381e8214a461.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/hero_block.png"
-dest_files=["res://.godot/imported/hero_block.png-b663e10ff07707126bd393d372a049c8.ctex"]
+source_file="res://assets/topdown/hero/armor_knight.png"
+dest_files=["res://.godot/imported/armor_knight.png-fa9de6cef99582232a23381e8214a461.ctex"]
 
 [params]
 

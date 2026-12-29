@@ -2,10 +2,15 @@ extends Node2D
 ## The painted camp as a location, with the art kit's hero in it, to try how they look together.
 ##   godot --path . res://trial/trial.tscn
 ## Walk with WASD, the arrows, or by holding the mouse button. J attacks, K blocks, L falls. Esc leaves.
+## 1, 2 and 3 change the sword, the shield and the armor.
 
 const ART: String = "res://assets/topdown/"
 ## Keys that play an animation once. Falling lasts until the hero walks again.
 const ACTIONS: Dictionary[Key, StringName] = {KEY_J: &"attack", KEY_K: &"block", KEY_L: &"death"}
+## Keys that change the equipment, and what each goes through.
+const GEAR: Dictionary[Key, Array] = {
+	KEY_1: ["sword", ["steel", "flame"]], KEY_2: ["shield", ["round", "heater"]], KEY_3: ["armor", ["ranger", "knight"]],
+}
 ## Metres per second and radius of the hero, as the hero has them.
 const SPEED: float = 4.4
 const BODY: float = 0.32
@@ -66,6 +71,15 @@ func _physics_process(_delta: float) -> void:
 	walk(move)
 
 
+## Puts on the next sword, shield or armor.
+func change(key: Key) -> void:
+	var what: String = GEAR[key][0]
+	var choices: Array = GEAR[key][1]
+	var worn: Dictionary = {"armor": sprite.armor, "sword": sprite.sword, "shield": sprite.shield}
+	worn[what] = choices[(choices.find(worn[what]) + 1) % choices.size()]
+	sprite.equip(worn["armor"], worn["sword"], worn["shield"])
+
+
 ## Plays an animation once, standing still.
 func act(animation: StringName) -> void:
 	_action = animation
@@ -103,6 +117,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	if key != null and key.pressed and not key.echo and ACTIONS.has(key.physical_keycode) and _busy <= 0.0:
 		act(ACTIONS[key.physical_keycode])
+	if key != null and key.pressed and not key.echo and GEAR.has(key.physical_keycode):
+		change(key.physical_keycode)
 	if event.is_action_pressed(&"ui_cancel"):
 		get_tree().quit()
 
@@ -123,7 +139,7 @@ func _add_marker() -> void:
 	var collision: CollisionShape2D = CollisionShape2D.new()
 	collision.shape = circle
 	marker.add_child(collision)
-	sprite = SheetSprite.create(ART + "hero") as PixelSprite
+	sprite = SheetSprite.create(ART + "hero/hero") as PixelSprite
 	marker.add_child(sprite)
 	var camera: Camera2D = Camera2D.new()
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS

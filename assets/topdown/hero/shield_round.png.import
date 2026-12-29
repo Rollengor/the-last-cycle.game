@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj3rqstn6loem"
-path="res://.godot/imported/hero_attack.png-d8e23effdb360e251233e0d06ecca0a1.ctex"
+uid="uid://dlrjuyfdyuefw"
+path="res://.godot/imported/shield_round.png-56cda8cf4edb799adf94014637dc0aeb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/hero_attack.png"
-dest_files=["res://.godot/imported/hero_attack.png-d8e23effdb360e251233e0d06ecca0a1.ctex"]
+source_file="res://assets/topdown/hero/shield_round.png"
+dest_files=["res://.godot/imported/shield_round.png-56cda8cf4edb799adf94014637dc0aeb.ctex"]
 
 [params]
 

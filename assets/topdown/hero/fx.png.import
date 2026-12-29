@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf3b8vuijlhce"
-path="res://.godot/imported/camp.jpg-79b95ea56b9e558b43ff5bee623fa879.ctex"
+uid="uid://n1p3xd2ohy1u"
+path="res://.godot/imported/fx.png-79a33a40ab36fd4f8ee45fc6fa060ff9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tools/pixel/source/camp.jpg"
-dest_files=["res://.godot/imported/camp.jpg-79b95ea56b9e558b43ff5bee623fa879.ctex"]
+source_file="res://assets/topdown/hero/fx.png"
+dest_files=["res://.godot/imported/fx.png-79a33a40ab36fd4f8ee45fc6fa060ff9.ctex"]
 
 [params]
 
