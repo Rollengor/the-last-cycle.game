@@ -1,0 +1,40 @@
+{
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "anchor": [
+    40,
+    38
+  ],
+  "animations": {
+    "spawn": {
+      "row": 0,
+      "frames": 9,
+      "fps": 9,
+      "loop": false
+    },
+    "idle": {
+      "row": 1,
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "walk": {
+      "row": 2,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "attack": {
+      "row": 3,
+      "frames": 8,
+      "fps": 14,
+      "loop": false
+    },
+    "death": {
+      "row": 4,
+      "frames": 8,
+      "fps": 10,
+      "loop": false
+    }
+  }
+}

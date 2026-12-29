@@ -1,0 +1,69 @@
+{
+  "map": "camp_hd.png",
+  "fps": 12,
+  "fires": [
+    {
+      "file": "torch_top.png",
+      "frame": [
+        18,
+        30
+      ],
+      "frames": 8,
+      "base": [
+        1141,
+        116
+      ],
+      "glowRadius": 46
+    },
+    {
+      "file": "torch_bottom.png",
+      "frame": [
+        18,
+        30
+      ],
+      "frames": 8,
+      "base": [
+        1255,
+        216
+      ],
+      "glowRadius": 46
+    },
+    {
+      "file": "campfire.png",
+      "frame": [
+        28,
+        34
+      ],
+      "frames": 8,
+      "base": [
+        1131,
+        554
+      ],
+      "glowRadius": 72
+    }
+  ],
+  "forge": {
+    "position": [
+      231,
+      267
+    ],
+    "glowRadius": 62
+  },
+  "birds": {
+    "file": "bird.png",
+    "frame": [
+      48,
+      48
+    ],
+    "frames": 6,
+    "facing": "right",
+    "intervalSeconds": [
+      6,
+      20
+    ],
+    "flockSize": [
+      1,
+      4
+    ]
+  }
+}
