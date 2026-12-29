@@ -1,6 +1,6 @@
 {
  "frame": 192,
- "directions": 8,
+ "directions": 1,
  "animations": {
   "rise": {
    "fps": 9,
@@ -22,5 +22,6 @@
    "fps": 10,
    "loop": false
   }
- }
+ },
+ "rotate": true
 }

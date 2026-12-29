@@ -2,8 +2,8 @@
 
     python3 tools/pixel/golem_model.py [--preview DIR]
 
-Writes the sheets (a row per direction, clockwise from east) and golem.json into assets/topdown/golem,
-or into DIR together with preview GIFs.
+One drawing facing down the screen, which the game turns to where the golem faces. Writes the sheets and
+golem.json into assets/topdown/golem, or into DIR together with preview GIFs.
 """
 import math
 import random
@@ -153,7 +153,7 @@ def attack(i):
 # ---------------------------------------------------------------- a frame's scene
 def scene(anim, i):
     """What one frame holds: rock placements, the face, the glow and the dust."""
-    extra = {"eyes": 1.0, "glow": 1.0, "dust": [], "flash": 0.0}
+    extra = {"eyes": 1.0, "glow": 1.0, "dust": [], "flash": 0.0, "even": True}
     if anim == "idle":
         placed = idle(i)
     elif anim in ("walk", "run"):
@@ -273,4 +273,5 @@ PICKS = [("rise", 0), ("rise", 8), ("idle", 0), ("walk", 2), ("attack", 1), ("at
          ("death", 11)]
 
 if __name__ == "__main__":
-    run(sys.argv[1:], "golem", scene, ANIMATIONS, TIMING, PICKS, frame=192, origin=(96, 124))
+    # one drawing, facing the viewer, which the game turns: the camera stays tilted, which gives it its volume
+    run(sys.argv[1:], "golem", scene, ANIMATIONS, TIMING, PICKS, frame=192, origin=(96, 124), directions=1)

@@ -15,6 +15,9 @@ A creature that leaves the ground also gives "lift", the pixels it is drawn abov
 then have two rows, the body and the shadow apart, and NAME.json lists the lift of every frame: the
 shadow stays on the ground, narrower and fainter the higher the body is.
 
+"even" spreads the shadow from the drawn outline, the same on every side, instead of from where the parts
+stand: a drawing made with the camera tilted needs it, because the game turns it, shadow and all.
+
 "casts" names the parts that throw a shadow (all of them when it is absent), "spread" below 1 draws that
 shadow tighter, and "dust_style": "fluff" draws the dust as dandelion seeds.
 """
@@ -483,6 +486,8 @@ def compose(depth, mat, lum, part, shadow, contact, extra, yaw):
     edged = body
 
     # a light shadow that spreads the same way on every side
+    if extra.get("even"):
+        shadow = contact = body.getchannel("A")
     spread = extra.get("spread", 1.0)
     widen = ImageFilter.MaxFilter(7 if spread == 1.0 else 5)
     soft = shadow.filter(widen).filter(ImageFilter.GaussianBlur(4.5 * spread))

@@ -10,7 +10,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `zones/old_forest.png`, `root_lair.png`, `test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Stand-ins until these places are drawn properly |
 | `hero/` | The art kit's ranger in layers. The knight armor, flame sword and heater shield try out the layers | Under review; no heavy, skill, interact or hit animation (he swings or stands instead) |
 | `spider/` | Modelled and rendered by `tools/pixel/spider_model.py`, seen from straight above; the game turns it | Approved |
-| `golem/` | Modelled and rendered by `tools/pixel/golem_model.py` | Approved; the reference for other creatures |
+| `golem/` | Modelled and rendered by `tools/pixel/golem_model.py`: one drawing from a tilted camera, facing down, which the game turns | Approved; the reference for other creatures |
 | `boar/` | Modelled and rendered by `tools/pixel/boar_model.py`, seen from straight above; the game turns it | Approved |
 | `mushroom/` | Modelled and rendered by `tools/pixel/mushroom_model.py`; it hops, with its shadow apart | Approved, with the spore cloud it leaves (`spore_cloud.png`) |
 | `thornhart/` | Modelled and rendered by `tools/pixel/thornhart_model.py`, seen from straight above; the game turns it | Approved |

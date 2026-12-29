@@ -5,7 +5,7 @@ description: Draw or redraw an enemy, monster, boss or character of The Last Cyc
 
 # Creature models
 
-The golem (`tools/pixel/golem_model.py`, sheets in `assets/topdown/golem/`) was approved on 2026-12-29 as the reference for every enemy and character. It was drawn before the top view rule below, so take its materials, facets, light and shadow from it, not its camera. `boar_model.py` is the reference for the view. Before drawing, render both and look at them:
+The golem (`tools/pixel/golem_model.py`, sheets in `assets/topdown/golem/`) was approved on 2026-12-29 as the reference for every enemy and character. It keeps the tilted camera it was approved with, which gives it volume: the game turns its one facing-down drawing, and `extra["even"]` spreads its shadow round the outline so that turning does not move it (2026-12-30; re-rendering it from straight above was rejected). Take materials, facets, light and shadow from it; `boar_model.py` is the reference for the view of a new creature. Before drawing, render both and look at them:
 
 ```sh
 python3 tools/pixel/golem_model.py --preview SCRATCH_DIR   # sheets, GIFs and preview_keys.png
