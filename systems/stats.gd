@@ -8,6 +8,7 @@ static func compute(hero: HeroState, buffs: Array[SkillData] = []) -> Dictionary
 	var result: Dictionary[StringName, float] = rules.base_stats.duplicate()
 	result[&"max_health"] += rules.health_per_level * (hero.level - 1)
 	result[&"max_mana"] += rules.mana_per_level * (hero.level - 1)
+	result[&"block"] += rules.block_per_level * (hero.level - 1)
 	for attribute: StringName in HeroState.ATTRIBUTES:
 		_add(result, rules.get(attribute), hero.attributes[attribute])
 	var pieces: Dictionary[StringName, int] = {}
@@ -25,7 +26,8 @@ static func compute(hero: HeroState, buffs: Array[SkillData] = []) -> Dictionary
 			_add(result, skill.modifiers, hero.skills[id])
 	for skill: SkillData in buffs:
 		_add(result, skill.modifiers, hero.skills.get(skill.id, 1))
-	result[&"dodge_cooldown"] = maxf(0.3, result[&"dodge_cooldown"])
+	# Skill and training only count with a shield to use them on.
+	result[&"block"] = minf(0.85, result[&"block"]) if hero.equipment.has(&"shield") else 0.0
 	result[&"mana_cost"] = maxf(0.4, result[&"mana_cost"])
 	result[&"damage_reduction"] = minf(0.75, result[&"damage_reduction"])
 	result[&"evasion"] = minf(0.5, result[&"evasion"])

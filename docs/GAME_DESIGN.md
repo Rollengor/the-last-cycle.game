@@ -43,14 +43,14 @@ Edward sacrificed his memories, so he guides the hero by instinct and fragments.
 | --- | --- |
 | Attack | Fast directional swing |
 | Heavy attack (hold) | A press slashes at once; held on, the next swings are slower, wider and stronger |
-| Dodge | Short dash with brief immunity |
+| Block (hold) | The hero stands behind a raised shield and can turn it. It covers ahead and both diagonals ahead, not the sides or the back, and stops a share of each hit; the rest gets through |
 | 4 skill slots | Any unlocked active skill |
 | Potion | Restores health |
 | Interact | Appears near people and objects. Also triggers a region ability at a matching obstacle, so no build can get stuck. |
 
 Attacks follow the stick or facing. A mild, configurable assist bends an attack toward an enemy already near the aim. A target is never required.
 
-Desktop keys: WASD or arrows to move, J attack, K or Space dodge, L I O P skills, H health potion, G mana potion, E interact, Esc menu.
+Desktop keys: WASD or arrows to move, J attack, hold K or Space to block, L I O P skills, H health potion, G mana potion, E interact, Esc menu.
 
 ## Progression targets
 
@@ -66,7 +66,8 @@ Numbers live in `data/` and can be tuned without code.
 
 - **Levels:** 1–16. Each gives 2 attribute points, 1 skill point, a little health and mana, and a full heal. A new hero has 1 skill point.
 - **Skills:** 15, three ranks each. Active ones go in any of 4 slots.
-- **Equipment:** weapon, armor, accessory; five rarities; set bonuses.
+- **Block:** the share stopped is the shield's own value, plus 0.5% per level and per point of Strength or Agility, plus the Sure Guard skill, at most 85%.
+- **Equipment:** weapon, shield, armor, accessory; five rarities; set bonuses.
 - **Coins** (not in the original brief) drop from enemies and come from quests and selling.
 - **Respec:** from Edward, for a fee that grows with level.
 - **Death:** back to town, keeping everything.

@@ -15,7 +15,7 @@ godot --path .
 | --- | --- | --- | --- |
 | Move | Left stick | WASD or arrows | Left stick |
 | Attack, hold for heavy | Sword | J | X |
-| Dodge | Arrows | K or Space | A |
+| Block (hold) | Arrows | K or Space | A |
 | Skills 1-4 | Skill buttons | L I O P | Y, B, right shoulder, D-pad up |
 | Health / mana potion | Bottles | H / G | Left shoulder / D-pad down |
 | Talk or gather | Gold button, when shown | E | D-pad right |

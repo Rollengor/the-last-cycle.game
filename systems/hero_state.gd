@@ -6,7 +6,10 @@ const SKILL_SLOTS: int = 4
 const ATTRIBUTES: Array[StringName] = [&"strength", &"agility", &"vitality", &"intelligence"]
 ## Where a new game begins.
 const START_ZONE: StringName = &"willowbrook"
-const EQUIPMENT_SLOTS: Array[StringName] = [&"weapon", &"armor", &"accessory"]
+## The shield every hero starts with, and what renamed skills of old saves became.
+const FIRST_SHIELD: StringName = &"wooden_shield"
+const RENAMED_SKILLS: Dictionary[String, StringName] = {"quick_dodge": &"sure_guard"}
+const EQUIPMENT_SLOTS: Array[StringName] = [&"weapon", &"shield", &"armor", &"accessory"]
 
 var level: int = 1
 var experience: int = 0
@@ -34,6 +37,11 @@ func count(item: StringName) -> int:
 ## Includes what is being worn.
 func owned(item: StringName) -> int:
 	return count(item) + equipment.values().count(item)
+
+
+## Worn or in the bag.
+func has_shield() -> bool:
+	return equipment.has(&"shield") or items.keys().any(func(id: StringName) -> bool: return Content.items[id].slot() == &"shield")
 
 
 func add(item: StringName, amount: int) -> void:
@@ -73,8 +81,9 @@ static func from_dict(data: Dictionary) -> HeroState:
 		if StringName(key) in ATTRIBUTES:
 			hero.attributes[StringName(key)] = int(data["attributes"][key])
 	for key: String in data.get("skills", {}):
-		if Content.skills.has(StringName(key)):
-			hero.skills[StringName(key)] = int(data["skills"][key])
+		var id: StringName = RENAMED_SKILLS.get(key, StringName(key))
+		if Content.skills.has(id):
+			hero.skills[id] = int(data["skills"][key])
 	var saved_slots: Array = data.get("slots", [])
 	for i: int in mini(SKILL_SLOTS, saved_slots.size()):
 		if hero.skills.has(StringName(saved_slots[i])):
@@ -86,6 +95,9 @@ static func from_dict(data: Dictionary) -> HeroState:
 		var item: StringName = StringName(data["equipment"][key])
 		if StringName(key) in EQUIPMENT_SLOTS and Content.items.has(item):
 			hero.equipment[StringName(key)] = item
+	# Saves from before there were shields.
+	if not hero.has_shield():
+		hero.equipment[&"shield"] = FIRST_SHIELD
 	for key: String in data.get("quests", {}):
 		if Content.quests.has(StringName(key)):
 			var saved: Dictionary = data["quests"][key]

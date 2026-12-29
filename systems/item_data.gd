@@ -1,7 +1,7 @@
 class_name ItemData
 extends Resource
 
-enum Category { WEAPON, ARMOR, ACCESSORY, CONSUMABLE, MATERIAL, QUEST, CURRENCY }
+enum Category { WEAPON, ARMOR, ACCESSORY, CONSUMABLE, MATERIAL, QUEST, CURRENCY, SHIELD }
 enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 
 @export var id: StringName
@@ -26,4 +26,6 @@ func slot() -> StringName:
 			return &"armor"
 		Category.ACCESSORY:
 			return &"accessory"
+		Category.SHIELD:
+			return &"shield"
 	return &""

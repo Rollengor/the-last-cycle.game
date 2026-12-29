@@ -79,9 +79,9 @@ func test_loot_odds() -> void:
 
 func test_input_buffer_expires() -> void:
 	var intent: PlayerIntent = PlayerIntent.new()
-	intent.press(&"dodge")
+	intent.press(&"block")
 	intent.tick(PlayerIntent.BUFFER * 0.5)
-	check(intent.wants(&"dodge"), "still buffered halfway")
+	check(intent.wants(&"block"), "still buffered halfway")
 	intent.tick(PlayerIntent.BUFFER)
-	check(not intent.wants(&"dodge"), "expired")
-	check(intent.is_held(&"dodge"), "still held until released")
+	check(not intent.wants(&"block"), "expired")
+	check(intent.is_held(&"block"), "still held until released")

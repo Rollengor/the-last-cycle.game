@@ -18,8 +18,8 @@ SKILL_CRITICAL_BLOW,Critical Blow,Смертельний удар
 SKILL_CRITICAL_BLOW_DESC,Critical hits deal 20% more damage per rank.,Критичні удари завдають на 20% більше шкоди за ранг.
 SKILL_HEAVY_IMPACT,Heavy Impact,Важка рука
 SKILL_HEAVY_IMPACT_DESC,Heavy attacks deal 15% more damage per rank.,Важкі атаки завдають на 15% більше шкоди за ранг.
-SKILL_QUICK_DODGE,Quick Dodge,Швидкий ухил
-SKILL_QUICK_DODGE_DESC,Dodge recovers 15% faster per rank.,Ухил відновлюється на 15% швидше за ранг.
+SKILL_SURE_GUARD,Sure Guard,Надійний захист
+SKILL_SURE_GUARD_DESC,A raised shield stops 5% more damage per rank.,Піднятий щит зупиняє на 5% більше шкоди за ранг.
 SKILL_PIERCING_STRIKE,Piercing Strike,Пронизливий удар
 SKILL_PIERCING_STRIKE_DESC,A lunge that passes through a line of enemies.,"Випад, що пронизує всіх ворогів на одній лінії."
 SKILL_IMPROVED_CRITICAL,Improved Critical,Влучність
@@ -58,6 +58,10 @@ ITEM_REGROWTH_TONIC,Regrowth Tonic,Відвар відродження
 ITEM_REGROWTH_TONIC_DESC,Restores 80 health and 20 mana.,Відновлює 80 здоров'я та 20 мани.
 ITEM_WORN_SWORD,Worn Sword,Старий меч
 ITEM_WORN_SWORD_DESC,"Old, but it cuts.","Старий, але ріже."
+ITEM_WOODEN_SHIELD,Wooden Shield,Дерев'яний щит
+ITEM_WOODEN_SHIELD_DESC,Planks and an iron boss. It takes the edge off.,Дошки та залізний умбон. Гасить частину удару.
+ITEM_IRON_SHIELD,Iron Shield,Залізний щит
+ITEM_IRON_SHIELD_DESC,"Heavy, and very little gets past it.","Важкий, крізь нього проходить небагато."
 ITEM_LIVING_ROOT_SWORD,Living Root Sword,Меч живого кореня
 ITEM_LIVING_ROOT_SWORD_DESC,A blade grown around a root core.,"Клинок, що виріс навколо серцевини кореня."
 ITEM_LIVING_ROOT_SWORD_1,Living Root Sword +1,Меч живого кореня +1
@@ -146,7 +150,7 @@ STAT_ATTACK_SPEED,Attack speed,Швидкість атаки
 STAT_CRIT_CHANCE,Critical chance,Шанс критичного удару
 STAT_CRIT_DAMAGE,Critical damage,Критична шкода
 STAT_MOVE_SPEED,Movement,Швидкість руху
-STAT_DODGE_COOLDOWN,Dodge recovery,Час відновлення ухилу
+STAT_BLOCK,Shield block,Блок щитом
 STAT_DAMAGE_REDUCTION,Damage reduction,Зменшення шкоди
 STAT_EVASION,Evasion,Ухилення
 STAT_MANA_COST,Mana cost,Витрата мани
@@ -163,6 +167,7 @@ INVENTORY_USE,Use,Використати
 INVENTORY_LEVEL,Requires level %d,Потрібен рівень %d
 INVENTORY_SELECT,Choose an item.,Оберіть предмет.
 SLOT_WEAPON,Weapon,Зброя
+SLOT_SHIELD,Shield,Щит
 SLOT_ARMOR,Armor,Броня
 SLOT_ACCESSORY,Accessory,Аксесуар
 RARITY_0,Common,Звичайний

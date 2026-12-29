@@ -26,6 +26,10 @@ static func create(path: String) -> SheetSprite:
 	return result
 
 
+func has_animation(name_of_animation: StringName) -> bool:
+	return ResourceLoader.exists("%s_%s.png" % [sheet_path, name_of_animation])
+
+
 ## Turns toward a ground direction.
 func face(direction: Vector2) -> void:
 	row = Iso.direction_row(direction)

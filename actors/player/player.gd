@@ -6,12 +6,15 @@ signal mana_changed(current: float, maximum: float)
 ## The nearest thing that can be interacted with changed.
 signal focus_changed(target: Interactable)
 
-enum State { MOVE, ATTACK, SKILL, DODGE, HIT, INTERACT, DEAD }
+enum State { MOVE, ATTACK, SKILL, BLOCK, HIT, INTERACT, DEAD }
 
 const SHEETS: String = "res://assets/pilot/hero/hero"
 const HEAVY_HOLD: float = 0.25
 const INTERACT_TIME: float = 0.3
 const BASE_RADIUS: float = 0.32
+## Seconds a shield takes to come up, and the sparks of a blocked hit last.
+const BLOCK_RAISE: float = 0.06
+const BLOCK_SPARKS: float = 0.16
 
 @export var basic_attack: AttackData = preload("res://data/attacks/hero_slash.tres")
 @export var heavy_attack: AttackData = preload("res://data/attacks/hero_heavy.tres")
@@ -19,11 +22,11 @@ const BASE_RADIUS: float = 0.32
 @export var run_speed: float = 4.4
 @export_range(0.0, 1.0) var walk_threshold: float = 0.55
 @export var attack_move_factor: float = 0.3
-@export_group("Dodge")
-@export var dodge_speed: float = 9.0
-@export var dodge_time: float = 0.3
-@export var dodge_immunity: float = 0.24
-@export var dodge_cooldown: float = 0.35
+@export_group("Block")
+## The sector a raised shield covers: ahead and both diagonals ahead, not the sides or the back.
+@export_range(0.0, 360.0) var block_degrees: float = 135.0
+## A tap still keeps the shield up this long.
+@export var block_min_time: float = 0.2
 @export_group("Vitals")
 @export var hit_stun: float = 0.18
 @export var hit_immunity: float = 0.5
@@ -48,8 +51,9 @@ var projectiles: Projectiles
 var _runner: AttackRunner = AttackRunner.new()
 var _skill: SkillData
 var _state_time: float = 0.0
-var _dodge_cooldown_left: float = 0.0
-var _dodge_direction: Vector2
+var _sparks_left: float = 0.0
+## Stands in for a block animation, for sheets that have none.
+var _guard: Line2D
 var _skill_done: bool = false
 
 
@@ -63,6 +67,11 @@ func _ready() -> void:
 	health = max_health
 	mana = max_mana
 	add_child(DeviceInput.new(intent))
+	if not sprite.has_animation(&"block"):
+		_guard = Line2D.new()
+		_guard.width = 4.0
+		_guard.visible = false
+		add_child(_guard)
 	EventBus.hero_changed.connect(refresh_stats)
 	EventBus.leveled_up.connect(_on_leveled_up)
 
@@ -90,7 +99,19 @@ func receive_hit(hit: HitInfo) -> bool:
 		immunity_left = hit_immunity
 		EventBus.notice.emit(tr("STAT_EVASION") + "!")
 		return false
+	if can_be_hit() and is_blocking(hit.direction):
+		var passed: float = 1.0 - stats[&"block"]
+		hit.blocked = true
+		hit.amount = roundi(hit.amount * passed)
+		hit.knockback *= passed
+		hit.staggers = false
+		_sparks_left = BLOCK_SPARKS
 	return super(hit)
+
+
+## True if the raised shield covers a hit travelling in this ground direction.
+func is_blocking(direction: Vector2) -> bool:
+	return state == State.BLOCK and direction != Vector2.ZERO and absf(facing.angle_to(-direction)) <= deg_to_rad(block_degrees * 0.5)
 
 
 ## The skill in a slot, or null.
@@ -111,7 +132,7 @@ func _physics_process(delta: float) -> void:
 	_state_time += delta
 	immunity_left = maxf(0.0, immunity_left - delta)
 	potion_cooldown_left = maxf(0.0, potion_cooldown_left - delta)
-	_dodge_cooldown_left = maxf(0.0, _dodge_cooldown_left - delta)
+	_sparks_left = maxf(0.0, _sparks_left - delta)
 	for id: StringName in skill_cooldowns:
 		skill_cooldowns[id] = maxf(0.0, skill_cooldowns[id] - delta)
 	_tick_buffs(delta)
@@ -127,8 +148,8 @@ func _physics_process(delta: float) -> void:
 			_move(delta)
 		State.ATTACK, State.SKILL:
 			_act(delta)
-		State.DODGE:
-			_dodge(delta)
+		State.BLOCK:
+			_block(delta)
 		State.HIT:
 			move_ground(Vector2.ZERO, delta)
 			if _state_time >= hit_stun:
@@ -140,6 +161,8 @@ func _physics_process(delta: float) -> void:
 		State.DEAD:
 			move_ground(Vector2.ZERO, delta)
 	update_visuals(delta)
+	if _guard != null:
+		_draw_guard()
 	intent.tick(delta)
 
 
@@ -149,7 +172,7 @@ func _enter(next: State) -> void:
 
 
 func _move(delta: float) -> void:
-	if _try_dodge() or _try_skill() or _try_attack() or _try_interact():
+	if _try_block() or _try_skill() or _try_attack() or _try_interact():
 		return
 	var stick: Vector2 = intent.move()
 	if stick == Vector2.ZERO:
@@ -162,7 +185,7 @@ func _move(delta: float) -> void:
 
 
 func _act(delta: float) -> void:
-	if _runner.can_cancel() and _try_dodge():
+	if _runner.can_cancel() and _try_block():
 		return
 	_runner.tick(delta * stats[&"attack_speed"])
 	if state == State.ATTACK:
@@ -221,11 +244,38 @@ func _tick_buffs(delta: float) -> void:
 			refresh_stats()
 
 
-func _dodge(delta: float) -> void:
-	move_ground(_dodge_direction * dodge_speed, delta)
-	if _state_time >= dodge_time:
-		_dodge_cooldown_left = dodge_cooldown * stats[&"dodge_cooldown"]
+## The shield stays up while the button is held. The hero stands, but can turn it.
+func _block(delta: float) -> void:
+	if not intent.is_held(&"block") and _state_time >= block_min_time:
 		_enter(State.MOVE)
+		return
+	# Only a fresh press strikes: an attack button still held must not drop the guard.
+	if _try_skill() or (intent.wants(&"attack") and _try_attack()):
+		return
+	var stick: Vector2 = intent.move()
+	if stick != Vector2.ZERO:
+		facing = Iso.stick_to_ground(stick)
+	move_ground(Vector2.ZERO, delta)
+	if _guard == null:
+		# Frames: raising, held, two of sparks.
+		var frame: int = 0 if _state_time < BLOCK_RAISE else 1
+		if _sparks_left > 0.0:
+			frame = 2 if _sparks_left > BLOCK_SPARKS * 0.5 else 3
+		sprite.show_frame(&"block", frame)
+	else:
+		sprite.play(&"idle")
+
+
+func _draw_guard() -> void:
+	_guard.visible = state == State.BLOCK
+	if not _guard.visible:
+		return
+	var points: PackedVector2Array = PackedVector2Array()
+	for i: int in 13:
+		var angle: float = deg_to_rad(block_degrees) * (i / 12.0 - 0.5)
+		points.append(Iso.to_screen(facing.rotated(angle) * 0.7))
+	_guard.points = points
+	_guard.default_color = Color(1.0, 0.92, 0.6) if _sparks_left > 0.0 else Color(0.65, 0.78, 0.95, 0.8)
 
 
 ## A press is a quick slash. Keeping it held turns the following swings into heavy ones.
@@ -265,16 +315,16 @@ func _start(attack: AttackData, next: State, assist_reach: float) -> void:
 	_enter(next)
 
 
-func _try_dodge() -> bool:
-	if _dodge_cooldown_left > 0.0 or not intent.consume(&"dodge"):
+func _try_block() -> bool:
+	if not GameState.hero.equipment.has(&"shield"):
+		return false
+	var pressed: bool = intent.consume(&"block")
+	if not pressed and not intent.is_held(&"block"):
 		return false
 	var stick: Vector2 = intent.move()
-	_dodge_direction = facing if stick == Vector2.ZERO else Iso.stick_to_ground(stick)
-	facing = _dodge_direction
-	immunity_left = maxf(immunity_left, dodge_immunity)
-	_push = Vector2.ZERO
-	sprite.play(&"dodge", true)
-	_enter(State.DODGE)
+	if stick != Vector2.ZERO:
+		facing = Iso.stick_to_ground(stick)
+	_enter(State.BLOCK)
 	return true
 
 

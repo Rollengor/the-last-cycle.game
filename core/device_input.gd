@@ -3,18 +3,18 @@ extends Node
 ## Feeds keyboard and gamepad into the player's intent.
 
 const ACTIONS: Array[StringName] = [
-	&"attack", &"dodge", &"skill1", &"skill2", &"skill3", &"skill4", &"health_potion", &"mana_potion", &"interact",
+	&"attack", &"block", &"skill1", &"skill2", &"skill3", &"skill4", &"health_potion", &"mana_potion", &"interact",
 ]
 const KEYS: Dictionary[StringName, Array] = {
 	&"left": [KEY_A, KEY_LEFT], &"right": [KEY_D, KEY_RIGHT],
 	&"up": [KEY_W, KEY_UP], &"down": [KEY_S, KEY_DOWN],
-	&"attack": [KEY_J], &"dodge": [KEY_K, KEY_SPACE],
+	&"attack": [KEY_J], &"block": [KEY_K, KEY_SPACE],
 	&"skill1": [KEY_L], &"skill2": [KEY_I], &"skill3": [KEY_O], &"skill4": [KEY_P],
 	&"health_potion": [KEY_H], &"mana_potion": [KEY_G], &"interact": [KEY_E],
 	&"restart": [KEY_R], &"pause": [KEY_ESCAPE],
 }
 const PAD_BUTTONS: Dictionary[StringName, JoyButton] = {
-	&"attack": JOY_BUTTON_X, &"dodge": JOY_BUTTON_A, &"skill1": JOY_BUTTON_Y, &"skill2": JOY_BUTTON_B,
+	&"attack": JOY_BUTTON_X, &"block": JOY_BUTTON_A, &"skill1": JOY_BUTTON_Y, &"skill2": JOY_BUTTON_B,
 	&"skill3": JOY_BUTTON_RIGHT_SHOULDER, &"skill4": JOY_BUTTON_DPAD_UP,
 	&"health_potion": JOY_BUTTON_LEFT_SHOULDER, &"mana_potion": JOY_BUTTON_DPAD_DOWN,
 	&"interact": JOY_BUTTON_DPAD_RIGHT, &"restart": JOY_BUTTON_START, &"pause": JOY_BUTTON_START,

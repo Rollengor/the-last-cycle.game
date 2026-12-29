@@ -50,7 +50,7 @@ Interface colors: health `#C8453B`, mana `#3F7FC4`, experience `#D9B44A`. Danger
 | walk, run | 8 | yes |
 | attack, heavy, skill | 6 | no |
 | interact | 4 | no |
-| dodge | 5 | no |
+| block | 5 | no (raising, held, two of sparks) |
 | hit | 3 | no |
 | death | 6 | no |
 

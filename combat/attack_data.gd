@@ -10,7 +10,7 @@ enum Shape { ARC, CIRCLE, LINE }
 @export var windup: float = 0.12
 @export var active: float = 0.08
 @export var recovery: float = 0.2
-## Part of the recovery that must pass before a dodge can cancel it.
+## Part of the recovery that must pass before a block can cancel it.
 @export var cancel_after: float = 0.05
 ## The aim stops following the target this long before the strike.
 @export var aim_lock: float = 0.3

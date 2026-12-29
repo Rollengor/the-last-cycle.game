@@ -18,5 +18,5 @@ id = &"bran"
 name_key = "NPC_BRAN"
 sheet_path = "res://assets/pilot/npc/bran"
 greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1")])
-shop = Array[StringName]([&"worn_sword"])
+shop = Array[StringName]([&"worn_sword", &"wooden_shield", &"iron_shield"])
 station = 0

@@ -45,7 +45,7 @@ func _init(player: Player) -> void:
 	var art: String = "res://assets/placeholders/ui/"
 	buttons = [
 		ActionButton.new(&"attack", Vector2(-120.0, -120.0), 68.0, load(art + "attack.png")),
-		ActionButton.new(&"dodge", Vector2(-275.0, -90.0), 50.0, load(art + "dodge.png")),
+		ActionButton.new(&"block", Vector2(-275.0, -90.0), 50.0, load(art + "block.png")),
 		ActionButton.new(&"skill1", Vector2(-245.0, -225.0), 46.0, null),
 		ActionButton.new(&"skill2", Vector2(-150.0, -270.0), 44.0, null),
 		ActionButton.new(&"skill3", Vector2(-365.0, -180.0), 44.0, null),

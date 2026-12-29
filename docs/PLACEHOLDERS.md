@@ -6,7 +6,7 @@ Frame sizes and layout follow [ASSET_SPEC.md](ASSET_SPEC.md), so final sheets wi
 
 | Files | Stands in for |
 | --- | --- |
-| `hero/hero_*.png` | Hero: idle, walk, run, attack, heavy, skill, interact, dodge, hit, death |
+| `hero/hero_*.png` | Hero: idle, walk, run, attack, heavy, skill, interact, dodge (unused), hit, death. No block: an arc on the ground stands in |
 | `npc/*.png` | Willowbrook townspeople: idle |
 | `wolf/wolf_*.png` | Corrupted Wolf: idle, walk, run, attack (includes the wind-up), hit, death |
 | `world/ground.png` (grass, path, water) | Springlands ground tiles, including shore and path edges, which don't exist yet |
@@ -42,6 +42,6 @@ A test location for the top-down view that is to replace the isometric one. Unde
 
 The picture is the painted map `tools/pixel/source/map.jpg`, supplied by the user, reduced to 64 colors by `tools/pixel/camp_map.py`. Obstacles, tree crowns and fires are traced over it by hand in that script; `tools/pixel/build.sh` writes the result, and `--check FILE` shows the tracing over the map. It holds 24 picture pixels to the metre. The figures painted in the camp are part of the picture and still to be removed.
 
-The hero is the art kit's ranger, taken apart into layers by `tools/pixel/hero.py`: armor atlases, one picture per sword and per shield, held at points recorded for every frame (1, 2 and 3 change them in the trial). The knight armor, flame sword and heater shield only try the system out. The hero has no run, heavy, skill, dodge, interact or hit animation yet, and putting equipment on has not been timed on a phone.
+The hero is the art kit's ranger, taken apart into layers by `tools/pixel/hero.py`: armor atlases, one picture per sword and per shield, held at points recorded for every frame (1, 2 and 3 change them in the trial). The knight armor, flame sword and heater shield only try the system out. The hero walks at every speed and has no heavy, skill, interact or hit animation yet, and putting equipment on has not been timed on a phone.
 
 Characters are added one at a time, each after its animations are approved, at whatever pixel density suits their drawing.

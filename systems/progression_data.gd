@@ -10,6 +10,8 @@ extends Resource
 @export var skill_points_per_level: int = 1
 @export var health_per_level: float = 8.0
 @export var mana_per_level: float = 3.0
+## Share of damage, added to what the shield blocks.
+@export var block_per_level: float
 @export var respec_base_cost: int = 20
 @export var respec_cost_per_level: int = 10
 @export var base_stats: Dictionary[StringName, float] = {}

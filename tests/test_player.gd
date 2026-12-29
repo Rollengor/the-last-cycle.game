@@ -93,29 +93,51 @@ func test_basic_attack_kills_a_wolf_in_three_to_five_hits() -> void:
 	check(hits[0] >= 3 and hits[0] <= 5, "took %d hits" % hits[0])
 
 
-func test_dodge_avoids_damage_and_then_ends() -> void:
+## A hit of 100 from a ground angle around a player who faces right; returns the health it took.
+func _struck_from(player: Player, degrees: float) -> float:
+	player.health = player.max_health
+	player.immunity_left = 0.0
+	var hit: HitInfo = HitInfo.new()
+	hit.amount = 50
+	hit.direction = -Vector2.from_angle(deg_to_rad(degrees))
+	player.receive_hit(hit)
+	return player.max_health - player.health
+
+
+func test_shield_blocks_ahead_but_not_the_sides_or_back() -> void:
 	var world: Zone = await open_world()
 	var player: Player = _place(world)
-	var hit: HitInfo = HitInfo.new()
-	hit.amount = 10
-	player.intent.press(&"dodge")
-	await steps(3)
-	check(player.state == Player.State.DODGE, "dodging")
-	check(not player.receive_hit(hit) and player.health == 100.0, "immune during the dodge")
+	player.facing = Vector2.RIGHT
+	check(_struck_from(player, 0.0) == 50.0, "nothing is blocked with the shield down")
+	player.intent.press(&"block")
 	await steps(30)
-	check(player.receive_hit(hit) and player.health == 90.0, "vulnerable afterwards")
-	check(not player.receive_hit(hit), "briefly immune after being hurt")
+	check(player.state == Player.State.BLOCK, "held up")
+	var passed: float = roundf(50.0 * (1.0 - player.stats[&"block"]))
+	for degrees: float in [0.0, 45.0, -45.0]:
+		check(_struck_from(player, degrees) == passed, "blocked from %d degrees" % int(degrees))
+	for degrees: float in [90.0, -90.0, 135.0, 180.0]:
+		check(_struck_from(player, degrees) == 50.0, "open from %d degrees" % int(degrees))
+	player.intent.release(&"block")
+	await steps(3)
+	check(player.state == Player.State.MOVE, "lowered on release")
 
 
-func test_dodge_cancels_an_attack_windup() -> void:
+func test_block_cancels_an_attack_windup_and_needs_a_shield() -> void:
 	var world: Zone = await open_world()
 	var player: Player = _place(world)
 	player.intent.press(&"attack")
 	await steps(3)
 	check(player.state == Player.State.ATTACK, "attacking")
-	player.intent.press(&"dodge")
+	player.intent.press(&"block")
 	await steps(2)
-	check(player.state == Player.State.DODGE, "dodge took over")
+	check(player.state == Player.State.BLOCK, "block took over")
+	player.intent.release(&"block")
+	player.intent.release(&"attack")
+	await steps(60)
+	Equipment.unequip(GameState.hero, &"shield")
+	player.intent.press(&"block")
+	await steps(3)
+	check(player.state == Player.State.MOVE, "no shield, no block")
 
 
 func test_fireball_costs_mana_cools_down_and_hurts() -> void:

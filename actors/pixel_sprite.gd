@@ -43,6 +43,10 @@ func equip(new_armor: String, new_sword: String, new_shield: String) -> void:
 	_apply()
 
 
+func has_animation(name_of_animation: StringName) -> bool:
+	return _cells.has(name_of_animation)
+
+
 func face(direction: Vector2) -> void:
 	var directions: int = int(_meta["directions"])
 	row = posmod(roundi(direction.angle() / (TAU / directions)), directions)
@@ -57,6 +61,9 @@ func length(name_of_animation: StringName) -> float:
 
 func play(next: StringName, restart: bool = false) -> void:
 	_manual = false
+	# The top-down hero only walks, however fast he goes.
+	if next == &"run":
+		next = &"walk"
 	if next == animation and not restart:
 		return
 	animation = next

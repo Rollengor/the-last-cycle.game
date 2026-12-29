@@ -412,13 +412,13 @@ func _icons() -> void:
 		"root_core": ["charm", "6fbf5a"], "sword_shard": ["gem", "aab4bd"], "mana_potion": ["potion", "3f7fc4"],
 		"regrowth_tonic": ["potion", "58a85a"], "worn_sword": ["sword", "9a9a94"], "living_root_sword": ["sword", "7fae3e"],
 		"living_root_sword_1": ["sword", "b8e05a"], "family_blade": ["sword", "c58bff"], "padded_vest": ["armor", "8a7a62"],
-		"leather_armor": ["armor", "8a5f3a"], "hunters_charm": ["charm", "d9d2c0"], "blossom_pendant": ["charm", "e79ab8"],
+		"leather_armor": ["armor", "8a5f3a"], "wooden_shield": ["shield", "8a5f3a"], "iron_shield": ["shield", "9aa0ac"], "hunters_charm": ["charm", "d9d2c0"], "blossom_pendant": ["charm", "e79ab8"],
 	}
 	for id: String in items:
 		await _icon("ui/" + id, items[id][0], Color(items[id][1] as String))
 	var skills: Dictionary[String, Array] = {
 		"powerful_strike": ["sword", "e2733a"], "whirlwind": ["ring", "e2733a"], "defensive_stance": ["shield", "c79a3e"],
-		"critical_blow": ["burst", "d8483a"], "heavy_impact": ["gem", "b8562f"], "quick_dodge": ["arrow", "5fae7a"],
+		"critical_blow": ["burst", "d8483a"], "heavy_impact": ["gem", "b8562f"], "sure_guard": ["shield", "5fae7a"],
 		"piercing_strike": ["sword", "5fae7a"], "improved_critical": ["burst", "7fc45a"], "swift_movement": ["arrow", "9ccc55"],
 		"evasion_mastery": ["ring", "5fae7a"], "frost_nova": ["burst", "6cc0ee"], "arcane_explosion": ["burst", "a96cf0"],
 		"mana_efficiency": ["potion", "6a7ff0"], "elemental_mastery": ["gem", "a96cf0"],
@@ -439,10 +439,10 @@ func _interface() -> void:
 		c.draw_line(Vector2(38, 90), Vector2(102, 26), Color("dfe4e8"), 14, true)
 		c.draw_line(Vector2(30, 68), Vector2(60, 98), Color("c79a3e"), 11, true)
 		c.draw_line(Vector2(24, 104), Vector2(42, 86), Color("7a5236"), 12, true))
-	await _save("ui/dodge", Vector2i(128, 128), func(c: CanvasItem) -> void:
-		for i: int in 3:
-			var x: float = 22.0 + i * 30.0
-			c.draw_polyline(PackedVector2Array([Vector2(x, 32), Vector2(x + 28, 64), Vector2(x, 96)]), Color(0.75, 0.92, 0.85, 0.45 + i * 0.27), 12, true))
+	await _save("ui/block", Vector2i(128, 128), func(c: CanvasItem) -> void:
+		c.draw_colored_polygon(PackedVector2Array([Vector2(24, 22), Vector2(104, 22), Vector2(104, 66), Vector2(64, 114), Vector2(24, 66)]), Color("9aa0ac"))
+		c.draw_colored_polygon(PackedVector2Array([Vector2(36, 34), Vector2(92, 34), Vector2(92, 62), Vector2(64, 96), Vector2(36, 62)]), Color("8a5f3a"))
+		c.draw_circle(Vector2(64, 56), 11, Color("dfe4e8"), true, -1.0, true))
 	await _save("ui/skill_fireball", Vector2i(128, 128), func(c: CanvasItem) -> void:
 		c.draw_colored_polygon(PackedVector2Array([Vector2(64, 8), Vector2(96, 54), Vector2(92, 98), Vector2(64, 118), Vector2(34, 98), Vector2(32, 60), Vector2(48, 66)]), Color("f0642a"))
 		c.draw_colored_polygon(PackedVector2Array([Vector2(66, 48), Vector2(82, 80), Vector2(64, 110), Vector2(46, 84)]), Color("ffcf56")))

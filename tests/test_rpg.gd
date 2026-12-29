@@ -27,7 +27,7 @@ func test_attributes_and_equipment_change_stats() -> void:
 	check_near(Stats.compute(hero)[&"physical_power"], 1.16, 0.001, "sword adds power")
 	check(hero.count(&"worn_sword") == 0 and hero.owned(&"worn_sword") == 1, "moved out of the bag")
 	Equipment.unequip(hero, &"weapon")
-	check(hero.count(&"worn_sword") == 1 and hero.equipment.is_empty(), "back in the bag")
+	check(hero.count(&"worn_sword") == 1 and not hero.equipment.has(&"weapon"), "back in the bag")
 
 
 func test_level_requirement_and_set_bonus() -> void:
@@ -49,8 +49,13 @@ func test_skills_slots_and_respec() -> void:
 	check(Progression.learn(hero, &"fireball") and hero.slots[0] == &"fireball", "first skill takes slot 1")
 	check(not Progression.learn(hero, &"whirlwind"), "no points")
 	hero.skill_points = 5
-	check(Progression.learn(hero, &"quick_dodge") and &"quick_dodge" not in hero.slots, "passives take no slot")
-	check_near(Stats.compute(hero)[&"dodge_cooldown"], 0.85, 0.001, "passive applies")
+	check(Progression.learn(hero, &"sure_guard") and &"sure_guard" not in hero.slots, "passives take no slot")
+	hero.equipment.erase(&"shield")
+	check(Stats.compute(hero)[&"block"] == 0.0, "no block without a shield")
+	hero.equipment[&"shield"] = &"wooden_shield"
+	check_near(Stats.compute(hero)[&"block"], 0.45 + 0.005 * (hero.level - 1), 0.001, "shield, level and skill add up")
+	var old: HeroState = HeroState.from_dict({"skills": {"quick_dodge": 2}})
+	check(old.skills.get(&"sure_guard", 0) == 2 and old.equipment[&"shield"] == &"wooden_shield", "an old save gets a shield")
 	Progression.learn(hero, &"whirlwind")
 	Progression.assign(hero, 0, &"whirlwind")
 	check(hero.slots[0] == &"whirlwind" and hero.slots[1] == &"fireball", "assigning swaps")

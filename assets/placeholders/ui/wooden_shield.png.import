@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c37otdqm8n2pt"
-path="res://.godot/imported/dodge.png-24e07cfe2dac584535b2b063dfc687c5.ctex"
+uid="uid://c5pnfmp0glxhs"
+path="res://.godot/imported/wooden_shield.png-0d35bb8a9d3d8e4bb16f3dceb0310d28.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholders/ui/dodge.png"
-dest_files=["res://.godot/imported/dodge.png-24e07cfe2dac584535b2b063dfc687c5.ctex"]
+source_file="res://assets/placeholders/ui/wooden_shield.png"
+dest_files=["res://.godot/imported/wooden_shield.png-0d35bb8a9d3d8e4bb16f3dceb0310d28.ctex"]
 
 [params]
 

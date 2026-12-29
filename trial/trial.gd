@@ -1,12 +1,12 @@
 extends Node2D
 ## The painted camp as a location, with the art kit's hero in it, to try how they look together.
 ##   godot --path . res://trial/trial.tscn
-## Walk with WASD, the arrows, or by holding the mouse button. J attacks, K blocks, L falls. Esc leaves.
+## Walk with WASD, the arrows, or by holding the mouse button. J attacks, holding K blocks, L falls. Esc leaves.
 ## 1, 2 and 3 change the sword, the shield and the armor.
 
 const ART: String = "res://assets/topdown/"
 ## Keys that play an animation once. Falling lasts until the hero walks again.
-const ACTIONS: Dictionary[Key, StringName] = {KEY_J: &"attack", KEY_K: &"block", KEY_L: &"death"}
+const ACTIONS: Dictionary[Key, StringName] = {KEY_J: &"attack", KEY_L: &"death"}
 ## Keys that change the equipment, and what each goes through.
 const GEAR: Dictionary[Key, Array] = {
 	KEY_1: ["sword", ["steel", "flame"]], KEY_2: ["shield", ["round", "heater"]], KEY_3: ["armor", ["ranger", "knight"]],
@@ -98,6 +98,10 @@ func walk(direction: Vector2) -> void:
 		_busy = 0.0
 	if direction != Vector2.ZERO:
 		sprite.face(direction)
+	if Input.is_physical_key_pressed(KEY_K):
+		sprite.show_frame(&"block", 1)
+		marker.velocity = Vector2.ZERO
+		return
 	sprite.play(&"walk" if direction != Vector2.ZERO else &"idle")
 	marker.velocity = direction.limit_length(1.0) * SPEED * METRE
 	marker.move_and_slide()

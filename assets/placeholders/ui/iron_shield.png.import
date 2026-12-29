@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqjg6upviq34m"
-path="res://.godot/imported/skill_quick_dodge.png-0874cf1cf171a20fa3486c81e3c76d92.ctex"
+uid="uid://bnjgcftr4u1do"
+path="res://.godot/imported/iron_shield.png-1c2e45e042e1c3935704cdeb82ae0d62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholders/ui/skill_quick_dodge.png"
-dest_files=["res://.godot/imported/skill_quick_dodge.png-0874cf1cf171a20fa3486c81e3c76d92.ctex"]
+source_file="res://assets/placeholders/ui/iron_shield.png"
+dest_files=["res://.godot/imported/iron_shield.png-1c2e45e042e1c3935704cdeb82ae0d62.ctex"]
 
 [params]
 

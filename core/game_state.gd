@@ -21,6 +21,7 @@ func _ready() -> void:
 func new_game() -> void:
 	hero = HeroState.new()
 	hero.add(&"health_potion", 3)
+	hero.equipment[&"shield"] = HeroState.FIRST_SHIELD
 
 
 func load_game() -> bool:

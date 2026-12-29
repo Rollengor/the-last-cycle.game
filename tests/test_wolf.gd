@@ -25,18 +25,19 @@ func test_ignores_a_distant_player() -> void:
 	check(wolf.state == Enemy.State.ROAM and wolf.target == null, "still roaming")
 
 
-func test_lunge_can_be_dodged_sideways() -> void:
+func test_lunge_can_be_blocked_facing_it() -> void:
 	var world: Zone = await open_world()
 	var player: Player = world.player
 	player.ground_position = OPEN
 	var wolf: Enemy = world.spawn_enemy(&"corrupted_wolf", OPEN + Vector2(4.0, 0.0))
 	await until(func() -> bool: return wolf.state == Enemy.State.ATTACK, 240)
-	await until(func() -> bool: return wolf._runner.aim_is_locked(), 60)
-	await steps(6)
-	player.intent.touch_move = Iso.to_screen(wolf.facing.orthogonal()).normalized()
-	player.intent.press(&"dodge")
+	var struck: Array[HitInfo] = []
+	EventBus.hit_landed.connect(func(_target: Combatant, hit: HitInfo) -> void: struck.append(hit))
+	player.intent.touch_move = Iso.to_screen(wolf.ground_position - player.ground_position).normalized() * 0.2
+	player.intent.press(&"block")
 	await until(func() -> bool: return wolf.state != Enemy.State.ATTACK, 120)
-	check(player.health == player.max_health, "no damage taken")
+	check(struck.size() == 1 and struck[0].blocked, "the lunge met the shield")
+	check(player.health < player.max_health and player.state == Player.State.BLOCK, "part got through, the guard held")
 
 
 func test_walks_around_a_wall() -> void:

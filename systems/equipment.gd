@@ -1,5 +1,5 @@
 class_name Equipment
-## Moving items between the bag and the three equipment slots.
+## Moving items between the bag and the equipment slots.
 
 
 ## A translation key saying why the item cannot be worn, or an empty string.

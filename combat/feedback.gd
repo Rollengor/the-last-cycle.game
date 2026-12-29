@@ -90,7 +90,7 @@ func _on_hit_landed(target: Combatant, hit: HitInfo) -> void:
 	label.text = str(hit.amount)
 	label.modulate = Color("ffd35c") if hit.critical else Color.WHITE
 	if target.team == Combatant.Team.PLAYER:
-		label.modulate = Color("ff7a66")
+		label.modulate = Color("9fc4ff") if hit.blocked else Color("ff7a66")
 	label.scale = Vector2.ONE * (1.35 if hit.critical else 1.0)
 	label.position = target.position + Vector2(randf_range(-22.0, 10.0), -95.0)
 	_live_numbers.append(label)

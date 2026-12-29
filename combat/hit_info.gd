@@ -10,6 +10,8 @@ var critical: bool
 var direction: Vector2
 var knockback: float
 var staggers: bool
+## A shield stopped part of it.
+var blocked: bool
 
 
 static func roll(attack: AttackData, hit_direction: Vector2, rng: RandomNumberGenerator,
