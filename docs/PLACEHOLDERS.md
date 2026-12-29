@@ -38,6 +38,8 @@ The ground pictures are lossy WebP, compressed for the GPU on import; they can a
 
 ## Top-down trial (`assets/topdown/`)
 
-A test location in the pixel art that is to replace the isometric view: a palisaded settlement beside a river, without characters. Under review and not final. `godot --path . res://trial/trial.tscn` shows it; `tools/pixel/build.sh` redraws it. One art pixel is one world pixel, 48 to the metre. The ground textures, bridge, tents, forge and its tools, campfire, braziers, crowns and rocks are cut from the reference painting `tools/pixel/source/camp.jpg`; the land, banks, water flow, cobbles, palisade, chest, weapon rack, crates and woodpile are drawn by code.
+A test location for the top-down view that is to replace the isometric one. Under review and not final. `godot --path . res://trial/trial.tscn` walks a marker round it; no characters yet.
 
-Characters are added one at a time, each after its animations are approved.
+The picture is the painted map `tools/pixel/source/map.jpg`, supplied by the user, reduced to 64 colors by `tools/pixel/camp_map.py`. Obstacles, tree crowns and fires are traced over it by hand in that script; `tools/pixel/build.sh` writes the result, and `--check FILE` shows the tracing over the map. It holds 24 picture pixels to the metre. The figures painted in the camp are part of the picture and still to be removed.
+
+Characters are added one at a time, each after its animations are approved, at whatever pixel density suits their drawing.

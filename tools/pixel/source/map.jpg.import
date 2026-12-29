@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3nbde70kb3s0"
-path="res://.godot/imported/stake_0.png-986379d45b728e481856efd44b724818.ctex"
+uid="uid://bdun1n6csti5l"
+path="res://.godot/imported/map.jpg-50a0288ef5a40351a78cebcf2dc1a4fc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/stake_0.png"
-dest_files=["res://.godot/imported/stake_0.png-986379d45b728e481856efd44b724818.ctex"]
+source_file="res://tools/pixel/source/map.jpg"
+dest_files=["res://.godot/imported/map.jpg-50a0288ef5a40351a78cebcf2dc1a4fc.ctex"]
 
 [params]
 
