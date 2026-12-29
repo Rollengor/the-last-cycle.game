@@ -24,6 +24,11 @@ static func greeting(data: NpcData) -> PackedStringArray:
 	return result
 
 
+## Every line starts at its top.
+func keeps_scroll() -> bool:
+	return false
+
+
 func build() -> void:
 	var list: VBoxContainer = scroll_list(body)
 	# Missing lines are an error, but must not take the buttons with them.

@@ -11,6 +11,9 @@ var closable: bool = true
 var cover: Vector2 = Vector2(0.92, 0.92)
 var _queued: bool = false
 
+## A finger that moves less than this many pixels on a list is still a tap.
+const DRAG_DEADZONE: int = 12
+
 
 func _ready() -> void:
 	theme = UiTheme.get_theme()
@@ -42,10 +45,39 @@ func refresh() -> void:
 
 func _rebuild() -> void:
 	_queued = false
+	var kept: PackedInt32Array = PackedInt32Array()
+	for scroll: ScrollContainer in scrolls():
+		kept.append(scroll.scroll_vertical)
 	for child: Node in body.get_children():
 		body.remove_child(child)
 		child.queue_free()
 	build()
+	var lists: Array[ScrollContainer] = scrolls()
+	for i: int in lists.size():
+		# A button keeps the finger to itself unless it passes it on, and the list would not move.
+		for button: Node in lists[i].find_children("*", "BaseButton", true, false):
+			(button as BaseButton).mouse_filter = Control.MOUSE_FILTER_PASS
+		if keeps_scroll() and i < kept.size() and kept[i] > 0:
+			_restore_scroll.call_deferred(lists[i], kept[i])
+
+
+## The lists in this window, in the order they were built.
+func scrolls() -> Array[ScrollContainer]:
+	var result: Array[ScrollContainer] = []
+	for node: Node in body.find_children("*", "ScrollContainer", true, false):
+		result.append(node as ScrollContainer)
+	return result
+
+
+## Whether a rebuild leaves the lists where the player scrolled them.
+func keeps_scroll() -> bool:
+	return true
+
+
+## Runs after the containers have sorted: before that a list has no height to scroll in.
+func _restore_scroll(scroll: ScrollContainer, value: int) -> void:
+	if is_instance_valid(scroll):
+		scroll.scroll_vertical = value
 
 
 ## Fills `body`. Overridden by each screen.
@@ -73,6 +105,7 @@ func scroll_list(parent: Control, stretch: float = 1.0) -> VBoxContainer:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_stretch_ratio = stretch
+	scroll.scroll_deadzone = DRAG_DEADZONE
 	parent.add_child(scroll)
 	var list: VBoxContainer = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
