@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://data/loot/mushroom_creature.tres" id="loot"]
 [ext_resource type="Script" path="res://combat/hazard_data.gd" id="hazard_script"]
 [ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+[ext_resource type="Texture2D" path="res://assets/topdown/mushroom/spore_cloud.png" id="cloud"]
 
 [sub_resource type="Resource" id="bite"]
 script = ExtResource("attack_script")
@@ -22,13 +23,14 @@ script = ExtResource("hazard_script")
 attack = SubResource("bite")
 duration = 3.0
 interval = 0.7
+cloud = ExtResource("cloud")
 
 [resource]
 script = ExtResource("1")
 id = &"mushroom_creature"
 name_key = "ENEMY_MUSHROOM_CREATURE"
 sheet_path = "res://assets/topdown/mushroom/mushroom"
-bar_height = 34.0
+bar_height = 46.0
 max_health = 55.0
 radius = 0.45
 experience = 14

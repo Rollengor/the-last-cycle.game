@@ -2,8 +2,8 @@
 
     python3 tools/pixel/characters.py
 
-golem_model.py draws the golem, boar_model.py the boar and spider_model.py the spider. The mushroom,
-the Thornhart and the townspeople are stand-ins until each of them is drawn properly. Every creature is drawn facing down the screen
+golem_model.py draws the golem, boar_model.py the boar, spider_model.py the spider and mushroom_model.py
+the mushroom. The Thornhart and the townspeople are stand-ins until each of them is drawn properly. Every creature is drawn facing down the screen
 and turned. A sheet is NAME_ANIMATION.png (a row per direction, clockwise from east; a column per
 frame) with NAME.json beside the set.
 """
@@ -111,28 +111,6 @@ def beast(name, hide, mane, scale, antlers=False):
              [pose(lunge=l) for l in (-3, -6, 7, 10, 4, 0)], [pose(fall=f, step=f) for f in (0.2, 0.5, 0.8, 1.0)])
 
 
-def mushroom():
-    def pose(squash=0.0, lunge=0.0, fall=0.0, step=0.0):
-        img = Image.new("RGBA", (CANVAS, CANVAS))
-        c = CANVAS // 2
-        for side in (-1, 1):
-            part(img, (150, 132, 108), [("e", [c + side * 9 - 5, c + 8 + side * step * 4, c + side * 9 + 5, c + 20 + side * step * 4])], 1)
-        r = 19 + squash + 4 * fall
-        y = c - 2 + lunge
-        part(img, (150, 56, 44), [("e", [c - r, y - r, c + r, y + r])], 5)
-        for dx, dy, s in ((-8, -7, 4), (7, -9, 3), (9, 5, 4), (-6, 8, 3), (0, -1, 2)):
-            part(img, (222, 206, 176), [("e", [c + dx - s, y + dy - s, c + dx + s, y + dy + s])], 1)
-        if not fall:
-            d = ImageDraw.Draw(img)
-            for side in (-1, 1):
-                d.rectangle([c + side * 6 - 1, y + r - 2, c + side * 6 + 1, y + r], fill=(255, 220, 90, 255))
-        return img
-
-    creature("mushroom", [pose(), pose(1), pose(2), pose(1)], [pose(step=math.sin(i / 6 * math.tau)) for i in range(6)],
-             [pose(s, l) for s, l in ((2, -2), (4, -4), (-1, 6), (-1, 8), (1, 3), (0, 0))],
-             [pose(fall=f) for f in (0.2, 0.5, 0.8, 1.0)])
-
-
 def townsfolk():
     for name, cloak, body in (("bran", (96, 70, 54), (110, 84, 60)), ("edward", (70, 72, 112), (92, 84, 96)),
                               ("lina", (140, 82, 96), (128, 104, 78)), ("mira", (104, 116, 62), (120, 92, 70)),
@@ -212,7 +190,6 @@ def portrait():
 
 def main():
     beast("thornhart", (120, 86, 58), (72, 92, 56), 1.55, antlers=True)
-    mushroom()
     townsfolk()
     things()
     portrait()

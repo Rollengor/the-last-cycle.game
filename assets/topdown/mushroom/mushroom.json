@@ -1,17 +1,13 @@
 {
- "frame": 78,
- "directions": 8,
+ "frame": 184,
+ "directions": 1,
  "animations": {
   "idle": {
    "fps": 5,
    "loop": true
   },
   "walk": {
-   "fps": 9,
-   "loop": true
-  },
-  "run": {
-   "fps": 13,
+   "fps": 11,
    "loop": true
   },
   "attack": {
@@ -26,5 +22,49 @@
    "fps": 9,
    "loop": false
   }
+ },
+ "rotate": true,
+ "shadow": true,
+ "lift": {
+  "idle": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "walk": [
+   0,
+   4,
+   14,
+   22,
+   23,
+   14,
+   5,
+   0
+  ],
+  "attack": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hit": [
+   0,
+   0
+  ],
+  "death": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
  }
 }

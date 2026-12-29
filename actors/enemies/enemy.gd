@@ -228,7 +228,7 @@ func _walk(direction: Vector2, speed: float, delta: float) -> void:
 	if direction != Vector2.ZERO:
 		facing = direction
 	sprite.play(&"run" if speed > 2.0 else &"walk")
-	move_ground(steering * speed, delta)
+	move_ground(steering * speed * sprite.stride(), delta)
 
 
 func _next_path_direction() -> Vector2:

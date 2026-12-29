@@ -12,7 +12,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `spider/` | Modelled and rendered by `tools/pixel/spider_model.py`, seen from straight above; the game turns it | Approved |
 | `golem/` | Modelled and rendered by `tools/pixel/golem_model.py` | Approved; the reference for other creatures |
 | `boar/` | Modelled and rendered by `tools/pixel/boar_model.py`, seen from straight above; the game turns it | Approved |
-| `mushroom/`, `thornhart/` | Simple shapes by `tools/pixel/characters.py` | Stand-ins |
+| `mushroom/` | Modelled and rendered by `tools/pixel/mushroom_model.py`; it hops, with its shadow apart | Approved, with the spore cloud it leaves (`spore_cloud.png`) |
 | `npc/` | The hero's body in other colors | Stand-ins; Rowan uses Tom's |
 | `world/` | Things to gather, chests, pages, inscriptions | Stand-ins |
 

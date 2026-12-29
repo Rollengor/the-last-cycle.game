@@ -8,7 +8,15 @@ around the body. Creatures are seen from straight above, facing down, and the ga
 The rules of the look are in .claude/skills/creature-model/SKILL.md.
 
 The scene returns (placed, extra): placed is part name -> (position, rotation), and extra holds
-"eyes" and "glow" (0 hides them), "flash" (0 to 1) and "dust" (a list of (position, radius)).
+"eyes" and "glow" (0 hides them), "flash" (0 to 1), "dust" (a list of (position, radius)) and, for
+anything other than grit, "dust_colours".
+
+A creature that leaves the ground also gives "lift", the pixels it is drawn above its shadow. Its sheets
+then have two rows, the body and the shadow apart, and NAME.json lists the lift of every frame: the
+shadow stays on the ground, narrower and fainter the higher the body is.
+
+"casts" names the parts that throw a shadow (all of them when it is absent), "spread" below 1 draws that
+shadow tighter, and "dust_style": "fluff" draws the dust as dandelion seeds.
 """
 import json
 import math
@@ -201,7 +209,7 @@ def extent(shape):
 
 
 # ---------------------------------------------------------------- materials and parts
-STONE, DARK, MOSS, CORE, IRIS, HIDE, BRISTLE, SNOUT, TUSK, HOOF, CHITIN, MARK, WEB, LIMB = range(14)
+STONE, DARK, MOSS, CORE, IRIS, HIDE, BRISTLE, SNOUT, TUSK, HOOF, CHITIN, MARK, WEB, LIMB, CAP, STALK = range(16)
 RAMPS = {
     STONE: ["1d1c23", "2b2a32", "3c3a42", "504d53", "666266", "7e7979", "97918d", "b0a9a0"],
     DARK: ["18171e", "23222a", "302e37", "403d45", "524e54", "656064", "7a7475", "8f8886"],
@@ -215,11 +223,13 @@ RAMPS = {
     HOOF: ["0e0c10", "151217", "1e1a1f", "282327", "332d30", "40383a", "4e4546", "5e5453"],
     CHITIN: ["0e0d13", "16141d", "201c28", "2b2634", "383141", "473e4e", "584d5c", "6c5f6c"],
     LIMB: ["141119", "201c28", "2e2938", "3e3849", "51495a", "665c6c", "7d7280", "958995"],
+    CAP: ["16080b", "270c11", "3a1218", "501a1d", "662322", "7c2d27", "92392e", "a84a38"],
+    STALK: ["1f1c1a", "302b25", "433c32", "575042", "6c6451", "817961", "968e73", "aca388"],
     MARK: ["2e1012", "4a1716", "6a211a", "8a2e1e", "a84224", "c25c2c", "d67c3c", "e8a054"],
     WEB: ["6a6a78", "85858f", "a0a0a8", "babcc0", "d0d2d4", "e2e4e4", "f0f0ee", "fbfbf8"],
 }
 # how much a material is speckled: in patches of two pixels, and pixel by pixel
-TEXTURE = {MOSS: (.30, .14), HIDE: (.12, .10), BRISTLE: (.20, .16), CHITIN: (.10, .08), LIMB: (.08, .06)}
+TEXTURE = {MOSS: (.30, .14), HIDE: (.12, .10), BRISTLE: (.20, .16), CHITIN: (.10, .08), LIMB: (.08, .06), CAP: (.07, .05), STALK: (.08, .08)}
 EMISSIVE = {CORE, IRIS}
 
 ROCKS = {}      # name -> (material, mesh)
@@ -362,7 +372,11 @@ def render(job):
                             mat[at] = material
                             lum[at] = shade
                             part[at] = group
-        if material not in (CORE, IRIS, WEB):       # light and thread cast no shadow
+        if material not in (CORE, IRIS, WEB) and name in extra.get("casts", (name,)):   # light and thread cast none
+            spread = extra.get("spread", 1.0)
+            if spread != 1.0:
+                mx, my = (sum(c) / len(ground) for c in zip(*ground))
+                ground = [(mx + (x - mx) * spread, my + (y - my) * spread) for x, y in ground]
             weight = int(255 * max(.25, 1 - max(0.0, lowest) / 90))
             pen.polygon(hull(ground), fill=weight)
             if lowest < contact_below:
@@ -465,12 +479,20 @@ def compose(depth, mat, lum, part, shadow, contact, extra, yaw):
     edged = body
 
     # a light shadow that spreads the same way on every side
-    soft = shadow.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(4.5))
-    dark = contact.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2.2))
+    spread = extra.get("spread", 1.0)
+    widen = ImageFilter.MaxFilter(7 if spread == 1.0 else 5)
+    soft = shadow.filter(widen).filter(ImageFilter.GaussianBlur(4.5 * spread))
+    dark = contact.filter(widen).filter(ImageFilter.GaussianBlur(2.2 * spread))
     soft = ImageChops.add(soft.point(lambda v: v * 115 // 255), dark.point(lambda v: v * 90 // 255))
     soft = soft.point(lambda v: round(min(176, (v + 8) // 16 * 16) * SHADOW))
     out = Image.new("RGBA", body.size, (6, 4, 10, 0))
     out.putalpha(soft)
+    ground_shadow = None
+    if "lift" in extra:
+        high = extra["lift"]
+        ground_shadow = shrink(soft, max(.35, 1 - high / 40), max(.2, 1 - high / 30))
+        soft = Image.new("L", body.size)
+        out = Image.new("RGBA", body.size, (6, 4, 10, 0))
     out.alpha_composite(edged)
 
     if extra["dust"]:
@@ -480,11 +502,16 @@ def compose(depth, mat, lum, part, shadow, contact, extra, yaw):
             x, y = ORIGIN[0] + w[0], ORIGIN[1] + w[1] * SE - w[2] * CE
             layer = ImageDraw.Draw(ahead if w[1] > 0 else behind)
             grit = random.Random(int(at[0] * 31 + at[1] * 17))
+            if extra.get("dust_style") == "fluff":
+                for k in range(max(1, int(radius / 2.4))):
+                    a, d = grit.uniform(0, math.tau), grit.random() ** .7 * radius * 1.5
+                    fluff(ahead if w[1] > 0 else behind, int(x + math.cos(a) * d), int(y + math.sin(a) * d * .6), grit)
+                continue
             for k in range(int(radius * radius * .9)):
                 a, d = grit.uniform(0, math.tau), grit.random() ** .7 * radius * 1.3
                 gx, gy = int(x + math.cos(a) * d), int(y + math.sin(a) * d * .6 - grit.random() * radius * .5)
                 big = grit.random() < .12
-                colour = grit.choice([(128, 117, 106), (158, 146, 130), (185, 172, 152)])
+                colour = grit.choice(extra.get("dust_colours", [(128, 117, 106), (158, 146, 130), (185, 172, 152)]))
                 layer.rectangle((gx, gy, gx + big, gy + big), fill=colour + (grit.choice((110, 170, 230)),))
         base = Image.new("RGBA", body.size, (6, 4, 10, 0))
         base.putalpha(soft)
@@ -492,7 +519,33 @@ def compose(depth, mat, lum, part, shadow, contact, extra, yaw):
         base.alpha_composite(edged)
         base.alpha_composite(ahead)
         out = base
-    return out.tobytes()
+    if ground_shadow is None:
+        return out.tobytes()
+    below = Image.new("RGBA", body.size, (6, 4, 10, 0))
+    below.putalpha(ground_shadow)
+    return out.tobytes() + below.tobytes()
+
+
+def fluff(layer, x, y, grit):
+    """A dandelion seed, faint: see-through at the heart and fading to nothing at the tips of its rays."""
+    reach = grit.choice((3, 4, 4, 5))
+    stamp = Image.new("RGBA", (reach * 2 + 1, reach * 2 + 1))
+    px = stamp.load()
+    for dy in range(-reach, reach + 1):
+        for dx in range(-reach, reach + 1):
+            near = max(0.0, 1 - math.hypot(dx, dy) / (reach + .5))
+            ray = dx == 0 or dy == 0 or abs(dx) == abs(dy)     # the fine hairs stand out of the haze
+            px[dx + reach, dy + reach] = (222, 227, 230, round(near * (165 if ray else 95)))
+    layer.alpha_composite(stamp, (x - reach, y - reach))
+
+
+def shrink(alpha, width, strength):
+    """The shadow drawn narrower about the ground point and fainter, for a body that is in the air."""
+    wide, tall = round(FRAME * width), round(FRAME * width)
+    small = alpha.resize((wide, tall), Image.BILINEAR).point(lambda v: round(v * strength))
+    out = Image.new("L", alpha.size)
+    out.paste(small, (round(ORIGIN[0] * (1 - width)), round(ORIGIN[1] * (1 - width))))
+    return out
 
 
 def speck(x, y):
@@ -520,22 +573,31 @@ def run(args, name, scene, animations, timing, picks, frame, origin, contact=CON
     keys = [(a, i, row) for a, (n, _, _) in animations.items() for i in range(n) for row in range(directions)]
     with multiprocessing.Pool() as pool:
         made = pool.map(render, [(scene, frame, origin, contact, directions, elevation, scale, shadow) + key for key in keys], chunksize=2)
-    frames = {k: Image.frombytes("RGBA", (frame, frame), v) for k, v in made}
+    frames = {k: Image.frombytes("RGBA", (frame, frame), v[:frame * frame * 4]) for k, v in made}
+    shadows = {k: Image.frombytes("RGBA", (frame, frame), v[frame * frame * 4:]) for k, v in made
+               if len(v) > frame * frame * 4}
+    lifts = {a: [scene(a, i)[1]["lift"] for i in range(n)] for a, (n, _, _) in animations.items()} if shadows else {}
     meta = {"frame": frame, "directions": directions, "animations": {}}
     if directions == 1:
         meta["rotate"] = True
     for animation, (n, fps, loop) in animations.items():
-        sheet = Image.new("RGBA", (frame * n, frame * directions))
+        sheet = Image.new("RGBA", (frame * n, frame * (directions + bool(shadows))))
         for i in range(n):
             for row in range(directions):
                 sheet.paste(frames[animation, i, row], (i * frame, row * frame))
+            if shadows:
+                sheet.paste(shadows[animation, i, 0], (i * frame, directions * frame))
         sheet.save(out / ("%s_%s.png" % (name, animation)))
         meta["animations"][animation] = {"fps": fps, "loop": loop}
+    if shadows:
+        meta["shadow"] = True
+        meta["lift"] = lifts
     (out / (name + ".json")).write_text(json.dumps(meta, indent=1))
     if previews:
         global FRAME
         FRAME = frame
-        preview(out, frames, animations, timing, picks)
+        preview(out, frames, animations, timing, picks,
+                {(a, i): (shadows[a, i, 0], lifts[a][i]) for (a, i, row) in shadows})
 
 
 GROUND = (104, 128, 82, 255)
@@ -551,12 +613,21 @@ def gif(path, pictures, durations):
     pictures[0].save(path, save_all=True, append_images=pictures[1:], duration=durations, loop=0, disposal=2)
 
 
-def preview(out, frames, animations, timing, picks):
+def preview(out, frames, animations, timing, picks, hops):
+    def standing(name, i, row, picture):
+        """Puts a picture that hops over its shadow, which is not turned."""
+        if (name, i) not in hops:
+            return picture
+        shadow, lift = hops[name, i]
+        whole = shadow.copy()
+        whole.alpha_composite(picture.crop((0, lift, FRAME, FRAME)), (0, 0))
+        return whole
+
     everything, times = [], []
     for name, (n, fps, loop) in animations.items():
         durations = timing.get(name, [int(1000 / fps)] * n)
         single = (name, 0, 1) not in frames and (name, 0, 0) in frames
-        front = [on_ground(frames[name, i, 0 if single else 2], 4) for i in range(n)]
+        front = [on_ground(standing(name, i, 0, frames[name, i, 0 if single else 2]), 4) for i in range(n)]
         gif(out / ("preview_%s.gif" % name), front, durations)
         wheel = []
         for i in range(n):
@@ -564,7 +635,7 @@ def preview(out, frames, animations, timing, picks):
             for k, row in enumerate((2, 1, 0, 7, 6, 5, 4, 3)):
                 # one drawing is turned here the way the game turns it
                 picture = frames[name, i, 0].rotate(90 - row * 45, Image.NEAREST) if single else frames[name, i, row]
-                grid.paste(picture, ((k % 4) * FRAME, (k // 4) * FRAME))
+                grid.paste(standing(name, i, row, picture), ((k % 4) * FRAME, (k // 4) * FRAME))
             wheel.append(on_ground(grid, 2))
         gif(out / ("preview_%s_8dir.gif" % name), wheel, durations)
         repeat = 3 if loop else 1
@@ -574,5 +645,5 @@ def preview(out, frames, animations, timing, picks):
     # the key moments side by side
     sheet = Image.new("RGBA", (FRAME * 4, FRAME * 2))
     for k, (name, i) in enumerate(picks):
-        sheet.paste(frames[name, i, 2 if (name, i, 2) in frames else 0], ((k % 4) * FRAME, (k // 4) * FRAME))
+        sheet.paste(standing(name, i, 0, frames[name, i, 2 if (name, i, 2) in frames else 0]), ((k % 4) * FRAME, (k // 4) * FRAME))
     on_ground(sheet, 2).save(out / "preview_keys.png")

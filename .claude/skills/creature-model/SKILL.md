@@ -60,6 +60,8 @@ Thin limbs run together where they leave the body (the user's correction on the 
 
 The hero is built from layers so that equipment shows (`actors/hero_sprite.gd`, `tools/pixel/hero.py`). This pipeline does not make those layers: plan them with the user before redrawing the hero.
 
+A creature that hops gives `lift` in `extra`: its shadow is then rendered apart and stays on the ground, and it covers ground only while in the air (`mushroom_model.py`). The mushroom is read from above by its round cap: a shape and colour that stand out from the ground mattered more than size or detail (the user rejected brown, uneven and mossy versions).
+
 ## What the game needs
 
 - One row, facing down (+y in the model). The node, and so the collision circle, is at the middle of the frame.

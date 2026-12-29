@@ -7,4 +7,5 @@ python3 characters.py
 python3 golem_model.py
 python3 boar_model.py
 python3 spider_model.py
+python3 mushroom_model.py
 python3 zone_plan.py
