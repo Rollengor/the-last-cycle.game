@@ -3,4 +3,3 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 terrain.py
-python3 characters.py

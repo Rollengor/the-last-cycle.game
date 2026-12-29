@@ -38,4 +38,6 @@ The ground pictures are lossy WebP, compressed for the GPU on import; they can a
 
 ## Top-down trial (`assets/topdown/`)
 
-A one screen trial of the pixel art that is to replace the isometric view. Under review and not final. `godot --path . res://trial/trial.tscn` shows it; `tools/pixel/build.sh` redraws it. The ground textures, bridge, tent, chest, fire, crowns and boulders are cut from the reference painting `tools/pixel/source/camp.jpg`; the land's shape and the characters are drawn by code. The interface, the hero's portrait and the projectiles are still the old ones.
+A test location in the pixel art that is to replace the isometric view: a palisaded settlement beside a river, without characters. Under review and not final. `godot --path . res://trial/trial.tscn` shows it; `tools/pixel/build.sh` redraws it. One art pixel is one world pixel, 48 to the metre. The ground textures, bridge, tents, forge and its tools, campfire, braziers, crowns and rocks are cut from the reference painting `tools/pixel/source/camp.jpg`; the land, banks, water flow, cobbles, palisade, chest, weapon rack, crates and woodpile are drawn by code.
+
+Characters are added one at a time, each after its animations are approved.

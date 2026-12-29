@@ -6,17 +6,16 @@ from PIL import Image, ImageEnhance, ImageFilter
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT_DIR = HERE.parents[1] / "assets/topdown"
-# Art pixels per ground metre. The game draws each art pixel as 2x2 world pixels.
-METRE = 24
+# Art pixels per ground metre. One art pixel is one world pixel.
+METRE = 48
 OUTLINE = (20, 15, 20, 255)
 SHADOW = (8, 7, 10)
 
 
 def reference():
-    """The painted camp, pixelated exactly like the approved sample: 672x378 in 64 colors."""
+    """The painted camp at its full 1344x756, cleaned up and reduced to 64 colors."""
     src = Image.open(HERE / "source/camp.jpg").convert("RGB")
-    size = (src.width // 2, round(src.height * (src.width // 2) / src.width))
-    im = src.resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1, percent=140, threshold=2))
+    im = src.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.UnsharpMask(radius=1, percent=90, threshold=2))
     im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.08)).enhance(1.1)
     return im.quantize(colors=64, method=Image.MEDIANCUT, kmeans=4, dither=Image.Dither.NONE)
 

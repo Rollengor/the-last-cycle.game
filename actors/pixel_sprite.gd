@@ -3,7 +3,7 @@ extends SheetSprite
 ## Plays the top-down pixel sheets: a row per direction, described by the JSON file beside them.
 
 ## Screen pixels per art pixel.
-const SCALE: float = 2.0
+const SCALE: float = 1.0
 
 var _frame_size: int
 var _directions: int
