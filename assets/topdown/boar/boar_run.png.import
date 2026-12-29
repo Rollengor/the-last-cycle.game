@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nwoqjgs01upq"
-path="res://.godot/imported/wolf_walk.png-330b952370a69afcf519fce2c88e76bc.ctex"
+uid="uid://cnm2qivio2c5q"
+path="res://.godot/imported/boar_run.png-52603f12a622774385d9d31510f80b88.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/wolf/wolf_walk.png"
-dest_files=["res://.godot/imported/wolf_walk.png-330b952370a69afcf519fce2c88e76bc.ctex"]
+source_file="res://assets/topdown/boar/boar_run.png"
+dest_files=["res://.godot/imported/boar_run.png-52603f12a622774385d9d31510f80b88.ctex"]
 
 [params]
 

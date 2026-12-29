@@ -25,6 +25,8 @@ static func assist(origin: Vector2, aim: Vector2, targets: Array[Combatant], rea
 	var best: Vector2 = aim
 	var best_score: float = INF
 	for target: Combatant in targets:
+		if not target.can_be_hit():
+			continue
 		var offset: Vector2 = target.ground_position - origin
 		var angle: float = absf(aim.angle_to(offset))
 		if offset.length() > reach + target.radius or angle > deg_to_rad(max_degrees) or offset.is_zero_approx():

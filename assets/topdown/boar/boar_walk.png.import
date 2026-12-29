@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy2nhpfioufyv"
-path="res://.godot/imported/golem_run.png-702047e4f06a95f01d618c47e0f1c32e.ctex"
+uid="uid://cqpgj20xxm1gu"
+path="res://.godot/imported/boar_walk.png-fac9972f8cc1e2998ff4bd34ee02a833.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/golem/golem_run.png"
-dest_files=["res://.godot/imported/golem_run.png-702047e4f06a95f01d618c47e0f1c32e.ctex"]
+source_file="res://assets/topdown/boar/boar_walk.png"
+dest_files=["res://.godot/imported/boar_walk.png-fac9972f8cc1e2998ff4bd34ee02a833.ctex"]
 
 [params]
 

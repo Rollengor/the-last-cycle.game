@@ -2,7 +2,7 @@
 
     python3 tools/pixel/characters.py
 
-The spider and the golem are the art kit's. The wolf, the mushroom, the Thornhart and the townspeople
+The spider is the art kit's, and golem_model.py draws the golem. boar_model.py the boar. The mushroom, the Thornhart and the townspeople
 are stand-ins until each of them is drawn properly. Every creature is drawn facing down the screen
 and turned. A sheet is NAME_ANIMATION.png (a row per direction, clockwise from east; a column per
 frame) with NAME.json beside the set.
@@ -229,8 +229,6 @@ def portrait():
 
 def main():
     from_kit("spider")
-    from_kit("golem")
-    beast("wolf", (96, 92, 96), (66, 62, 70), 1.0)
     beast("thornhart", (120, 86, 58), (72, 92, 56), 1.55, antlers=True)
     mushroom()
     townsfolk()

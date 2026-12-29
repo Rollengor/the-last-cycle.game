@@ -15,6 +15,8 @@ extends Resource
 @export var notice_range: float = 6.5
 ## Gives up when the target is farther than this.
 @export var forget_range: float = 13.0
+## Above zero, it lies as a heap until an opponent is this close. Its sheets need a rise animation.
+@export var wake_range: float = 0.0
 @export_group("Attack")
 @export var attack: AttackData
 @export var attack_range: float = 3.0

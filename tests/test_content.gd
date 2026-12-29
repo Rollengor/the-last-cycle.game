@@ -133,7 +133,15 @@ func _check_details(path: String, resource: Resource) -> void:
 		var enemy: EnemyData = resource
 		check(enemy.attack != null and enemy.loot != null, "%s: no attack or loot" % path)
 		check(enemy.attack.windup >= 0.45, "%s: warning shorter than the design minimum" % path)
-		for animation: String in ["idle", "walk", "run", "attack", "hit", "death"]:
+		# Only what it can play: a slow one never runs, an unstoppable one never flinches.
+		var animations: Array[String] = ["idle", "walk", "attack", "death"]
+		if enemy.chase_speed > 2.0:
+			animations.append("run")
+		if not enemy.unstoppable:
+			animations.append("hit")
+		if enemy.wake_range > 0.0:
+			animations.append("rise")
+		for animation: String in animations:
 			check(ResourceLoader.exists("%s_%s.png" % [enemy.sheet_path, animation]), "%s: missing %s sheet" % [path, animation])
 
 

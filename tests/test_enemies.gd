@@ -73,6 +73,31 @@ func test_golem_cannot_be_interrupted() -> void:
 	check(await until(func() -> bool: return _hurt(world), 120), "the root struck along the line")
 
 
+## Seen from above: one drawing, which faces down, is turned to where the boar looks.
+func test_boar_drawing_is_turned() -> void:
+	var made: Array = await _face(&"corrupted_wolf", 5.0)
+	var boar: Enemy = made[1]
+	boar.sprite.face(Vector2.LEFT)
+	check(is_equal_approx(boar.sprite.rotation, PI * 0.5), "turned a quarter, is %s" % boar.sprite.rotation)
+	check(boar.sprite.row == 0, "from its only row")
+
+
+func test_golem_lies_as_a_heap_until_approached() -> void:
+	var made: Array = await _face(&"root_golem", 6.0)
+	var world: Zone = made[0]
+	var golem: Enemy = made[1]
+	await steps(60)
+	check(golem.state == Enemy.State.DORMANT, "sleeps at a distance")
+	var hit: HitInfo = HitInfo.new()
+	hit.amount = 5
+	check(not golem.receive_hit(hit), "a heap cannot be hurt")
+	world.player.ground_position = golem.ground_position + Vector2(-3.0, 0.0)
+	check(await until(func() -> bool: return golem.state == Enemy.State.RISING, 60), "wakes")
+	check(not golem.can_be_hit(), "nor while it rises")
+	check(await until(func() -> bool: return golem.state != Enemy.State.RISING, 150), "stands up")
+	check(golem.receive_hit(hit), "and can be hurt")
+
+
 func test_thornhart_charges_from_afar_and_sweeps_up_close() -> void:
 	var made: Array = await _face(&"thornhart", 6.0)
 	var world: Zone = made[0]

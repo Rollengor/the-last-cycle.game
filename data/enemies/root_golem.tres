@@ -16,6 +16,7 @@ experience = 22
 loot = ExtResource("loot")
 attack = ExtResource("attack")
 roam_speed = 0.6
+wake_range = 4.0
 chase_speed = 1.9
 attack_range = 3.2
 attack_cooldown = 2.0

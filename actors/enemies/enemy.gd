@@ -2,7 +2,7 @@ class_name Enemy
 extends Combatant
 ## An enemy driven entirely by EnemyData.
 
-enum State { ROAM, CHASE, ATTACK, HIT, DEAD }
+enum State { ROAM, CHASE, ATTACK, HIT, DEAD, DORMANT, RISING }
 
 const MAX_ATTACKERS: int = 2
 const THINK_INTERVAL: float = 0.25
@@ -50,6 +50,11 @@ func _ready() -> void:
 	_telegraph = Telegraph.new()
 	add_child(_telegraph)
 	add_child(EnemyHealthBar.new(self))
+	if data.wake_range > 0.0:
+		state = State.DORMANT
+		facing = Vector2.DOWN
+		sprite.face(facing)
+		sprite.show_frame(&"rise", 0)
 
 
 func _exit_tree() -> void:
@@ -78,7 +83,19 @@ func _physics_process(delta: float) -> void:
 				_enter(State.CHASE)
 		State.DEAD:
 			_fade_out(delta)
+		State.DORMANT:
+			move_ground(Vector2.ZERO, delta)
+		State.RISING:
+			move_ground(Vector2.ZERO, delta)
+			if _state_time >= sprite.length(&"rise"):
+				_think_left = 0.0
+				_enter(State.CHASE)
 	update_visuals(delta)
+
+
+## A sleeping enemy and one that is still getting up cannot be hurt.
+func can_be_hit() -> bool:
+	return is_alive() and state != State.DORMANT and state != State.RISING
 
 
 func _enter(next: State) -> void:
@@ -91,7 +108,10 @@ func _enter(next: State) -> void:
 
 ## Slower decisions: whom to chase and how to get there.
 func _think() -> void:
-	if state == State.DEAD:
+	if state == State.DEAD or state == State.RISING:
+		return
+	if state == State.DORMANT:
+		_listen()
 		return
 	if target != null and (not is_instance_valid(target) or not target.is_alive() or safe_zone.has_point(target.ground_position)):
 		target = null
@@ -111,6 +131,16 @@ func _think() -> void:
 		_path.clear()
 	else:
 		_path = NavigationServer2D.map_get_path(get_world_2d().navigation_map, position, target.position, true)
+
+
+## Wakes when an opponent comes close.
+func _listen() -> void:
+	for candidate: Combatant in opponents():
+		if candidate.ground_position.distance_to(ground_position) <= data.wake_range and not safe_zone.has_point(candidate.ground_position):
+			target = candidate
+			sprite.play(&"rise", true)
+			_enter(State.RISING)
+			return
 
 
 func _notice(candidate: Combatant) -> void:
@@ -244,6 +274,8 @@ func _on_death() -> void:
 
 func _fade_out(delta: float) -> void:
 	move_ground(Vector2.ZERO, delta)
-	modulate.a = clampf((CORPSE_TIME - _state_time) / 0.5, 0.0, 1.0)
-	if _state_time >= CORPSE_TIME:
+	# A long death is seen to the end before the remains fade.
+	var gone: float = maxf(CORPSE_TIME, sprite.length(&"death") + 0.9)
+	modulate.a = clampf((gone - _state_time) / 0.5, 0.0, 1.0)
+	if _state_time >= gone:
 		queue_free()

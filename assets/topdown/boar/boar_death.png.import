@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dft02s3qxilhd"
-path="res://.godot/imported/wolf_death.png-8c13416892df55d1761d3023d0e75994.ctex"
+uid="uid://cxjx02c2g12th"
+path="res://.godot/imported/boar_death.png-43fe8b87a59c5d569250cd68deb22ae6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/wolf/wolf_death.png"
-dest_files=["res://.godot/imported/wolf_death.png-8c13416892df55d1761d3023d0e75994.ctex"]
+source_file="res://assets/topdown/boar/boar_death.png"
+dest_files=["res://.godot/imported/boar_death.png-43fe8b87a59c5d569250cd68deb22ae6.ctex"]
 
 [params]
 

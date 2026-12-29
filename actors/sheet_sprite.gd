@@ -2,6 +2,7 @@ class_name SheetSprite
 extends Sprite2D
 ## Plays pixel art sheets: PATH_ANIMATION.png has a row per direction (clockwise from east) and a
 ## column per frame, and PATH.json describes them. The anchor is the middle of a frame.
+## A set marked "rotate" has one row, seen from straight above and facing down, which is turned instead.
 
 ## What to play when a sheet set has no such animation.
 const FALLBACKS: Dictionary[StringName, StringName] = {
@@ -30,6 +31,10 @@ static func create(path: String) -> SheetSprite:
 
 ## Turns toward a ground direction.
 func face(direction: Vector2) -> void:
+	if _meta.get("rotate", false):
+		if direction != Vector2.ZERO:
+			rotation = WorldSpace.to_screen(direction).angle() - PI * 0.5
+		return
 	row = WorldSpace.direction_row(direction, int(_meta["directions"]))
 	_apply()
 

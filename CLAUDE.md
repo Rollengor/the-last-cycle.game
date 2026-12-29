@@ -35,8 +35,8 @@ The first import after a clone logs errors about `text.en.translation`, because 
 - **Art:** `tools/pixel/build.sh` (Python with Pillow) draws everything in `assets/topdown/` and writes `data/zones/*.tres`. Don't edit either by hand.
 - **Zones:** each place is planned in `tools/pixel/zones/ID.py`, either tile by tile (drawn by `draw.py`) or traced over a painted picture (`painted.py`). `world/zone.gd` builds the running zone, and `Travel` moves the hero between zones.
 - Leave the `test_valley` zone as it is: the tests depend on its positions.
-- **Characters:** sheets have a row per direction and a JSON file beside them (`actors/sheet_sprite.gd`). The hero is built from layers so that equipment shows (`actors/hero_sprite.gd`, `tools/pixel/hero.py`). One sprite pixel is one world pixel, filtered nearest.
-- Characters and monsters are drawn one at a time, and replace a stand-in only after approval. `art-kit/CLAUDE.md` describes the style.
+- **Characters:** sheets have a row per direction and a JSON file beside them (`actors/sheet_sprite.gd`). New creatures are drawn from straight above in one row, facing down, and the game turns them; never draw side views. The hero is built from layers so that equipment shows (`actors/hero_sprite.gd`, `tools/pixel/hero.py`). One sprite pixel is one world pixel, filtered nearest.
+- Characters and monsters are drawn one at a time, and replace a stand-in only after approval. The golem is the reference for their look: use the `creature-model` skill (`.claude/skills/creature-model/`), which builds them with `tools/pixel/model.py`. `art-kit/CLAUDE.md` describes the style of everything else.
 - Keep `editor/export/convert_text_resources_to_binary` off: the conversion emptied every `PackedStringArray` property in the exported game. Tests run from the project, so they cannot see export-only faults.
 - Load data folders with `ResourceLoader.list_directory`, not `DirAccess`, which sees different names in an exported game.
 - Enemies can't navigate corridors one tile wide.

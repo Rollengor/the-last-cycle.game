@@ -5,7 +5,7 @@ HUD_RESTART,Return to town,Повернутися в місто
 HUD_GAINED,+%d %s,+%d  %s
 HUD_LEVEL,Lv %d,Рів. %d
 HUD_LEVEL_UP,Level %d!,Рівень %d!
-ENEMY_CORRUPTED_WOLF,Corrupted Wolf,Спотворений вовк
+ENEMY_CORRUPTED_WOLF,Corrupted Boar,Спотворений кабан
 PROMPT_TALK,Talk,Говорити
 PROMPT_GATHER,Gather,Зібрати
 SKILL_POWERFUL_STRIKE,Powerful Strike,Нищівний удар
@@ -73,7 +73,7 @@ ITEM_PADDED_VEST_DESC,Better than a shirt.,"Краще, ніж сорочка."
 ITEM_LEATHER_ARMOR,Leather Armor,Шкіряна броня
 ITEM_LEATHER_ARMOR_DESC,Stitched with gland thread.,Прошита ниткою з отруйних залоз.
 ITEM_HUNTERS_CHARM,Hunter's Charm,Мисливський оберіг
-ITEM_HUNTERS_CHARM_DESC,A wolf fang on a cord.,Вовче ікло на шнурку.
+ITEM_HUNTERS_CHARM_DESC,A boar tusk on a cord.,Кабаняче ікло на шнурку.
 ITEM_BLOSSOM_PENDANT,Blossom Pendant,Квітковий кулон
 ITEM_BLOSSOM_PENDANT_DESC,A petal that never wilts.,"Пелюстка, що ніколи не в'яне."
 SET_SPRING,Spring set (2): +1 health per second,Весняний комплект (2): +1 здоров'я за секунду
@@ -85,13 +85,13 @@ QUEST_HEART_OF_THE_CYCLE,The Heart of the Cycle,Серце Циклу
 QUEST_HEART_OF_THE_CYCLE_DESC,Edward wants you to prepare before the road ahead.,"Едвард хоче, щоб перед дорогою все було напоготові."
 QUEST_HEART_OF_THE_CYCLE_ACTIVE,Bran is at the forge. Do not set out unarmed.,Бран біля горна. Не вирушай без зброї.
 QUEST_WOLVES_AT_THE_DOOR_GOAL0,Find the clearing to the north,Знайти галявину на півночі
-QUEST_WOLVES_AT_THE_DOOR_GOAL1,Defeat Corrupted Wolves,Здолати спотворених вовків
-QUEST_WOLVES_AT_THE_DOOR_OFFER0,"Wolves. Only they aren't wolves any more. Green growth on their backs, eyes like lanterns.","Вовки. Тільки вже не вовки. Зелені нарости на спинах, очі як ліхтарі."
+QUEST_WOLVES_AT_THE_DOOR_GOAL1,Defeat Corrupted Boars,Здолати спотворених кабанів
+QUEST_WOLVES_AT_THE_DOOR_OFFER0,"Boars. Only they aren't boars any more. Green growth on their backs, eyes like lanterns.","Кабани. Тільки вже не кабани. Зелені нарости на спинах, очі як ліхтарі."
 QUEST_WOLVES_AT_THE_DOOR_OFFER1,Five fewer would let me sleep. Will you go?,"Якби їх стало на п'ять менше, я б нарешті виспався. Візьмешся?"
 QUEST_WOLVES_AT_THE_DOOR_DONE0,"Five! Take this charm. It brought me luck, mostly.",П'ятеро! Тримай оберіг. Він приносив мені удачу. Здебільшого.
-QUEST_WOLVES_AT_THE_DOOR,Wolves at the Door,Вовки біля порога
-QUEST_WOLVES_AT_THE_DOOR_DESC,Tom asks you to thin the corrupted pack north of town.,Том просить проредити спотворену зграю на північ від міста.
-QUEST_WOLVES_AT_THE_DOOR_ACTIVE,"North, past the trees. Watch for the red warning in their stance.","На північ, за деревами. Стеж за червоним попередженням, коли вони готуються стрибнути."
+QUEST_WOLVES_AT_THE_DOOR,Boars at the Door,Кабани біля порога
+QUEST_WOLVES_AT_THE_DOOR_DESC,Tom asks you to thin the corrupted herd north of town.,Том просить проредити спотворене стадо на північ від міста.
+QUEST_WOLVES_AT_THE_DOOR_ACTIVE,"North, past the trees. Watch for the red warning before they charge.","На північ, за деревами. Стеж за червоним попередженням, коли вони готуються кинутися."
 QUEST_THE_OLD_SWORD_GOAL0,Recover the sword shards,Знайти уламки меча
 QUEST_THE_OLD_SWORD_OFFER0,"My grandfather's blade broke in the old ruins, north of here. Three pieces.","Дідів клинок зламався в старих руїнах, на півночі. Три уламки."
 QUEST_THE_OLD_SWORD_OFFER1,Bring them to me and I'll forge it anew. It should go to someone who'll swing it.,"Принеси їх, і я викую його наново. Нехай дістанеться тому, хто ним битиметься."
@@ -105,7 +105,7 @@ QUEST_A_COAT_WORTH_WEARING_OFFER1,Bring wood and gland thread to my bench and ma
 QUEST_A_COAT_WORTH_WEARING_DONE0,Now you look like someone who might come back.,"Тепер є надія, що ти повернешся."
 QUEST_A_COAT_WORTH_WEARING,A Coat Worth Wearing,Гідна одежина
 QUEST_A_COAT_WORTH_WEARING_DESC,Lina wants to see you properly protected.,Ліна хоче бачити на тобі надійний захист.
-QUEST_A_COAT_WORTH_WEARING_ACTIVE,"Living wood from the wolves, glands from the webs. Then use my bench.","Живе дерево з вовків, залози з павутиння. А тоді до мого верстата."
+QUEST_A_COAT_WORTH_WEARING_ACTIVE,"Living wood from the boars, glands from the webs. Then use my bench.","Живе дерево з кабанів, залози з павутиння. А тоді до мого верстата."
 NPC_EDWARD_HELLO0_0,The Tree is silent tonight. It has been silent for a long time.,Дерево мовчить сьогодні. Воно мовчить уже дуже давно.
 NPC_EDWARD_HELLO1_0,I used to hum a song about the seasons. I cannot remember where I learned it.,"Колись я наспівував пісню про пори року. Не пригадую, де її чув."
 NPC_EDWARD,Edward,Едвард

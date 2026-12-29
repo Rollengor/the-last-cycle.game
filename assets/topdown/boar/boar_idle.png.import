@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmhhmhm8qtv1l"
-path="res://.godot/imported/wolf_hit.png-324d3b46e773858bc87058cd707686bd.ctex"
+uid="uid://cwrdujv054dm7"
+path="res://.godot/imported/boar_idle.png-e8f7e1993b78f3f62d138c8dd0e6eb2f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/wolf/wolf_hit.png"
-dest_files=["res://.godot/imported/wolf_hit.png-324d3b46e773858bc87058cd707686bd.ctex"]
+source_file="res://assets/topdown/boar/boar_idle.png"
+dest_files=["res://.godot/imported/boar_idle.png-e8f7e1993b78f3f62d138c8dd0e6eb2f.ctex"]
 
 [params]
 

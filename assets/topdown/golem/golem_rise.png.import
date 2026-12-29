@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d058i1ass63dy"
-path="res://.godot/imported/wolf_run.png-2d21febff1abdc788a39330f2782e9f4.ctex"
+uid="uid://bjea114wvi7j3"
+path="res://.godot/imported/golem_rise.png-fefac2a6acd2c74d0330cbceeb958fc5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/topdown/wolf/wolf_run.png"
-dest_files=["res://.godot/imported/wolf_run.png-2d21febff1abdc788a39330f2782e9f4.ctex"]
+source_file="res://assets/topdown/golem/golem_rise.png"
+dest_files=["res://.godot/imported/golem_rise.png-fefac2a6acd2c74d0330cbceeb958fc5.ctex"]
 
 [params]
 
