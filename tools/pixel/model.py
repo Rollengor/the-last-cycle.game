@@ -209,7 +209,7 @@ def extent(shape):
 
 
 # ---------------------------------------------------------------- materials and parts
-STONE, DARK, MOSS, CORE, IRIS, HIDE, BRISTLE, SNOUT, TUSK, HOOF, CHITIN, MARK, WEB, LIMB, CAP, STALK = range(16)
+STONE, DARK, MOSS, CORE, IRIS, HIDE, BRISTLE, SNOUT, TUSK, HOOF, CHITIN, MARK, WEB, LIMB, CAP, STALK, PELT, CRYSTAL, HORN = range(19)
 RAMPS = {
     STONE: ["1d1c23", "2b2a32", "3c3a42", "504d53", "666266", "7e7979", "97918d", "b0a9a0"],
     DARK: ["18171e", "23222a", "302e37", "403d45", "524e54", "656064", "7a7475", "8f8886"],
@@ -225,11 +225,15 @@ RAMPS = {
     LIMB: ["141119", "201c28", "2e2938", "3e3849", "51495a", "665c6c", "7d7280", "958995"],
     CAP: ["16080b", "270c11", "3a1218", "501a1d", "662322", "7c2d27", "92392e", "a84a38"],
     STALK: ["1f1c1a", "302b25", "433c32", "575042", "6c6451", "817961", "968e73", "aca388"],
+    PELT: ["17141a", "221e26", "302b34", "413b44", "544e55", "696267", "807878", "978e8a"],
+    CRYSTAL: ["12343a", "1b4f55", "266d70", "358c8a", "4caaa2", "6fc6ba", "9bded0", "cdf3e6"],
+    HORN: ["241a17", "362822", "4b382d", "634a39", "7c5f47", "967758", "af916c", "c6aa82"],
     MARK: ["2e1012", "4a1716", "6a211a", "8a2e1e", "a84224", "c25c2c", "d67c3c", "e8a054"],
     WEB: ["6a6a78", "85858f", "a0a0a8", "babcc0", "d0d2d4", "e2e4e4", "f0f0ee", "fbfbf8"],
 }
 # how much a material is speckled: in patches of two pixels, and pixel by pixel
-TEXTURE = {MOSS: (.30, .14), HIDE: (.12, .10), BRISTLE: (.20, .16), CHITIN: (.10, .08), LIMB: (.08, .06), CAP: (.07, .05), STALK: (.08, .08)}
+TEXTURE = {MOSS: (.30, .14), HIDE: (.12, .10), BRISTLE: (.20, .16), CHITIN: (.10, .08), LIMB: (.08, .06), CAP: (.07, .05), STALK: (.08, .08),
+           PELT: (.14, .12), HORN: (.14, .12)}
 EMISSIVE = {CORE, IRIS}
 
 ROCKS = {}      # name -> (material, mesh)

@@ -1,15 +1,14 @@
-"""Draws the sheets of enemies and townspeople, the things lying in the world and the portrait.
+"""Draws the sheets of the townspeople, the things lying in the world and the portrait.
 
     python3 tools/pixel/characters.py
 
 golem_model.py draws the golem, boar_model.py the boar, spider_model.py the spider and mushroom_model.py
-the mushroom. The Thornhart and the townspeople are stand-ins until each of them is drawn properly. Every creature is drawn facing down the screen
-and turned. A sheet is NAME_ANIMATION.png (a row per direction, clockwise from east; a column per
+the mushroom, and thornhart_model.py the Thornhart. The townspeople are stand-ins until each of them is
+drawn properly. A sheet is NAME_ANIMATION.png (a row per direction, clockwise from east; a column per
 frame) with NAME.json beside the set.
 """
 
 import json
-import math
 import pathlib
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -68,49 +67,7 @@ def squared(img, anchor):
     return out
 
 
-def creature(name, stills, walk, attack, death):
-    """The six animations the game asks of an enemy."""
-    write(name, {"idle": (5, True, stills), "walk": (9, True, walk), "run": (13, True, walk),
-                 "attack": (12, False, attack), "hit": (12, False, [death[0]]), "death": (9, False, death)})
-
-
 # ---------- stand-ins ----------
-def beast(name, hide, mane, scale, antlers=False):
-    """A four-legged animal seen from above, head toward the bottom."""
-    def pose(step=0.0, lunge=0.0, fall=0.0):
-        img = Image.new("RGBA", (CANVAS, CANVAS))
-        c = CANVAS // 2
-
-        def at(x, y):
-            return (c + x * scale, c + (y + lunge) * scale)
-
-        def oval(color, x, y, rx, ry, depth=3):
-            (px, py) = at(x, y)
-            part(img, color, [("e", [px - rx * scale, py - ry * scale, px + rx * scale, py + ry * scale])], depth)
-
-        for side, along, phase in ((-1, -9, 1), (1, -9, -1), (-1, 8, -1), (1, 8, 1)):
-            oval(tone(hide, -30)[:3], side * (8 + 5 * fall), along + step * phase * 4, 3, 5, 1)
-        part(img, mane, [("p", [at(-3, -16), at(3, -16), at(1 + 8 * fall, -30), at(-1 + 8 * fall, -30)])], 2)
-        oval(hide, 0, -5, 9 - 2 * fall, 14, 4)
-        oval(mane, 0, 6, 10, 9, 4)
-        oval(hide, 0, 16, 7, 7, 3)
-        part(img, hide, [("p", [at(-4, 19), at(4, 19), at(0, 28)])], 2)
-        for side in (-1, 1):
-            part(img, mane, [("p", [at(side * 7, 10), at(side * 3, 14), at(side * 9, 18)])], 1)
-            if antlers:
-                for tip in ((18, 4), (20, 16), (13, 26)):
-                    ImageDraw.Draw(img).line([at(side * 5, 15), at(side * 11, tip[1] - 2), at(side * tip[0], tip[1])],
-                                             fill=(214, 196, 150, 255), width=max(2, int(2 * scale)))
-        if not fall:
-            d = ImageDraw.Draw(img)
-            for side in (-1, 1):
-                d.point([at(side * 3, 18), at(side * 2, 18)], fill=(255, 200, 70, 255))
-        return img
-
-    creature(name, [pose(), pose(0.2), pose(0.35), pose(0.2)], [pose(math.sin(i / 6 * math.tau)) for i in range(6)],
-             [pose(lunge=l) for l in (-3, -6, 7, 10, 4, 0)], [pose(fall=f, step=f) for f in (0.2, 0.5, 0.8, 1.0)])
-
-
 def townsfolk():
     for name, cloak, body in (("bran", (96, 70, 54), (110, 84, 60)), ("edward", (70, 72, 112), (92, 84, 96)),
                               ("lina", (140, 82, 96), (128, 104, 78)), ("mira", (104, 116, 62), (120, 92, 70)),
@@ -189,7 +146,6 @@ def portrait():
 
 
 def main():
-    beast("thornhart", (120, 86, 58), (72, 92, 56), 1.55, antlers=True)
     townsfolk()
     things()
     portrait()

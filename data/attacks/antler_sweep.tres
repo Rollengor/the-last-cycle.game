@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"antler_sweep"
+animation = &"heavy"
 windup = 0.6
 active = 0.15
 recovery = 0.6
