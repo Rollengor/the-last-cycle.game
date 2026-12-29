@@ -1,0 +1,46 @@
+{
+ "frame": 64,
+ "directions": 16,
+ "animations": {
+  "idle": {
+   "fps": 5,
+   "loop": true
+  },
+  "walk": {
+   "fps": 9,
+   "loop": true
+  },
+  "run": {
+   "fps": 13,
+   "loop": true
+  },
+  "attack": {
+   "fps": 0,
+   "loop": false
+  },
+  "heavy": {
+   "fps": 0,
+   "loop": false
+  },
+  "skill": {
+   "fps": 0,
+   "loop": false
+  },
+  "interact": {
+   "fps": 12,
+   "loop": false
+  },
+  "dodge": {
+   "fps": 17,
+   "loop": false
+  },
+  "hit": {
+   "fps": 14,
+   "loop": false
+  },
+  "death": {
+   "fps": 10,
+   "loop": false
+  }
+ }
+}

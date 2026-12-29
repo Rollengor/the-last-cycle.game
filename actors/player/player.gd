@@ -32,6 +32,7 @@ const BASE_RADIUS: float = 0.32
 @export var assist_degrees: float = 40.0
 @export var assist_extra_reach: float = 0.6
 
+var sheets: String = SHEETS
 var intent: PlayerIntent = PlayerIntent.new()
 var state: State = State.MOVE
 var stats: Dictionary[StringName, float] = {}
@@ -57,7 +58,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	setup(SHEETS, 1.0, BASE_RADIUS)
+	setup(sheets, 1.0, BASE_RADIUS)
 	refresh_stats()
 	health = max_health
 	mana = max_mana

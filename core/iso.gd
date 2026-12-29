@@ -7,13 +7,22 @@ const HALF: Vector2 = TILE * 0.5
 const HEIGHT: float = 78.0
 const PHYSICS_SOLID: int = 1
 const PHYSICS_WATER: int = 2
+## Screen pixels per metre when the world is seen from above.
+const FLAT: float = 48.0
+
+## True while the world is seen straight from above. Only the trial screen sets it, for now.
+static var flat: bool = false
 
 
 static func to_screen(ground: Vector2) -> Vector2:
+	if flat:
+		return ground * FLAT
 	return Vector2((ground.x - ground.y) * HALF.x, (ground.x + ground.y) * HALF.y)
 
 
 static func to_ground(screen: Vector2) -> Vector2:
+	if flat:
+		return screen / FLAT
 	var a: float = screen.x / HALF.x
 	var b: float = screen.y / HALF.y
 	return Vector2(a + b, b - a) * 0.5
@@ -31,7 +40,8 @@ static func stick_to_ground(stick: Vector2) -> Vector2:
 
 ## Sprite sheet row for a ground direction: E, SE, S, SW, W, NW, N, NE on screen.
 static func direction_row(ground_direction: Vector2) -> int:
-	return posmod(roundi((ground_direction.angle() + PI / 4.0) / (PI / 4.0)), 8)
+	var turn: float = 0.0 if flat else PI / 4.0
+	return posmod(roundi((ground_direction.angle() + turn) / (PI / 4.0)), 8)
 
 
 ## A ground circle as a screen polygon (an ellipse).

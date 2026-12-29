@@ -35,3 +35,7 @@ A first try at final graphics, built in code and rendered with Blender 5.2 (`too
 | `world/` | trees, rock, bush, wall, house, gather points | `tools/art/map.py` |
 
 The ground pictures are lossy WebP, compressed for the GPU on import; they can always be rendered again.
+
+## Top-down trial (`assets/topdown/`)
+
+A one screen trial of the pixel art that is to replace the isometric view. Under review and not final. `godot --path . res://trial/trial.tscn` shows it; `tools/pixel/build.sh` redraws it. The ground textures, bridge, tent, chest, fire, crowns and boulders are cut from the reference painting `tools/pixel/source/camp.jpg`; the land's shape and the characters are drawn by code. The interface, the hero's portrait and the projectiles are still the old ones.

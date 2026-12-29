@@ -57,13 +57,14 @@ func setup(sheet_path: String, health_points: float, body_radius: float) -> void
 	var body: CollisionPolygon2D = CollisionPolygon2D.new()
 	body.polygon = Iso.circle_polygon(body_radius)
 	add_child(body)
-	var shadow: Polygon2D = Polygon2D.new()
-	shadow.polygon = Iso.circle_polygon(body_radius * 0.9, 20)
-	shadow.color = Color(0.0, 0.0, 0.0, 0.28)
-	shadow.z_index = -1
-	add_child(shadow)
-	sprite = SheetSprite.new()
-	sprite.sheet_path = sheet_path
+	sprite = SheetSprite.create(sheet_path)
+	# Pixel art has its shadow painted in.
+	if not sprite is PixelSprite:
+		var shadow: Polygon2D = Polygon2D.new()
+		shadow.polygon = Iso.circle_polygon(body_radius * 0.9, 20)
+		shadow.color = Color(0.0, 0.0, 0.0, 0.28)
+		shadow.z_index = -1
+		add_child(shadow)
 	add_child(sprite)
 
 
@@ -144,7 +145,7 @@ func update_visuals(delta: float) -> void:
 		if _slow_left <= 0.0:
 			slow_amount = 0.0
 			sprite.self_modulate = Color.WHITE
-	sprite.row = Iso.direction_row(facing)
+	sprite.face(facing)
 	if _flash_left > 0.0:
 		_flash_left -= delta
 		if _flash_left <= 0.0:

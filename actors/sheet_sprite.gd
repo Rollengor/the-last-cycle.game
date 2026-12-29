@@ -19,6 +19,18 @@ var _manual: bool = false
 var _sheets: Dictionary[StringName, Texture2D] = {}
 
 
+## The sprite for a set of sheets: pixel art describes itself in a JSON file beside them.
+static func create(path: String) -> SheetSprite:
+	var result: SheetSprite = PixelSprite.new() if FileAccess.file_exists(path + ".json") else SheetSprite.new()
+	result.sheet_path = path
+	return result
+
+
+## Turns toward a ground direction.
+func face(direction: Vector2) -> void:
+	row = Iso.direction_row(direction)
+
+
 func _ready() -> void:
 	centered = false
 	offset = -FEET * FRAME
