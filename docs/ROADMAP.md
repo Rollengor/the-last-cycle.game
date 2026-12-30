@@ -33,11 +33,9 @@ The isometric view and the Blender renders are replaced by a top-down view in pi
 
 Springlands is complete to the talk with Edward after the Root: three places on painted maps, the boss, the healed region with Nature's Grasp, and CC0 music and sound chosen by the player. The player has played it up to and including step 5 (the maps and the boss) on a PC. The tests walk the main road from a new game to the end.
 
-The gate is still open:
+Gate, 2026-12-30: the player tried the debug APK on a Samsung Galaxy A36 (SM-A366B) and reports a steady 110–120 frames a second, everything working and a comfortable boss fight.
 
-- Quality approval of the whole region, after playing the healing, the sound and the retuned balance.
-- Frame rate on a phone. On the development PC the heaviest scenes take under 5 ms a frame, which says nothing about a phone.
-- The Ancient Root and its nodes are drawn by stand-ins.
+Still drawn by stand-ins: the Ancient Root and its nodes, the townspeople, and the things in the world (see `PLACEHOLDERS.md`).
 
 Balance, from the data and a scripted fight: a regular enemy falls to 3–5 basic hits, the hero survives 6–8 regular hits, and the Root (2600 health) lasts a careful script 70–90 s, so a person should need the targeted 2–4 minutes or a little less.
 
@@ -45,14 +43,13 @@ Balance, from the data and a scripted fight: a regular enemy falls to 3–5 basi
 
 | Decision | Needed by |
 | --- | --- |
-| Frame rate measured on a mid-range Android phone | Before Phase 4a |
 | Mac or macOS runner, and an Apple Developer account | Before Phase 8 |
 | Application ID and publisher name | Before Phase 8 |
 
 ## Main risks
 
 - **Art volume.** 31 animated characters plus about 25 NPCs. Prove the pipeline on the hero, the wolf and one scene first.
-- **Mobile performance is unverified** until it is measured on a phone.
+- **Mobile performance** is measured for Springlands on one phone only; later regions need their own check.
 - **Texture memory.** One region loaded at a time, one atlas set per region, capped frame counts.
 
 ## Noted for later
