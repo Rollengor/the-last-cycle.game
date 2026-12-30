@@ -53,5 +53,13 @@ CROWNS = [(x, y, 30, 28) for x, y in (
 # Nature's Grasp grows a bridge over the creek here, in metres: x, y, width, height.
 ROOTS = [(34, 7.25, 3.2, 1.3)]
 
-THINGS = {"S": [(53, 15)]}
+# Crows in flocks over the stubble, strawmen among plain scarecrows, pumpkins about the farm and
+# the orchard, reapers in the standing wheat, and the bull in the south-eastern field.
+THINGS = {
+    "S": [(53, 15)],
+    "a": [(48, 4), (51, 6), (47, 7), (33, 27), (36, 28), (31, 29), (6, 5), (9, 7)],
+    "q": [(30, 26), (39, 28), (4, 8), (50, 24)], "o": [(34, 24), (42, 26), (28, 29), (10, 3), (53, 21), (47, 26)],
+    "y": [(16, 18), (9, 24), (14, 25), (21, 9), (28, 11)],
+    "z": [(11, 9), (4, 20), (44, 22)], "J": [(48, 28)],
+}
 EXITS = (((54.8, 14, 1.2, 2.5), "crimson_ford", (2.6, 8.6), ""),)

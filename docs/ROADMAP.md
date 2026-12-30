@@ -43,7 +43,7 @@ Balance, from the data and a scripted fight: a regular enemy falls to 3–5 basi
 
 The player approved the plan and painted three maps: the village of Crimson Ford, its fields and orchards, and the Scarecrow King's field. The road from Willowbrook leaves by the east once the Root is beaten; the village's two western roads lead to the fields and to the King.
 
-Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds, then a playthrough up to the boss; (4) the Scarecrow King, the Seal of Memory, Echo Sight, healing; (5) music, chosen by the player; (6) balance, tests, documents and a final playthrough. Step 1 is built.
+Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds, then a playthrough up to the boss; (4) the Scarecrow King, the Seal of Memory, Echo Sight, healing; (5) music, chosen by the player; (6) balance, tests, documents and a final playthrough. Steps 1 and 2 are built.
 
 ## Open decisions
 

@@ -6,6 +6,7 @@ extends Node2D
 ## . grass   , path   ~ water   ^ chasm   = bridge   T tree   Y dead tree   R rock   B bush
 ## W ruin wall   H house   A arch   U altar   G grave   I lantern   F f fence   O barrel   S start
 ## N forest tree   Q well   V tent   k campfire   c crystals of the corruption   K roots that block a way
+## o a scarecrow that is only a scarecrow
 ## C chest   j journal page   i old inscription   # blocked in a painted picture
 ## People, things to gather and enemies are listed below.
 const NPCS: Dictionary[String, StringName] = {
@@ -16,9 +17,10 @@ const GATHER: Dictionary[String, StringName] = {
 }
 const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
+	"a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
 }
 ## Layout characters that the hero cannot stand on.
-const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKk~^#"
+const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKko~^#"
 ## World pixels per pixel of the ground picture.
 const GROUND_SCALE: float = 2.0
 ## Radius of a trunk in a painted picture, in metres.
@@ -308,6 +310,8 @@ func _build_objects() -> void:
 						_add_solid(center, WorldSpace.box_polygon(Vector2(0.2, 1.0)))
 					else:
 						_add_solid(center, WorldSpace.circle_polygon(0.3))
+				"o":
+					_add_scarecrow(center)
 				"Q":
 					_add_solid(center, WorldSpace.circle_polygon(0.46))
 				"R":
@@ -351,6 +355,16 @@ func _build_objects() -> void:
 
 func _add_solid(ground: Vector2, polygon: PackedVector2Array) -> void:
 	entities.add_child(_static_body(ground, polygon, WorldSpace.PHYSICS_SOLID))
+
+
+## Looks just as a strawman does before it wakes.
+func _add_scarecrow(ground: Vector2) -> void:
+	var sprite: SheetSprite = SheetSprite.create(Content.enemies[&"strawman"].sheet_path)
+	sprite.position = WorldSpace.to_screen(ground)
+	entities.add_child(sprite)
+	sprite.face(Vector2.DOWN)
+	sprite.show_frame(&"rise", 0)
+	_add_solid(ground, WorldSpace.circle_polygon(0.3))
 
 
 ## A traced shape, given in ground metres.

@@ -29,7 +29,7 @@ DEFAULTS = {
     "MUSIC": "", "BIRDS": False,
 }
 # Characters that nothing walks through.
-SOLID = "TNYRWHAUGIFfOQiCVcKk~^#"
+SOLID = "TNYRWHAUGIFfOQiCVcKko~^#"
 # Trees keep this many tiles from anything solid, so that enemies can pass between them.
 SPACING = 3
 

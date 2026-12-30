@@ -309,3 +309,18 @@ NPC_BRAN_HEALED,"Iron takes the fire differently today. Softer. Spring, my grand
 NPC_LINA_HEALED,"Lighter cloth, at last. I had it put away and did not know what for.","Нарешті легка тканина. Я берегла її, сама не знаючи для чого."
 NPC_TOM_HEALED,No claw marks by the town this morning. Only deer.,Зранку біля міста жодного сліду кігтів. Самі олені.
 NPC_ROWAN_HEALED,The webs have gone quiet. I can hear birds. Birds!,Павутиння затихло. Я чую птахів. Птахів!
+ENEMY_FIELD_CROW,Field Crow,Польовий ворон
+ENEMY_STRAWMAN,Strawman,Солом'яник
+ENEMY_PUMPKIN_HOPPER,Pumpkin Hopper,Гарбуз-стрибун
+ENEMY_REAPER,Reaper,Жнець
+ENEMY_WICKER_BULL,Wicker Bull,Плетений Бик
+ITEM_CROW_FEATHER,Crow Feather,Вороняче перо
+ITEM_CROW_FEATHER_DESC,"Black, and colder than it should be.","Чорне й холодніше, ніж мало б бути."
+ITEM_OLD_STRAW,Old Straw,Стара солома
+ITEM_OLD_STRAW_DESC,It smells of a harvest long gone.,Пахне давно зібраним урожаєм.
+ITEM_PUMPKIN_SEED,Pumpkin Seed,Гарбузове насіння
+ITEM_PUMPKIN_SEED_DESC,Still warm.,Ще тепле.
+ITEM_RUSTY_BLADE,Rusty Scythe Blade,Іржаве лезо коси
+ITEM_RUSTY_BLADE_DESC,Good iron under the rust.,Під іржею добре залізо.
+ITEM_WICKER_HEART,Wicker Heart,Плетене серце
+ITEM_WICKER_HEART_DESC,Twigs woven round something that still beats.,"Прути, сплетені довкола чогось, що досі б'ється."

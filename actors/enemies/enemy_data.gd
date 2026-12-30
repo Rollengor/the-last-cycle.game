@@ -26,6 +26,12 @@ extends Resource
 ## Used instead when the target is within close_range.
 @export var close_attack: AttackData
 @export var close_range: float = 0.0
+## Struck right after the attack, at where the target is by then.
+@export var follow_up: AttackData
+## Seconds it draws back after striking.
+@export var retreat_time: float = 0.0
+## Its strike is its end: it dies of it, and gives nothing.
+@export var bursts: bool = false
 ## If set, the attack launches this instead of striking.
 @export var shot: SkillData
 @export_group("Death")

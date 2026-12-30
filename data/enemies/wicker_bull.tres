@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/wicker_bull.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/wicker_charge.tres" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/wicker_toss.tres" id="second"]
+
+[resource]
+script = ExtResource("1")
+id = &"wicker_bull"
+name_key = "ENEMY_WICKER_BULL"
+sheet_path = "res://assets/topdown/wicker_bull/wicker_bull"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+close_attack = ExtResource("second")
+bar_height = 74.0
+max_health = 420.0
+radius = 0.75
+experience = 140
+roam_speed = 1.2
+chase_speed = 3.2
+notice_range = 9.0
+forget_range = 16.0
+attack_range = 6.5
+close_range = 2.1
+attack_cooldown = 1.6
+circle_range = 1.9
+respawns = false
+stagger_immunity = 6.0

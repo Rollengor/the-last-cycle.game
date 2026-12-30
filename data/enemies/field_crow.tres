@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/field_crow.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/crow_swoop.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"field_crow"
+name_key = "ENEMY_FIELD_CROW"
+sheet_path = "res://assets/topdown/crow/crow"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 30.0
+max_health = 30.0
+radius = 0.3
+experience = 16
+roam_speed = 2.0
+chase_speed = 5.0
+roam_radius = 3.0
+notice_range = 8.0
+attack_range = 3.4
+attack_cooldown = 1.6
+circle_range = 3.2
+retreat_time = 0.6

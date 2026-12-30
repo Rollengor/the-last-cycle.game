@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"straw_flail"
+windup = 0.7
+active = 0.15
+recovery = 0.6
+aim_lock = 0.3
+shape = 0
+reach = 1.8
+arc_degrees = 130.0
+damage = 22.0
+knockback = 4.0

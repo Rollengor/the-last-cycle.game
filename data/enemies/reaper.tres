@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/reaper.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/scythe_sweep.tres" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/scythe_return.tres" id="second"]
+
+[resource]
+script = ExtResource("1")
+id = &"reaper"
+name_key = "ENEMY_REAPER"
+sheet_path = "res://assets/topdown/reaper/reaper"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+follow_up = ExtResource("second")
+bar_height = 58.0
+max_health = 110.0
+radius = 0.55
+experience = 34
+roam_speed = 0.8
+chase_speed = 2.3
+attack_range = 2.4
+attack_cooldown = 2.0
+circle_range = 2.0
+stagger_immunity = 4.0

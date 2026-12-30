@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/wicker_heart.tres" id="wicker_heart"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="coin"]
+
+[sub_resource type="Resource" id="wicker_heart"]
+script = ExtResource("2")
+item = ExtResource("wicker_heart")
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="coin"]
+script = ExtResource("2")
+item = ExtResource("coin")
+chance = 1.0
+min_count = 80
+max_count = 120
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("wicker_heart"), SubResource("coin")])

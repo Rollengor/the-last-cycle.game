@@ -34,7 +34,7 @@ def shadowed(body):
     return out
 
 
-def write(name, animations, directions=DIRECTIONS):
+def write(name, animations, directions=DIRECTIONS, rotate=False):
     """animations: name -> (fps, loop, frames), the frames square and facing down, anchor in the middle."""
     folder = OUT / name
     folder.mkdir(parents=True, exist_ok=True)
@@ -49,6 +49,8 @@ def write(name, animations, directions=DIRECTIONS):
                 reach = max(reach, c - x0, x1 - c, c - y0, y1 - c)
     size = (reach + 9) * 2
     meta = {"frame": size, "directions": directions, "animations": {}}
+    if rotate:
+        meta["rotate"] = True
     for key, (fps, loop, frames) in animations.items():
         sheet = Image.new("RGBA", (size * len(frames), size * directions))
         for column, views in enumerate(turned[key]):

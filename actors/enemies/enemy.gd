@@ -30,6 +30,7 @@ var _think_left: float = 0.0
 var _cooldown_left: float = 0.0
 var _stagger_immunity_left: float = 0.0
 var _circle_side: float = 1.0
+var _retreat_left: float = 0.0
 
 
 static func create(enemy_data: EnemyData, ground: Vector2) -> Enemy:
@@ -69,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	_cooldown_left = maxf(0.0, _cooldown_left - delta)
 	_stagger_immunity_left = maxf(0.0, _stagger_immunity_left - delta)
 	_think_left -= delta
+	_retreat_left = maxf(0.0, _retreat_left - delta)
 	if _think_left <= 0.0:
 		_think_left = THINK_INTERVAL
 		_think()
@@ -170,6 +172,9 @@ func _chase(delta: float) -> void:
 	var offset: Vector2 = target.ground_position - ground_position
 	var distance: float = offset.length()
 	var toward: Vector2 = offset.normalized()
+	if _retreat_left > 0.0:
+		_walk(-toward, data.chase_speed, delta)
+		return
 	var chosen: AttackData = _choose_attack(distance)
 	if chosen != null and _clear_line and _cooldown_left <= 0.0 and _attackers.size() < MAX_ATTACKERS:
 		_attackers.append(self)
@@ -205,6 +210,9 @@ func _attack(delta: float) -> void:
 	var attack: AttackData = _runner.data
 	if data.shot == null:
 		strike(_runner)
+		if data.bursts and _runner.just_struck:
+			_burst()
+			return
 	elif _runner.just_struck:
 		EventBus.attack_struck.emit(self, attack, _runner.aim)
 		projectiles.fire(data.shot, self, _runner.aim)
@@ -215,8 +223,23 @@ func _attack(delta: float) -> void:
 	sprite.show_frame(attack.animation, _runner.frame())
 	move_ground(_runner.aim * attack.lunge_speed if _runner.active else Vector2.ZERO, delta)
 	if _runner.is_done():
+		if data.follow_up != null and attack != data.follow_up and is_instance_valid(target) and target.is_alive():
+			var again: Vector2 = (target.ground_position - ground_position).normalized()
+			facing = again if again != Vector2.ZERO else facing
+			_runner.start(data.follow_up, facing)
+			return
 		_cooldown_left = data.attack_cooldown * rng.randf_range(0.85, 1.3)
+		_retreat_left = data.retreat_time
 		_enter(State.CHASE)
+
+
+## Gone by its own strike: no one has beaten it, so there is neither experience nor loot.
+func _burst() -> void:
+	EventBus.area_burst.emit(ground_position, _runner.data.reach, Color(1.0, 0.55, 0.15))
+	health = 0.0
+	health_changed.emit(health, max_health)
+	members(team).erase(self)
+	_on_death()
 
 
 func _walk(direction: Vector2, speed: float, delta: float) -> void:

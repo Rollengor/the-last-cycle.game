@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/pumpkin_hopper.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/pumpkin_burst.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"pumpkin_hopper"
+name_key = "ENEMY_PUMPKIN_HOPPER"
+sheet_path = "res://assets/topdown/pumpkin/pumpkin"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 36.0
+max_health = 40.0
+radius = 0.4
+experience = 18
+roam_speed = 1.0
+chase_speed = 3.6
+notice_range = 7.0
+attack_range = 1.3
+attack_cooldown = 1.0
+circle_range = 1.0
+bursts = true

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"scythe_sweep"
+windup = 0.9
+active = 0.15
+recovery = 0.25
+aim_lock = 0.35
+shape = 0
+reach = 2.6
+arc_degrees = 170.0
+damage = 24.0
+knockback = 4.0
