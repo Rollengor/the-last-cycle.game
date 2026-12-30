@@ -5,7 +5,8 @@ extends TestCase
 func test_experience_and_levels() -> void:
 	new_hero()
 	var hero: HeroState = GameState.hero
-	check(Progression.add_experience(hero, 49) == 0 and hero.level == 1, "just short")
+	var first: int = Progression.experience_needed(1)
+	check(Progression.add_experience(hero, first - 1) == 0 and hero.level == 1, "just short")
 	check(Progression.add_experience(hero, 1) == 1 and hero.level == 2 and hero.experience == 0, "level 2")
 	check(hero.attribute_points == 2 and hero.skill_points == 2, "points given")
 	check(Progression.add_experience(hero, 100000) == 14 and hero.level == 16 and hero.experience == 0, "capped at 16")

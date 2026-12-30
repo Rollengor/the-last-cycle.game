@@ -1,0 +1,87 @@
+extends TestCase
+## The main road of Springlands, from a new game to the talk with Edward after the Root, travelling
+## by its exits.
+
+
+func _zone() -> Zone:
+	return tree.current_scene as Zone
+
+
+func _go_through(to: StringName) -> void:
+	for exit: ZoneExit in _zone().data.exits:
+		if exit.zone == to:
+			_zone().player.ground_position = exit.area.get_center()
+	check(await until(func() -> bool: return Travel.busy, 120), "the road to %s is open" % to)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+	check(GameState.hero.zone == to and _zone() != null, "arrived in %s" % to)
+
+
+func _talk(npc: StringName) -> void:
+	EventBus.npc_talked.emit(npc)
+
+
+func _reach(place: StringName) -> void:
+	var at: Vector3 = _zone().data.places[place]
+	_zone().player.ground_position = Vector2(at.x, at.y)
+	await steps(3)
+
+
+func _quest(id: StringName) -> QuestLog.State:
+	return QuestLog.state(GameState.hero, Content.quests[id])
+
+
+func test_from_a_new_game_to_the_end_of_the_region() -> void:
+	new_hero()
+	Travel.go(&"willowbrook", Vector2.ZERO)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+
+	GameState.accept_quest(Content.quests[&"heart_of_the_cycle"])
+	_talk(&"bran")
+	check(_quest(&"heart_of_the_cycle") == QuestLog.State.READY, "Bran was found")
+	GameState.complete_quest(Content.quests[&"heart_of_the_cycle"])
+	GameState.accept_quest(Content.quests[&"the_first_seal"])
+
+	await _go_through(&"old_forest")
+	await _reach(&"root_gate")
+	check(_quest(&"the_first_seal") == QuestLog.State.READY, "the lair was found")
+	await _go_through(&"willowbrook")
+	GameState.complete_quest(Content.quests[&"the_first_seal"])
+	GameState.accept_quest(Content.quests[&"the_ancient_root"])
+
+	await _go_through(&"old_forest")
+	await _go_through(&"root_lair")
+	var world: Zone = _zone()
+	world.player.max_health = 10000.0
+	world.player.health = 10000.0
+	var boss: Boss = null
+	await until(func() -> bool: return not Combatant.members(Combatant.Team.ENEMY).is_empty(), 120)
+	for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY):
+		if enemy is Boss:
+			boss = enemy as Boss
+	check(boss != null, "the Root is at home")
+	if boss != null:
+		world.player.ground_position = boss.ground_position + Vector2(0.0, 5.0)
+		await steps(5)
+		for i: int in 600:
+			if not boss.is_alive():
+				break
+			for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY).duplicate():
+				var hit: HitInfo = HitInfo.new()
+				hit.amount = 500
+				enemy.receive_hit(hit)
+			await tree.physics_frame
+		check(not boss.is_alive(), "the Root is at rest")
+		await steps(120)
+		while world.menus.is_open():
+			world.menus.back()
+		check(_quest(&"the_ancient_root") == QuestLog.State.READY, "Edward waits to hear it")
+		await _go_through(&"old_forest")
+		await _go_through(&"willowbrook")
+		GameState.complete_quest(Content.quests[&"the_ancient_root"])
+		check(_quest(&"the_ancient_root") == QuestLog.State.DONE and _zone().is_healed(), "the region is healed")
+		check(RootCrossing.has_grasp(), "and Nature's Grasp is the hero's")
+	tree.current_scene.queue_free()
+	await tree.process_frame
+	await close()

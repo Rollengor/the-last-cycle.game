@@ -1,5 +1,5 @@
 keys,en,uk
-HUD_PLACEHOLDER,Prototype: placeholder art and sound,Прототип: тимчасові графіка та звук
+HUD_PLACEHOLDER,Prototype: the art is not final,Прототип: графіка ще не остаточна
 HUD_DEAD,You have fallen,Поразка
 HUD_RESTART,Return to town,Повернутися в місто
 HUD_GAINED,+%d %s,+%d  %s

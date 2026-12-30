@@ -29,11 +29,22 @@ The basic graphics and models are settled: models built in code and rendered to 
 
 The isometric view and the Blender renders are replaced by a top-down view in pixel art. Phase 4a continues on it: final places, characters and monsters, drawn one at a time, then the Ancient Root.
 
+## Phase 4a, 2026-12-30
+
+Springlands is complete to the talk with Edward after the Root: three places on painted maps, the boss, the healed region with Nature's Grasp, and CC0 music and sound chosen by the player. The player has played it up to and including step 5 (the maps and the boss) on a PC. The tests walk the main road from a new game to the end.
+
+The gate is still open:
+
+- Quality approval of the whole region, after playing the healing, the sound and the retuned balance.
+- Frame rate on a phone. On the development PC the heaviest scenes take under 5 ms a frame, which says nothing about a phone.
+- The Ancient Root and its nodes are drawn by stand-ins.
+
+Balance, from the data and a scripted fight: a regular enemy falls to 3–5 basic hits, the hero survives 6–8 regular hits, and the Root (2600 health) lasts a careful script 70–90 s, so a person should need the targeted 2–4 minutes or a little less.
+
 ## Open decisions
 
 | Decision | Needed by |
 | --- | --- |
-| Source of music and sound | Before Phase 4a |
 | Frame rate measured on a mid-range Android phone | Before Phase 4a |
 | Mac or macOS runner, and an Apple Developer account | Before Phase 8 |
 | Application ID and publisher name | Before Phase 8 |

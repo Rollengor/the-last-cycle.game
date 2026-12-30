@@ -6,6 +6,8 @@
 script = ExtResource("main")
 id = &"hero"
 base_stats = Dictionary[StringName, float]({&"max_health": 100.0, &"max_mana": 50.0, &"physical_power": 1.0, &"heavy_power": 1.0, &"magic_power": 1.0, &"attack_speed": 1.0, &"crit_chance": 0.0, &"crit_damage": 1.75, &"move_speed": 1.0, &"block": 0.0, &"damage_reduction": 0.0, &"evasion": 0.0, &"mana_cost": 1.0, &"mana_regen": 4.0, &"health_regen": 0.0, &"potion_power": 1.0})
+xp_base = 100
+xp_growth = 100
 block_per_level = 0.005
 strength = Dictionary[StringName, float]({&"physical_power": 0.04, &"heavy_power": 0.02, &"block": 0.005})
 agility = Dictionary[StringName, float]({&"attack_speed": 0.02, &"crit_chance": 0.01, &"block": 0.005})

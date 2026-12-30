@@ -55,6 +55,7 @@ Desktop keys: WASD or arrows to move, J attack, hold K or Space to block, L I O 
 ## Progression targets
 
 - Level 1 to 16. No region should require repeating cleared areas.
+- A level costs 100 experience more than the one before, from 100. Springlands, played through once, gives about 1340: level 4 on the main road, 5 with everything.
 - Experience sources, roughly: 45% quests, 35% enemies, 20% bosses.
 - Four attributes: Strength, Agility, Vitality, Intelligence.
 - Three skill branches (Warrior, Hunter, Mage) with five skills each. A full playthrough unlocks about half.
