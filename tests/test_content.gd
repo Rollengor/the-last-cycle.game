@@ -22,7 +22,7 @@ func test_all_content() -> void:
 
 func _text_keys(resource: Resource) -> PackedStringArray:
 	var keys: PackedStringArray = PackedStringArray()
-	for property: String in ["name_key", "desc_key", "active_line", "text_key"]:
+	for property: String in ["name_key", "desc_key", "active_line", "text_key", "death_words"]:
 		if property in resource and resource.get(property) != "":
 			keys.append(resource.get(property))
 	if resource is QuestData:
@@ -117,6 +117,20 @@ func _check_references(path: String, resource: Resource) -> void:
 		check(Content.items.has((resource as GatherData).item), "%s: unknown item" % path)
 
 
+func _check_boss(path: String, boss: BossData) -> void:
+	check(boss.quest == &"" or Content.quests.has(boss.quest), "%s: unknown quest" % path)
+	check(not boss.phases.is_empty(), "%s: no phases" % path)
+	for phase: BossPhase in boss.phases:
+		check(not phase.moves.is_empty(), "%s: a phase without moves" % path)
+		check(phase.summon_at.is_empty() or Content.enemies.has(phase.summon), "%s: unknown summon" % path)
+		check(not phase.armoured or Content.enemies.has(boss.node), "%s: unknown node" % path)
+		for move: BossMove in phase.moves:
+			if move.kind == BossMove.Kind.SWEEP:
+				check(move.attack != null, "%s: a sweep without an attack" % path)
+			else:
+				check(move.hazard != null and move.hazard.attack != null, "%s: a burst without a hazard" % path)
+
+
 func _check_details(path: String, resource: Resource) -> void:
 	_check_references(path, resource)
 	if resource is AttackData:
@@ -131,15 +145,29 @@ func _check_details(path: String, resource: Resource) -> void:
 			check(entry.item != null and entry.min_count <= entry.max_count, "%s: broken entry" % path)
 	elif resource is EnemyData:
 		var enemy: EnemyData = resource
-		check(enemy.attack != null and enemy.loot != null, "%s: no attack or loot" % path)
-		check(enemy.attack.windup >= 0.45, "%s: warning shorter than the design minimum" % path)
+		check(enemy.loot != null, "%s: no loot" % path)
+		# A boss attacks by its phases, and what cannot move does not attack at all.
+		check(enemy.attack != null or enemy is BossData or enemy.chase_speed == 0.0, "%s: no attack" % path)
+		if enemy is BossData:
+			_check_boss(path, enemy as BossData)
+		var attacks: Array[AttackData] = [enemy.attack, enemy.close_attack]
+		if enemy is BossData:
+			for phase: BossPhase in (enemy as BossData).phases:
+				for move: BossMove in phase.moves:
+					attacks.append(move.attack if move.kind == BossMove.Kind.SWEEP else move.hazard.attack)
+		for warned: AttackData in attacks:
+			check(warned == null or warned.windup >= 0.45, "%s: warning shorter than the design minimum" % path)
 		# Only what it can play: a slow one never runs, an unstoppable one never flinches.
-		var animations: Array[String] = ["idle", "walk", "attack", "death"]
+		var animations: Array[String] = ["idle", "death"]
+		if enemy.chase_speed > 0.0:
+			animations.append("walk")
+		if enemy.attack != null or enemy is BossData:
+			animations.append("attack")
 		if enemy.chase_speed > 2.0:
 			animations.append("run")
 		if not enemy.unstoppable:
 			animations.append("hit")
-		if enemy.wake_range > 0.0:
+		if enemy.wake_range > 0.0 and not enemy is BossData:
 			animations.append("rise")
 		for animation: String in animations:
 			check(ResourceLoader.exists("%s_%s.png" % [enemy.sheet_path, animation]), "%s: missing %s sheet" % [path, animation])

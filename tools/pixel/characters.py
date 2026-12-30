@@ -1,4 +1,4 @@
-"""Draws the sheets of the townspeople, the things lying in the world and the portrait.
+"""Draws the sheets of the townspeople, the Ancient Root, the things lying in the world and the portrait.
 
     python3 tools/pixel/characters.py
 
@@ -138,6 +138,42 @@ def things():
         save(name, draw)
 
 
+def ancient_root():
+    """Stand-ins for the boss and the nodes of its armour, until their models are approved."""
+    bark, wood, glow = (96, 70, 52), (128, 96, 66), (170, 232, 120)
+
+    def root(swing=0.0, sink=0.0):
+        img = Image.new("RGBA", (CANVAS, CANVAS))
+        d = ImageDraw.Draw(img)
+        c, k = CANVAS // 2, 1.0 - sink * 0.5
+        for dx, dy in ((-48, -24), (-52, 14), (-30, 46), (30, 46), (52, 14), (48, -24), (0, -52)):
+            tip = (c + dx * k, c + (dy + (swing if dy > 0 else 0)) * k)
+            d.line([(c, c), tip], fill=(24, 17, 16, 255), width=17)
+            d.line([(c, c), tip], fill=bark + (255,), width=13)
+        r = 34 * k
+        part(img, wood, [("e", [c - r, c - r, c + r, c + r])], 3)
+        if sink < 0.6:
+            for x in (-12, 12):
+                part(img, glow, [("e", [c + x - 5, c + 6, c + x + 5, c + 14])], 1)
+        return img
+
+    write("root", {"idle": (3, True, [root(s) for s in (0, 1, 2, 1)]),
+                   "attack": (8, False, [root(s) for s in (-4, -10, 8, 12, 6, 0)]),
+                   "death": (5, False, [root(0, s / 5) for s in range(6)])}, directions=1)
+
+    def node(pulse, broken=0.0):
+        img = Image.new("RGBA", (CANVAS, CANVAS))
+        c, r = CANVAS // 2, 15 * (1.0 - broken * 0.6)
+        part(img, bark, [("e", [c - r, c - r, c + r, c + r])], 3)
+        q = max(1, (7 + pulse) * (1.0 - broken))
+        part(img, glow, [("e", [c - q, c - q, c + q, c + q])], 1)
+        return img
+
+    frames = [node(p) for p in (0, 1, 2, 1)]
+    write("root_node", {"idle": (5, True, frames), "walk": (5, True, frames), "hit": (10, False, [node(3)]),
+                        "death": (10, False, [node(0, s / 4) for s in range(5)])}, directions=1)
+
+
 def portrait():
     pose = hero.standing(hero.ARMORS["ranger"], hero.pose())
     img = pose["under"]
@@ -148,6 +184,7 @@ def portrait():
 def main():
     townsfolk()
     things()
+    ancient_root()
     portrait()
 
 

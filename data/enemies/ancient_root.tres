@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://actors/bosses/boss_data.gd" id="main"]
+[ext_resource type="Script" path="res://actors/bosses/boss_phase.gd" id="phase"]
+[ext_resource type="Script" path="res://actors/bosses/boss_move.gd" id="move"]
+[ext_resource type="Script" path="res://combat/hazard_data.gd" id="hz"]
+[ext_resource type="Resource" path="res://data/loot/ancient_root.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/root_sweep.tres" id="sweep"]
+[ext_resource type="Resource" path="res://data/attacks/root_eruption.tres" id="burst"]
+
+[sub_resource type="Resource" id="burst"]
+script = ExtResource("hz")
+attack = ExtResource("burst")
+duration = 0.25
+interval = 10.0
+color = Color(1, 0.353, 0.235, 1)
+
+[sub_resource type="Resource" id="a_burst"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("burst")
+count = 3
+gap = 0.6
+pause = 1.6
+
+[sub_resource type="Resource" id="a_sweep"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("sweep")
+pause = 1.4
+
+[sub_resource type="Resource" id="b_burst"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("burst")
+count = 2
+gap = 0.8
+pause = 2.0
+
+[sub_resource type="Resource" id="b_sweep"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("sweep")
+pause = 1.8
+
+[sub_resource type="Resource" id="c_burst"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("burst")
+count = 5
+gap = 0.4
+pause = 1.0
+
+[sub_resource type="Resource" id="c_sweep"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("sweep")
+pause = 0.8
+
+[sub_resource type="Resource" id="c_near"]
+script = ExtResource("move")
+kind = 2
+hazard = SubResource("burst")
+count = 12
+radius = 3.5
+pause = 0.6
+
+[sub_resource type="Resource" id="c_far"]
+script = ExtResource("move")
+kind = 2
+hazard = SubResource("burst")
+count = 20
+radius = 6.0
+pause = 1.2
+
+[sub_resource type="Resource" id="one"]
+script = ExtResource("phase")
+from_health = 1.0
+moves = Array[ExtResource("move")]([SubResource("a_burst"), SubResource("a_sweep")])
+
+[sub_resource type="Resource" id="two"]
+script = ExtResource("phase")
+from_health = 0.66
+moves = Array[ExtResource("move")]([SubResource("b_burst"), SubResource("b_sweep")])
+armoured = true
+summon = &"mushroom_creature"
+summon_at = PackedVector2Array(-4, 4, 4, 4)
+
+[sub_resource type="Resource" id="three"]
+script = ExtResource("phase")
+from_health = 0.33
+moves = Array[ExtResource("move")]([SubResource("c_burst"), SubResource("c_sweep"), SubResource("c_near"), SubResource("c_far")])
+
+[resource]
+script = ExtResource("main")
+id = &"ancient_root"
+name_key = "ENEMY_ANCIENT_ROOT"
+sheet_path = "res://assets/topdown/root/root"
+max_health = 1400.0
+radius = 1.4
+experience = 200
+loot = ExtResource("loot")
+roam_speed = 0.0
+chase_speed = 0.0
+wake_range = 9.0
+forget_range = 20.0
+unstoppable = true
+respawns = false
+quest = &"the_ancient_root"
+phases = Array[ExtResource("phase")]([SubResource("one"), SubResource("two"), SubResource("three")])
+death_words = "ANCIENT_ROOT_WORDS"
+body_radius = 1.0
+node = &"root_node"
+node_at = PackedVector2Array(-6, 3, 6, 3, 0, 8)
+armour = 0.1

@@ -1,0 +1,22 @@
+{
+ "frame": 52,
+ "directions": 1,
+ "animations": {
+  "idle": {
+   "fps": 5,
+   "loop": true
+  },
+  "walk": {
+   "fps": 5,
+   "loop": true
+  },
+  "hit": {
+   "fps": 10,
+   "loop": false
+  },
+  "death": {
+   "fps": 10,
+   "loop": false
+  }
+ }
+}

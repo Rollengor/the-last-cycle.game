@@ -17,6 +17,9 @@ var _mana: ProgressBar
 var _messages: VBoxContainer
 var _experience: ProgressBar
 var _level: Label
+var boss_bar: ProgressBar
+var _boss_name: Label
+var _boss: Boss
 var _menus: Menus
 var _defeat: Control
 
@@ -44,6 +47,7 @@ func _ready() -> void:
 	_messages.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_area.add_child(_messages)
 	_add_notice()
+	_add_boss_bar()
 	_area.add_child(FrameCounter.new())
 	_build_defeat_screen()
 	_player.health_changed.connect(_on_health_changed)
@@ -115,6 +119,42 @@ func _add_notice() -> void:
 	notice.add_theme_color_override(&"font_outline_color", Color.BLACK)
 	_area.add_child(notice)
 	notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 14)
+
+
+## Shown from the moment a boss wakes until it falls. Grey while it is armoured.
+func _add_boss_bar() -> void:
+	boss_bar = _add_bar(Vector2.ZERO, Vector2(440.0, 18.0), Color("c8453b"))
+	boss_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	boss_bar.offset_left = -220.0
+	boss_bar.offset_right = 220.0
+	boss_bar.offset_top = 68.0
+	boss_bar.offset_bottom = 86.0
+	_boss_name = UiTheme.label("", 18)
+	_boss_name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boss_name.add_theme_constant_override(&"outline_size", 7)
+	_boss_name.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	boss_bar.add_child(_boss_name)
+	_boss_name.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_boss_name.offset_top = -30.0
+	boss_bar.hide()
+	EventBus.boss_engaged.connect(_on_boss_engaged)
+
+
+func _on_boss_engaged(boss: Enemy) -> void:
+	_boss = boss as Boss
+	_boss_name.text = boss.data.name_key
+	boss_bar.show()
+
+
+func _process(_delta: float) -> void:
+	if not boss_bar.visible:
+		return
+	if not is_instance_valid(_boss) or not _boss.is_alive():
+		boss_bar.hide()
+		return
+	_fill(boss_bar, _boss.health, _boss.max_health)
+	boss_bar.modulate = Color(0.6, 0.65, 0.7) if _boss.is_armoured() else Color.WHITE
 
 
 func _build_defeat_screen() -> void:

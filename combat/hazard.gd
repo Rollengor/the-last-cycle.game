@@ -56,6 +56,9 @@ func _draw() -> void:
 		return
 	var area: PackedVector2Array = WorldSpace.circle_polygon(data.attack.reach, 24)
 	draw_colored_polygon(area, Color(data.color, alpha))
+	# Like the warning of an attack, it fills as the time runs out.
+	if warming < 1.0:
+		draw_colored_polygon(WorldSpace.circle_polygon(data.attack.reach * maxf(warming, 0.05), 24), Color(data.color, 0.3))
 	area.append(area[0])
 	draw_polyline(area, Color(data.color, warming), 2.5, true)
 

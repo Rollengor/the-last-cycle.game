@@ -18,3 +18,4 @@ signal dialogue_requested(npc: NpcData)
 signal reading_requested(find: FindData)
 signal notice(text: String)
 signal before_save
+signal boss_engaged(boss: Enemy)

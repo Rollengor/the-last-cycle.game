@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="t"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="e"]
+[ext_resource type="Resource" path="res://data/items/root_core.tres" id="root_core"]
+[ext_resource type="Resource" path="res://data/items/living_wood.tres" id="living_wood"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="coin"]
+
+[sub_resource type="Resource" id="root_core_"]
+script = ExtResource("e")
+item = ExtResource("root_core")
+chance = 1.0
+min_count = 2
+max_count = 2
+
+[sub_resource type="Resource" id="living_wood_"]
+script = ExtResource("e")
+item = ExtResource("living_wood")
+chance = 1.0
+min_count = 6
+max_count = 6
+
+[sub_resource type="Resource" id="coin_"]
+script = ExtResource("e")
+item = ExtResource("coin")
+chance = 1.0
+min_count = 80
+max_count = 80
+
+[resource]
+script = ExtResource("t")
+entries = Array[ExtResource("e")]([SubResource("root_core_"), SubResource("living_wood_"), SubResource("coin_")])

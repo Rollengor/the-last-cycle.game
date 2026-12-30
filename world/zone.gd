@@ -15,7 +15,7 @@ const GATHER: Dictionary[String, StringName] = {
 	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
 }
 const ENEMIES: Dictionary[String, StringName] = {
-	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart",
+	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
 }
 ## Layout characters that the hero cannot stand on.
 const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKk~^#"
@@ -171,10 +171,18 @@ func retreat() -> StringName:
 	return data.id if data.retreat == &"" else data.retreat
 
 
+## True for a boss that the hero has already beaten.
+func _is_defeated(id: StringName) -> bool:
+	var boss: BossData = Content.enemies[id] as BossData
+	return boss != null and GameState.hero.flags.get(boss.flag(), false)
+
+
 func spawn_enemy(id: StringName, ground: Vector2) -> Enemy:
 	var enemy: Enemy = Enemy.create(Content.enemies[id], ground)
 	enemy.projectiles = projectiles
 	enemy.hazards = hazards
+	if enemy is Boss:
+		(enemy as Boss).summon = spawn_enemy
 	entities.add_child(enemy)
 	return enemy
 
@@ -262,7 +270,7 @@ func _build_objects() -> void:
 						_add_solid(center, WorldSpace.circle_polygon(0.35))
 					elif GATHER.has(other):
 						entities.add_child(GatherNode.create(Content.gathers[GATHER[other]], center, data.id))
-					elif ENEMIES.has(other):
+					elif ENEMIES.has(other) and not _is_defeated(ENEMIES[other]):
 						var spawn: Spawn = Spawn.new()
 						spawn.id = ENEMIES[other]
 						spawn.ground = center

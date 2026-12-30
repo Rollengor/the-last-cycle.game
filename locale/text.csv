@@ -283,3 +283,14 @@ PROMPT_OPEN,Open,Відкрити
 PROMPT_READ,Read,Читати
 MENU_MAP,Map,Карта
 JOURNAL_WRITINGS,Pages and inscriptions,Сторінки та написи
+ENEMY_ANCIENT_ROOT,Ancient Root,Прадавній Корінь
+ENEMY_ROOT_NODE,Armour node,Вузол броні
+NOTICE_ROOT_ARMOUR,Bark closes over it. Break the three nodes!,Його вкрила кора. Зруйнуйте три вузли!
+ANCIENT_ROOT_WORDS,We did not betray the world... we only obeyed.,Ми не зраджували світ… ми лише виконували наказ.
+QUEST_THE_ANCIENT_ROOT,The Ancient Root,Прадавній Корінь
+QUEST_THE_ANCIENT_ROOT_DESC,Edward asks you to end the suffering in the lair.,Едвард просить покласти край стражданням у лігві.
+QUEST_THE_ANCIENT_ROOT_GOAL0,Defeat the Ancient Root,Здолати Прадавній Корінь
+QUEST_THE_ANCIENT_ROOT_OFFER0,You saw it. Nothing in this valley will heal while it suffers like that.,"Тепер ти це бачиш. Ніщо в долині не одужає, поки воно так страждає."
+QUEST_THE_ANCIENT_ROOT_OFFER1,"Go back and put it to rest. Watch the ground, and do not stand still.",Повернися й подаруй йому спокій. Дивися під ноги й не стій на місці.
+QUEST_THE_ANCIENT_ROOT_ACTIVE,The lair is past the old gate. Take potions.,Лігво за старою брамою. Візьми зілля.
+QUEST_THE_ANCIENT_ROOT_DONE0,It said that? Then someone gave the order. We will have to learn who.,"Воно так сказало? Отже, хтось віддав наказ. Нам доведеться дізнатися хто."

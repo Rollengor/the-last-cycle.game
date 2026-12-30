@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="main"]
+[ext_resource type="Resource" path="res://data/loot/root_node.tres" id="loot"]
+
+[resource]
+script = ExtResource("main")
+id = &"root_node"
+name_key = "ENEMY_ROOT_NODE"
+sheet_path = "res://assets/topdown/root_node/root_node"
+bar_height = 34.0
+max_health = 45.0
+radius = 0.5
+experience = 0
+loot = ExtResource("loot")
+roam_speed = 0.0
+chase_speed = 0.0
+roam_radius = 0.0
+notice_range = 0.0
+forget_range = 40.0
+circle_range = 0.0
+unstoppable = true
+respawns = false

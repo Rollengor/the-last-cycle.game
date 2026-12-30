@@ -72,7 +72,13 @@ A region is a few zones. Only one is loaded at a time.
 - Chests, journal pages and inscriptions are `FindData` in `data/finds/`; a zone's plan says where each one lies (`FINDS`). What was found is a flag in `HeroState`.
 - The minimap and the map are the zone's ground picture made small (`MapView`).
 
+## Bosses
+
+- `BossData` is an `EnemyData` with phases. A phase has a share of health at which it starts, the moves it repeats (a sweep, bursts under the hero, a ring of bursts), and what grows when it begins. `actors/bosses/boss.gd` runs all of them, so a new boss is mostly data.
+- Bursts are ordinary `Hazard` patches, which warn before they bite.
+- While a node stands, little damage passes. One blow cannot carry past the next phase.
+- A boss sleeps until its quest is accepted, and its defeat is a flag in `HeroState`, so it does not return.
+
 ## Planned for later phases
 
-- **Bosses** share a phase runner driven by data. Only unique attacks get a script.
 - A world map, once there is a second region.

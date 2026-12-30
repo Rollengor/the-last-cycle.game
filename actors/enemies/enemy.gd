@@ -33,7 +33,7 @@ var _circle_side: float = 1.0
 
 
 static func create(enemy_data: EnemyData, ground: Vector2) -> Enemy:
-	var enemy: Enemy = Enemy.new()
+	var enemy: Enemy = Boss.new() if enemy_data is BossData else Enemy.new()
 	enemy.data = enemy_data
 	enemy.health = enemy_data.max_health
 	enemy.ground_position = ground
@@ -49,8 +49,10 @@ func _ready() -> void:
 	_think_left = rng.randf() * THINK_INTERVAL
 	_telegraph = Telegraph.new()
 	add_child(_telegraph)
-	add_child(EnemyHealthBar.new(self))
-	if data.wake_range > 0.0:
+	# A boss has its bar at the top of the screen.
+	if not data is BossData:
+		add_child(EnemyHealthBar.new(self))
+	if data.wake_range > 0.0 and not data is BossData:
 		state = State.DORMANT
 		facing = Vector2.DOWN
 		sprite.face(facing)
