@@ -40,6 +40,18 @@ def oval(x, y, rx, ry=None, points=12):
     return [(round(x + math.cos(math.tau * i / points) * rx), round(y + math.sin(math.tau * i / points) * ry)) for i in range(points)]
 
 
+def line(points, half=7):
+    """A wall or fence along the points, as one shape to a stretch."""
+    shapes = []
+    for (ax, ay), (bx, by) in zip(points, points[1:]):
+        length = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / length, (by - ay) / length
+        # A little past both ends, so that stretches meet without a gap.
+        a, b = (ax - ux * half, ay - uy * half), (bx + ux * half, by + uy * half)
+        shapes.append([(round(x - uy * s), round(y + ux * s)) for (x, y), s in ((a, half), (b, half), (b, -half), (a, -half))])
+    return shapes
+
+
 def picture(zone):
     return pixelate(Image.open(HERE / "source" / (zone + ".jpg")).convert("RGB"))
 

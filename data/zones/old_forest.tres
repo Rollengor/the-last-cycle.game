@@ -9,6 +9,7 @@ area = Rect2(17, 0, 3, 1.2)
 zone = &"willowbrook"
 arrival = Vector2(19.8, 28.5)
 quest = &""
+flag = &""
 
 [sub_resource type="Resource" id="exit1"]
 script = ExtResource("exit")
@@ -16,6 +17,7 @@ area = Rect2(18.5, 29.8, 3, 1.2)
 zone = &"root_lair"
 arrival = Vector2(18.5, 2.8)
 quest = &"the_first_seal"
+flag = &""
 
 [resource]
 script = ExtResource("main")

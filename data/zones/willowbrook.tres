@@ -9,6 +9,15 @@ area = Rect2(18.5, 29.8, 3, 1.2)
 zone = &"old_forest"
 arrival = Vector2(18.5, 2.5)
 quest = &"the_first_seal"
+flag = &""
+
+[sub_resource type="Resource" id="exit1"]
+script = ExtResource("exit")
+area = Rect2(54.8, 19.6, 1.2, 2.2)
+zone = &"crimson_ford"
+arrival = Vector2(42.5, 2.6)
+quest = &""
+flag = &"defeated_ancient_root"
 
 [resource]
 script = ExtResource("main")
@@ -29,7 +38,7 @@ peaceful = true
 blooms = Array[Vector3]([Vector3(32.92, 4.58, 1.67), Vector3(27.08, 13.75, 1.08), Vector3(22.5, 13.75, 1.25), Vector3(31.67, 13.75, 1.25), Vector3(41.25, 8.75, 1.42), Vector3(18.33, 10.42, 1.08), Vector3(10.83, 19.58, 1.25), Vector3(3.33, 23.75, 1.25), Vector3(37.5, 29.17, 1.5), Vector3(50.42, 25.83, 1.42), Vector3(23.33, 20.83, 0.92), Vector3(46.67, 11.67, 1.25)])
 safe_area = Rect2(11, 15, 34, 14)
 places = Dictionary[StringName, Vector3]({&"wolf_clearing": Vector3(46, 7, 4.5)})
-exits = Array[ExtResource("exit")]([SubResource("exit0")])
+exits = Array[ExtResource("exit")]([SubResource("exit0"), SubResource("exit1")])
 finds = Dictionary[Vector2i, StringName]({Vector2i(33, 4): &"grove_chest"})
 retreat = &""
 respawn = 90.0

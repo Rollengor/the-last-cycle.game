@@ -8,7 +8,9 @@ extends Resource
 @export var arrival: Vector2
 ## Closed until this quest has been accepted. Empty means always open.
 @export var quest: StringName
+## Closed until the hero has this flag, such as a defeated boss. Empty means no such condition.
+@export var flag: StringName
 
 
 func is_open(hero: HeroState) -> bool:
-	return quest == &"" or hero.quests.has(quest)
+	return (quest == &"" or hero.quests.has(quest)) and (flag == &"" or hero.flags.get(flag, false))

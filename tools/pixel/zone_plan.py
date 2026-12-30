@@ -189,10 +189,11 @@ class Plan:
         lines = ['[gd_resource type="Resource" script_class="ZoneData" format=3]', "",
                  '[ext_resource type="Script" path="res://world/zone_data.gd" id="main"]',
                  '[ext_resource type="Script" path="res://world/zone_exit.gd" id="exit"]', ""]
-        for i, (area, zone, arrival, quest) in enumerate(self.EXITS):
+        for i, (area, zone, arrival, quest, *flag) in enumerate(self.EXITS):
             lines += ['[sub_resource type="Resource" id="exit%d"]' % i, 'script = ExtResource("exit")',
                       "area = Rect2(%g, %g, %g, %g)" % tuple(area), 'zone = &"%s"' % zone,
-                      "arrival = Vector2(%g, %g)" % tuple(arrival), 'quest = &"%s"' % quest, ""]
+                      "arrival = Vector2(%g, %g)" % tuple(arrival), 'quest = &"%s"' % quest,
+                      'flag = &"%s"' % (flag[0] if flag else ""), ""]
         lines += [
             "[resource]", 'script = ExtResource("main")', 'id = &"%s"' % self.id, 'name_key = "%s"' % self.NAME_KEY,
             "layout = PackedStringArray(%s)" % ", ".join('"%s"' % row for row in layout),

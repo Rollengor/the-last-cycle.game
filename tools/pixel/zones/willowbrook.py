@@ -75,5 +75,9 @@ THINGS = {
 SAFE = (11, 15, 34, 14)
 FINDS = {(33, 4): "grove_chest"}
 PLACES = {"wolf_clearing": (46, 7, 4.5)}
-# The road south leaves the bottom of the picture.
-EXITS = (((18.5, 29.8, 3, 1.2), "old_forest", (18.5, 2.5), "the_first_seal"),)
+# The road south leaves the bottom of the picture; the road east, past the tents, opens once the
+# Root is at rest.
+EXITS = (
+    ((18.5, 29.8, 3, 1.2), "old_forest", (18.5, 2.5), "the_first_seal"),
+    ((54.8, 19.6, 1.2, 2.2), "crimson_ford", (42.5, 2.6), "", "defeated_ancient_root"),
+)
