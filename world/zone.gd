@@ -11,9 +11,11 @@ extends Node2D
 ## People, things to gather and enemies are listed below.
 const NPCS: Dictionary[String, StringName] = {
 	"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom", "h": &"rowan",
+	"1": &"marta", "2": &"osric", "3": &"hanna", "4": &"pete", "5": &"nell",
 }
 const GATHER: Dictionary[String, StringName] = {
 	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
+	"6": &"melody_verse", "7": &"name_ribbon",
 }
 const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",

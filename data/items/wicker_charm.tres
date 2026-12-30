@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/hunters_charm.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"wicker_charm"
+name_key = "ITEM_WICKER_CHARM"
+desc_key = "ITEM_WICKER_CHARM_DESC"
+icon = ExtResource("icon")
+category = 2
+rarity = 3
+price = 240
+required_level = 5
+modifiers = Dictionary[StringName, float]({&"max_health": 30.0, &"crit_damage": 0.2})
+set_id = &"harvest"

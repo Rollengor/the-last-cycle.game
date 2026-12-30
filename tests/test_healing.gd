@@ -91,7 +91,9 @@ func test_a_healed_town_is_left_in_peace() -> void:
 
 func test_people_speak_of_the_spring() -> void:
 	new_hero()
-	for npc: NpcData in Content.npcs.values():
+	# The people of Springlands; the Ford waits for its own keeper to fall.
+	for id: StringName in [&"edward", &"mira", &"bran", &"lina", &"tom", &"rowan"]:
+		var npc: NpcData = Content.npcs[id]
 		var before: PackedStringArray = DialogueScreen.greeting(npc)
 		GameState.hero.flags[WON] = true
 		var after: PackedStringArray = DialogueScreen.greeting(npc)

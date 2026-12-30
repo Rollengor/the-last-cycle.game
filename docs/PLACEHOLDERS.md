@@ -9,6 +9,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `zones/willowbrook.png`, `old_forest.png`, `root_lair.png` | The painted maps in `tools/pixel/source/`, pixelated. Collision traced by hand in `tools/pixel/zones/` | Under review |
 | `zones/crimson_ford.png`, `crimson_fields.png`, `scarecrow_field.png` | The painted maps of Crimsonlands, traced the same way | Under review; empty for now |
 | `crow/`, `strawman/`, `pumpkin/`, `reaper/`, `wicker_bull/` | The enemies of Crimsonlands, drawn by `autumn.py` | Stand-ins; models at the end |
+| `npc/marta`, `osric`, `hanna`, `pete`, `nell`; `world/note.png`, `ribbon.png` | The people of Crimson Ford, a verse of the melody, a ribbon | Stand-ins; their items reuse the older icons |
 | `zones/test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Only the tests use it |
 | `hero/` | The art kit's ranger in layers. The knight armor, flame sword and heater shield try out the layers | Under review; no heavy, skill, interact or hit animation (he swings or stands instead) |
 | `root/`, `root_node/` | The Ancient Root and the nodes of its armour, drawn flat by `tools/pixel/characters.py` | Stand-ins until the model is approved |

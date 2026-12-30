@@ -25,5 +25,6 @@ WATER = []
 CROWNS = []
 LIGHTS = []
 
-THINGS = {"S": [(53, 16)]}
+THINGS = {"S": [(53, 16)], "j": [(48, 16)], "i": [(39, 18)]}
+FINDS = {(48, 16): "page_road", (39, 18): "inscription_ring"}
 EXITS = (((54.8, 14.5, 1.2, 3), "crimson_ford", (2.6, 20.6), ""),)

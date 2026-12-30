@@ -73,7 +73,10 @@ def squared(img, anchor):
 def townsfolk():
     for name, cloak, body in (("bran", (96, 70, 54), (110, 84, 60)), ("edward", (70, 72, 112), (92, 84, 96)),
                               ("lina", (140, 82, 96), (128, 104, 78)), ("mira", (104, 116, 62), (120, 92, 70)),
-                              ("tom", (146, 112, 54), (100, 80, 62))):
+                              ("tom", (146, 112, 54), (100, 80, 62)),
+                              ("marta", (112, 70, 96), (150, 120, 96)), ("osric", (74, 74, 82), (120, 70, 50)),
+                              ("hanna", (84, 110, 96), (140, 108, 76)), ("pete", (176, 164, 136), (110, 90, 66)),
+                              ("nell", (176, 86, 56), (150, 126, 92))):
         colors = {"cloak": cloak, "body": body, "boot": hero.BOOT, "trim": None}
         frames = []
         for bob in (0, .6, 1.2, .6):
@@ -135,7 +138,19 @@ def things():
         for y in (13, 18, 23):
             d.line([(11, y), (21, y)], fill=(120, 200, 230, 255))
 
-    for name, draw in (("shard", shard), ("spores", spores), ("web", web), ("branch", branch), ("root", root),
+    def note(img, d):
+        for r, alpha in ((13, 40), (9, 80)):
+            d.ellipse([16 - r, 16 - r, 16 + r, 16 + r], fill=(255, 224, 140, alpha))
+        part(img, (240, 200, 96), [("e", [7, 19, 15, 26])])
+        d.line([(14, 22), (14, 6), (23, 9), (23, 14)], fill=(60, 40, 20, 255), width=4)
+        d.line([(14, 22), (14, 6), (23, 9), (23, 14)], fill=(240, 200, 96, 255), width=2)
+
+    def ribbon(img, d):
+        part(img, (176, 52, 48), [("p", [(5, 14), (27, 9), (28, 14), (6, 19)])])
+        part(img, (176, 52, 48), [("p", [(14, 16), (9, 27), (14, 27), (18, 16)])])
+        d.line([(9, 16), (23, 13)], fill=(240, 226, 200, 255))
+
+    for name, draw in (("note", note), ("ribbon", ribbon), ("shard", shard), ("spores", spores), ("web", web), ("branch", branch), ("root", root),
                        ("chest0", chest(False)), ("chest1", chest(True)), ("journal", journal), ("stone", stone)):
         save(name, draw)
 

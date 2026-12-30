@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 0
+target = &"field_crow"
+count = 6
+text_key = "QUEST_CROWS_AT_THE_MILL_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"crows_at_the_mill"
+name_key = "QUEST_CROWS_AT_THE_MILL"
+desc_key = "QUEST_CROWS_AT_THE_MILL_DESC"
+category = 1
+giver = &"pete"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 200
+coins = 80
+items = Dictionary[StringName, int]({})
+offer_lines = PackedStringArray("QUEST_CROWS_AT_THE_MILL_OFFER0", "QUEST_CROWS_AT_THE_MILL_OFFER1")
+active_line = "QUEST_CROWS_AT_THE_MILL_ACTIVE"
+done_lines = PackedStringArray("QUEST_CROWS_AT_THE_MILL_DONE0")

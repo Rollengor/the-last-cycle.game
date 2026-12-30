@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SetData" format=3]
+
+[ext_resource type="Script" path="res://systems/set_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"harvest"
+name_key = "SET_HARVEST"
+pieces = 2
+modifiers = Dictionary[StringName, float]({&"crit_chance": 0.05})

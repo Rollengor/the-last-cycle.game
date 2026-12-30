@@ -186,7 +186,7 @@ SKILLS_SELECT,Choose a skill.,Оберіть навичку.
 BRANCH_WARRIOR,Warrior,Воїн
 BRANCH_HUNTER,Hunter,Мисливець
 BRANCH_MAGE,Mage,Маг
-JOURNAL_EMPTY,No quests yet. Talk to people in Willowbrook.,Квестів поки немає. Поговоріть із жителями Віллоубрука.
+JOURNAL_EMPTY,No quests yet. Talk to the townspeople.,Квестів поки немає. Поговоріть із жителями.
 JOURNAL_ACTIVE,Active,Активні
 JOURNAL_DONE,Completed,Виконані
 JOURNAL_RETURN,Return to %s,Здати квест: %s
@@ -324,3 +324,85 @@ ITEM_RUSTY_BLADE,Rusty Scythe Blade,Іржаве лезо коси
 ITEM_RUSTY_BLADE_DESC,Good iron under the rust.,Під іржею добре залізо.
 ITEM_WICKER_HEART,Wicker Heart,Плетене серце
 ITEM_WICKER_HEART_DESC,Twigs woven round something that still beats.,"Прути, сплетені довкола чогось, що досі б'ється."
+NPC_MARTA,Marta,Марта
+NPC_MARTA_HELLO,"Good morning, stranger. It is the same good morning as yesterday, I think.","Доброго ранку, мандрівнику. Здається, такого самого доброго ранку, як і вчора."
+NPC_MARTA_AFTER_HARVEST_WITHOUT_END,"I wrote your name on my sleeve, so that I will know you tomorrow.","Я записала твоє ім'я на рукаві, щоб завтра тебе впізнати."
+NPC_MARTA_AFTER_THREE_VERSES,"The whole song, after all this time. He will not like that we have it.","Уся пісня, після стількох часів. Йому не сподобається, що вона в нас."
+NPC_OSRIC,Osric,Озрік
+NPC_OSRIC_HELLO,Every night the edge goes dull again. Every morning I sharpen it. Why?,Щоночі лезо знову тупиться. Щоранку я його гострю. Навіщо?
+NPC_OSRIC_AFTER_HARVEST_WITHOUT_END,Smith. I am the smith. Good to have it said aloud.,"Коваль. Я коваль. Добре, коли це сказано вголос."
+NPC_OSRIC_AFTER_LAST_HARVEST,No scythes singing in the wheat tonight. I slept.,Сьогодні коси не співали в пшениці. Я виспався.
+NPC_HANNA,Hanna,Ганна
+NPC_HANNA_HELLO,"I pick the same herb from the same stem. Still, it works. Take some.",Я зриваю ту саму траву з того самого стебла. А діє все одно. Бери.
+NPC_HANNA_AFTER_HARVEST_WITHOUT_END,My mother taught me these. I almost had her face just now.,Цьому мене навчила мати. Щойно я майже згадала її обличчя.
+NPC_PETE,Pete,Петро
+NPC_PETE_HELLO,"The wheel turns, the stones turn, and the sack is empty again by dawn.","Колесо крутиться, жорна крутяться, а на світанку мішок знову порожній."
+NPC_PETE_AFTER_CROWS_AT_THE_MILL,Quiet roof. You can hear the water. I had forgotten it made a sound.,"Тихий дах. Чути воду. Я й забув, що вона шумить."
+NPC_NELL,Nell,Нелл
+NPC_NELL_HELLO,"Hm, hm-hm, hmm... The man in the field taught me. I only have the start.","Мм, м-мм, ммм... Мене навчив чоловік у полі. Я знаю тільки початок."
+NPC_NELL_AFTER_THE_LOST_NAME,"Ada. Gran Ada. I say it every night, so it stays.","Ада. Бабуся Ада. Я повторюю це щовечора, щоб не загубилося."
+QUEST_HARVEST_WITHOUT_END,The Harvest Without End,Жнива без кінця
+QUEST_HARVEST_WITHOUT_END_DESC,The people of Crimson Ford forget their names. Speak with those who still answer.,"Жителі Багряного Броду забувають свої імена. Поговоріть із тими, хто ще відгукується."
+QUEST_HARVEST_WITHOUT_END_GOAL0,Speak with the smith,Поговорити з ковалем
+QUEST_HARVEST_WITHOUT_END_GOAL1,Speak with the herbalist,Поговорити з травницею
+QUEST_HARVEST_WITHOUT_END_GOAL2,Speak with the miller,Поговорити з мірошником
+QUEST_HARVEST_WITHOUT_END_OFFER0,We bring the harvest in. We sleep. It stands in the field again. How long? I cannot say.,Ми збираємо врожай. Лягаємо спати. А він знову стоїть у полі. Скільки це триває? Не скажу.
+QUEST_HARVEST_WITHOUT_END_OFFER1,Go to my neighbours. Ask them who they are. I want to know how much we have left.,"Піди до моїх сусідів. Спитай, хто вони. Хочу знати, скільки в нас ще лишилося."
+QUEST_HARVEST_WITHOUT_END_ACTIVE,"The smithy and the mill by the river, and Hanna by the north house.","Кузня й млин біля річки, а Ганна біля північної хати."
+QUEST_HARVEST_WITHOUT_END_DONE0,They could still tell you? Then it is not too late.,Вони ще змогли відповісти? Тоді не все втрачено.
+QUEST_HARVEST_WITHOUT_END_DONE1,"It is the song. Whoever hums it in the fields, forgetting comes with it.","Це все пісня. Хтось наспівує її в полях, і разом із нею приходить забуття."
+QUEST_THREE_VERSES,Three Verses,Три куплети
+QUEST_THREE_VERSES_DESC,The song that brings forgetting lies broken in the fields. Gather its three parts.,"Пісня, що приносить забуття, лежить у полях уламками. Зберіть три її частини."
+QUEST_THREE_VERSES_GOAL0,Verses of the melody,Куплети мелодії
+QUEST_THREE_VERSES_OFFER0,"Old songs leave things behind: a shine on the stubble, a note that will not fade.","Старі пісні лишають по собі сліди: відблиск на стерні, ноту, що не згасає."
+QUEST_THREE_VERSES_OFFER1,"Three verses. Find them in the fields and the orchards, west of the town.","Три куплети. Знайди їх у полях і садах, на захід від містечка."
+QUEST_THREE_VERSES_ACTIVE,The upper road west leads to the fields. Look at their far corners.,Верхня дорога на захід веде в поля. Шукай у дальніх кутках.
+QUEST_THREE_VERSES_DONE0,"I know it now. It is a song for letting the year go. Someone is singing it wrong, over and over.","Тепер я знаю. Це пісня про те, як відпускати рік. Хтось співає її неправильно, знову й знову."
+QUEST_THREE_VERSES_DONE1,"The Scarecrow King. He stands in the ringed field, down the lower road. Make ready before you go.","Король Опудал. Він стоїть у полі, обнесеному мотуззям, за нижньою дорогою. Приготуйся, перш ніж іти."
+QUEST_CROWS_AT_THE_MILL,Crows at the Mill,Ворони біля млина
+QUEST_CROWS_AT_THE_MILL_DESC,Crows from the fields strip the grain before Pete can grind it.,"Польові ворони видзьобують зерно, перш ніж Петро встигає його змолоти."
+QUEST_CROWS_AT_THE_MILL_GOAL0,Field crows,Польові ворони
+QUEST_CROWS_AT_THE_MILL_OFFER0,"Crows. The same crows, I would swear it. They take the grain off the cart.","Ворони. Присягаюся, ті самі. Тягнуть зерно просто з воза."
+QUEST_CROWS_AT_THE_MILL_OFFER1,"Thin them out in the fields, would you?","Проріди їх у полях, гаразд?"
+QUEST_CROWS_AT_THE_MILL_ACTIVE,They flock over the stubble. They swoop and draw back: catch them as they land.,"Вони кружляють над стернею. Пікірують і відскакують: лови, коли сідають."
+QUEST_CROWS_AT_THE_MILL_DONE0,"Fewer wings on the roof. Here, the last coins I did not forget about.","Менше крил на даху. Тримай, останні монети, про які я не забув."
+QUEST_THE_LOST_NAME,The Lost Name,Загублене ім'я
+QUEST_THE_LOST_NAME_DESC,"Nell has forgotten her grandmother's name. It was stitched on a ribbon, left at the old farm.","Нелл забула, як звати її бабусю. Ім'я було вишите на стрічці, що лишилася на старій фермі."
+QUEST_THE_LOST_NAME_GOAL0,The stitched ribbon,Вишита стрічка
+QUEST_THE_LOST_NAME_OFFER0,Gran had a ribbon with her name on it. I cannot remember the name. Isn't that silly?,"У бабусі була стрічка з її іменем. А я не пам'ятаю, яке воно. Дурниця, правда?"
+QUEST_THE_LOST_NAME_OFFER1,"It is at our old farm, past the broken walls.","Вона на нашій старій фермі, за розваленими мурами."
+QUEST_THE_LOST_NAME_ACTIVE,"Across the little bridge in the fields, where the roof fell in.","За місточком у полях, там, де провалився дах."
+QUEST_THE_LOST_NAME_DONE0,A... da. Ada! Thank you. Thank you.,А... да. Ада! Дякую. Дякую.
+QUEST_LAST_HARVEST,The Last Harvest,Останні жнива
+QUEST_LAST_HARVEST_DESC,"The reapers still swing in the wheat, though nothing is left to cut.","Жниці досі махають косами в пшениці, хоч жати вже нічого."
+QUEST_LAST_HARVEST_GOAL0,Reapers,Жниці
+QUEST_LAST_HARVEST_OFFER0,Those were my scythes. I made them for people. Look what swings them now.,"То мої коси. Я кував їх для людей. Глянь, хто тепер ними махає."
+QUEST_LAST_HARVEST_OFFER1,"Lay three of them down. Watch the second stroke, it comes straight back.","Поклади трьох. Стережися другого удару, коса одразу йде назад."
+QUEST_LAST_HARVEST_ACTIVE,In the standing wheat and by the old farm.,У нескошеній пшениці та біля старої ферми.
+QUEST_LAST_HARVEST_DONE0,Good. Take a blade back. Bring me two more and I can make something of them.,"Добре. Забери одне лезо. Принеси ще два, і я щось із них викую."
+NPC_EDWARD_ROAD_EAST,"East of the tents the road is open again. A village lies past it, Crimson Ford. I think I knew someone there.","Дорога на схід за наметами знову відкрита. Там село, Багряний Брід. Здається, я когось там знав."
+ITEM_MELODY_FRAGMENT,Verse of the Melody,Куплет мелодії
+ITEM_MELODY_FRAGMENT_DESC,It hums when held close.,"Тихо гуде, якщо піднести до вуха."
+ITEM_NAME_RIBBON,Stitched Ribbon,Вишита стрічка
+ITEM_NAME_RIBBON_DESC,A name in red thread.,"Ім'я, вишите червоною ниткою."
+ITEM_BANDED_SHIELD,Banded Shield,Окутий щит
+ITEM_BANDED_SHIELD_DESC,Oak under three iron bands.,Дуб під трьома залізними смугами.
+ITEM_FORD_SWORD,Ford Sword,Меч із Броду
+ITEM_FORD_SWORD_DESC,"Osric forged it, and remembers doing it.","Озрік викував його і пам'ятає, як кував."
+ITEM_REAPER_BLADE,Reaper's Blade,Клинок жниця
+ITEM_REAPER_BLADE_DESC,"A scythe blade, straightened into a sword.","Лезо коси, випрямлене в меч."
+ITEM_HARVEST_COAT,Harvest Coat,Жнивна свита
+ITEM_HARVEST_COAT_DESC,"Padded with straw, stitched with black feathers.","Підбита соломою, обшита чорним пір'ям."
+ITEM_WICKER_CHARM,Wicker Charm,Плетений оберіг
+ITEM_WICKER_CHARM_DESC,The heart inside beats slowly.,Серце всередині б'ється поволі.
+SET_HARVEST,Harvest set (2): +5% critical chance,Жнивний комплект (2): +5% шансу критичного удару
+FIND_PAGE_FORD,A Guardian's page: the miller's bread,Сторінка Вартового: хліб мірошника
+FIND_PAGE_FORD_TEXT,"The miller gave me the first loaf of the year. It will be gone by evening, he said, so eat it slowly. I think he understands the Cycle better than the four of us.","Мірошник дав мені перший буханець року. «До вечора його не стане, тож їж поволі», сказав він. Здається, він розуміє Цикл краще за нас чотирьох."
+FIND_PAGE_FIELDS,A Guardian's page: the keeper of memory,Сторінка Вартового: охоронець пам'яті
+FIND_PAGE_FIELDS_TEXT,"I set a man of straw to watch the fields and gave him the song, so that he would know when to let the harvest go. He asked what he should do if no one came to relieve him. I told him to keep singing.","Я поставив солом'яну людину пильнувати поля й дав їй пісню, щоб вона знала, коли відпускати жнива. Вона спитала, що робити, якщо ніхто не прийде на зміну. Я сказав: співай далі."
+FIND_PAGE_ROAD,A Guardian's page: after the council,Сторінка Вартового: після ради
+FIND_PAGE_ROAD_TEXT,"It is done. The year will not turn. The harvest is full and it will stay full. Edward smiles for the first time since she died, and I cannot make myself say what I fear.","Зроблено. Рік не повернеться. Засіки повні й такими лишаться. Едвард усміхається вперше відтоді, як її не стало, і я не можу змусити себе сказати, чого боюся."
+FIND_INSCRIPTION_FARM,Lintel of the farmhouse,Напис на одвірку
+FIND_INSCRIPTION_FARM_TEXT,"Ada built this house. What we reap we share, what we lose we name.","Цю хату збудувала Ада. Що жнемо — ділимо, що втрачаємо — називаємо на ім'я."
+FIND_INSCRIPTION_RING,Post of the ringed field,Напис на стовпі
+FIND_INSCRIPTION_RING_TEXT,"Here the last sheaf is left standing, so that the field remembers. He who guards it must not leave before the song ends.","Тут лишають останній сніп, щоб поле пам'ятало. Хто його стереже, не піде, доки не скінчиться пісня."

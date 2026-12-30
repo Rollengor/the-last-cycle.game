@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_OSRIC_HELLO")
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_OSRIC_AFTER_HARVEST_WITHOUT_END")
+after_quest = &"harvest_without_end"
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_OSRIC_AFTER_LAST_HARVEST")
+after_quest = &"last_harvest"
+
+[resource]
+script = ExtResource("main")
+id = &"osric"
+name_key = "NPC_OSRIC"
+sheet_path = "res://assets/topdown/npc/osric/osric"
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("g2")])
+shop = Array[StringName]([&"iron_shield", &"banded_shield", &"ford_sword"])
+station = 0

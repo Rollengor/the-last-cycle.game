@@ -57,7 +57,13 @@ CROWNS = [
 # Fires: centre and reach of the light.
 LIGHTS = [(397, 451, 72)]
 
-THINGS = {"S": [(42, 3)]}
+THINGS = {
+    "S": [(42, 3)],
+    # Marta by the fire, Osric beside his smithy, Hanna by the north house, Pete across the river, Nell.
+    "1": [(19, 16)], "2": [(24, 24)], "3": [(16, 14)], "4": [(41, 14)], "5": [(12, 21)],
+    "C": [(3, 13)], "j": [(52, 20)],
+}
+FINDS = {(3, 13): "ford_chest", (52, 20): "page_ford"}
 # The whole village is safe.
 SAFE = (0, 0, 56, 31)
 EXITS = (

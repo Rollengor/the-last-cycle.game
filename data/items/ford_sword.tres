@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/worn_sword.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"ford_sword"
+name_key = "ITEM_FORD_SWORD"
+desc_key = "ITEM_FORD_SWORD_DESC"
+icon = ExtResource("icon")
+category = 0
+rarity = 1
+price = 240
+required_level = 4
+modifiers = Dictionary[StringName, float]({&"physical_power": 0.3})
+look = "steel"

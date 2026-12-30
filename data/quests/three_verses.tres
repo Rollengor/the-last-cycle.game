@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 1
+target = &"melody_fragment"
+count = 3
+text_key = "QUEST_THREE_VERSES_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"three_verses"
+name_key = "QUEST_THREE_VERSES"
+desc_key = "QUEST_THREE_VERSES_DESC"
+category = 0
+giver = &"marta"
+requires = Array[StringName]([&"harvest_without_end"])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 300
+coins = 60
+items = Dictionary[StringName, int]({&"regrowth_tonic": 2})
+offer_lines = PackedStringArray("QUEST_THREE_VERSES_OFFER0", "QUEST_THREE_VERSES_OFFER1")
+active_line = "QUEST_THREE_VERSES_ACTIVE"
+done_lines = PackedStringArray("QUEST_THREE_VERSES_DONE0", "QUEST_THREE_VERSES_DONE1")
