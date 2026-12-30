@@ -19,6 +19,8 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `npc/` | The hero's body in other colors | Stand-ins; Rowan uses Tom's |
 | `world/` | Things to gather, chests, pages, inscriptions | Stand-ins |
 
-## Icons, effects and sound in `assets/placeholders/`
+## Icons and effects in `assets/placeholders/`
 
-Made by `tools/make_placeholders.sh`: interface icons (`ui/`), the fireball (`effects/`) and all sounds (`audio/`).
+Made by `tools/make_placeholders.sh`: interface icons (`ui/`) and the fireball (`effects/`).
+
+Music and sound in `assets/audio/` are CC0 files the player chose; see `CREDITS.md`.

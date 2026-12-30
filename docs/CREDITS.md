@@ -1,0 +1,14 @@
+# Credits
+
+All sound is CC0 (public domain): attribution is not required, and is given with thanks. Files in
+`assets/audio/` were converted to Ogg Vorbis, with their loudness evened and silent tails cut.
+
+| File | Source | Author |
+| --- | --- | --- |
+| `music_town` | [Town Theme RPG](https://opengameart.org/content/town-theme-rpg) | cynicmusic |
+| `music_forest` | [Forest Ambience](https://opengameart.org/content/forest-ambience) | TinyWorlds |
+| `music_boss` | [Medieval: Battle](https://opengameart.org/content/medieval-battle) | RandomMind |
+| `birds` | [Birds and Wind](https://opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth) | Spring Spring |
+| `swing`, `fireball`, `wolf`, `pickup` | [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx): `blade_01`, `spell_fire_01`, `creature_misc_03`, `item_misc_02` | rubberduck |
+| `hit`, `hurt`, `burst`, `level` | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx): `slam_02`, `slam_05`, `explosion`, `bell_02` | rubberduck |
+| `button` | [Interface Sounds](https://opengameart.org/content/interface-sounds): `drop_002` | Kenney |

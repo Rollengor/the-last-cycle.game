@@ -83,6 +83,7 @@ func _ready() -> void:
 		_bloom(false)
 	EventBus.hero_changed.connect(_on_hero_changed)
 	add_child(Feedback.new())
+	Audio.enter(data.music, data.birds)
 	camera = FollowCamera.new(player, data.size())
 	add_child(camera)
 	menus = Menus.new(player)

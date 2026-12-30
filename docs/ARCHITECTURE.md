@@ -85,6 +85,10 @@ A region is a few zones. Only one is loaded at a time.
 - `ROOTS` in a plan is ground that a `RootCrossing` closes. The defeated Root gives Nature's Grasp, which grows the crossing into a bridge for good and rebakes the navigation.
 - An NPC greeting can wait for a flag (`after_flag`).
 
+## Sound
+
+`Audio` (autoload) plays effects for events on `EventBus`, and music on the `Music` bus: a zone's plan names its track (`MUSIC`) and whether birds sing (`BIRDS`), a boss brings its own music until it falls, and tracks cross-fade. Master, music and effects volumes are settings.
+
 ## Planned for later phases
 
 - A world map, once there is a second region.

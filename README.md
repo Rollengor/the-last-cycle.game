@@ -1,6 +1,6 @@
 # The Last Cycle
 
-A top-down 2D pixel art action RPG for Android and iOS, made with Godot 4.8. Currently the RPG systems with a small test town, using placeholder art and sound. English and Ukrainian.
+A top-down 2D pixel art action RPG for Android and iOS, made with Godot 4.8. Currently the RPG systems with a small test town, using placeholder art. English and Ukrainian.
 
 ## Play
 

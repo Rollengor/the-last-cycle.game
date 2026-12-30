@@ -3,7 +3,8 @@ extends Screen
 
 ## Name of the setting to its lowest and highest value and step.
 const RANGES: Dictionary[StringName, Vector3] = {
-	&"volume": Vector3(0.0, 1.0, 0.05), &"screen_shake": Vector3(0.0, 1.0, 0.1),
+	&"volume": Vector3(0.0, 1.0, 0.05), &"music_volume": Vector3(0.0, 1.0, 0.05),
+	&"effects_volume": Vector3(0.0, 1.0, 0.05), &"screen_shake": Vector3(0.0, 1.0, 0.1),
 	&"stick_sensitivity": Vector3(0.7, 1.8, 0.05), &"aim_assist": Vector3(0.0, 60.0, 5.0),
 }
 

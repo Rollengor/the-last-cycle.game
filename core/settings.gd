@@ -6,7 +6,7 @@ signal changed
 const PATH: String = "user://settings.cfg"
 const DEFAULTS: Dictionary[StringName, float] = {
 	&"volume": 1.0, &"screen_shake": 1.0, &"stick_sensitivity": 1.15, &"aim_assist": 40.0,
-	&"show_fps": 0.0,
+	&"show_fps": 0.0, &"music_volume": 0.7, &"effects_volume": 1.0,
 }
 
 ## Language code to its own name.
@@ -65,4 +65,10 @@ func _apply_language() -> void:
 
 
 func _apply_volume() -> void:
-	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(0.0001, _values[&"volume"])))
+	_set_bus(&"Master", &"volume")
+	_set_bus(&"Music", &"music_volume")
+	_set_bus(&"Effects", &"effects_volume")
+
+
+func _set_bus(bus: StringName, key: StringName) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(maxf(0.0001, _values[key])))

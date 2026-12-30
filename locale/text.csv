@@ -219,6 +219,8 @@ NOTICE_QUEST_ACCEPTED,New quest: %s,Новий квест: %s
 NOTICE_QUEST_DONE,Quest completed: %s,Квест виконано: %s
 NOTICE_SAVE_FAILED,The game could not be saved!,Не вдалося зберегти гру!
 SETTING_VOLUME,Sound volume,Гучність звуку
+SETTING_MUSIC_VOLUME,Music,Музика
+SETTING_EFFECTS_VOLUME,Effects,Ефекти
 SETTING_SCREEN_SHAKE,Screen shake,Тремтіння екрана
 SETTING_STICK_SENSITIVITY,Joystick sensitivity,Чутливість джойстика
 SETTING_AIM_ASSIST,Aim assist,Допомога прицілювання

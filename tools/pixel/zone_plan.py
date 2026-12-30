@@ -26,6 +26,7 @@ DEFAULTS = {
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "CROWNS": [], "LIGHTS": [],
     "ROOTS": [], "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
+    "MUSIC": "", "BIRDS": False,
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKk~^#"
@@ -204,6 +205,7 @@ class Plan:
             "crowns = Array[Vector4]([%s])" % ", ".join("Vector4(%g, %g, %g, %g)" % tuple(c) for c in crowns),
             "lights = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % tuple(l) for l in lights),
             "roots = Array[Rect2]([%s])" % ", ".join("Rect2(%g, %g, %g, %g)" % tuple(r) for r in self.ROOTS),
+            'music = &"%s"' % self.MUSIC, "birds = %s" % str(self.BIRDS).lower(),
             'healed_by = &"%s"' % self.HEALED_BY, "peaceful = %s" % str(self.PEACEFUL).lower(),
             "blooms = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % b for b in blooms),
             "safe_area = Rect2(%g, %g, %g, %g)" % tuple(self.SAFE),

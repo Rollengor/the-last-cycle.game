@@ -16,7 +16,7 @@ godot --path . --resolution 1600x720 -s tools/capture.gd -- --out=DIR # screensh
 godot --path . -s tools/capture.gd -- --stress                        # frame times with 15 wolves
 godot --headless --path . --export-debug "Android debug" build/the-last-cycle-debug.apk  # arm64 test APK
 tools/check_export.sh                                                 # the exported pack has the same data and working dialogue; run after changing data
-tools/make_placeholders.sh                                            # regenerate placeholder icons and sound (needs a display)
+tools/make_placeholders.sh                                            # regenerate placeholder icons (needs a display)
 tools/pixel/build.sh                                                  # redraw assets/topdown and the zone data
 ```
 

@@ -6,6 +6,8 @@ from painted import SHARED_BLOCKED, SHARED_BUSHES, SHARED_CROWNS, box, oval
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_WILLOWBROOK"
 PAINTED = True
+MUSIC = "town"
+BIRDS = True
 
 BLOCKED = SHARED_BLOCKED + SHARED_BUSHES + [
     # Posts where the road crosses the stream, and the rails of the bridge.

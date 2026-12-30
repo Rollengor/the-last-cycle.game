@@ -10,6 +10,7 @@ var _confirming: bool = false
 func _ready() -> void:
 	theme = UiTheme.get_theme()
 	GameState.autosave = false
+	Audio.enter(&"town", false)
 	var background: ColorRect = ColorRect.new()
 	background.color = Color(0.07, 0.11, 0.08)
 	add_child(background)

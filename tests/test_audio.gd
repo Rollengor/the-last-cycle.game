@@ -1,0 +1,39 @@
+extends TestCase
+## Which music plays where.
+
+
+func _track_of(zone: StringName) -> StringName:
+	await open_world(false, zone)
+	var track: StringName = Audio.track
+	await close()
+	return track
+
+
+func test_each_place_has_its_music() -> void:
+	check(await _track_of(&"willowbrook") == &"town", "town")
+	check(await _track_of(&"old_forest") == &"forest", "forest")
+	check(await _track_of(&"root_lair") == &"forest", "the lair before the fight")
+	check(await _track_of(&"test_valley") == &"", "silence where none is named")
+
+
+func test_the_boss_brings_its_own_music_until_it_falls() -> void:
+	var world: Zone = await open_world(false, &"root_lair")
+	var boss: Boss = world.spawn_enemy(&"ancient_root", Vector2(28.5, 16.5)) as Boss
+	GameState.hero.quests[&"the_ancient_root"] = {"done": false, "progress": {}}
+	world.player.ground_position = Vector2(28.5, 21.5)
+	check(await until(func() -> bool: return Audio.track == Audio.BOSS_MUSIC, 120), "the fight has begun")
+	boss.health = 1.0
+	boss.phase = boss.boss.phases.size() - 1
+	var hit: HitInfo = HitInfo.new()
+	hit.amount = 50
+	boss.receive_hit(hit)
+	check(Audio.track == &"forest", "back to the forest, got %s" % Audio.track)
+	await close()
+
+
+func test_music_and_effects_have_their_own_volume() -> void:
+	var before: float = Settings.value(&"music_volume")
+	Settings.set_value(&"music_volume", 0.5)
+	check_near(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Music")), linear_to_db(0.5), 0.01, "music bus")
+	check(AudioServer.get_bus_index(&"Effects") > 0, "effects have a bus")
+	Settings.set_value(&"music_volume", before)

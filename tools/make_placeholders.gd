@@ -1,5 +1,5 @@
 extends SceneTree
-## Generates the placeholder icons, effects and sounds. Needs a display. Run it through tools/make_placeholders.sh.
+## Generates the placeholder icons and effects. Needs a display. Run it through tools/make_placeholders.sh.
 
 const OUT: String = "res://assets/placeholders/"
 
@@ -18,10 +18,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for folder: String in ["effects", "ui", "audio"]:
+	for folder: String in ["effects", "ui"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT + folder))
 	await _interface()
-	_sounds()
 	print("Placeholders written to ", OUT)
 	quit()
 
@@ -144,38 +143,3 @@ func _interface() -> void:
 		c.draw_line(Vector2(24, 92), Vector2(94, 32), Color("8d6b48"), 12, true)
 		c.draw_circle(Vector2(98, 28), 15, Color("7fae3e"), true, -1.0, true)
 		c.draw_circle(Vector2(62, 42), 11, Color("9ccc55"), true, -1.0, true))
-
-
-func _sounds() -> void:
-	# Each: length, start pitch, end pitch, noise share, volume.
-	_sound("swing", 0.16, 500.0, 160.0, 0.95, 0.35)
-	_sound("hit", 0.14, 190.0, 60.0, 0.45, 0.8)
-	_sound("fireball", 0.35, 170.0, 420.0, 0.7, 0.5)
-	_sound("burst", 0.45, 130.0, 35.0, 0.6, 0.9)
-	_sound("wolf", 0.32, 210.0, 105.0, 0.35, 0.6)
-	_sound("pickup", 0.18, 620.0, 1150.0, 0.0, 0.4)
-	_sound("button", 0.22, 380.0, 640.0, 0.05, 0.4)
-	_sound("hurt", 0.22, 260.0, 110.0, 0.3, 0.7)
-	_sound("level", 0.6, 330.0, 990.0, 0.0, 0.6)
-
-
-func _sound(sound: String, length: float, from: float, to: float, noise: float, volume: float) -> void:
-	const RATE: int = 22050
-	_rng.seed = hash(sound)
-	var data: PackedByteArray = PackedByteArray()
-	var count: int = int(length * RATE)
-	data.resize(count * 2)
-	var phase: float = 0.0
-	var smooth: float = 0.0
-	for i: int in count:
-		var t: float = float(i) / count
-		phase += TAU * lerpf(from, to, t) / RATE
-		smooth = lerpf(smooth, _rng.randf_range(-1.0, 1.0), 0.35)
-		var envelope: float = minf(t * 25.0, 1.0) * pow(1.0 - t, 2.0)
-		var value: float = lerpf(sin(phase), smooth * 1.6, noise) * envelope * volume
-		data.encode_s16(i * 2, int(clampf(value, -1.0, 1.0) * 32000.0))
-	var wav: AudioStreamWAV = AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = RATE
-	wav.data = data
-	wav.save_to_wav(ProjectSettings.globalize_path(OUT + "audio/" + sound + ".wav"))

@@ -6,6 +6,8 @@ from painted import oval
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_ROOT_LAIR"
 PAINTED = True
+MUSIC = "forest"
+BIRDS = True
 
 # Everything outside the clearing, in a western and an eastern half that meet below it, and the
 # fallen stones inside it.

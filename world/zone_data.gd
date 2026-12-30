@@ -17,6 +17,9 @@ extends Resource
 @export var crowns: Array[Vector4] = []
 ## Fires and lanterns: centre (x, y) and reach (z).
 @export var lights: Array[Vector3] = []
+## The track played here (assets/audio/music_NAME.ogg), or empty, and whether birds sing.
+@export var music: StringName
+@export var birds: bool = false
 ## Ground spanned by the roots that Nature's Grasp can grow into a crossing.
 @export var roots: Array[Rect2] = []
 ## The flag that heals the zone, or empty.

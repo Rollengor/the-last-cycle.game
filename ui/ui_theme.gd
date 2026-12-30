@@ -57,5 +57,7 @@ static func button(text: String, pressed: Callable, enabled: bool = true) -> But
 	result.text = text
 	result.disabled = not enabled
 	result.custom_minimum_size = Vector2(120.0, 64.0)
+	# The click first: what is pressed may rebuild the screen.
+	result.pressed.connect(func() -> void: Audio.play("button", -12.0))
 	result.pressed.connect(pressed)
 	return result
