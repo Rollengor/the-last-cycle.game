@@ -294,3 +294,13 @@ QUEST_THE_ANCIENT_ROOT_OFFER0,You saw it. Nothing in this valley will heal while
 QUEST_THE_ANCIENT_ROOT_OFFER1,"Go back and put it to rest. Watch the ground, and do not stand still.",Повернися й подаруй йому спокій. Дивися під ноги й не стій на місці.
 QUEST_THE_ANCIENT_ROOT_ACTIVE,The lair is past the old gate. Take potions.,Лігво за старою брамою. Візьми зілля.
 QUEST_THE_ANCIENT_ROOT_DONE0,It said that? Then someone gave the order. We will have to learn who.,"Воно так сказало? Отже, хтось віддав наказ. Нам доведеться дізнатися хто."
+PROMPT_GRASP,Grasp,Торкнутися
+NOTICE_ROOTS_TIGHT,A tight knot of roots. Hands cannot loosen it.,Тугий клубок коріння. Руками його не розплутати.
+SEAL_LIFE,Seal of Life,Печатка Життя
+SEAL_LIFE_TEXT,"The seal is warm, and the valley breathes again. Nature's Grasp is yours: touch a knot of roots and it will grow where you need it.","Печатка тепла, і долина знову дихає. Тепер у вас є Хватка Природи: торкніться клубка коріння, і воно проросте туди, куди треба."
+NPC_EDWARD_HEALED,Do you smell that? Blossom. I had forgotten that the world could do this.,"Чуєш? Пахне цвітом. Я вже й забув, що світ так уміє."
+NPC_MIRA_HEALED,"The well runs clear, and it did not take a single spore. You did this.","Вода в криниці чиста, і жодна спора не знадобилася. Це твоя заслуга."
+NPC_BRAN_HEALED,"Iron takes the fire differently today. Softer. Spring, my grandmother would have said.","Залізо сьогодні гріється інакше, м'якше. Бабуся сказала б: весна."
+NPC_LINA_HEALED,"Lighter cloth, at last. I had it put away and did not know what for.","Нарешті легка тканина. Я берегла її, сама не знаючи для чого."
+NPC_TOM_HEALED,No claw marks by the town this morning. Only deer.,Зранку біля міста жодного сліду кігтів. Самі олені.
+NPC_ROWAN_HEALED,The webs have gone quiet. I can hear birds. Birds!,Павутиння затихло. Я чую птахів. Птахів!

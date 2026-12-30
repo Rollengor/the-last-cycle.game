@@ -12,11 +12,16 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_BRAN_HELLO1_0")
 after_quest = &"the_old_sword"
 
+[sub_resource type="Resource" id="healed"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_BRAN_HEALED")
+after_flag = &"defeated_ancient_root"
+
 [resource]
 script = ExtResource("main")
 id = &"bran"
 name_key = "NPC_BRAN"
 sheet_path = "res://assets/topdown/npc/bran/bran"
-greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1")])
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("healed")])
 shop = Array[StringName]([&"worn_sword", &"wooden_shield", &"iron_shield"])
 station = 0

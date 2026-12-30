@@ -17,6 +17,14 @@ extends Resource
 @export var crowns: Array[Vector4] = []
 ## Fires and lanterns: centre (x, y) and reach (z).
 @export var lights: Array[Vector3] = []
+## Ground spanned by the roots that Nature's Grasp can grow into a crossing.
+@export var roots: Array[Rect2] = []
+## The flag that heals the zone, or empty.
+@export var healed_by: StringName
+## Once healed, only the enemies an unfinished quest still asks for stay.
+@export var peaceful: bool = false
+## Bare patches that flower once healed: centre (x, y) and radius (z). Crowns flower as well.
+@export var blooms: Array[Vector3] = []
 ## Ground area where enemies neither see nor follow.
 @export var safe_area: Rect2
 ## Place id to centre (x, y) and radius (z), in metres.

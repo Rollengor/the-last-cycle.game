@@ -19,7 +19,8 @@ func _init(data: NpcData) -> void:
 static func greeting(data: NpcData) -> PackedStringArray:
 	var result: PackedStringArray = PackedStringArray()
 	for entry: DialogueEntry in data.greetings:
-		if entry.after_quest == &"" or QuestLog.is_done(GameState.hero, entry.after_quest):
+		if (entry.after_quest == &"" or QuestLog.is_done(GameState.hero, entry.after_quest)) \
+				and (entry.after_flag == &"" or GameState.hero.flags.get(entry.after_flag, false)):
 			result = entry.lines
 	return result
 

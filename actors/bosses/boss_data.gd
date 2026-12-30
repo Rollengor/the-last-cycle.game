@@ -7,6 +7,9 @@ extends EnemyData
 @export var phases: Array[BossPhase] = []
 ## What it says as it falls.
 @export var death_words: String
+## Text keys of what is won from it, shown after its words and kept in the journal.
+@export var seal_name: String
+@export var seal_text: String
 ## Radius that stops the hero's feet, in metres.
 @export var body_radius: float = 1.0
 @export_group("Armour")
@@ -19,3 +22,13 @@ extends EnemyData
 ## The flag in HeroState that remembers its defeat.
 func flag() -> StringName:
 	return StringName("defeated_" + id)
+
+
+## The seal as something to read.
+func seal() -> FindData:
+	var words: FindData = FindData.new()
+	words.id = StringName("seal_of_" + id)
+	words.kind = FindData.Kind.INSCRIPTION
+	words.name_key = seal_name
+	words.text_key = seal_text
+	return words

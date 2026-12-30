@@ -25,6 +25,7 @@ DEFAULTS = {
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "CROWNS": [], "LIGHTS": [],
+    "ROOTS": [], "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKk~^#"
@@ -89,6 +90,12 @@ class Plan:
         half = painted.PER_METRE // 2
         grid = [["#" if mask.getpixel((x * painted.PER_METRE + half, y * painted.PER_METRE + half)) else "."
                  for x in range(self.WIDTH)] for y in range(self.HEIGHT)]
+        # Tiles under a crossing are closed until its roots grow.
+        for rx, ry, w, h in self.ROOTS:
+            for y in range(self.HEIGHT):
+                for x in range(self.WIDTH):
+                    if rx <= x + 0.5 < rx + w and ry <= y + 0.5 < ry + h:
+                        grid[y][x] = "K"
         for char, places in self.THINGS.items():
             for x, y in places:
                 free = [(a, b) for b in range(1, self.HEIGHT - 1) for a in range(1, self.WIDTH - 1)
@@ -165,10 +172,11 @@ class Plan:
             crowns = [[metres(v) for v in crown] for crown in self.CROWNS]
             trunks = [(metres(x), metres(y + 5)) for x, y, _, _ in self.CROWNS]
             lights = [(metres(x), metres(y), metres(r)) for x, y, r in self.LIGHTS]
+            blooms = [(metres(x), metres(y), metres(r)) for x, y, r in self.BLOOMS]
         else:
             import draw
             image, crowns, lights = draw.ground(self)
-            walls, water, trunks, metres = [], [], [], None
+            walls, water, trunks, blooms, metres = [], [], [], [], None
         (ROOT / "assets/topdown/zones").mkdir(parents=True, exist_ok=True)
         image.save(ROOT / "assets/topdown/zones" / (self.id + ".png"))
         layout = self.layout()
@@ -195,6 +203,9 @@ class Plan:
         lines += [
             "crowns = Array[Vector4]([%s])" % ", ".join("Vector4(%g, %g, %g, %g)" % tuple(c) for c in crowns),
             "lights = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % tuple(l) for l in lights),
+            "roots = Array[Rect2]([%s])" % ", ".join("Rect2(%g, %g, %g, %g)" % tuple(r) for r in self.ROOTS),
+            'healed_by = &"%s"' % self.HEALED_BY, "peaceful = %s" % str(self.PEACEFUL).lower(),
+            "blooms = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % b for b in blooms),
             "safe_area = Rect2(%g, %g, %g, %g)" % tuple(self.SAFE),
             "places = Dictionary[StringName, Vector3]({%s})" % ", ".join(
                 '&"%s": Vector3(%g, %g, %g)' % (name, *place) for name, place in self.PLACES.items()),

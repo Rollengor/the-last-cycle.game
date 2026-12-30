@@ -96,7 +96,13 @@ func test_every_exit_leads_somewhere() -> void:
 func test_everything_in_every_zone_can_be_walked_to() -> void:
 	for id: StringName in [&"willowbrook", &"old_forest", &"root_lair"]:
 		var world: Zone = await open_world(false, id)
-		await steps(5)
+		# With every crossing grown.
+		GameState.hero.flags[&"defeated_ancient_root"] = true
+		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
+			if node is RootCrossing:
+				(node as RootCrossing).interact()
+		# The mesh follows a grown crossing a few frames later.
+		await steps(30)
 		var map: RID = world.get_world_2d().navigation_map
 		var from: Vector2 = world.player.position
 		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):

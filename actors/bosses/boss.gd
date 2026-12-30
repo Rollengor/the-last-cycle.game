@@ -182,6 +182,9 @@ func _on_death() -> void:
 
 func _speak() -> void:
 	_spoken = true
+	# Screens stack, so what is shown first is read last.
+	if boss.seal_name != "":
+		EventBus.reading_requested.emit(boss.seal())
 	if boss.death_words == "":
 		return
 	var words: FindData = FindData.new()

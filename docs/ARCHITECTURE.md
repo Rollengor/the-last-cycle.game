@@ -79,6 +79,12 @@ A region is a few zones. Only one is loaded at a time.
 - While a node stands, little damage passes. One blow cannot carry past the next phase.
 - A boss sleeps until its quest is accepted, and its defeat is a flag in `HeroState`, so it does not return.
 
+## Healing and Nature's Grasp
+
+- A zone's plan names the flag that heals it (`HEALED_BY`). Once set, `Zone` flowers the crowns and the `BLOOMS` patches and warms the light, at once if the hero wins while there. A `PEACEFUL` zone then keeps only the enemies an unfinished quest still asks for.
+- `ROOTS` in a plan is ground that a `RootCrossing` closes. The defeated Root gives Nature's Grasp, which grows the crossing into a bridge for good and rebakes the navigation.
+- An NPC greeting can wait for a flag (`after_flag`).
+
 ## Planned for later phases
 
 - A world map, once there is a second region.

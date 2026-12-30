@@ -26,11 +26,23 @@ func build() -> void:
 			list.add_child(UiTheme.label(tr("JOURNAL_REWARD") % reward_text(quest), 17, UiTheme.DIM))
 	if not any:
 		list.add_child(UiTheme.label(tr("JOURNAL_EMPTY"), 20, UiTheme.DIM))
+	_build_seals(list)
 	_build_writings(list)
 	if not done.is_empty():
 		list.add_child(UiTheme.label(tr("JOURNAL_DONE"), 22, UiTheme.DIM))
 		for quest: QuestData in done:
 			list.add_child(UiTheme.label(tr(quest.name_key), 18, UiTheme.DIM))
+
+
+## Seals won from the keepers of the regions.
+func _build_seals(list: VBoxContainer) -> void:
+	for enemy: EnemyData in Content.enemies.values():
+		var boss: BossData = enemy as BossData
+		if boss == null or boss.seal_name == "" or not GameState.hero.flags.get(boss.flag(), false):
+			continue
+		var button: Button = UiTheme.button(tr(boss.seal_name), func() -> void: menus.open(ReadScreen.new(boss.seal())))
+		button.name = "seal_" + boss.id
+		list.add_child(button)
 
 
 ## Pages and inscriptions found so far, to read again.

@@ -7,11 +7,16 @@
 script = ExtResource("entry")
 lines = PackedStringArray("NPC_LINA_HELLO0_0")
 
+[sub_resource type="Resource" id="healed"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_LINA_HEALED")
+after_flag = &"defeated_ancient_root"
+
 [resource]
 script = ExtResource("main")
 id = &"lina"
 name_key = "NPC_LINA"
 sheet_path = "res://assets/topdown/npc/lina/lina"
-greetings = Array[ExtResource("entry")]([SubResource("hello0")])
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("healed")])
 shop = Array[StringName]([&"padded_vest"])
 station = 1

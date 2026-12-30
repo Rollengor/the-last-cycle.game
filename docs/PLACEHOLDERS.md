@@ -15,6 +15,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `boar/` | Modelled and rendered by `tools/pixel/boar_model.py`, seen from straight above; the game turns it | Approved |
 | `mushroom/` | Modelled and rendered by `tools/pixel/mushroom_model.py`; it hops, with its shadow apart | Approved, with the spore cloud it leaves (`spore_cloud.png`) |
 | `thornhart/` | Modelled and rendered by `tools/pixel/thornhart_model.py`, seen from straight above; the game turns it | Approved |
+| `world/root_knot`, `root_bridge`, `blossom*` | The crossing and the flowers of a healed region, drawn by `tools/pixel/nature.py` | Under review |
 | `npc/` | The hero's body in other colors | Stand-ins; Rowan uses Tom's |
 | `world/` | Things to gather, chests, pages, inscriptions | Stand-ins |
 

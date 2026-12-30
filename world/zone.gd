@@ -27,6 +27,8 @@ const TRUNK: float = 0.33
 const SPAWN_DISTANCE: float = 17.0
 const NAVIGATION_MARGIN: float = 20.0
 const EDGE_THICKNESS: float = 1.0
+## Added to the picture of a healed zone: warmer light.
+const WARMTH: Color = Color(0.075, 0.045, 0.01)
 
 
 ## A place where an enemy lives.
@@ -52,6 +54,8 @@ var _spawns: Array[Spawn] = []
 var _start: Vector2
 ## The closed exit the hero is standing in, so that it is explained only once.
 var _refused: ZoneExit
+var _crowns: Array[Crown] = []
+var _bloomed: bool = false
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -75,6 +79,9 @@ func _ready() -> void:
 	player.projectiles = projectiles
 	entities.add_child(player)
 	_build_above()
+	if is_healed():
+		_bloom(false)
+	EventBus.hero_changed.connect(_on_hero_changed)
 	add_child(Feedback.new())
 	camera = FollowCamera.new(player, data.size())
 	add_child(camera)
@@ -146,6 +153,11 @@ func _fill(spawn: Spawn) -> void:
 
 func _is_walkable(ground: Vector2) -> bool:
 	var tile: String = data.tile(ground)
+	if tile == "K":
+		# A crossing is open once its roots have grown.
+		for i: int in data.roots.size():
+			if data.roots[i].has_point(ground):
+				return GameState.hero.flags.get(RootCrossing.flag_of(data.id, i), false)
 	return ground != Vector2.ZERO and tile != "" and not BLOCKED.contains(tile)
 
 
@@ -169,6 +181,59 @@ func player_position_to_hero() -> void:
 
 func retreat() -> StringName:
 	return data.id if data.retreat == &"" else data.retreat
+
+
+func is_healed() -> bool:
+	return data.healed_by != &"" and GameState.hero.flags.get(data.healed_by, false)
+
+
+## Heals before the eyes of a hero who has just won.
+func _on_hero_changed() -> void:
+	if not _bloomed and is_healed():
+		_bloom(true)
+
+
+## Flowers on the trees and bare patches, and a warmer light.
+func _bloom(fade: bool) -> void:
+	_bloomed = true
+	for i: int in _crowns.size():
+		var crown: Crown = _crowns[i]
+		var at: Vector4 = data.crowns[i]
+		var flowers: Blossom = Blossom.create(WorldSpace.to_screen(Vector2(at.z, at.w)), i, fade)
+		# The crown is scaled up like the picture; the flowers are not.
+		flowers.position = WorldSpace.to_screen(Vector2(at.x, at.y)) / GROUND_SCALE
+		flowers.scale = Vector2.ONE / GROUND_SCALE
+		crown.add_child(flowers)
+	for i: int in data.blooms.size():
+		var patch: Vector3 = data.blooms[i]
+		var flowers: Blossom = Blossom.create(WorldSpace.to_screen(Vector2(patch.z, patch.z)), 100 + i, fade)
+		flowers.position = WorldSpace.to_screen(Vector2(patch.x, patch.y))
+		flowers.z_index = -5
+		add_child(flowers)
+	var warmth: CanvasLayer = CanvasLayer.new()
+	warmth.layer = 0
+	var shade: ColorRect = ColorRect.new()
+	shade.color = WARMTH
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var additive: CanvasItemMaterial = CanvasItemMaterial.new()
+	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	shade.material = additive
+	warmth.add_child(shade)
+	add_child(warmth)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+## True for an enemy that a healed, peaceful zone no longer has.
+func _is_gone(id: StringName) -> bool:
+	if not data.peaceful or not is_healed():
+		return false
+	for quest: QuestData in Content.quests.values():
+		if QuestLog.is_done(GameState.hero, quest.id):
+			continue
+		for objective: ObjectiveData in quest.objectives:
+			if objective.type == ObjectiveData.Type.KILL and objective.target == id:
+				return false
+	return true
 
 
 ## True for a boss that the hero has already beaten.
@@ -213,12 +278,18 @@ func _build_ground() -> Node2D:
 func _build_above() -> void:
 	var picture: Texture2D = load(data.ground)
 	for crown: Vector4 in data.crowns:
-		add_child(Crown.create(picture, GROUND_SCALE, crown))
+		_crowns.append(Crown.create(picture, GROUND_SCALE, crown))
+		add_child(_crowns[-1])
 	for light: Vector3 in data.lights:
 		add_child(FireLight.create(light))
 
 
 func _build_objects() -> void:
+	for i: int in data.roots.size():
+		var crossing: RootCrossing = RootCrossing.create(data.roots[i], data.id, i)
+		# The way it opens has to be known to those who walk by the mesh.
+		crossing.grown.connect(_bake_navigation)
+		entities.add_child(crossing)
 	for shape: PackedVector2Array in data.walls:
 		_add_shape(shape, WorldSpace.PHYSICS_SOLID)
 	for shape: PackedVector2Array in data.water:
@@ -244,7 +315,7 @@ func _build_objects() -> void:
 					_add_solid(center, WorldSpace.circle_polygon(0.25))
 				"I":
 					_add_solid(center, WorldSpace.circle_polygon(0.18))
-				"V", "W", "H", "K":
+				"V", "W", "H":
 					_add_solid(center, WorldSpace.box_polygon(Vector2.ONE))
 				"U":
 					_add_solid(center, WorldSpace.box_polygon(Vector2(0.9, 0.9)))
@@ -270,7 +341,7 @@ func _build_objects() -> void:
 						_add_solid(center, WorldSpace.circle_polygon(0.35))
 					elif GATHER.has(other):
 						entities.add_child(GatherNode.create(Content.gathers[GATHER[other]], center, data.id))
-					elif ENEMIES.has(other) and not _is_defeated(ENEMIES[other]):
+					elif ENEMIES.has(other) and not _is_defeated(ENEMIES[other]) and not _is_gone(ENEMIES[other]):
 						var spawn: Spawn = Spawn.new()
 						spawn.id = ENEMIES[other]
 						spawn.ground = center

@@ -9,4 +9,5 @@ python3 boar_model.py
 python3 spider_model.py
 python3 mushroom_model.py
 python3 thornhart_model.py
+python3 nature.py
 python3 zone_plan.py

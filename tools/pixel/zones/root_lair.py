@@ -25,6 +25,12 @@ WATER = []
 CROWNS = []
 LIGHTS = []
 
+HEALED_BY = "defeated_ancient_root"
+# The bare trees, the dark stains of the corruption, and the grass round the runes.
+BLOOMS = [(850, 55, 44), (1040, 40, 40), (210, 160, 40), (230, 640, 40), (560, 690, 40), (1090, 630, 40),
+          (1220, 465, 46), (710, 250, 40), (505, 430, 36), (830, 495, 40), (320, 280, 40), (980, 330, 36),
+          (370, 600, 34), (900, 590, 34), (672, 380, 46)]
+
 THINGS = {"S": [(18, 3)], "D": [(28, 16)]}
 PLACES = {"root_heart": (28.0, 16.0, 6.5)}
 EXITS = (((17, 0, 3, 1.2), "old_forest", (19.8, 28.5), ""),)
