@@ -1,23 +1,30 @@
-"""The lair of the Ancient Root: a short approach, then a round clearing over a chasm."""
+"""The lair of the Ancient Root on its painted map: the road comes down between the cliffs into a
+round clearing with the old runes, where the Root stands."""
 
-WIDTH, HEIGHT = 30, 29
+from painted import oval
+
+WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_ROOT_LAIR"
+PAINTED = True
 
-# The chasm behind the Root, and around the clearing.
-RIVERS = ((((-20, 13), (0, 10), (4, 6), (9, 2.4), (15, 1.2), (21, 2.4), (26, 6), (30, 10), (50, 13)), 1.4, 2.8),)
-DRY = (0,)
-PATHS = ((((15, 50), (15, 28), (14.5, 22), (15, 17), (15, 13)), 1.1),)
+# Everything outside the clearing, in a western and an eastern half that meet below it, and the
+# fallen stones inside it.
+BLOCKED = [
+    [(-10, -10), (424, -10), (420, 40), (406, 100), (380, 130), (346, 145), (310, 146), (252, 166), (250, 210), (262, 244),
+     (270, 290), (246, 334), (218, 352), (262, 368), (282, 384), (276, 404), (286, 450), (302, 482), (316, 530),
+     (330, 550), (322, 580), (286, 620), (270, 632), (350, 650), (426, 644), (500, 654), (552, 688), (600, 722),
+     (672, 708), (672, 766), (-10, 766)],
+    [(464, -10), (466, 40), (480, 90), (500, 130), (524, 170), (562, 166), (600, 148), (660, 132), (720, 134), (788, 154),
+     (872, 150), (912, 166), (944, 168), (956, 192), (966, 232), (998, 254), (996, 300), (998, 334), (1040, 370),
+     (1030, 420), (1046, 456), (1042, 528), (1032, 598), (996, 650), (898, 650), (822, 690), (672, 708), (672, 766),
+     (1354, 766), (1354, -10)],
+    oval(296, 240, 24, 18), oval(433, 262, 14, 28), oval(898, 243, 16, 28), oval(440, 535, 26, 22),
+    oval(903, 541, 28, 22), oval(936, 483, 14, 24),
+]
+WATER = []
+CROWNS = []
+LIGHTS = []
 
-
-THINGS = {
-    "S": [(15, 25)], "D": [(15, 7)],
-    # Dead trees close the clearing, with a gap to the south where the path comes in.
-    "Y": [(24, 14), (23, 17), (21, 19), (18, 21), (5, 14), (6, 17), (8, 19), (11, 21)],
-    "R": [(25, 12), (22, 20), (4, 12), (7, 21), (19, 23), (10, 23)],
-    "c": [(24, 9), (5, 9), (20, 21), (9, 22), (12, 25), (18, 26)],
-    "I": [(13, 22), (17, 22)],
-}
-PLACES = {"root_heart": (15.0, 12.0, 6.5)}
-EXITS = (((13, 27.8, 4, 1.2), "old_forest", (23.8, 2.8), ""),)
-WOODS = ((15.0, 11.0, 10.5, 0.0, "T"), (15.0, 15.0, 30.0, 0.6, "YYNR"))
-SEED = 2
+THINGS = {"S": [(18, 3)], "D": [(28, 16)]}
+PLACES = {"root_heart": (28.0, 16.0, 6.5)}
+EXITS = (((17, 0, 3, 1.2), "old_forest", (19.8, 28.5), ""),)

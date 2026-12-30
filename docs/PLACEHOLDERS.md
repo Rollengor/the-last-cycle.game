@@ -6,8 +6,8 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 
 | Files | What it is | State |
 | --- | --- | --- |
-| `zones/willowbrook.png` | The painted camp map (`tools/pixel/source/map.jpg`), pixelated. Collision traced by hand in `tools/pixel/painted.py` | Under review. The figures painted in the camp are still in the picture |
-| `zones/old_forest.png`, `root_lair.png`, `test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Stand-ins until these places are drawn properly |
+| `zones/willowbrook.png`, `old_forest.png`, `root_lair.png` | The painted maps in `tools/pixel/source/`, pixelated. Collision traced by hand in `tools/pixel/zones/` | Under review |
+| `zones/test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Only the tests use it |
 | `hero/` | The art kit's ranger in layers. The knight armor, flame sword and heater shield try out the layers | Under review; no heavy, skill, interact or hit animation (he swings or stands instead) |
 | `root/`, `root_node/` | The Ancient Root and the nodes of its armour, drawn flat by `tools/pixel/characters.py` | Stand-ins until the model is approved |
 | `spider/` | Modelled and rendered by `tools/pixel/spider_model.py`, seen from straight above; the game turns it | Approved |

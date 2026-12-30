@@ -93,7 +93,7 @@ QUEST_WOLVES_AT_THE_DOOR,Boars at the Door,Кабани біля порога
 QUEST_WOLVES_AT_THE_DOOR_DESC,Tom asks you to thin the corrupted herd north of town.,Том просить проредити спотворене стадо на північ від міста.
 QUEST_WOLVES_AT_THE_DOOR_ACTIVE,"North, past the trees. Watch for the red warning before they charge.","На північ, за деревами. Стеж за червоним попередженням, коли вони готуються кинутися."
 QUEST_THE_OLD_SWORD_GOAL0,Recover the sword shards,Знайти уламки меча
-QUEST_THE_OLD_SWORD_OFFER0,"My grandfather's blade broke in the old ruins, north of here. Three pieces.","Дідів клинок зламався в старих руїнах, на півночі. Три уламки."
+QUEST_THE_OLD_SWORD_OFFER0,"My grandfather's blade broke in the old ruins, south of here. Three pieces.","Дідів клинок зламався в старих руїнах, на півдні. Три уламки."
 QUEST_THE_OLD_SWORD_OFFER1,Bring them to me and I'll forge it anew. It should go to someone who'll swing it.,"Принеси їх, і я викую його наново. Нехай дістанеться тому, хто ним битиметься."
 QUEST_THE_OLD_SWORD_DONE0,Look at that steel. It's yours. He would have wanted it used.,"Глянь на цю сталь. Вона твоя. Дід хотів би, щоб нею користувалися."
 QUEST_THE_OLD_SWORD,The Old Sword,Старий меч
@@ -251,16 +251,16 @@ FIND_INSCRIPTION_RUINS_TEXT,"The Tree turns because four hands allow it. Should 
 QUEST_THE_FIRST_SEAL_GOAL0,Find the lair in the Old Forest,Знайти лігво в Старому лісі
 QUEST_THE_FIRST_SEAL,The First Seal,Перша печатка
 QUEST_THE_FIRST_SEAL_DESC,Edward asks you to find the lair of the Ancient Root.,Едвард просить знайти лігво Прадавнього Кореня.
-QUEST_THE_FIRST_SEAL_ACTIVE,"North, past the bridge. Look only.","На північ, за міст. Тільки подивись."
+QUEST_THE_FIRST_SEAL_ACTIVE,"South, past the bridge. Look only.","На південь, за міст. Тільки подивись."
 QUEST_THE_FIRST_SEAL_OFFER0,"The first seal lies with the one who used to tend this forest. The Ancient Root. I remember that name, though not why it makes me sad.","Перша печатка в того, хто колись доглядав цей ліс. Прадавній Корінь. Я пам'ятаю це ім'я, хоч і не знаю, чому мені від нього сумно."
-QUEST_THE_FIRST_SEAL_OFFER1,"Follow the north road through the Old Forest and find where it sleeps. Look, and come back to me. Do not fight it yet.","Іди північною дорогою крізь Старий ліс і знайди, де він спить. Подивися й повертайся до мене. Поки що не бийся з ним."
+QUEST_THE_FIRST_SEAL_OFFER1,"Follow the south road through the Old Forest and find where it sleeps. Look, and come back to me. Do not fight it yet.","Іди південною дорогою крізь Старий ліс і знайди, де він спить. Подивися й повертайся до мене. Поки що не бийся з ним."
 QUEST_THE_FIRST_SEAL_DONE0,"So the gate still stands, and the corruption with it. Rest, and gather your strength. What waits there was not always a monster.","Отже, брама ще стоїть, і скверна разом із нею. Відпочинь і наберися сил. Те, що там чекає, не завжди було чудовиськом."
 QUEST_THE_MISSING_HUNTER_GOAL0,Find Rowan in the Old Forest,Знайти Ровена в Старому лісі
 QUEST_THE_MISSING_HUNTER_GOAL1,Clear out forest spiders,Знищити лісових павуків
 QUEST_THE_MISSING_HUNTER,The Missing Hunter,Зниклий мисливець
 QUEST_THE_MISSING_HUNTER_DESC,Tom's friend Rowan has not come back from the Old Forest.,"Друг Тома, Ровен, не повернувся зі Старого лісу."
 QUEST_THE_MISSING_HUNTER_ACTIVE,West of the forest road. Look for his fire.,На захід від лісової дороги. Шукай його вогнище.
-QUEST_THE_MISSING_HUNTER_OFFER0,"Rowan went north to see what is turning the beasts. That was nine days ago. Or nine years, the way time goes now.","Ровен пішов на північ з'ясувати, що коїться зі звірами. Дев'ять днів тому. Або дев'ять років, так тепер тече час."
+QUEST_THE_MISSING_HUNTER_OFFER0,"Rowan went south to see what is turning the beasts. That was nine days ago. Or nine years, the way time goes now.","Ровен пішов на південь з'ясувати, що коїться зі звірами. Дев'ять днів тому. Або дев'ять років, так тепер тече час."
 QUEST_THE_MISSING_HUNTER_OFFER1,"He camps west of the old forest road. Find him, will you?",Він стає табором на захід від лісової дороги. Знайдеш його?
 QUEST_THE_MISSING_HUNTER_DONE0,"Alive! Stubborn fool. Here, you have earned this.","Живий! Упертий дурень. Тримай, ти це заслужив."
 QUEST_THE_POISONED_WELL_GOAL0,Gather Mushroom Spores,Зібрати грибні спори

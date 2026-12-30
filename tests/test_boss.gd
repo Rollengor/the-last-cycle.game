@@ -1,7 +1,7 @@
 extends TestCase
 ## The Ancient Root: its sleep, its phases, its armour and its end.
 
-const AT: Vector2 = Vector2(15.5, 7.5)
+const AT: Vector2 = Vector2(28.5, 16.5)
 
 
 func _meet(accepted: bool = true) -> Array:

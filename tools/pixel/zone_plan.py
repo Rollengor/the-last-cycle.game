@@ -24,6 +24,7 @@ DEFAULTS = {
     "RIVERS": (), "DRY": (), "PATHS": (), "BRIDGES": (), "FALLS": (), "THINGS": {}, "SAFE": (0, 0, 0, 0),
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
+    "BLOCKED": [], "WATER": [], "CROWNS": [], "LIGHTS": [],
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKk~^#"
@@ -81,9 +82,9 @@ class Plan:
         import painted
         mask = Image.new("L", (self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
         d = ImageDraw.Draw(mask)
-        for shape in painted.BLOCKED + painted.WATER:
+        for shape in self.BLOCKED + self.WATER:
             d.polygon(shape, fill=255)
-        for x, y, _, _ in painted.CROWNS:
+        for x, y, _, _ in self.CROWNS:
             d.ellipse([x - 8, y - 3, x + 8, y + 13], fill=255)
         half = painted.PER_METRE // 2
         grid = [["#" if mask.getpixel((x * painted.PER_METRE + half, y * painted.PER_METRE + half)) else "."
@@ -158,12 +159,12 @@ class Plan:
         """The text of the .tres, after drawing the ground."""
         if self.PAINTED:
             import painted
-            image = painted.picture().crop((0, 0, self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
+            image = painted.picture(self.id).crop((0, 0, self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
             metres = lambda v: round(v / painted.PER_METRE, 2)
-            walls, water = painted.BLOCKED, painted.WATER
-            crowns = [[metres(v) for v in crown] for crown in painted.CROWNS]
-            trunks = [(metres(x), metres(y + 5)) for x, y, _, _ in painted.CROWNS]
-            lights = [(metres(x), metres(y), metres(r)) for x, y, r in painted.LIGHTS]
+            walls, water = self.BLOCKED, self.WATER
+            crowns = [[metres(v) for v in crown] for crown in self.CROWNS]
+            trunks = [(metres(x), metres(y + 5)) for x, y, _, _ in self.CROWNS]
+            lights = [(metres(x), metres(y), metres(r)) for x, y, r in self.LIGHTS]
         else:
             import draw
             image, crowns, lights = draw.ground(self)

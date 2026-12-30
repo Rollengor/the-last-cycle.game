@@ -20,7 +20,7 @@ func test_a_chest_opens_once() -> void:
 
 
 func test_pages_and_inscriptions_are_read_and_kept() -> void:
-	var world: Zone = await open_world(false, &"willowbrook")
+	var world: Zone = await open_world(false, &"old_forest")
 	var page: Find = _find(&"page_chapel")
 	page.interact()
 	check(world.menus.top() is ReadScreen, "opens")
@@ -47,7 +47,7 @@ func test_the_first_seal_opens_the_road_and_is_reached_at_the_gate() -> void:
 	GameState.accept_quest(Content.quests[&"the_first_seal"])
 	check(north.is_open(hero), "open with the quest")
 	check(MapView.wanted_places(world.data).size() == 1, "marked on the map")
-	world.player.ground_position = Vector2(23.8, 4.5)
+	world.player.ground_position = Vector2(20.0, 28.5)
 	await steps(5)
 	check(QuestLog.state(hero, Content.quests[&"the_first_seal"]) == QuestLog.State.READY, "found the gate")
 	check(MapView.wanted_places(world.data).is_empty(), "no longer marked")
