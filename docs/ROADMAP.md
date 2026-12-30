@@ -35,7 +35,7 @@ Springlands is complete to the talk with Edward after the Root: three places on 
 
 Gate, 2026-12-30: the player tried the debug APK on a Samsung Galaxy A36 (SM-A366B) and reports a steady 110–120 frames a second, everything working and a comfortable boss fight.
 
-Still drawn by stand-ins: the Ancient Root and its nodes, the townspeople, and the things in the world (see `PLACEHOLDERS.md`).
+Still drawn by stand-ins: the Ancient Root and its nodes, the townspeople, and the things in the world (see `PLACEHOLDERS.md`). The player closed Phase 4a with them: final models come at the very end, in Phase 6.
 
 Balance, from the data and a scripted fight: a regular enemy falls to 3–5 basic hits, the hero survives 6–8 regular hits, and the Root (2600 health) lasts a careful script 70–90 s, so a person should need the targeted 2–4 minutes or a little less.
 
