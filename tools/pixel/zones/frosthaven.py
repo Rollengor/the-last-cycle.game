@@ -52,7 +52,14 @@ BLOCKED = (
 # Fires: centre and reach of the light.
 LIGHTS = [(672, 385, 80), (958, 622, 55)]
 
-THINGS = {"S": [(28, 27)]}
+# Ingrid by the fire, Torvald in his yard, Sigrun by the pen, Eirik on the west road, Liv by the
+# north-eastern house.
+THINGS = {
+    "S": [(28, 27)],
+    "8": [(31, 19)], "9": [(31, 25)], "0": [(19, 10)], "@": [(11, 15)], "&": [(37, 12)],
+    "j": [(46, 16)],
+}
+FINDS = {(46, 16): "page_frosthaven"}
 # The whole town is safe.
 SAFE = (0, 0, 56, 31)
 EXITS = (

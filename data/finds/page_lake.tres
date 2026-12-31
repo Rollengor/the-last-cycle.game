@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FindData" format=3]
+
+[ext_resource type="Script" path="res://systems/find_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"page_lake"
+kind = 1
+name_key = "FIND_PAGE_LAKE"
+text_key = "FIND_PAGE_LAKE_TEXT"
+items = Dictionary[StringName, int]({})

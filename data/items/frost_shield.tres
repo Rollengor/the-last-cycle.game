@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/iron_shield.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"frost_shield"
+name_key = "ITEM_FROST_SHIELD"
+desc_key = "ITEM_FROST_SHIELD_DESC"
+icon = ExtResource("icon")
+category = 7
+rarity = 2
+price = 380
+required_level = 7
+modifiers = Dictionary[StringName, float]({&"block": 0.68})
+look = "heater"

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 0
+target = &"frost_wolf"
+count = 6
+text_key = "QUEST_WOLVES_ON_THE_ICE_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"wolves_on_the_ice"
+name_key = "QUEST_WOLVES_ON_THE_ICE"
+desc_key = "QUEST_WOLVES_ON_THE_ICE_DESC"
+category = 3
+giver = &"eirik"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 90
+coins = 80
+items = Dictionary[StringName, int]({&"health_potion": 2})
+offer_lines = PackedStringArray("QUEST_WOLVES_ON_THE_ICE_OFFER0", "QUEST_WOLVES_ON_THE_ICE_OFFER1")
+active_line = "QUEST_WOLVES_ON_THE_ICE_ACTIVE"
+done_lines = PackedStringArray("QUEST_WOLVES_ON_THE_ICE_DONE0")

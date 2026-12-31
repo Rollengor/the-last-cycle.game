@@ -39,6 +39,11 @@ func _run() -> void:
 		menus.call("open", screen)
 		await _frames(2)
 		_expect(not (screen.get("lines") as PackedStringArray).is_empty(), "greeting of " + id)
+		# The choices come under the last line of the greeting.
+		while screen.get("line") < (screen.get("lines") as PackedStringArray).size() - 1:
+			screen.call("advance")
+			await _frames(1)
+		await _frames(2)
 		_expect(screen.find_child("bye", true, false) != null, "choices of " + id)
 		menus.call("close_all")
 	print("dialogue problems: %d" % _problems)

@@ -12,6 +12,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `scarecrow_king/`, `king_post/` | The Scarecrow King and the song posts of his armour, drawn by `autumn.py` | Stand-ins; models at the end |
 | `world/echo_veil`, `straw_shot`, `sprout*` | The remembered doorway, the King's thrown straw and the shoots of a healed field, drawn by `nature.py`; the floor under the farm roof by `painted.py` | Under review |
 | `frost_wolf/`, `snow_spirit/`, `frozen_knight/`, `icicle_trap/`, `white_bear/`; `world/ice_shot` | The enemies of the Silverlands, drawn by `winter.py`; their drops reuse an older icon | Stand-ins; models at the end |
+| `npc/ingrid`, `torvald`, `sigrun`, `eirik`, `liv`; `world/tablet`, `doll` | The people of Frosthaven and what they ask for; new gear and drops reuse older icons | Stand-ins |
 | `npc/marta`, `osric`, `hanna`, `pete`, `nell`; `world/note.png`, `ribbon.png` | The people of Crimson Ford, a verse of the melody, a ribbon | Stand-ins; their items reuse the older icons |
 | `zones/frosthaven.png`, `frozen_lake.png`, `ice_ring.png` | The painted maps of the Silverlands, traced the same way; the open water and the crevasse drawn on by `painted.py` | Under review; empty for now |
 | `zones/test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Only the tests use it |

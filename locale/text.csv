@@ -450,3 +450,99 @@ ENEMY_SNOW_SPIRIT,Snow Spirit,Сніговий дух
 ENEMY_FROZEN_KNIGHT,Frozen Knight,Застиглий лицар
 ENEMY_ICICLE_TRAP,Icicle Trap,Бурулькова пастка
 ENEMY_WHITE_BEAR,White Bear,Білий ведмідь
+ITEM_TABLET_SHARD,Tablet Shard,Уламок таблиці
+ITEM_TABLET_SHARD_DESC,"Words cut into stone, then broken on purpose.","Слова, вирізані в камені, а потім навмисно розбиті."
+ITEM_FROZEN_DOLL,Frozen Doll,Замерзла лялька
+ITEM_FROZEN_DOLL_DESC,The frost on it has not grown or shrunk in years.,Паморозь на ній роками не більшає й не меншає.
+ITEM_FROST_BLADE,Rimeblade,Меч паморозі
+ITEM_FROST_BLADE_DESC,Cold iron that remembers how to cut.,"Холодне залізо, що пам'ятає, як різати."
+ITEM_PELT_COAT,Pelt Coat,Шуба зі шкури
+ITEM_PELT_COAT_DESC,Warm for the first time in an age.,Уперше за цілу вічність тепло.
+ITEM_RIME_CHARM,Rime Charm,Оберіг паморозі
+ITEM_RIME_CHARM_DESC,A shard on a cord. It hums when danger is near.,"Уламок на шнурку. Бринить, коли поруч небезпека."
+ITEM_FROST_SHIELD,Rimed Shield,Крижаний щит
+ITEM_FROST_SHIELD_DESC,Iron under a skin of ice.,Залізо під крижаною кіркою.
+SET_WINTER,Long Winter,Довга зима
+NPC_INGRID_HELLO,Sit by the fire. It has not burned a finger lower since I was young. I am still young.,"Сядь біля вогню. Він не згорів і на палець, відколи я була молодою. Я й досі молода."
+NPC_INGRID_AFTER_A_TOWN_THAT_DOES_NOT_AGE,"You have met them. None of us has a grey hair, and none of us can say how old we are.","Тепер ти їх знаєш. Жодної сивої волосини, і ніхто не скаже, скільки йому років."
+NPC_INGRID_AFTER_WHAT_THE_RUINS_REMEMBER,So it was chosen for us. I wonder if they thought we would thank them.,"Отже, за нас вирішили. Цікаво, чи вони думали, що ми їм подякуємо."
+NPC_INGRID,Ingrid,Інгрід
+NPC_TORVALD_HELLO,The iron stays red as long as I like. Handy. It also never cools.,"Залізо лишається червоним, скільки захочу. Зручно. Тільки воно ніколи не холоне."
+NPC_TORVALD_AFTER_THE_WATCH_THAT_NEVER_ENDS,They stood guard so long they forgot what for. I hope I never do.,"Вони вартували так довго, що забули навіщо. Сподіваюся, зі мною такого не буде."
+NPC_TORVALD,Torvald,Торвальд
+NPC_SIGRUN_HELLO,My herbs neither wither nor grow. I pick the same leaf every morning.,Мої трави не в'януть і не ростуть. Щоранку зриваю той самий листок.
+NPC_SIGRUN_AFTER_FROST_REMEDY,"The draught worked. For the first time, someone here had a fever break.",Настоянка подіяла. Уперше в когось тут спав жар.
+NPC_SIGRUN,Sigrun,Сіґрун
+NPC_EIRIK_HELLO,Tracks in this snow never fill in. I have followed my own for days.,"Сліди в цьому снігу не замітає. Я, бувало, цілими днями йшов за власними."
+NPC_EIRIK_AFTER_WOLVES_ON_THE_ICE,"The ice is quieter. Quieter than I like, to be honest.","На льоду тихіше. Тихіше, ніж мені до вподоби, щиро кажучи."
+NPC_EIRIK_AFTER_THE_WHITE_BEAR,It was older than the town. I did not think anything could end here.,"Він був старший за містечко. Я не думав, що тут щось може скінчитися."
+NPC_EIRIK,Eirik,Ейрік
+NPC_LIV_HELLO,I have been seven for a very long time.,Мені вже дуже давно сім років.
+NPC_LIV_AFTER_A_DOLL_IN_THE_ICE,She is still cold. I hold her anyway.,Вона досі холодна. А я все одно її тримаю.
+NPC_LIV,Liv,Лів
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_GOAL0,Speak with the smith,Поговорити з ковалем
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_GOAL1,Speak with the herbalist,Поговорити з травницею
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_GOAL2,Speak with the child,Поговорити з дитиною
+QUEST_A_TOWN_THAT_DOES_NOT_AGE,A Town That Does Not Age,"Містечко, що не старіє"
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_DESC,Ingrid wants you to see what stillness has made of Frosthaven.,"Інгрід хоче, щоб ти побачив, що спокій зробив із Фростгейвеном."
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_OFFER0,"Nothing here rots, melts or dies. You would think that a blessing.","Тут ніщо не гниє, не тане й не вмирає. Здавалося б, благословення."
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_OFFER1,"Talk to the smith, the herbalist and the little one. Then tell me if it still sounds like one.","Поговори з ковалем, травницею та малою. А тоді скажи, чи й досі так здається."
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_ACTIVE,"The smithy to the south-east, Sigrun to the north-west, Liv by the north-eastern house.","Кузня на південному сході, Сіґрун на північному заході, Лів біля північно-східної хати."
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_DONE0,A child who never grows. That is what they kept safe.,"Дитина, яка ніколи не виросте. Ось що вони вберегли."
+QUEST_A_TOWN_THAT_DOES_NOT_AGE_DONE1,"There are ruins by the lake. The old ones wrote there, before someone broke the stones.","Біля озера є руїни. Давні там писали, доки хтось не розбив каміння."
+QUEST_WHAT_THE_RUINS_REMEMBER_GOAL0,Tablet shards,Уламки таблиці
+QUEST_WHAT_THE_RUINS_REMEMBER,What the Ruins Remember,Що пам'ятають руїни
+QUEST_WHAT_THE_RUINS_REMEMBER_DESC,A broken tablet by the lake may say why the winter never ends.,"Розбита таблиця біля озера може розповісти, чому зима не минає."
+QUEST_WHAT_THE_RUINS_REMEMBER_OFFER0,"West of the town, past the wolves. Three pieces, if the ice has not taken them.","На захід від містечка, за вовками. Три уламки, якщо їх не забрав лід."
+QUEST_WHAT_THE_RUINS_REMEMBER_OFFER1,Bring them here and we will read it by the fire.,"Принеси їх сюди, і прочитаємо біля вогню."
+QUEST_WHAT_THE_RUINS_REMEMBER_ACTIVE,"Search the ruins on the southern shore, and about them.",Шукай у руїнах на південному березі та довкола них.
+QUEST_WHAT_THE_RUINS_REMEMBER_DONE0,"'We, the four, stop the year here. Not by error. Let nothing we love be taken again.'","«Ми, четверо, зупиняємо тут рік. Не через помилку. Хай більше ніщо з того, що ми любимо, не буде забране»."
+QUEST_WHAT_THE_RUINS_REMEMBER_DONE1,And the first name under it is Edward.,І перше ім'я під цим — Едвард.
+QUEST_WOLVES_ON_THE_ICE_GOAL0,Frost wolves,Морозні вовки
+QUEST_WOLVES_ON_THE_ICE,Wolves on the Ice,Вовки на льоду
+QUEST_WOLVES_ON_THE_ICE_DESC,Eirik cannot reach his lines while the packs hold the lake.,"Ейрік не може дістатися своїх сільць, поки зграї тримають озеро."
+QUEST_WOLVES_ON_THE_ICE_OFFER0,"They do not starve, they do not tire, and they still hunt. Why, if they cannot go hungry?","Вони не голодують, не втомлюються й усе одно полюють. Навіщо, якщо голод їм не страшний?"
+QUEST_WOLVES_ON_THE_ICE_OFFER1,"Thin them out. Six, and I can walk the ice again.",Прорідь їх. Шестеро — і я знову зможу ходити по льоду.
+QUEST_WOLVES_ON_THE_ICE_ACTIVE,"One pack on the ice, one by the north road.","Одна зграя на льоду, друга біля північної дороги."
+QUEST_WOLVES_ON_THE_ICE_DONE0,"Good. Here, for your trouble.",Добре. Ось тобі за клопіт.
+QUEST_THE_WHITE_BEAR_GOAL0,Defeat the White Bear,Здолати Білого ведмедя
+QUEST_THE_WHITE_BEAR,The White Bear,Білий ведмідь
+QUEST_THE_WHITE_BEAR_DESC,Something older than the town walks the far shore.,На дальньому березі ходить щось старше за містечко.
+QUEST_THE_WHITE_BEAR_OFFER0,"There is a bear at the western end. My grandfather saw it. So did I, and it was not one day older.","На західному краю є ведмідь. Його бачив мій дід. Бачив і я, і він не постарів ні на день."
+QUEST_THE_WHITE_BEAR_OFFER1,"If anything can end it, you can. Watch for the charge.","Якщо хтось і здатен покласти цьому край, то ти. Стережися його кидка."
+QUEST_THE_WHITE_BEAR_ACTIVE,The far western shore of the lake.,Дальній західний берег озера.
+QUEST_THE_WHITE_BEAR_DONE0,Take the pelt. I can stitch it into something that keeps you warm.,Забирай шкуру. Я можу пошити з неї щось тепле.
+QUEST_THE_WATCH_THAT_NEVER_ENDS_GOAL0,Frozen knights,Застиглі лицарі
+QUEST_THE_WATCH_THAT_NEVER_ENDS_GOAL1,Cold iron,Холодне залізо
+QUEST_THE_WATCH_THAT_NEVER_ENDS,The Watch That Never Ends,Варта без кінця
+QUEST_THE_WATCH_THAT_NEVER_ENDS_DESC,"Torvald wants the guards of the ruins to rest, and their iron.","Торвальд хоче, щоб вартові руїн спочили, і хоче їхнє залізо."
+QUEST_THE_WATCH_THAT_NEVER_ENDS_OFFER0,Those knights in the ruins were men once. Somebody told them to hold until spring.,Ті лицарі в руїнах колись були людьми. Хтось наказав їм триматися до весни.
+QUEST_THE_WATCH_THAT_NEVER_ENDS_OFFER1,"Let them off duty. Bring me their iron; it takes an edge like nothing else. Their shields face front, so do not.","Зніми їх з варти. І принеси їхнє залізо: гострити його — саме задоволення. Щити в них спереду, тож не лізь спереду."
+QUEST_THE_WATCH_THAT_NEVER_ENDS_ACTIVE,"Strike while they swing, or from behind.","Бий, коли замахуються, або зі спини."
+QUEST_THE_WATCH_THAT_NEVER_ENDS_DONE0,"Good iron. I will make you something of it, when you like.","Добре залізо. Викую тобі з нього щось, коли захочеш."
+QUEST_A_DOLL_IN_THE_ICE_GOAL0,Liv's doll,Лялька Лів
+QUEST_A_DOLL_IN_THE_ICE,A Doll in the Ice,Лялька в льоду
+QUEST_A_DOLL_IN_THE_ICE_DESC,"Liv dropped her doll on the lake, a very long time ago.",Лів дуже давно загубила ляльку на озері.
+QUEST_A_DOLL_IN_THE_ICE_OFFER0,I left her on the ice. I do not know how long ago. Could you look?,"Я лишила її на льоду. Не знаю, як давно. Пошукаєш?"
+QUEST_A_DOLL_IN_THE_ICE_ACTIVE,She was at the north side of the lake.,Вона була на північному боці озера.
+QUEST_A_DOLL_IN_THE_ICE_DONE0,You found her! She has not changed at all. Neither have I.,Ти знайшов її! Вона анітрохи не змінилася. Я теж.
+QUEST_FROST_REMEDY_GOAL0,Rime shards,Уламки паморозі
+QUEST_FROST_REMEDY_GOAL1,Frost fangs,Крижані ікла
+QUEST_FROST_REMEDY,A Remedy for Stillness,Ліки від спокою
+QUEST_FROST_REMEDY_DESC,Sigrun thinks a fever that never breaks might still be broken.,"Сіґрун гадає, що жар, який не спадає, все ж можна збити."
+QUEST_FROST_REMEDY_OFFER0,"A man here has had the same fever for years. He cannot die of it, and he cannot mend.","Тут один чоловік роками мучиться тим самим жаром. Ні вмерти від нього не може, ні одужати."
+QUEST_FROST_REMEDY_OFFER1,"Shards from the spirits, fangs from the wolves. Cold against cold, perhaps.","Уламки від духів, ікла від вовків. Може, холод виб'є холод."
+QUEST_FROST_REMEDY_ACTIVE,The spirits drift over the lake.,Духи кружляють над озером.
+QUEST_FROST_REMEDY_DONE0,Let us try it. Thank you.,Спробуємо. Дякую.
+NPC_EDWARD_TABLET0,"My name, under those words... I believe it. I can feel the chisel in my hand.",Моє ім'я під тими словами… Вірю. Я відчуваю різець у руці.
+NPC_EDWARD_TABLET1,"I was not tricked. I wanted it. If I remember why, do not let me do it again.","Мене не обдурили. Я цього хотів. Якщо я згадаю чому, не дай мені зробити це знову."
+FIND_PAGE_FROSTHAVEN,A Guardian's page: the first snow,Сторінка Вартового: перший сніг
+FIND_PAGE_FROSTHAVEN_TEXT,The first snow that will not melt. The children are delighted. I watch them and count: how many mornings until they ask why it is still here?,"Перший сніг, який не розтане. Діти в захваті. Я дивлюся на них і лічу: скільки ранків мине, доки вони спитають, чому він досі лежить?"
+FIND_PAGE_LAKE,A Guardian's page: the keeper of stillness,Сторінка Вартового: охоронець спокою
+FIND_PAGE_LAKE_TEXT,We asked the strongest of us to hold the winter. He did not argue. He asked only that we come back and tell him when to rest. I promised. I will not be able to.,"Ми попросили найсильнішого з нас тримати зиму. Він не сперечався. Лише просив, щоб ми повернулися й сказали, коли йому спочити. Я пообіцяв. Я не зможу дотримати слова."
+FIND_PAGE_HALL,A Guardian's page: Edward's reason,Сторінка Вартового: причина Едварда
+FIND_PAGE_HALL_TEXT,She died at the turn of the year. Edward says that a year which never turns cannot take anyone else. None of us had the heart to tell him that it will not give anyone back.,"Вона померла на зламі року. Едвард каже: рік, що не минає, більше нікого не забере. Ніхто з нас не наважився сказати йому, що й нікого не поверне."
+FIND_INSCRIPTION_GATE,Stone of the ruins,Камінь у руїнах
+FIND_INSCRIPTION_GATE_TEXT,"Here we swore it, all four, with clear eyes.","Тут ми всі четверо присяглися в цьому, при ясному розумі."
+FIND_INSCRIPTION_STILL,Stone before the ring,Камінь перед колом
+FIND_INSCRIPTION_STILL_TEXT,"Whoever holds the winter may not be relieved by force, only by one who remembers why it began.","Того, хто тримає зиму, не змінити силою — лише тому, хто пам'ятає, чому вона почалася."

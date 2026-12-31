@@ -55,7 +55,7 @@ The player approved the plan and painted three maps: the town of Frosthaven, the
 
 Planned: five enemies (frost wolf, snow spirit that shoots, frozen knight with a shield, icicle trap, a rare bear), about five townspeople, the Ice King in three phases, the Seal of Stillness and Frost Step. The town shows that the Guardians stopped time on purpose, Edward among them.
 
-Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds; (4) the Ice King, Frost Step, healing; (5) music; (6) balance and a final playthrough. Steps 1 and 2 are built. The player walked the maps of step 1 on 2026-12-31 and found them good. The knight's shield stops three quarters of a blow from ahead while he is not striking.
+Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds; (4) the Ice King, Frost Step, healing; (5) music; (6) balance and a final playthrough. Steps 1 to 3 are built. The player tried step 2 and found it good. The player walked the maps of step 1 on 2026-12-31 and found them good. The knight's shield stops three quarters of a blow from ahead while he is not striking.
 
 ## Open decisions
 

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EIRIK_HELLO")
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EIRIK_AFTER_WOLVES_ON_THE_ICE")
+after_quest = &"wolves_on_the_ice"
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EIRIK_AFTER_THE_WHITE_BEAR")
+after_quest = &"the_white_bear"
+
+[resource]
+script = ExtResource("main")
+id = &"eirik"
+name_key = "NPC_EIRIK"
+sheet_path = "res://assets/topdown/npc/eirik/eirik"
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("g2")])
+station = 1

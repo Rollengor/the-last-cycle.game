@@ -76,7 +76,10 @@ def townsfolk():
                               ("tom", (146, 112, 54), (100, 80, 62)),
                               ("marta", (112, 70, 96), (150, 120, 96)), ("osric", (74, 74, 82), (120, 70, 50)),
                               ("hanna", (84, 110, 96), (140, 108, 76)), ("pete", (176, 164, 136), (110, 90, 66)),
-                              ("nell", (176, 86, 56), (150, 126, 92))):
+                              ("nell", (176, 86, 56), (150, 126, 92)),
+                              ("ingrid", (64, 78, 108), (130, 120, 112)), ("torvald", (58, 56, 62), (136, 78, 52)),
+                              ("sigrun", (70, 118, 104), (120, 96, 84)), ("eirik", (110, 80, 54), (170, 150, 120)),
+                              ("liv", (168, 58, 66), (96, 104, 132))):
         colors = {"cloak": cloak, "body": body, "boot": hero.BOOT, "trim": None}
         frames = []
         for bob in (0, .6, 1.2, .6):
@@ -150,7 +153,18 @@ def things():
         part(img, (176, 52, 48), [("p", [(14, 16), (9, 27), (14, 27), (18, 16)])])
         d.line([(9, 16), (23, 13)], fill=(240, 226, 200, 255))
 
-    for name, draw in (("note", note), ("ribbon", ribbon), ("shard", shard), ("spores", spores), ("web", web), ("branch", branch), ("root", root),
+    def tablet(img, d):
+        part(img, (112, 120, 140), [("p", [(6, 10), (22, 6), (27, 17), (19, 26), (8, 23)])])
+        for y in (12, 16, 20):
+            d.line([(11, y), (20, y - 2)], fill=(150, 236, 255, 255))
+
+    def doll(img, d):
+        d.ellipse([3, 6, 29, 30], fill=(120, 190, 232, 90))
+        part(img, (168, 58, 66), [("p", [(10, 17), (22, 17), (25, 28), (7, 28)])])
+        part(img, (222, 186, 150), [("e", [11, 6, 21, 17])])
+        part(img, (120, 82, 40), [("p", [(11, 9), (16, 4), (21, 9)])])
+
+    for name, draw in (("tablet", tablet), ("doll", doll), ("note", note), ("ribbon", ribbon), ("shard", shard), ("spores", spores), ("web", web), ("branch", branch), ("root", root),
                        ("chest0", chest(False)), ("chest1", chest(True)), ("journal", journal), ("stone", stone)):
         save(name, draw)
 

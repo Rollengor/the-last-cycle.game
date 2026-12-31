@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_INGRID_HELLO")
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_INGRID_AFTER_A_TOWN_THAT_DOES_NOT_AGE")
+after_quest = &"a_town_that_does_not_age"
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_INGRID_AFTER_WHAT_THE_RUINS_REMEMBER")
+after_quest = &"what_the_ruins_remember"
+
+[resource]
+script = ExtResource("main")
+id = &"ingrid"
+name_key = "NPC_INGRID"
+sheet_path = "res://assets/topdown/npc/ingrid/ingrid"
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("g2")])

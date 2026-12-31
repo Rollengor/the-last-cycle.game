@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 0
+target = &"white_bear"
+count = 1
+text_key = "QUEST_THE_WHITE_BEAR_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"the_white_bear"
+name_key = "QUEST_THE_WHITE_BEAR"
+desc_key = "QUEST_THE_WHITE_BEAR_DESC"
+category = 3
+giver = &"eirik"
+requires = Array[StringName]([&"wolves_on_the_ice"])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 120
+coins = 150
+items = Dictionary[StringName, int]({&"bear_pelt": 1})
+offer_lines = PackedStringArray("QUEST_THE_WHITE_BEAR_OFFER0", "QUEST_THE_WHITE_BEAR_OFFER1")
+active_line = "QUEST_THE_WHITE_BEAR_ACTIVE"
+done_lines = PackedStringArray("QUEST_THE_WHITE_BEAR_DONE0")

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 1
+target = &"tablet_shard"
+count = 3
+text_key = "QUEST_WHAT_THE_RUINS_REMEMBER_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"what_the_ruins_remember"
+name_key = "QUEST_WHAT_THE_RUINS_REMEMBER"
+desc_key = "QUEST_WHAT_THE_RUINS_REMEMBER_DESC"
+category = 0
+giver = &"ingrid"
+requires = Array[StringName]([&"a_town_that_does_not_age"])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 200
+coins = 100
+items = Dictionary[StringName, int]({&"regrowth_tonic": 2})
+offer_lines = PackedStringArray("QUEST_WHAT_THE_RUINS_REMEMBER_OFFER0", "QUEST_WHAT_THE_RUINS_REMEMBER_OFFER1")
+active_line = "QUEST_WHAT_THE_RUINS_REMEMBER_ACTIVE"
+done_lines = PackedStringArray("QUEST_WHAT_THE_RUINS_REMEMBER_DONE0", "QUEST_WHAT_THE_RUINS_REMEMBER_DONE1")
