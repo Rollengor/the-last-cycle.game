@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="frost_fang"]
 script = ExtResource("2")
 item = ExtResource("frost_fang")
-chance = 0.6
+chance = 0.85
 min_count = 1
 max_count = 1
 

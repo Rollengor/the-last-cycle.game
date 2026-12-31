@@ -132,3 +132,74 @@ func test_the_kings_song_from_the_ford_and_back() -> void:
 	tree.current_scene.queue_free()
 	await tree.process_frame
 	await close()
+
+
+func _take(item: StringName) -> void:
+	for node: Node in _zone().entities.get_children():
+		if node is GatherNode and (node as GatherNode).data.item == item:
+			(node as GatherNode).interact()
+
+
+func _do(id: StringName) -> void:
+	GameState.complete_quest(Content.quests[id])
+	check(_quest(id) == QuestLog.State.DONE, "%s is done" % id)
+
+
+func test_the_silverlands_from_the_fields_to_the_thaw() -> void:
+	new_hero()
+	for id: StringName in [&"heart_of_the_cycle", &"the_first_seal", &"the_ancient_root", &"harvest_without_end",
+			&"three_verses", &"the_kings_song"]:
+		GameState.hero.quests[id] = {"done": true, "progress": {}}
+	GameState.hero.flags[&"defeated_ancient_root"] = true
+	GameState.hero.flags[&"defeated_scarecrow_king"] = true
+	Travel.go(&"crimson_fields", Vector2.ZERO)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+
+	await _go_through(&"frosthaven")
+	GameState.accept_quest(Content.quests[&"a_town_that_does_not_age"])
+	for id: StringName in [&"torvald", &"sigrun", &"liv"]:
+		_talk(id)
+	_do(&"a_town_that_does_not_age")
+	GameState.accept_quest(Content.quests[&"what_the_ruins_remember"])
+	await _go_through(&"frozen_lake")
+	_take(&"tablet_shard")
+	await _go_through(&"frosthaven")
+	_do(&"what_the_ruins_remember")
+	GameState.accept_quest(Content.quests[&"the_keeper_of_winter"])
+
+	await _go_through(&"ice_ring")
+	var world: Zone = _zone()
+	world.player.max_health = 10000.0
+	world.player.health = 10000.0
+	var boss: Boss = null
+	await until(func() -> bool: return not Combatant.members(Combatant.Team.ENEMY).is_empty(), 120)
+	for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY):
+		if enemy is Boss:
+			boss = enemy as Boss
+	check(boss != null, "the King is in his ring")
+	if boss != null:
+		world.player.ground_position = boss.ground_position + Vector2(0.0, 5.0)
+		await steps(5)
+		for i: int in 600:
+			if not boss.is_alive():
+				break
+			for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY).duplicate():
+				var hit: HitInfo = HitInfo.new()
+				hit.amount = 500
+				enemy.receive_hit(hit)
+			await tree.physics_frame
+		check(not boss.is_alive(), "he is relieved")
+		await steps(120)
+		while world.menus.is_open():
+			world.menus.back()
+		for to: StringName in [&"frosthaven", &"crimson_fields", &"crimson_ford", &"willowbrook"]:
+			await _go_through(to)
+		_talk(&"edward")
+		for to: StringName in [&"crimson_ford", &"crimson_fields", &"frosthaven"]:
+			await _go_through(to)
+		_do(&"the_keeper_of_winter")
+		check(_zone().is_healed() and FrostStep.has_step(), "the thaw, and Frost Step")
+	tree.current_scene.queue_free()
+	await tree.process_frame
+	await close()

@@ -12,5 +12,5 @@ aim_lock = 0.3
 shape = 0
 reach = 2.4
 arc_degrees = 190.0
-damage = 32.0
+damage = 42.0
 knockback = 7.0

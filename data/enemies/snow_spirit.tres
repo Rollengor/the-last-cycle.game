@@ -12,7 +12,7 @@ script = ExtResource("attack_script")
 id = &"ice_shard"
 shape = 1
 reach = 0.5
-damage = 20.0
+damage = 30.0
 knockback = 0.0
 staggers = false
 

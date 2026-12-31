@@ -11,6 +11,6 @@ recovery = 0.55
 aim_lock = 0.22
 shape = 1
 reach = 0.5
-damage = 26.0
+damage = 36.0
 knockback = 4.0
 lunge_speed = 11.0
