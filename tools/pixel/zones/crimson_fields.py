@@ -76,4 +76,8 @@ THINGS = {
     "C": [(38, 12), (19, 18), (10, 19)], "j": [(52, 28), (10, 21)], "i": [(14, 25)],
 }
 FINDS = {(38, 12): "orchard_chest", (19, 18): "farm_chest", (10, 19): "cellar_chest", (10, 21): "page_ada", (52, 28): "page_fields", (14, 25): "inscription_farm"}
-EXITS = (((54.8, 14, 1.2, 2.5), "crimson_ford", (2.6, 8.6), ""),)
+# The road north, over the top of the picture, opens once the Scarecrow King is at rest.
+EXITS = (
+    ((54.8, 14, 1.2, 2.5), "crimson_ford", (2.6, 8.6), ""),
+    ((41.5, 0, 2.8, 1.2), "frosthaven", (28.2, 28.0), "", "defeated_scarecrow_king"),
+)

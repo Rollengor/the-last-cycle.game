@@ -49,6 +49,14 @@ Step 4 is built, and the player tried it on 2026-12-31 and reports that everythi
 
 Balance, 2026-12-31, from the data and a scripted fight: the experience of Crimsonlands was lowered, so that the main road ends at about level 7 and a full clear at level 7-8. A careful script beats the Root (level 4) and the King (level 6) in a little over two minutes each; the King's damage was lowered by about a sixth, and he still costs more potions than the Root. The player then played the region through and reports that everything works. Phase 4b is closed with stand-ins for its enemies, people and boss. Its frame rate has not been measured on a phone.
 
+## Phase 5: the Silverlands, started 2026-12-31
+
+The player approved the plan and painted three maps: the town of Frosthaven, the frozen lake with its ruins, and the Ice King's ring. A road north out of the Crimson fields opens once the Scarecrow King is at rest; from Frosthaven the west road leads to the lake and the north road to the ring.
+
+Planned: five enemies (frost wolf, snow spirit that shoots, frozen knight with a shield, icicle trap, a rare bear), about five townspeople, the Ice King in three phases, the Seal of Stillness and Frost Step. The town shows that the Guardians stopped time on purpose, Edward among them.
+
+Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds; (4) the Ice King, Frost Step, healing; (5) music; (6) balance and a final playthrough. Step 1 is built.
+
 ## Open decisions
 
 | Decision | Needed by |

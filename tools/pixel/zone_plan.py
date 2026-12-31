@@ -24,7 +24,7 @@ DEFAULTS = {
     "RIVERS": (), "DRY": (), "PATHS": (), "BRIDGES": (), "FALLS": (), "THINGS": {}, "SAFE": (0, 0, 0, 0),
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
-    "BLOCKED": [], "WATER": [], "CROWNS": [], "LIGHTS": [],
+    "BLOCKED": [], "WATER": [], "HOLES": [], "CROWNS": [], "LIGHTS": [],
     "ROOTS": [], "ECHOES": [], "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
     "MUSIC": "", "BIRDS": False,
 }
@@ -84,7 +84,7 @@ class Plan:
         import painted
         mask = Image.new("L", (self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
         d = ImageDraw.Draw(mask)
-        for shape in self.BLOCKED + self.WATER:
+        for shape in self.BLOCKED + self.WATER + self.HOLES:
             d.polygon(shape, fill=255)
         for x, y, _, _ in self.CROWNS:
             d.ellipse([x - 8, y - 3, x + 8, y + 13], fill=255)
@@ -169,7 +169,9 @@ class Plan:
             import painted
             image = painted.picture(self.id).crop((0, 0, self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
             metres = lambda v: round(v / painted.PER_METRE, 2)
-            walls, water = self.BLOCKED, self.WATER
+            walls, water = self.BLOCKED, self.WATER + self.HOLES
+            if self.HOLES:
+                painted.holes(image, self.HOLES)
             zones = ROOT / "assets/topdown/zones"
             # A roof is kept apart, and a floor takes its place in the ground.
             for i, (x0, y0, x1, y1) in enumerate(self.ROOFS):

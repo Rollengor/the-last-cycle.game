@@ -94,7 +94,8 @@ func test_every_exit_leads_somewhere() -> void:
 
 ## Walks the navigation mesh, which is what enemies use, from the start of each zone.
 func test_everything_in_every_zone_can_be_walked_to() -> void:
-	for id: StringName in [&"willowbrook", &"old_forest", &"root_lair", &"crimson_ford", &"crimson_fields", &"scarecrow_field"]:
+	for id: StringName in [&"willowbrook", &"old_forest", &"root_lair", &"crimson_ford", &"crimson_fields", &"scarecrow_field",
+			&"frosthaven", &"frozen_lake", &"ice_ring"]:
 		var world: Zone = await open_world(false, id)
 		# With every crossing grown, once the first mesh is in place: a change made sooner is lost.
 		await steps(30)
@@ -131,3 +132,15 @@ func test_the_road_east_waits_for_the_root() -> void:
 	check(road != null and not road.is_open(GameState.hero), "closed at first")
 	GameState.hero.flags[&"defeated_ancient_root"] = true
 	check(road != null and road.is_open(GameState.hero), "open once the Root is at rest")
+
+
+func test_the_road_north_waits_for_the_king() -> void:
+	new_hero()
+	var north: ZoneExit = null
+	for exit: ZoneExit in Content.zones[&"crimson_fields"].exits:
+		if exit.zone == &"frosthaven":
+			north = exit
+	check(north != null and not north.is_open(GameState.hero), "closed at first")
+	GameState.hero.flags[&"defeated_scarecrow_king"] = true
+	check(north.is_open(GameState.hero), "open once he is at rest")
+	await close()

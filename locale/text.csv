@@ -434,3 +434,6 @@ NPC_PETE_HEALED,"The wheel turned, the flour stayed flour. I could weep into it.
 NPC_NELL_HEALED,I said all our names this morning. Every one. Nobody had to remind me.,Сьогодні вранці я назвала всі наші імена. Усі до одного. Ніхто не підказував.
 FIND_PAGE_ADA,Ada's note,Записка Ади
 FIND_PAGE_ADA_TEXT,"The old gardener taught the children a song for the end of harvest. If nobody sings it through, he says, the field will not know it may rest. I have hidden this where only remembering will find it.","Старий садівник навчив дітей пісні на кінець жнив. Каже, якщо ніхто не доспіває її до кінця, поле не знатиме, що може спочити. Я сховала це там, де знайде тільки той, хто пам'ятає."
+ZONE_FROSTHAVEN,Frosthaven,Фростгейвен
+ZONE_FROZEN_LAKE,Frozen Lake,Замерзле озеро
+ZONE_ICE_RING,The Ring of Ice,Крижане коло

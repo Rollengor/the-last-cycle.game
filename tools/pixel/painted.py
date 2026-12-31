@@ -6,6 +6,7 @@ SHARED_* is what the camp and the forest pictures have in common: the northern h
 
 import math
 import pathlib
+import random
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
@@ -63,6 +64,32 @@ def floor(image, x0, y0, x1, y1):
     for x in range(x0 + 4, x1 - 4, 9):
         d.rectangle([x, y0 + 4, x + 6, y1 - 5], fill=(92, 66, 44))
         d.line([(x + 1, y0 + 4 + (x * 7) % (y1 - y0 - 12)), (x + 5, y0 + 4 + (x * 7) % (y1 - y0 - 12))], fill=(46, 34, 26))
+
+
+def jagged(shape, rng):
+    """The same outline broken into short, uneven stretches, as ice breaks."""
+    points = []
+    for (ax, ay), (bx, by) in zip(shape, shape[1:] + shape[:1]):
+        steps = max(1, int(math.hypot(bx - ax, by - ay) // 13))
+        points.append((ax, ay))
+        for i in range(1, steps):
+            t = i / steps
+            points.append((ax + (bx - ax) * t + rng.randint(-4, 4), ay + (by - ay) * t + rng.randint(-4, 4)))
+    return points
+
+
+def holes(image, shapes):
+    """Open water in ice, and crevasses: dark water with a broken white rim and a shadow under its
+    northern edges. Shapes that overlap become one."""
+    mask = Image.new("L", image.size)
+    d = ImageDraw.Draw(mask)
+    rng = random.Random(5)
+    for shape in shapes:
+        d.polygon(jagged(shape, rng), fill=255)
+    image.paste((140, 184, 204), (0, 0), mask.filter(ImageFilter.MaxFilter(11)))
+    image.paste((236, 246, 250), (0, 0), mask.filter(ImageFilter.MaxFilter(5)))
+    image.paste((34, 68, 98), (0, 0), mask)
+    image.paste((14, 32, 54), (0, 0), ImageChops.subtract(mask, ImageChops.offset(mask, 0, 9)))
 
 
 SHARED_BLOCKED = [

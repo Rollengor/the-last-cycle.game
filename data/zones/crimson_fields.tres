@@ -11,6 +11,14 @@ arrival = Vector2(2.6, 8.6)
 quest = &""
 flag = &""
 
+[sub_resource type="Resource" id="exit1"]
+script = ExtResource("exit")
+area = Rect2(41.5, 0, 2.8, 1.2)
+zone = &"frosthaven"
+arrival = Vector2(28.2, 28)
+quest = &""
+flag = &"defeated_scarecrow_king"
+
 [resource]
 script = ExtResource("main")
 id = &"crimson_fields"
@@ -33,7 +41,7 @@ peaceful = false
 blooms = Array[Vector3]([Vector3(49.17, 5.42, 2.5), Vector3(49.17, 10, 1.88), Vector3(35.42, 25.83, 2.92), Vector3(31.67, 28.75, 2.08), Vector3(39.17, 27.5, 1.88), Vector3(2.5, 19.58, 1.88), Vector3(2.5, 23.33, 1.46), Vector3(14.17, 28.33, 1.67), Vector3(23.33, 13.75, 0.92), Vector3(41.67, 17.5, 1.25), Vector3(29.17, 23.33, 1.46), Vector3(15.83, 12.5, 1.25)])
 safe_area = Rect2(0, 0, 0, 0)
 places = Dictionary[StringName, Vector3]({})
-exits = Array[ExtResource("exit")]([SubResource("exit0")])
+exits = Array[ExtResource("exit")]([SubResource("exit0"), SubResource("exit1")])
 finds = Dictionary[Vector2i, StringName]({Vector2i(38, 12): &"orchard_chest", Vector2i(19, 18): &"farm_chest", Vector2i(10, 19): &"cellar_chest", Vector2i(52, 28): &"page_fields", Vector2i(10, 20): &"page_ada", Vector2i(14, 24): &"inscription_farm"})
 retreat = &"crimson_ford"
 respawn = 90.0
