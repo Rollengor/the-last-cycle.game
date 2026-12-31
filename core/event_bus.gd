@@ -19,3 +19,4 @@ signal reading_requested(find: FindData)
 signal notice(text: String)
 signal before_save
 signal boss_engaged(boss: Enemy)
+signal leap_requested(to: Vector2)

@@ -10,9 +10,9 @@ func _ready() -> void:
 	pool = NodePool.new(self, func() -> Hazard: return Hazard.new(), 24)
 
 
-func add(data: HazardData, ground: Vector2, team: Combatant.Team) -> void:
+func add(data: HazardData, ground: Vector2, team: Combatant.Team, along: Vector2 = Vector2.RIGHT) -> void:
 	var hazard: Hazard = pool.take()
-	hazard.place(data, ground, team)
+	hazard.place(data, ground, team, along)
 	active.append(hazard)
 
 

@@ -54,6 +54,10 @@ LIGHTS = [(672, 385, 80), (958, 622, 55)]
 
 # Ingrid by the fire, Torvald in his yard, Sigrun by the pen, Eirik on the west road, Liv by the
 # north-eastern house.
+HEALED_BY = "defeated_ice_king"
+HEAL_ART = "sprout"
+BLOOMS = [(300, 300, 40), (480, 420, 35), (820, 380, 40), (640, 560, 30), (950, 300, 40), (420, 640, 35)]
+
 THINGS = {
     "S": [(28, 27)],
     "8": [(31, 19)], "9": [(31, 25)], "0": [(19, 10)], "@": [(11, 15)], "&": [(37, 12)],

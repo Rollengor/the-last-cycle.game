@@ -8,6 +8,9 @@ NAME_KEY = "ZONE_ICE_RING"
 PAINTED = True
 RETREAT = "frosthaven"
 MUSIC = "forest"
+HEALED_BY = "defeated_ice_king"
+HEAL_ART = "sprout"
+BLOOMS = [(330, 300, 40), (770, 320, 40), (400, 560, 35), (700, 540, 45), (550, 200, 35), (550, 660, 30)]
 
 # The cliffs and all behind them, in a western and an eastern half, then the pillars.
 BLOCKED = [
@@ -20,6 +23,6 @@ BLOCKED = [
     (390, 122), (551, 80), (714, 122), (272, 235), (831, 235), (232, 380), (873, 380), (270, 525), (831, 525), (392, 640),
     (711, 640))]
 
-THINGS = {"S": [(23, 28)], "i": [(26, 26)]}
+THINGS = {"S": [(23, 28)], "i": [(26, 26)], "+": [(23, 16)]}
 FINDS = {(26, 26): "inscription_still"}
 EXITS = (((21.8, 29.8, 3, 1.2), "frosthaven", (28.2, 2.8), ""),)

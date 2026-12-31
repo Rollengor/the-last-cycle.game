@@ -17,9 +17,14 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_INGRID_AFTER_WHAT_THE_RUINS_REMEMBER")
 after_quest = &"what_the_ruins_remember"
 
+[sub_resource type="Resource" id="thaw"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_INGRID_THAW")
+after_quest = &"the_keeper_of_winter"
+
 [resource]
 script = ExtResource("main")
 id = &"ingrid"
 name_key = "NPC_INGRID"
 sheet_path = "res://assets/topdown/npc/ingrid/ingrid"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("g2")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("g2"), SubResource("thaw")])

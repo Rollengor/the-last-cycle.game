@@ -4,6 +4,8 @@ extends Node2D
 
 ## Metres in front of the caster at which it appears.
 const START: float = 0.4
+## Seconds before a hanging shot is let go that it stops turning.
+const AIM_LOCK: float = 0.45
 
 const FIREBALL: Texture2D = preload("res://assets/placeholders/effects/fireball.png")
 
@@ -17,6 +19,9 @@ var power: float = 1.0
 var critical_bonus: float = 0.0
 var critical_multiplier: float = HitInfo.CRITICAL_MULTIPLIER
 var _travelled: float = 0.0
+## A shot that stops in the air after this many metres, for so long, and then flies on at its target.
+var halt_after: float = 0.0
+var hang_left: float = 0.0
 var _trail: CPUParticles2D
 var _sprite: Sprite2D
 
@@ -45,14 +50,23 @@ func launch(from_skill: SkillData, from: Combatant, aim: Vector2, start: float =
 	direction = aim
 	ground_position = from.ground_position + aim * start
 	_travelled = 0.0
+	halt_after = 0.0
+	hang_left = 0.0
 	position = WorldSpace.to_screen(ground_position)
 	_sprite.rotation = WorldSpace.to_screen(aim).angle()
+	_trail.emitting = true
 	_trail.restart()
 	reset_physics_interpolation()
 
 
 ## Moves one tick. Returns true when the projectile is finished.
 func advance(delta: float) -> bool:
+	if hang_left > 0.0 and _travelled >= halt_after:
+		_hang(delta)
+		if _touches_target():
+			_burst()
+			return true
+		return false
 	var step: Vector2 = direction * skill.speed * delta
 	var next: Vector2 = ground_position + step
 	var ray: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
@@ -67,6 +81,19 @@ func advance(delta: float) -> bool:
 		_burst()
 		return true
 	return false
+
+
+## It turns after its target, and holds still for a moment before it goes, as a warning.
+func _hang(delta: float) -> void:
+	hang_left -= delta
+	_trail.emitting = hang_left <= 0.0
+	if hang_left < AIM_LOCK:
+		return
+	for target: Combatant in _targets():
+		var toward: Vector2 = (target.ground_position - ground_position).normalized()
+		if toward != Vector2.ZERO:
+			direction = toward
+			_sprite.rotation = WorldSpace.to_screen(toward).angle()
 
 
 func _touches_target() -> bool:

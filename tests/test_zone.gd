@@ -110,12 +110,19 @@ func test_everything_in_every_zone_can_be_walked_to() -> void:
 		await steps(30)
 		var map: RID = world.get_world_2d().navigation_map
 		var from: Vector2 = world.player.position
+		# What lies over a gap is walked to from where Frost Step sets the hero down.
+		var starts: Array[Vector2] = [from]
+		for leap: Vector4 in world.data.leaps:
+			starts.append(WorldSpace.to_screen(Vector2(leap.z, leap.w)))
 		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
 			var target: Interactable = node
 			var ground: Vector2 = WorldSpace.to_ground(target.position)
-			var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, target.position, true)
-			var near: float = INF if path.is_empty() else WorldSpace.to_ground(path[-1]).distance_to(ground)
-			check(near <= target.reach, "%s: nothing leads to %s, path %s from %s" % [id, ground, path.slice(-2), from])
+			var near: float = INF
+			for start: Vector2 in starts:
+				var path: PackedVector2Array = NavigationServer2D.map_get_path(map, start, target.position, true)
+				if not path.is_empty():
+					near = minf(near, WorldSpace.to_ground(path[-1]).distance_to(ground))
+			check(near <= target.reach, "%s: nothing leads to %s" % [id, ground])
 		for exit: ZoneExit in world.data.exits:
 			var middle: Vector2 = WorldSpace.to_screen(exit.area.get_center())
 			var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, middle, true)

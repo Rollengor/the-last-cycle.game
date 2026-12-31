@@ -1,0 +1,212 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://actors/bosses/boss_data.gd" id="main"]
+[ext_resource type="Script" path="res://actors/bosses/boss_phase.gd" id="phase"]
+[ext_resource type="Script" path="res://actors/bosses/boss_move.gd" id="move"]
+[ext_resource type="Script" path="res://combat/hazard_data.gd" id="hz"]
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="skill_script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+[ext_resource type="Resource" path="res://data/loot/ice_king.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/winter_lance.tres" id="lance"]
+[ext_resource type="Resource" path="res://data/attacks/winter_throw.tres" id="throw"]
+[ext_resource type="Resource" path="res://data/attacks/ice_spike.tres" id="spike"]
+[ext_resource type="Resource" path="res://data/attacks/frost_floor.tres" id="floor_hit"]
+[ext_resource type="Resource" path="res://data/attacks/ice_wall.tres" id="wall_hit"]
+[ext_resource type="Texture2D" path="res://assets/topdown/world/ice_shot.png" id="ice"]
+
+[sub_resource type="Resource" id="spikes"]
+script = ExtResource("hz")
+attack = ExtResource("spike")
+duration = 0.25
+interval = 10.0
+color = Color(0.2, 0.45, 0.85, 1)
+
+[sub_resource type="Resource" id="floor"]
+script = ExtResource("hz")
+attack = ExtResource("floor_hit")
+duration = 11.0
+interval = 0.2
+color = Color(0.1, 0.25, 0.6, 1)
+slow = 0.45
+slow_time = 0.35
+
+[sub_resource type="Resource" id="wall"]
+script = ExtResource("hz")
+attack = ExtResource("wall_hit")
+duration = 7.0
+interval = 10.0
+color = Color(0.3, 0.55, 0.82, 1)
+wall = Vector2(2.2, 0.7)
+
+[sub_resource type="Resource" id="shard_hit"]
+script = ExtResource("attack_script")
+id = &"winter_shard"
+shape = 1
+reach = 0.5
+damage = 12.0
+knockback = 2.0
+staggers = false
+
+[sub_resource type="Resource" id="shard"]
+script = ExtResource("skill_script")
+kind = 1
+attack = SubResource("shard_hit")
+speed = 8.0
+travel = 18.0
+radius = 0.3
+slow = 0.3
+slow_time = 1.0
+projectile_texture = ExtResource("ice")
+trail_color = Color(0.25, 0.45, 0.8, 0.7)
+
+[sub_resource type="Resource" id="a_lance"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("lance")
+pause = 1.9
+
+[sub_resource type="Resource" id="a_volley"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("throw")
+shot = SubResource("shard")
+count = 3
+spread_degrees = 40.0
+pause = 1.9
+
+[sub_resource type="Resource" id="a_floor"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("floor")
+count = 3
+gap = 0.7
+pause = 1.7
+
+[sub_resource type="Resource" id="a_spikes"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("spikes")
+count = 3
+gap = 0.7
+pause = 1.9
+
+[sub_resource type="Resource" id="b_cage"]
+script = ExtResource("move")
+kind = 4
+hazard = SubResource("wall")
+count = 4
+radius = 2.8
+pause = 1.1
+
+[sub_resource type="Resource" id="b_spikes"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("spikes")
+count = 3
+gap = 0.6
+pause = 1.9
+
+[sub_resource type="Resource" id="b_volley"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("throw")
+shot = SubResource("shard")
+count = 5
+spread_degrees = 70.0
+pause = 2.0
+
+[sub_resource type="Resource" id="b_lance"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("lance")
+pause = 1.9
+
+[sub_resource type="Resource" id="b_floor"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("floor")
+count = 2
+gap = 0.6
+pause = 1.7
+
+[sub_resource type="Resource" id="c_still"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("throw")
+shot = SubResource("shard")
+count = 10
+spread_degrees = 324.0
+hang = 1.7
+halt = 2.6
+pause = 3.1
+
+[sub_resource type="Resource" id="c_cage"]
+script = ExtResource("move")
+kind = 4
+hazard = SubResource("wall")
+count = 3
+radius = 2.6
+pause = 0.9
+
+[sub_resource type="Resource" id="c_wave"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("throw")
+shot = SubResource("shard")
+count = 7
+spread_degrees = 150.0
+hang = 1.3
+halt = 3.4
+pause = 2.3
+
+[sub_resource type="Resource" id="c_spikes"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("spikes")
+count = 4
+gap = 0.5
+pause = 1.7
+
+[sub_resource type="Resource" id="c_lance"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("lance")
+pause = 1.4
+
+[sub_resource type="Resource" id="one"]
+script = ExtResource("phase")
+from_health = 1.0
+moves = Array[ExtResource("move")]([SubResource("a_lance"), SubResource("a_volley"), SubResource("a_floor"), SubResource("a_spikes")])
+
+[sub_resource type="Resource" id="two"]
+script = ExtResource("phase")
+from_health = 0.66
+moves = Array[ExtResource("move")]([SubResource("b_cage"), SubResource("b_spikes"), SubResource("b_volley"), SubResource("b_lance"), SubResource("b_floor")])
+
+[sub_resource type="Resource" id="three"]
+script = ExtResource("phase")
+from_health = 0.33
+moves = Array[ExtResource("move")]([SubResource("c_still"), SubResource("c_cage"), SubResource("c_wave"), SubResource("c_spikes"), SubResource("c_lance")])
+
+[resource]
+script = ExtResource("main")
+id = &"ice_king"
+name_key = "ENEMY_ICE_KING"
+sheet_path = "res://assets/topdown/ice_king/ice_king"
+max_health = 5200.0
+radius = 1.2
+experience = 420
+loot = ExtResource("loot")
+roam_speed = 0.0
+chase_speed = 0.0
+wake_range = 9.0
+forget_range = 22.0
+unstoppable = true
+respawns = false
+quest = &"the_keeper_of_winter"
+phases = Array[ExtResource("phase")]([SubResource("one"), SubResource("two"), SubResource("three")])
+death_words = "ICE_KING_WORDS"
+music = &"boss"
+seal_name = "SEAL_STILLNESS"
+seal_text = "SEAL_STILLNESS_TEXT"
+body_radius = 1.0

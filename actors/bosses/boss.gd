@@ -136,6 +136,16 @@ func _perform(delta: float) -> void:
 			for i: int in _move.count:
 				hazards.add(_move.hazard, ground_position + Vector2.from_angle(TAU * i / _move.count) * _move.radius, team)
 			_rest(_move.hazard.attack.windup + _move.pause)
+		BossMove.Kind.CAGE:
+			if target != null:
+				var turn: float = rng.randf() * TAU
+				for i: int in _move.count:
+					var out: Vector2 = Vector2.from_angle(turn + TAU * i / _move.count)
+					var at: Vector2 = target.ground_position + out * _move.radius
+					# Never over its own body.
+					if at.distance_to(ground_position) > boss.body_radius + _move.hazard.wall.x * 0.5:
+						hazards.add(_move.hazard, at, team, out.orthogonal())
+			_rest(_move.hazard.attack.windup + _move.pause)
 		BossMove.Kind.ERUPT:
 			sprite.play(&"attack")
 			_burst_in -= delta
@@ -161,7 +171,10 @@ func _throw(delta: float) -> void:
 		for i: int in _move.count:
 			var turn: float = 0.0 if _move.count == 1 else lerpf(-half, half, float(i) / (_move.count - 1))
 			# From outside its own body, which would stop them.
-			projectiles.fire(_move.shot, self, _runner.aim.rotated(turn), 1.0, 0.0, HitInfo.CRITICAL_MULTIPLIER, boss.body_radius + 0.3)
+			var shot: Projectile = projectiles.fire(_move.shot, self, _runner.aim.rotated(turn), 1.0, 0.0,
+					HitInfo.CRITICAL_MULTIPLIER, boss.body_radius + 0.3)
+			shot.halt_after = _move.halt
+			shot.hang_left = _move.hang
 	if _runner.in_windup():
 		_telegraph.display(_runner.data, _runner.aim, _runner.elapsed / _runner.data.windup)
 	else:
@@ -205,6 +218,8 @@ func _on_death() -> void:
 			(grown as Enemy).queue_free()
 	if hazards != null:
 		hazards.clear(team)
+	if projectiles != null:
+		projectiles.clear(team)
 	GameState.hero.flags[boss.flag()] = true
 	GameState.changed()
 

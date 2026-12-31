@@ -546,3 +546,27 @@ FIND_INSCRIPTION_GATE,Stone of the ruins,Камінь у руїнах
 FIND_INSCRIPTION_GATE_TEXT,"Here we swore it, all four, with clear eyes.","Тут ми всі четверо присяглися в цьому, при ясному розумі."
 FIND_INSCRIPTION_STILL,Stone before the ring,Камінь перед колом
 FIND_INSCRIPTION_STILL_TEXT,"Whoever holds the winter may not be relieved by force, only by one who remembers why it began.","Того, хто тримає зиму, не змінити силою — лише тому, хто пам'ятає, чому вона почалася."
+ENEMY_ICE_KING,Ice King,Крижаний Король
+QUEST_THE_KEEPER_OF_WINTER,The Keeper of Winter,Охоронець зими
+QUEST_THE_KEEPER_OF_WINTER_DESC,"North of the town, someone still holds the year still.",На північ від містечка хтось досі тримає рік нерухомим.
+QUEST_THE_KEEPER_OF_WINTER_OFFER0,"The tablet speaks of one who was asked to hold the winter. He is still at it, in the ring to the north.","Таблиця говорить про того, кого попросили тримати зиму. Він досі тримає — у колі на півночі."
+QUEST_THE_KEEPER_OF_WINTER_OFFER1,The stone says force alone will not relieve him. But you carry what Edward forgot. Will you go?,"Камінь каже, що самою силою його не змінити. Та ти несеш те, що Едвард забув. Підеш?"
+QUEST_THE_KEEPER_OF_WINTER_ACTIVE,"Take the north road from the square. His walls stop arrows, his as well as anyone's.",Іди від площі північною дорогою. Його стіни зупиняють стріли — і його власні теж.
+QUEST_THE_KEEPER_OF_WINTER_DONE0,The eaves are dripping. I had forgotten that sound.,Зі стріх капає. Я забула цей звук.
+QUEST_THE_KEEPER_OF_WINTER_DONE1,Some of us will grow old now. Thank you for that.,Тепер дехто з нас постаріє. Дякую тобі за це.
+QUEST_THE_KEEPER_OF_WINTER_GOAL0,Relieve the Ice King,Змінити Крижаного Короля
+QUEST_THE_KEEPER_OF_WINTER_GOAL1,Tell Edward,Розповісти Едварду
+ICE_KING_WORDS,"You remember why? Then I may stop. Tell Edward I held it as long as he asked, and longer.","Ти пам'ятаєш чому? Тоді мені можна спинитися. Передай Едварду: я тримав стільки, скільки він просив, і довше."
+SEAL_STILLNESS,Seal of Stillness,Печатка Спокою
+SEAL_STILLNESS_TEXT,"With it you can step where there is nothing to stand on: the water holds still for you, for one breath. Look for frost marks at the gaps.","З нею можна ступити туди, де немає опори: вода завмирає під тобою на один подих. Шукай морозні знаки біля розривів."
+PROMPT_FROST_STEP,Frost Step,Морозний крок
+NOTICE_GAP_WIDE,Too wide to cross. For now.,"Надто широко, щоб перебратися. Поки що."
+NPC_INGRID_THAW,I found a grey hair this morning. I have not been so pleased in an age.,Сьогодні вранці знайшла сиву волосину. Давно я так не раділа.
+NPC_TORVALD_THAW,"The iron cools! Ruined a blade over it, and I do not care.",Залізо холоне! Зіпсував через це клинок — і байдуже.
+NPC_SIGRUN_THAW,A new leaf. A real one. I have not picked it.,Новий листок. Справжній. Я його не зриваю.
+NPC_EIRIK_THAW,The snow filled in my tracks overnight. I nearly wept.,За ніч сніг замів мої сліди. Я мало не заплакав.
+NPC_LIV_THAW,I have a loose tooth!,У мене хитається зуб!
+NPC_EDWARD_WINTER0,"He held. All this time, because I asked him, and I did not even keep his name.","Він тримав. Увесь цей час, бо я попросив, а я навіть імені його не зберіг."
+NPC_EDWARD_WINTER1,She is still gone. I think I can bear to know that now.,"Її все одно нема. Здається, тепер я здатен це знати."
+FIND_PAGE_NORTH,A Guardian's page: the relief,Сторінка Вартового: зміна
+FIND_PAGE_NORTH_TEXT,"We swore to return and relieve him. I write this so that someone will, since we are forgetting already.","Ми присяглися повернутися й змінити його. Пишу це, щоб хтось таки повернувся, бо ми вже забуваємо."

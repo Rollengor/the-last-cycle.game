@@ -6,11 +6,14 @@ signal mana_changed(current: float, maximum: float)
 ## The nearest thing that can be interacted with changed.
 signal focus_changed(target: Interactable)
 
-enum State { MOVE, ATTACK, SKILL, BLOCK, HIT, INTERACT, DEAD }
+enum State { MOVE, ATTACK, SKILL, BLOCK, HIT, INTERACT, DEAD, LEAP }
 
 const SHEETS: String = "res://assets/topdown/hero/hero"
 const HEAVY_HOLD: float = 0.25
 const INTERACT_TIME: float = 0.3
+## Seconds in the air over a gap, and how high the hero rises, in pixels.
+const LEAP_TIME: float = 0.4
+const LEAP_HEIGHT: float = 30.0
 const BASE_RADIUS: float = 0.32
 ## Seconds a shield takes to come up, and the sparks of a blocked hit last.
 const BLOCK_RAISE: float = 0.06
@@ -53,6 +56,8 @@ var _skill: SkillData
 var _state_time: float = 0.0
 var _sparks_left: float = 0.0
 var _skill_done: bool = false
+var _leap_from: Vector2
+var _leap_to: Vector2
 
 
 func _init() -> void:
@@ -67,6 +72,7 @@ func _ready() -> void:
 	add_child(DeviceInput.new(intent))
 	EventBus.hero_changed.connect(refresh_stats)
 	EventBus.leveled_up.connect(_on_leveled_up)
+	EventBus.leap_requested.connect(leap)
 
 
 ## Recomputes everything that depends on level, attributes, equipment, skills and buffs.
@@ -168,6 +174,8 @@ func _physics_process(delta: float) -> void:
 				_enter(State.MOVE)
 		State.DEAD:
 			move_ground(Vector2.ZERO, delta)
+		State.LEAP:
+			_fly()
 	update_visuals(delta)
 	intent.tick(delta)
 
@@ -267,6 +275,25 @@ func _block(delta: float) -> void:
 	if _sparks_left > 0.0:
 		frame = 2 if _sparks_left > BLOCK_SPARKS * 0.5 else 3
 	sprite.show_frame(&"block", frame)
+
+
+## Crosses a gap through the air, where nothing on the ground can stop or strike the hero.
+func leap(to: Vector2) -> void:
+	_leap_from = ground_position
+	_leap_to = to
+	facing = (to - ground_position).normalized()
+	immunity_left = maxf(immunity_left, LEAP_TIME)
+	sprite.play(&"run")
+	_enter(State.LEAP)
+
+
+func _fly() -> void:
+	var share: float = minf(1.0, _state_time / LEAP_TIME)
+	ground_position = _leap_from.lerp(_leap_to, share)
+	sprite.position.y = -sin(share * PI) * LEAP_HEIGHT
+	if share >= 1.0:
+		sprite.position.y = 0.0
+		_enter(State.MOVE)
 
 
 ## A press is a quick slash. Keeping it held turns the following swings into heavy ones.

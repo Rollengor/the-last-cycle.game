@@ -125,6 +125,16 @@ def ice_shot():
     return im
 
 
+def frost_mark():
+    """A rime star on the ground where a gap can be stepped over."""
+    im = Image.new("RGBA", (40, 40))
+    d = ImageDraw.Draw(im)
+    for color, width in (((24, 52, 96, 255), 6), ((150, 226, 255, 255), 2)):
+        for dx, dy in ((14, 0), (7, 12), (-7, 12)):
+            d.line([(20 - dx, 20 - dy), (20 + dx, 20 + dy)], fill=color, width=width)
+    return im
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     bridge().save(OUT / "root_bridge.png")
@@ -135,6 +145,7 @@ def main():
     sprout(1, (108, 150, 58), (178, 206, 100)).save(OUT / "sprout0.png")
     sprout(4, (132, 164, 62), (214, 220, 130)).save(OUT / "sprout1.png")
     sprout(9, (88, 132, 60), (244, 240, 214)).save(OUT / "sprout2.png")
+    frost_mark().save(OUT / "frost_mark.png")
     ice_shot().save(OUT / "ice_shot.png")
     echo_veil().save(OUT / "echo_veil.png")
     straw_shot().save(OUT / "straw_shot.png")

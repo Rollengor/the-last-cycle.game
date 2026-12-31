@@ -99,3 +99,7 @@ A region is a few zones. Only one is loaded at a time.
 ## Planned for later phases
 
 - A world map, once there is a second region.
+
+## Frost
+
+A `HazardData` may slow instead of harming, or be a wall that rises when its warning ends (`wall`). A wall does not rise under whoever it strikes. A `BossMove` VOLLEY with `hang` stops its shots in the air and re-aims them; CAGE rings the hero. `ZoneData.leaps` are gaps that `FrostStep` carries the hero over, once the Ice King is relieved.

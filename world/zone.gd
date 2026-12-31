@@ -22,7 +22,7 @@ const GATHER: Dictionary[String, StringName] = {
 const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
 	"d": &"scarecrow_king", "v": &"frost_wolf", "e": &"snow_spirit", "l": &"frozen_knight",
-		"b": &"icicle_trap", "P": &"white_bear", "a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
+		"b": &"icicle_trap", "P": &"white_bear", "+": &"ice_king", "a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
 }
 ## Layout characters that the hero cannot stand on.
 const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKko~^#"
@@ -308,6 +308,9 @@ func _build_objects() -> void:
 		var way: EchoWay = EchoWay.create(data.echoes[i], data.id, i)
 		way.opened.connect(_bake_navigation)
 		entities.add_child(way)
+	for leap: Vector4 in data.leaps:
+		entities.add_child(FrostStep.create(Vector2(leap.x, leap.y), Vector2(leap.z, leap.w)))
+		entities.add_child(FrostStep.create(Vector2(leap.z, leap.w), Vector2(leap.x, leap.y)))
 	for shape: PackedVector2Array in data.walls:
 		_add_shape(shape, WorldSpace.PHYSICS_SOLID)
 	for shape: PackedVector2Array in data.water:

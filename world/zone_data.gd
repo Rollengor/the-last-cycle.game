@@ -24,6 +24,8 @@ extends Resource
 @export var roots: Array[Rect2] = []
 ## Ways that only Echo Sight can find: the ground each of them closes.
 @export var echoes: Array[Rect2] = []
+## Gaps that Frost Step carries the hero over: from (x, y) to (z, w), in metres. Both ways.
+@export var leaps: Array[Vector4] = []
 ## Roofs that hide what is under them until the hero is there, in metres. Their pictures are
 ## GROUND_roofN.png beside the ground.
 @export var roofs: Array[Rect2] = []

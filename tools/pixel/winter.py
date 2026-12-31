@@ -81,6 +81,28 @@ def bear(step=0, head=0, paw=0):
     return img
 
 
+def king(cast=0, swing=0, lean=0):
+    img, d = blank()
+    # A long cloak of rime, spikes about its hem.
+    for k in range(-4, 5):
+        shape(img, ICE, [(k * 9 - 5, -22), (k * 9 + 5, -22), (k * 11, -46 + abs(k) * 3)], 1)
+    shape(img, COAT, [(-32, -30), (32, -30), (38, 8), (22, 22), (-22, 22), (-38, 8)], 3)
+    disc(img, IRON, 0, -4, 27, 21, 3)
+    for side in (-1, 1):
+        shape(img, PALE, [(side * 18, -12), (side * 40, -20), (side * 30, 4)], 2)
+    disc(img, PALE, 0, 10 + lean, 16, width=3)
+    for k in (-2, -1, 0, 1, 2):
+        shape(img, GLOW, [(k * 8 - 4, 2 + lean), (k * 8 + 4, 2 + lean), (k * 11, -20 + lean + abs(k) * 4)], 1)
+    for side in (-1, 1):
+        disc(img, DARK, side * 6, 16 + lean, 3, width=1)
+        disc(img, SPIRIT, side * (30 - cast), 10 + cast, 8)
+    # The lance, turned about the right hand.
+    x, y = 36 - swing * 36, 34 - abs(swing) * 12
+    stick(d, DARK, (30 - cast, -12), (x, y), 7)
+    shape(img, GLOW, [(x - 7, y - 3), (x + swing * 8, y + 26), (x + 7, y - 3)], 2)
+    return img
+
+
 def main():
     write("frost_wolf", complete({"idle": (4, True, [wolf(head=h) for h in (0, 1, 2, 1)]), "walk": (12, True, [wolf(s) for s in (-4, 0, 4, 0)]),
                                   "attack": (12, False, [wolf(head=-3), wolf(head=-6), wolf(4, 3), wolf(-4, 5), wolf(3, 2), wolf()]),
@@ -94,6 +116,9 @@ def main():
     write("icicle_trap", {"idle": (3, True, [icicle()]), "rise": (8, False, [icicle(s) for s in (0, -2, 2, -3, 3)]),
                           "attack": (12, False, [icicle(-2), icicle(2), icicle(-2), icicle(0, 1), icicle(0, 2), icicle(0, 2)]),
                           "death": (10, False, dying(icicle(0, 2)))}, directions=1, rotate=True)
+    write("ice_king", {"idle": (3, True, [king(cast=c) for c in (0, 1, 2, 1)]),
+                       "attack": (12, False, [king(4, -.5, -2), king(8, -1, -4), king(10, 0, 2), king(6, 1, 6), king(3, .7, 3), king(0, .2)]),
+                       "death": (8, False, dying(king(swing=1, lean=8)))}, directions=1, rotate=True)
     write("white_bear", complete({"idle": (3, True, [bear(head=h) for h in (0, 1, 2, 1)]), "walk": (9, True, [bear(s) for s in (-5, 0, 5, 0)]),
                                   "attack": (12, False, [bear(head=-4), bear(head=-7, paw=4), bear(5, 3, 8), bear(-5, 4, 12), bear(3, 2, 6), bear()]),
                                   "death": (8, False, dying(bear(head=6)))}), directions=1, rotate=True)

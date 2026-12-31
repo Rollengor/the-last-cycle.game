@@ -40,6 +40,7 @@ crowns = Array[Vector4]([Vector4(2.5, 1.67, 2.42, 2), Vector4(0.83, 4.58, 1.25, 
 lights = Array[Vector3]([Vector3(16.54, 18.79, 3)])
 roots = Array[Rect2]([])
 echoes = Array[Rect2]([])
+leaps = Array[Vector4]([])
 roofs = Array[Rect2]([])
 heal_art = &"sprout"
 music = &"ford"

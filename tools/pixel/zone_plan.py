@@ -25,7 +25,7 @@ DEFAULTS = {
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "HOLES": [], "CROWNS": [], "LIGHTS": [],
-    "ROOTS": [], "ECHOES": [], "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
+    "ROOTS": [], "ECHOES": [], "LEAPS": [], "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
     "MUSIC": "", "BIRDS": False,
 }
 # Characters that nothing walks through.
@@ -143,9 +143,15 @@ class Plan:
         start = next((x, y) for y, row in enumerate(grid) for x, c in enumerate(row) if c == "S")
         solid = SOLID.replace("K", "") if open_barriers else SOLID
         seen, todo = {start}, [start]
+        leaps = {}
+        for a, b in self.LEAPS if open_barriers else ():
+            a, b = (int(a[0]), int(a[1])), (int(b[0]), int(b[1]))
+            assert grid[a[1]][a[0]] not in SOLID and grid[b[1]][b[0]] not in SOLID, "%s: a leap from or to something solid" % self.id
+            leaps.setdefault(a, []).append(b)
+            leaps.setdefault(b, []).append(a)
         while todo:
             x, y = todo.pop()
-            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            for nx, ny in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)] + leaps.get((x, y), []):
                 if (0 <= nx < self.WIDTH and 0 <= ny < self.HEIGHT and (nx, ny) not in seen and grid[ny][nx] not in solid):
                     seen.add((nx, ny))
                     todo.append((nx, ny))
@@ -214,6 +220,7 @@ class Plan:
             "lights = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % tuple(l) for l in lights),
             "roots = Array[Rect2]([%s])" % ", ".join("Rect2(%g, %g, %g, %g)" % tuple(r) for r in self.ROOTS),
             "echoes = Array[Rect2]([%s])" % ", ".join("Rect2(%g, %g, %g, %g)" % tuple(r) for r in self.ECHOES),
+            "leaps = Array[Vector4]([%s])" % ", ".join("Vector4(%g, %g, %g, %g)" % (a + b) for a, b in self.LEAPS),
             "roofs = Array[Rect2]([%s])" % ", ".join(
                 "Rect2(%g, %g, %g, %g)" % (metres(x0), metres(y0), metres(x1 - x0), metres(y1 - y0)) for x0, y0, x1, y1 in self.ROOFS),
             'heal_art = &"%s"' % self.HEAL_ART,

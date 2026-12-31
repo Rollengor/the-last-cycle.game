@@ -12,11 +12,16 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_SIGRUN_AFTER_FROST_REMEDY")
 after_quest = &"frost_remedy"
 
+[sub_resource type="Resource" id="thaw"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_SIGRUN_THAW")
+after_quest = &"the_keeper_of_winter"
+
 [resource]
 script = ExtResource("main")
 id = &"sigrun"
 name_key = "NPC_SIGRUN"
 sheet_path = "res://assets/topdown/npc/sigrun/sigrun"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("thaw")])
 shop = Array[StringName]([&"health_potion", &"mana_potion", &"regrowth_tonic"])
 station = 2
