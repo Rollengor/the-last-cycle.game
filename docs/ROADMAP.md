@@ -47,6 +47,8 @@ Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins;
 
 Step 4 is built, and the player tried it on 2026-12-31 and reports that everything works: the Scarecrow King on a stand-in, the quest "The King's Song" (Marta, then the King, then Edward), Echo Sight with the hidden room at the ruined farm, and the healed region. His numbers are draft. Step 5 is done: the player chose the music of the Ford, the fields and the King. To try it: `godot --path . -s tools/play_region2.gd`.
 
+Balance, 2026-12-31, from the data and a scripted fight: the experience of Crimsonlands was lowered, so that the main road ends at about level 7 and a full clear at level 7-8. A careful script beats the Root (level 4) and the King (level 6) in a little over two minutes each; the King's damage was lowered by about a sixth, and he still costs more potions than the Root. The player then played the region through and reports that everything works. Phase 4b is closed with stand-ins for its enemies, people and boss. Its frame rate has not been measured on a phone.
+
 ## Open decisions
 
 | Decision | Needed by |

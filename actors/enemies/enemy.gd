@@ -166,7 +166,8 @@ func _roam(delta: float) -> void:
 
 
 func _chase(delta: float) -> void:
-	if target == null or not is_instance_valid(target):
+	# What cannot move has nothing to chase with, and no drawing of a walk.
+	if data.chase_speed <= 0.0 or target == null or not is_instance_valid(target):
 		move_ground(Vector2.ZERO, delta)
 		return
 	var offset: Vector2 = target.ground_position - ground_position

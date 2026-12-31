@@ -51,6 +51,20 @@ func test_posts_armour_and_crows_come() -> void:
 	check(await until(func() -> bool: return world.hazards.active.size() >= 11, 1800), "rings close in")
 
 
+## A blow that does not break a post must leave it standing still, without errors.
+func test_a_struck_post_stays_put() -> void:
+	var made: Array = await _meet()
+	var boss: Boss = made[1]
+	await steps(3)
+	_hit(boss, 100000)
+	await steps(3)
+	var post: Enemy = boss.nodes[0]
+	var from: Vector2 = post.ground_position
+	_hit(post, 10)
+	await steps(60)
+	check(post.is_alive() and post.ground_position == from, "still there")
+
+
 func test_the_song_is_taken_to_edward_only_after_the_king() -> void:
 	new_hero()
 	var quest: QuestData = Content.quests[&"the_kings_song"]

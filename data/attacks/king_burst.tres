@@ -10,5 +10,5 @@ active = 0.1
 recovery = 0.1
 shape = 1
 reach = 1.2
-damage = 18.0
+damage = 15.0
 knockback = 0.0

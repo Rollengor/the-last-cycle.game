@@ -24,7 +24,7 @@ script = ExtResource("attack_script")
 id = &"straw_shot"
 shape = 1
 reach = 0.5
-damage = 14.0
+damage = 11.0
 knockback = 2.0
 staggers = false
 
@@ -156,7 +156,7 @@ name_key = "ENEMY_SCARECROW_KING"
 sheet_path = "res://assets/topdown/scarecrow_king/scarecrow_king"
 max_health = 3600.0
 radius = 1.2
-experience = 350
+experience = 300
 loot = ExtResource("loot")
 roam_speed = 0.0
 chase_speed = 0.0
