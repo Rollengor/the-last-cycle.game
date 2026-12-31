@@ -6,7 +6,7 @@ from painted import box, line, oval
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_FROSTHAVEN"
 PAINTED = True
-MUSIC = "town"
+MUSIC = "frost"
 
 BLOCKED = (
     # The north-western house and its pen.
