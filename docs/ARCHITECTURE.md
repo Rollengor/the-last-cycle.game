@@ -74,7 +74,7 @@ A region is a few zones. Only one is loaded at a time.
 
 ## Bosses
 
-- `BossData` is an `EnemyData` with phases. A phase has a share of health at which it starts, the moves it repeats (a sweep, bursts under the hero, a ring of bursts), and what grows when it begins. `actors/bosses/boss.gd` runs all of them, so a new boss is mostly data.
+- `BossData` is an `EnemyData` with phases. A phase has a share of health at which it starts, the moves it repeats (a sweep, bursts under the hero, a ring of bursts, a fan of shots), and what grows when it begins. `actors/bosses/boss.gd` runs all of them, so a new boss is mostly data.
 - Bursts are ordinary `Hazard` patches, which warn before they bite.
 - While a node stands, little damage passes. One blow cannot carry past the next phase.
 - A boss sleeps until its quest is accepted, and its defeat is a flag in `HeroState`, so it does not return.
@@ -84,6 +84,13 @@ A region is a few zones. Only one is loaded at a time.
 - A zone's plan names the flag that heals it (`HEALED_BY`). Once set, `Zone` flowers the crowns and the `BLOOMS` patches and warms the light, at once if the hero wins while there. A `PEACEFUL` zone then keeps only the enemies an unfinished quest still asks for.
 - `ROOTS` in a plan is ground that a `RootCrossing` closes. The defeated Root gives Nature's Grasp, which grows the crossing into a bridge for good and rebakes the navigation.
 - An NPC greeting can wait for a flag (`after_flag`).
+
+## Echo Sight and the fallen Scarecrow King
+
+- `ECHOES` in a plan is ground that an `EchoWay` closes. The defeated Scarecrow King gives Echo Sight, which opens it for good and rebakes the navigation.
+- `ROOFS` (picture pixels) are cut from the painted map into pictures of their own, with a floor left in the ground. A `Roof` all but clears while the hero is under it.
+- `HEAL_ART` names what comes up on `BLOOMS` once a region heals: blossom, which also covers the crowns, or new shoots.
+- A quest objective with `after_previous` counts only once those before it are met.
 
 ## Sound
 

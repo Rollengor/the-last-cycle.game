@@ -25,7 +25,7 @@ DEFAULTS = {
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "CROWNS": [], "LIGHTS": [],
-    "ROOTS": [], "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
+    "ROOTS": [], "ECHOES": [], "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
     "MUSIC": "", "BIRDS": False,
 }
 # Characters that nothing walks through.
@@ -91,8 +91,8 @@ class Plan:
         half = painted.PER_METRE // 2
         grid = [["#" if mask.getpixel((x * painted.PER_METRE + half, y * painted.PER_METRE + half)) else "."
                  for x in range(self.WIDTH)] for y in range(self.HEIGHT)]
-        # Tiles under a crossing are closed until its roots grow.
-        for rx, ry, w, h in self.ROOTS:
+        # Tiles under a crossing or a remembered way are closed until it is opened.
+        for rx, ry, w, h in self.ROOTS + self.ECHOES:
             for y in range(self.HEIGHT):
                 for x in range(self.WIDTH):
                     if rx <= x + 0.5 < rx + w and ry <= y + 0.5 < ry + h:
@@ -170,6 +170,11 @@ class Plan:
             image = painted.picture(self.id).crop((0, 0, self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
             metres = lambda v: round(v / painted.PER_METRE, 2)
             walls, water = self.BLOCKED, self.WATER
+            zones = ROOT / "assets/topdown/zones"
+            # A roof is kept apart, and a floor takes its place in the ground.
+            for i, (x0, y0, x1, y1) in enumerate(self.ROOFS):
+                image.crop((x0, y0, x1, y1)).save(zones / ("%s_roof%d.png" % (self.id, i)))
+                painted.floor(image, x0, y0, x1, y1)
             crowns = [[metres(v) for v in crown] for crown in self.CROWNS]
             trunks = [(metres(x), metres(y + 5)) for x, y, _, _ in self.CROWNS]
             lights = [(metres(x), metres(y), metres(r)) for x, y, r in self.LIGHTS]
@@ -206,6 +211,10 @@ class Plan:
             "crowns = Array[Vector4]([%s])" % ", ".join("Vector4(%g, %g, %g, %g)" % tuple(c) for c in crowns),
             "lights = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % tuple(l) for l in lights),
             "roots = Array[Rect2]([%s])" % ", ".join("Rect2(%g, %g, %g, %g)" % tuple(r) for r in self.ROOTS),
+            "echoes = Array[Rect2]([%s])" % ", ".join("Rect2(%g, %g, %g, %g)" % tuple(r) for r in self.ECHOES),
+            "roofs = Array[Rect2]([%s])" % ", ".join(
+                "Rect2(%g, %g, %g, %g)" % (metres(x0), metres(y0), metres(x1 - x0), metres(y1 - y0)) for x0, y0, x1, y1 in self.ROOFS),
+            'heal_art = &"%s"' % self.HEAL_ART,
             'music = &"%s"' % self.MUSIC, "birds = %s" % str(self.BIRDS).lower(),
             'healed_by = &"%s"' % self.HEALED_BY, "peaceful = %s" % str(self.PEACEFUL).lower(),
             "blooms = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % b for b in blooms),

@@ -22,7 +22,7 @@ func test_all_content() -> void:
 
 func _text_keys(resource: Resource) -> PackedStringArray:
 	var keys: PackedStringArray = PackedStringArray()
-	for property: String in ["name_key", "desc_key", "active_line", "text_key", "death_words"]:
+	for property: String in ["name_key", "desc_key", "active_line", "text_key", "death_words", "armour_notice"]:
 		if property in resource and resource.get(property) != "":
 			keys.append(resource.get(property))
 	if resource is QuestData:
@@ -127,6 +127,8 @@ func _check_boss(path: String, boss: BossData) -> void:
 		for move: BossMove in phase.moves:
 			if move.kind == BossMove.Kind.SWEEP:
 				check(move.attack != null, "%s: a sweep without an attack" % path)
+			elif move.kind == BossMove.Kind.VOLLEY:
+				check(move.attack != null and move.shot != null and move.shot.attack != null, "%s: a volley without a shot" % path)
 			else:
 				check(move.hazard != null and move.hazard.attack != null, "%s: a burst without a hazard" % path)
 
@@ -154,7 +156,7 @@ func _check_details(path: String, resource: Resource) -> void:
 		if enemy is BossData:
 			for phase: BossPhase in (enemy as BossData).phases:
 				for move: BossMove in phase.moves:
-					attacks.append(move.attack if move.kind == BossMove.Kind.SWEEP else move.hazard.attack)
+					attacks.append(move.hazard.attack if move.hazard != null else move.attack)
 		for warned: AttackData in attacks:
 			check(warned == null or warned.windup >= 0.45, "%s: warning shorter than the design minimum" % path)
 		# Only what it can play: a slow one never runs, an unstoppable one never flinches.

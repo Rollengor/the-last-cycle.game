@@ -115,3 +115,4 @@ body_radius = 1.0
 node = &"root_node"
 node_at = PackedVector2Array(-6, 3, 6, 3, 0, 8)
 armour = 0.1
+armour_notice = "NOTICE_ROOT_ARMOUR"

@@ -120,7 +120,45 @@ def bull(step=0, head=0):
     return img
 
 
+def king(swing=0, sway=0, lean=0):
+    img, d = blank()
+    # A ragged cloak, straw at its hem.
+    for k in range(-4, 5):
+        stick(d, STRAW, (k * 7, -14), (k * 10 + sway, -40 + abs(k) * 3), 3)
+    shape(img, RAG, [(-28 - sway, -30), (28 - sway, -30), (34, 6), (20, 20), (-20, 20), (-34, 6)], 3)
+    stick(d, WOOD, (-44, 2), (-20, -2), 6)
+    for k in range(3):
+        stick(d, STRAW, (-42, 2), (-52, -6 + k * 8), 3)
+    disc(img, ROBE, 0, -4, 24, 20, 3)
+    disc(img, SACK, 0, 10 + lean, 17, width=3)
+    # The crown of dry stalks and iron.
+    for k in (-2, -1, 0, 1, 2):
+        shape(img, GLOW, [(k * 8 - 4, 1 + lean), (k * 8 + 4, 1 + lean), (k * 11, -14 + lean + abs(k) * 3)], 1)
+    for side in (-1, 1):
+        disc(img, EMBER, side * 7, 15 + lean, 3, width=1)
+    x, y = 38 - swing * 40, 12 + (1 - abs(swing)) * 12
+    stick(d, WOOD, (26, -10), (x, y + 18), 6)
+    shape(img, STEEL, [(x - 4, y + 16), (x + 18, y + 10), (x + 20, y - 22), (x + 10, y - 2)], 2)
+    disc(img, SACK, 28, -6, 8, width=2)
+    return img
+
+
+def post(sway=0):
+    """One of the song posts that armour the King."""
+    img, d = blank()
+    disc(img, WOOD, 0, 0, 12, width=3)
+    disc(img, SACK, 0, 0, 5, width=1)
+    for side in (-1, 1):
+        stick(d, RAG, (side * 9, 0), (side * 22, side * sway + 6), 4)
+        stick(d, STRAW, (0, side * 9), (side * sway, side * 22), 3)
+    return img
+
+
 def main():
+    write("scarecrow_king", {"idle": (3, True, [king(sway=s) for s in (0, 2, 3, 2)]),
+                             "attack": (12, False, [king(-.6, 0, -2), king(-1, 0, -4), king(0, 2, 3), king(1, 4, 6), king(.8, 2, 4), king(.3)]),
+                             "death": (8, False, dying(king(1, 4, 8)))}, directions=1, rotate=True)
+    write("king_post", {"idle": (3, True, [post(s) for s in (0, 2, 4, 2)]), "death": (10, False, dying(post(6)))}, directions=1, rotate=True)
     write("crow", complete({"idle": (5, True, [crow(f) for f in (0, 3, 6, 3)]), "walk": (12, True, [crow(f) for f in (-4, 3, 9, 3)]),
                    "attack": (12, False, [crow(8, -2), crow(11, -4), crow(-4, 2), crow(-6, 5), crow(0, 3), crow(4, 0)]),
                    "death": (10, False, dying(crow(10)))}), directions=1, rotate=True)

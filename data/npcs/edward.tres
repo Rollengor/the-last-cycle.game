@@ -27,10 +27,20 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_EDWARD_ROAD_EAST")
 after_quest = &"the_ancient_root"
 
+[sub_resource type="Resource" id="song"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_SONG0", "NPC_EDWARD_SONG1", "NPC_EDWARD_SONG2")
+after_flag = &"defeated_scarecrow_king"
+
+[sub_resource type="Resource" id="after_song"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_AFTER_SONG")
+after_quest = &"the_kings_song"
+
 [resource]
 script = ExtResource("main")
 id = &"edward"
 name_key = "NPC_EDWARD"
 sheet_path = "res://assets/topdown/npc/edward/edward"
-greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0"), SubResource("healed"), SubResource("road_east")])
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0"), SubResource("healed"), SubResource("road_east"), SubResource("song"), SubResource("after_song")])
 respec = true

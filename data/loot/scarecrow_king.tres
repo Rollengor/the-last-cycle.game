@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="t"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="e"]
+[ext_resource type="Resource" path="res://data/items/old_straw.tres" id="old_straw"]
+[ext_resource type="Resource" path="res://data/items/pumpkin_seed.tres" id="pumpkin_seed"]
+[ext_resource type="Resource" path="res://data/items/wicker_heart.tres" id="wicker_heart"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="coin"]
+
+[sub_resource type="Resource" id="old_straw_"]
+script = ExtResource("e")
+item = ExtResource("old_straw")
+chance = 1.0
+min_count = 6
+max_count = 6
+
+[sub_resource type="Resource" id="pumpkin_seed_"]
+script = ExtResource("e")
+item = ExtResource("pumpkin_seed")
+chance = 1.0
+min_count = 4
+max_count = 4
+
+[sub_resource type="Resource" id="wicker_heart_"]
+script = ExtResource("e")
+item = ExtResource("wicker_heart")
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="coin_"]
+script = ExtResource("e")
+item = ExtResource("coin")
+chance = 1.0
+min_count = 150
+max_count = 150
+
+[resource]
+script = ExtResource("t")
+entries = Array[ExtResource("e")]([SubResource("old_straw_"), SubResource("pumpkin_seed_"), SubResource("wicker_heart_"), SubResource("coin_")])

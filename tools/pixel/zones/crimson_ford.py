@@ -9,6 +9,9 @@ NAME_KEY = "ZONE_CRIMSON_FORD"
 PAINTED = True
 MUSIC = "town"
 BIRDS = True
+HEALED_BY = "defeated_scarecrow_king"
+HEAL_ART = "sprout"
+BLOOMS = [(300, 500, 40), (530, 420, 30), (560, 700, 45), (180, 250, 35), (760, 230, 40), (900, 260, 40), (1250, 450, 35)]
 
 BLOCKED = [
     # The six houses, with the barrels, crates and woodpiles against them.

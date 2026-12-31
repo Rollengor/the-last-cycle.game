@@ -51,11 +51,20 @@ static func record(hero: HeroState, type: ObjectiveData.Type, target: StringName
 		var objectives: Array[ObjectiveData] = Content.quests[id].objectives
 		for i: int in objectives.size():
 			if objectives[i].type == type and objectives[i].target == target:
+				if objectives[i].after_previous and not _met_before(hero, Content.quests[id], i):
+					continue
 				var counts: Dictionary = hero.quests[id]["progress"]
 				if counts.get(str(i), 0) < objectives[i].count:
 					counts[str(i)] = counts.get(str(i), 0) + 1
 					moved = true
 	return moved
+
+
+static func _met_before(hero: HeroState, quest: QuestData, index: int) -> bool:
+	for i: int in index:
+		if progress(hero, quest, i) < quest.objectives[i].count:
+			return false
+	return true
 
 
 ## Takes the collected items and marks the quest done. Rewards are given by the caller.

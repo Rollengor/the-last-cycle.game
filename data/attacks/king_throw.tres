@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"king_throw"
+windup = 0.75
+active = 0.1
+recovery = 0.5
+aim_lock = 0.25
+shape = 0
+reach = 5.0
+arc_degrees = 80.0
+damage = 14.0

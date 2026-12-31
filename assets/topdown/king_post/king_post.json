@@ -1,0 +1,15 @@
+{
+ "frame": 68,
+ "directions": 1,
+ "animations": {
+  "idle": {
+   "fps": 3,
+   "loop": true
+  },
+  "death": {
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "rotate": true
+}

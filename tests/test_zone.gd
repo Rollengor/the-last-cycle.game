@@ -99,9 +99,12 @@ func test_everything_in_every_zone_can_be_walked_to() -> void:
 		# With every crossing grown, once the first mesh is in place: a change made sooner is lost.
 		await steps(30)
 		GameState.hero.flags[&"defeated_ancient_root"] = true
+		GameState.hero.flags[&"defeated_scarecrow_king"] = true
 		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
 			if node is RootCrossing:
 				(node as RootCrossing).interact()
+			elif node is EchoWay:
+				(node as EchoWay).interact()
 		# The mesh follows a grown crossing a few frames later.
 		await steps(30)
 		var map: RID = world.get_world_2d().navigation_map

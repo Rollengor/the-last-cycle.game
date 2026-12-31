@@ -7,7 +7,7 @@ SHARED_* is what the camp and the forest pictures have in common: the northern h
 import math
 import pathlib
 
-from PIL import Image, ImageChops, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 HERE = pathlib.Path(__file__).resolve().parent
 # Picture pixels to a metre of ground.
@@ -54,6 +54,15 @@ def line(points, half=7):
 
 def picture(zone):
     return pixelate(Image.open(HERE / "source" / (zone + ".jpg")).convert("RGB"))
+
+
+def floor(image, x0, y0, x1, y1):
+    """The boards of a floor, for what lies under a roof."""
+    d = ImageDraw.Draw(image)
+    d.rectangle([x0, y0, x1 - 1, y1 - 1], fill=(46, 34, 26))
+    for x in range(x0 + 4, x1 - 4, 9):
+        d.rectangle([x, y0 + 4, x + 6, y1 - 5], fill=(92, 66, 44))
+        d.line([(x + 1, y0 + 4 + (x * 7) % (y1 - y0 - 12)), (x + 5, y0 + 4 + (x * 7) % (y1 - y0 - 12))], fill=(46, 34, 26))
 
 
 SHARED_BLOCKED = [

@@ -85,3 +85,50 @@ func test_from_a_new_game_to_the_end_of_the_region() -> void:
 	tree.current_scene.queue_free()
 	await tree.process_frame
 	await close()
+
+
+func test_the_kings_song_from_the_ford_and_back() -> void:
+	new_hero()
+	for id: StringName in [&"heart_of_the_cycle", &"the_first_seal", &"the_ancient_root", &"harvest_without_end", &"three_verses"]:
+		GameState.hero.quests[id] = {"done": true, "progress": {}}
+	GameState.hero.flags[&"defeated_ancient_root"] = true
+	Travel.go(&"crimson_ford", Vector2.ZERO)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+	GameState.accept_quest(Content.quests[&"the_kings_song"])
+
+	await _go_through(&"scarecrow_field")
+	var world: Zone = _zone()
+	world.player.max_health = 10000.0
+	world.player.health = 10000.0
+	var boss: Boss = null
+	await until(func() -> bool: return not Combatant.members(Combatant.Team.ENEMY).is_empty(), 120)
+	for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY):
+		if enemy is Boss:
+			boss = enemy as Boss
+	check(boss != null, "the King is in his field")
+	if boss != null:
+		world.player.ground_position = boss.ground_position + Vector2(6.0, 0.0)
+		await steps(5)
+		for i: int in 600:
+			if not boss.is_alive():
+				break
+			for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY).duplicate():
+				var hit: HitInfo = HitInfo.new()
+				hit.amount = 500
+				enemy.receive_hit(hit)
+			await tree.physics_frame
+		check(not boss.is_alive(), "the song has stopped")
+		await steps(120)
+		while world.menus.is_open():
+			world.menus.back()
+		await _go_through(&"crimson_ford")
+		await _go_through(&"willowbrook")
+		_talk(&"edward")
+		check(_quest(&"the_kings_song") == QuestLog.State.READY, "Edward has heard it")
+		await _go_through(&"crimson_ford")
+		GameState.complete_quest(Content.quests[&"the_kings_song"])
+		check(_quest(&"the_kings_song") == QuestLog.State.DONE and _zone().is_healed(), "the Ford is healed")
+	tree.current_scene.queue_free()
+	await tree.process_frame
+	await close()

@@ -12,9 +12,14 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_NELL_AFTER_THE_LOST_NAME")
 after_quest = &"the_lost_name"
 
+[sub_resource type="Resource" id="healed"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_NELL_HEALED")
+after_flag = &"defeated_scarecrow_king"
+
 [resource]
 script = ExtResource("main")
 id = &"nell"
 name_key = "NPC_NELL"
 sheet_path = "res://assets/topdown/npc/nell/nell"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("healed")])

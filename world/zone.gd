@@ -19,7 +19,7 @@ const GATHER: Dictionary[String, StringName] = {
 }
 const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
-	"a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
+	"d": &"scarecrow_king", "a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
 }
 ## Layout characters that the hero cannot stand on.
 const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKko~^#"
@@ -163,6 +163,9 @@ func _is_walkable(ground: Vector2) -> bool:
 		for i: int in data.roots.size():
 			if data.roots[i].has_point(ground):
 				return GameState.hero.flags.get(RootCrossing.flag_of(data.id, i), false)
+		for i: int in data.echoes.size():
+			if data.echoes[i].has_point(ground):
+				return GameState.hero.flags.get(EchoWay.flag_of(data.id, i), false)
 	return ground != Vector2.ZERO and tile != "" and not BLOCKED.contains(tile)
 
 
@@ -201,7 +204,7 @@ func _on_hero_changed() -> void:
 ## Flowers on the trees and bare patches, and a warmer light.
 func _bloom(fade: bool) -> void:
 	_bloomed = true
-	for i: int in _crowns.size():
+	for i: int in _crowns.size() if data.heal_art == &"blossom" else 0:
 		var crown: Crown = _crowns[i]
 		var at: Vector4 = data.crowns[i]
 		var flowers: Blossom = Blossom.create(WorldSpace.to_screen(Vector2(at.z, at.w)), i, fade)
@@ -211,7 +214,7 @@ func _bloom(fade: bool) -> void:
 		crown.add_child(flowers)
 	for i: int in data.blooms.size():
 		var patch: Vector3 = data.blooms[i]
-		var flowers: Blossom = Blossom.create(WorldSpace.to_screen(Vector2(patch.z, patch.z)), 100 + i, fade)
+		var flowers: Blossom = Blossom.create(WorldSpace.to_screen(Vector2(patch.z, patch.z)), 100 + i, fade, data.heal_art)
 		flowers.position = WorldSpace.to_screen(Vector2(patch.x, patch.y))
 		flowers.z_index = -5
 		add_child(flowers)
@@ -285,6 +288,9 @@ func _build_above() -> void:
 	for crown: Vector4 in data.crowns:
 		_crowns.append(Crown.create(picture, GROUND_SCALE, crown))
 		add_child(_crowns[-1])
+	for i: int in data.roofs.size():
+		var art: String = "%s_roof%d.png" % [data.ground.get_basename(), i]
+		add_child(Roof.create(load(art), GROUND_SCALE, data.roofs[i]))
 	for light: Vector3 in data.lights:
 		add_child(FireLight.create(light))
 
@@ -295,6 +301,10 @@ func _build_objects() -> void:
 		# The way it opens has to be known to those who walk by the mesh.
 		crossing.grown.connect(_bake_navigation)
 		entities.add_child(crossing)
+	for i: int in data.echoes.size():
+		var way: EchoWay = EchoWay.create(data.echoes[i], data.id, i)
+		way.opened.connect(_bake_navigation)
+		entities.add_child(way)
 	for shape: PackedVector2Array in data.walls:
 		_add_shape(shape, WorldSpace.PHYSICS_SOLID)
 	for shape: PackedVector2Array in data.water:

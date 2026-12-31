@@ -17,6 +17,8 @@ extends EnemyData
 @export var node_at: PackedVector2Array = PackedVector2Array()
 ## The share of damage that passes while a node stands.
 @export var armour: float = 0.1
+## Told to the player when the nodes grow.
+@export var armour_notice: String
 
 
 ## The flag in HeroState that remembers its defeat.

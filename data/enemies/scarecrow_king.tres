@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://actors/bosses/boss_data.gd" id="main"]
+[ext_resource type="Script" path="res://actors/bosses/boss_phase.gd" id="phase"]
+[ext_resource type="Script" path="res://actors/bosses/boss_move.gd" id="move"]
+[ext_resource type="Script" path="res://combat/hazard_data.gd" id="hz"]
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="skill_script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+[ext_resource type="Resource" path="res://data/loot/scarecrow_king.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/king_scythe.tres" id="scythe"]
+[ext_resource type="Resource" path="res://data/attacks/king_throw.tres" id="throw"]
+[ext_resource type="Resource" path="res://data/attacks/king_burst.tres" id="burst"]
+[ext_resource type="Texture2D" path="res://assets/topdown/world/straw_shot.png" id="straw"]
+
+[sub_resource type="Resource" id="hz"]
+script = ExtResource("hz")
+attack = ExtResource("burst")
+duration = 0.25
+interval = 10.0
+color = Color(1, 0.6, 0.15, 1)
+
+[sub_resource type="Resource" id="shot_hit"]
+script = ExtResource("attack_script")
+id = &"straw_shot"
+shape = 1
+reach = 0.5
+damage = 14.0
+knockback = 2.0
+staggers = false
+
+[sub_resource type="Resource" id="shot"]
+script = ExtResource("skill_script")
+kind = 1
+attack = SubResource("shot_hit")
+speed = 7.5
+travel = 14.0
+radius = 0.3
+projectile_texture = ExtResource("straw")
+trail_color = Color(0.95, 0.78, 0.35, 0.6)
+
+[sub_resource type="Resource" id="a_scythe"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("scythe")
+pause = 1.4
+
+[sub_resource type="Resource" id="a_volley"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("throw")
+shot = SubResource("shot")
+count = 3
+spread_degrees = 40.0
+pause = 1.4
+
+[sub_resource type="Resource" id="a_burst"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("hz")
+count = 3
+gap = 0.7
+pause = 1.4
+
+[sub_resource type="Resource" id="b_volley"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("throw")
+shot = SubResource("shot")
+count = 5
+spread_degrees = 70.0
+pause = 1.6
+
+[sub_resource type="Resource" id="b_scythe"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("scythe")
+pause = 1.6
+
+[sub_resource type="Resource" id="b_burst"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("hz")
+count = 2
+gap = 0.8
+pause = 1.8
+
+[sub_resource type="Resource" id="c_far"]
+script = ExtResource("move")
+kind = 2
+hazard = SubResource("hz")
+count = 24
+radius = 7.5
+pause = 0.0
+
+[sub_resource type="Resource" id="c_mid"]
+script = ExtResource("move")
+kind = 2
+hazard = SubResource("hz")
+count = 18
+radius = 5.2
+pause = 0.0
+
+[sub_resource type="Resource" id="c_near"]
+script = ExtResource("move")
+kind = 2
+hazard = SubResource("hz")
+count = 11
+radius = 3.0
+pause = 0.8
+
+[sub_resource type="Resource" id="c_scythe"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("scythe")
+pause = 0.8
+
+[sub_resource type="Resource" id="c_volley"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("throw")
+shot = SubResource("shot")
+count = 7
+spread_degrees = 100.0
+pause = 0.9
+
+[sub_resource type="Resource" id="c_burst"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("hz")
+count = 5
+gap = 0.45
+pause = 1.0
+
+[sub_resource type="Resource" id="one"]
+script = ExtResource("phase")
+from_health = 1.0
+moves = Array[ExtResource("move")]([SubResource("a_scythe"), SubResource("a_volley"), SubResource("a_burst")])
+
+[sub_resource type="Resource" id="two"]
+script = ExtResource("phase")
+from_health = 0.66
+moves = Array[ExtResource("move")]([SubResource("b_volley"), SubResource("b_scythe"), SubResource("b_burst")])
+armoured = true
+summon = &"field_crow"
+summon_at = PackedVector2Array(-5, 2, 5, 2, 0, -6)
+
+[sub_resource type="Resource" id="three"]
+script = ExtResource("phase")
+from_health = 0.33
+moves = Array[ExtResource("move")]([SubResource("c_far"), SubResource("c_mid"), SubResource("c_near"), SubResource("c_volley"), SubResource("c_scythe"), SubResource("c_burst")])
+
+[resource]
+script = ExtResource("main")
+id = &"scarecrow_king"
+name_key = "ENEMY_SCARECROW_KING"
+sheet_path = "res://assets/topdown/scarecrow_king/scarecrow_king"
+max_health = 3600.0
+radius = 1.2
+experience = 350
+loot = ExtResource("loot")
+roam_speed = 0.0
+chase_speed = 0.0
+wake_range = 9.0
+forget_range = 22.0
+unstoppable = true
+respawns = false
+quest = &"the_kings_song"
+phases = Array[ExtResource("phase")]([SubResource("one"), SubResource("two"), SubResource("three")])
+death_words = "SCARECROW_KING_WORDS"
+seal_name = "SEAL_MEMORY"
+seal_text = "SEAL_MEMORY_TEXT"
+body_radius = 1.0
+node = &"king_post"
+node_at = PackedVector2Array(-7, -4.5, 7, -4.5, 0, 8)
+armour = 0.1
+armour_notice = "NOTICE_KING_ARMOUR"

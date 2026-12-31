@@ -2,6 +2,9 @@ class_name Projectile
 extends Node2D
 ## A pooled projectile that bursts on the first enemy, wall, or at the end of its travel.
 
+## Metres in front of the caster at which it appears.
+const START: float = 0.4
+
 const FIREBALL: Texture2D = preload("res://assets/placeholders/effects/fireball.png")
 
 var skill: SkillData
@@ -34,13 +37,13 @@ func _init() -> void:
 	add_child(_trail)
 
 
-func launch(from_skill: SkillData, from: Combatant, aim: Vector2) -> void:
+func launch(from_skill: SkillData, from: Combatant, aim: Vector2, start: float = START) -> void:
 	skill = from_skill
 	team = from.team
 	_sprite.texture = skill.projectile_texture if skill.projectile_texture != null else FIREBALL
 	_trail.color = skill.trail_color
 	direction = aim
-	ground_position = from.ground_position + aim * 0.4
+	ground_position = from.ground_position + aim * start
 	_travelled = 0.0
 	position = WorldSpace.to_screen(ground_position)
 	_sprite.rotation = WorldSpace.to_screen(aim).angle()

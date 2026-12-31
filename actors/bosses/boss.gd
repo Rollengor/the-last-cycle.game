@@ -114,6 +114,9 @@ func _start_next_move() -> void:
 				continue
 			_runner.start(move.attack, toward)
 			facing = toward
+		elif move.kind == BossMove.Kind.VOLLEY:
+			_runner.start(move.attack, toward)
+			facing = toward
 		_move = move
 		_bursts_left = move.count
 		_burst_in = 0.0
@@ -127,6 +130,8 @@ func _perform(delta: float) -> void:
 			_attack(delta)
 			if state != State.ATTACK:
 				_pause_left = _move.pause
+		BossMove.Kind.VOLLEY:
+			_throw(delta)
 		BossMove.Kind.RING:
 			for i: int in _move.count:
 				hazards.add(_move.hazard, ground_position + Vector2.from_angle(TAU * i / _move.count) * _move.radius, team)
@@ -140,6 +145,30 @@ func _perform(delta: float) -> void:
 				_burst_in = _move.gap
 			if _bursts_left <= 0:
 				_rest(_move.pause)
+
+
+## The warned fan follows the hero until the aim locks, then the shots fly along it.
+func _throw(delta: float) -> void:
+	if _runner.in_windup() and not _runner.aim_is_locked() and target != null:
+		var toward: Vector2 = (target.ground_position - ground_position).normalized()
+		if toward != Vector2.ZERO:
+			_runner.aim = toward
+			facing = toward
+	_runner.tick(delta * time_scale())
+	if _runner.just_struck:
+		EventBus.attack_struck.emit(self, _runner.data, _runner.aim)
+		var half: float = deg_to_rad(_move.spread_degrees) * 0.5
+		for i: int in _move.count:
+			var turn: float = 0.0 if _move.count == 1 else lerpf(-half, half, float(i) / (_move.count - 1))
+			# From outside its own body, which would stop them.
+			projectiles.fire(_move.shot, self, _runner.aim.rotated(turn), 1.0, 0.0, HitInfo.CRITICAL_MULTIPLIER, boss.body_radius + 0.3)
+	if _runner.in_windup():
+		_telegraph.display(_runner.data, _runner.aim, _runner.elapsed / _runner.data.windup)
+	else:
+		_telegraph.stop()
+	sprite.show_frame(_runner.data.animation, _runner.frame())
+	if _runner.is_done():
+		_rest(_move.pause)
 
 
 func _rest(time: float) -> void:
@@ -156,7 +185,7 @@ func _begin_phase() -> void:
 	if now.armoured:
 		for at: Vector2 in boss.node_at:
 			nodes.append(summon.call(boss.node, ground_position + at) as Enemy)
-		EventBus.notice.emit(tr("NOTICE_ROOT_ARMOUR"))
+		EventBus.notice.emit(tr(boss.armour_notice))
 	for at: Vector2 in now.summon_at:
 		_summoned.append(summon.call(now.summon, ground_position + at) as Enemy)
 

@@ -43,7 +43,9 @@ Balance, from the data and a scripted fight: a regular enemy falls to 3–5 basi
 
 The player approved the plan and painted three maps: the village of Crimson Ford, its fields and orchards, and the Scarecrow King's field. The road from Willowbrook leaves by the east once the Root is beaten; the village's two western roads lead to the fields and to the King.
 
-Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds, then a playthrough up to the boss; (4) the Scarecrow King, the Seal of Memory, Echo Sight, healing; (5) music, chosen by the player; (6) balance, tests, documents and a final playthrough. Steps 1 to 3 are built. Paused here on 2026-12-30: the player will try steps 1 to 3 later (`godot --path . -s tools/play_region2.gd`, on a save of its own), and step 4 follows their remarks.
+Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds, then a playthrough up to the boss; (4) the Scarecrow King, the Seal of Memory, Echo Sight, healing; (5) music, chosen by the player; (6) balance, tests, documents and a final playthrough. Steps 1 to 3 are built. On 2026-12-31 the player reported that they played them and everything works well.
+
+Step 4 is built, and the player tried it on 2026-12-31 and reports that everything works: the Scarecrow King on a stand-in, the quest "The King's Song" (Marta, then the King, then Edward), Echo Sight with the hidden room at the ruined farm, and the healed region. His numbers are draft. To try it: `godot --path . -s tools/play_region2.gd`.
 
 ## Open decisions
 

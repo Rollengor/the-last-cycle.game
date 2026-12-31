@@ -74,6 +74,47 @@ def blossom(seed, petal, shade):
     return im
 
 
+def sprout(seed, leaf, tip):
+    """New shoots in a tuft, for a harvest that has been let go."""
+    im = Image.new("RGBA", (24, 24))
+    d = ImageDraw.Draw(im)
+    rng = random.Random(seed)
+    for _ in range(5):
+        x, y = rng.randint(4, 18), rng.randint(8, 20)
+        d.line([(x, y), (x - 3, y - 5)], fill=leaf, width=2)
+        d.line([(x, y), (x + 3, y - 6)], fill=leaf, width=2)
+        d.rectangle([x + 2, y - 7, x + 3, y - 6], fill=tip)
+    return im
+
+
+def echo_veil():
+    """Fallen beams across a doorway, with the pale shimmer of what is remembered."""
+    im = Image.new("RGBA", (38, 166))
+    d = ImageDraw.Draw(im)
+    for x0, y0, x1, y1 in ((8, 4, 24, 70), (28, 30, 10, 118), (12, 92, 26, 162), (6, 60, 30, 74), (8, 126, 30, 112)):
+        for width, color in ((11, EDGE), (7, DARK), (3, BARK)):
+            d.line([(x0, y0), (x1, y1)], fill=color, width=width)
+    rng = random.Random(7)
+    for _ in range(34):
+        x, y = rng.randint(3, 34), rng.randint(3, 162)
+        d.line([(x - 2, y), (x + 2, y)], fill=(176, 226, 240, 220))
+        d.line([(x, y - 2), (x, y + 2)], fill=(176, 226, 240, 220))
+        d.point((x, y), fill=(255, 255, 255, 255))
+    return im
+
+
+def straw_shot():
+    """A twist of straw, thrown point first to the east."""
+    im = Image.new("RGBA", (30, 16))
+    d = ImageDraw.Draw(im)
+    for y in (3, 8, 13):
+        d.line([(2, y), (22, 8)], fill=EDGE, width=4)
+        d.line([(3, y), (22, 8)], fill=(214, 178, 88), width=2)
+    d.polygon([(18, 3), (29, 8), (18, 13)], fill=EDGE)
+    d.polygon([(20, 6), (26, 8), (20, 10)], fill=(240, 130, 60))
+    return im
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     bridge().save(OUT / "root_bridge.png")
@@ -81,6 +122,11 @@ def main():
     blossom(1, (250, 214, 224), (214, 130, 156)).save(OUT / "blossom0.png")
     blossom(2, (255, 250, 238), (206, 196, 176)).save(OUT / "blossom1.png")
     blossom(5, (244, 172, 196), (178, 92, 128)).save(OUT / "blossom2.png")
+    sprout(1, (108, 150, 58), (178, 206, 100)).save(OUT / "sprout0.png")
+    sprout(4, (132, 164, 62), (214, 220, 130)).save(OUT / "sprout1.png")
+    sprout(9, (88, 132, 60), (244, 240, 214)).save(OUT / "sprout2.png")
+    echo_veil().save(OUT / "echo_veil.png")
+    straw_shot().save(OUT / "straw_shot.png")
 
 
 if __name__ == "__main__":

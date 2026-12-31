@@ -25,6 +25,11 @@ WATER = []
 CROWNS = []
 LIGHTS = []
 
-THINGS = {"S": [(53, 16)], "j": [(48, 16)], "i": [(39, 18)]}
+HEALED_BY = "defeated_scarecrow_king"
+HEAL_ART = "sprout"
+BLOOMS = [(660, 370, 130), (520, 250, 50), (800, 260, 50), (540, 500, 50), (790, 490, 50), (1150, 390, 30)]
+
+# The King waits in the middle of the ring.
+THINGS = {"d": [(27, 14)], "S": [(53, 16)], "j": [(48, 16)], "i": [(39, 18)]}
 FINDS = {(48, 16): "page_road", (39, 18): "inscription_ring"}
 EXITS = (((54.8, 14.5, 1.2, 3), "crimson_ford", (2.6, 20.6), ""),)

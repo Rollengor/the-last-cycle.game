@@ -27,7 +27,9 @@ BLOCKED = (
     + line([(989, 638), (1007, 688), (1022, 766)]) + line([(672, 588), (712, 568), (750, 550)])
 ) + [
     # What is left of the farmhouse.
-    box(202, 405, 300, 552), box(372, 410, 428, 470), box(372, 500, 428, 552), box(298, 408, 330, 418), box(288, 542, 328, 552),
+    # The roofed room, whose doorway on the east only Echo Sight finds.
+    box(202, 405, 216, 552), box(202, 405, 300, 418), box(202, 540, 300, 552), box(290, 405, 300, 440), box(290, 520, 300, 552),
+    box(372, 410, 428, 470), box(372, 500, 428, 552), box(298, 408, 330, 418), box(288, 542, 328, 552),
     # Carts, bales, barrels and bushes.
     oval(324, 237, 24, 18), oval(380, 198, 14), oval(397, 224, 18), oval(422, 250, 18), oval(95, 578, 26, 22),
     box(168, 660, 240, 710), box(545, 488, 590, 528), oval(952, 500, 30, 20), box(880, 536, 934, 585),
@@ -52,6 +54,14 @@ CROWNS = [(x, y, 30, 28) for x, y in (
 ]
 # Nature's Grasp grows a bridge over the creek here, in metres: x, y, width, height.
 ROOTS = [(34, 7.25, 3.2, 1.3)]
+# The doorway, in metres, and the roof over the room behind it, in picture pixels.
+ECHOES = [(11.9, 18.3, 0.8, 3.4)]
+ROOFS = [(202, 405, 300, 552)]
+HEALED_BY = "defeated_scarecrow_king"
+HEAL_ART = "sprout"
+# Where new shoots come up once the region heals: the stubble and the bare verges.
+BLOOMS = [(1180, 130, 60), (1180, 240, 45), (850, 620, 70), (760, 690, 50), (940, 660, 45), (60, 470, 45),
+          (60, 560, 35), (340, 680, 40), (560, 330, 22), (1000, 420, 30), (700, 560, 35), (380, 300, 30)]
 
 # Crows in flocks over the stubble, strawmen among plain scarecrows, pumpkins about the farm and
 # the orchard, reapers in the standing wheat, and the bull in the south-eastern field.
@@ -63,7 +73,7 @@ THINGS = {
     "z": [(11, 9), (4, 20), (44, 22)], "J": [(48, 28)],
     # Verses of the melody in three far corners; Nell's ribbon at the farm.
     "6": [(3, 6), (26, 28), (49, 9)], "7": [(14, 16)],
-    "C": [(38, 12), (19, 18)], "j": [(52, 28)], "i": [(14, 25)],
+    "C": [(38, 12), (19, 18), (10, 19)], "j": [(52, 28), (10, 21)], "i": [(14, 25)],
 }
-FINDS = {(38, 12): "orchard_chest", (19, 18): "farm_chest", (52, 28): "page_fields", (14, 25): "inscription_farm"}
+FINDS = {(38, 12): "orchard_chest", (19, 18): "farm_chest", (10, 19): "cellar_chest", (10, 21): "page_ada", (52, 28): "page_fields", (14, 25): "inscription_farm"}
 EXITS = (((54.8, 14, 1.2, 2.5), "crimson_ford", (2.6, 8.6), ""),)

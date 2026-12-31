@@ -12,9 +12,9 @@ func _ready() -> void:
 
 
 func fire(skill: SkillData, caster: Combatant, aim: Vector2, power: float = 1.0, critical_bonus: float = 0.0,
-		critical_multiplier: float = HitInfo.CRITICAL_MULTIPLIER) -> void:
+		critical_multiplier: float = HitInfo.CRITICAL_MULTIPLIER, start: float = Projectile.START) -> void:
 	var projectile: Projectile = pool.take()
-	projectile.launch(skill, caster, aim)
+	projectile.launch(skill, caster, aim, start)
 	projectile.power = power
 	projectile.critical_bonus = critical_bonus
 	projectile.critical_multiplier = critical_multiplier

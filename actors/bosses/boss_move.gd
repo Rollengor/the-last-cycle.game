@@ -3,15 +3,19 @@ extends Resource
 ## One thing a boss does before it pauses.
 
 ## SWEEP strikes around the front, ERUPT bursts under the hero again and again, RING bursts in a
-## circle around the boss.
-enum Kind { SWEEP, ERUPT, RING }
+## circle around the boss, VOLLEY throws a fan of shots at the hero.
+enum Kind { SWEEP, ERUPT, RING, VOLLEY }
 
 @export var kind: Kind
-## The strike of a SWEEP.
+## The strike of a SWEEP. For a VOLLEY it gives the timing and the warned fan, and does no harm.
 @export var attack: AttackData
 ## The burst of an ERUPT or a RING.
 @export var hazard: HazardData
-## Bursts of an ERUPT or a RING.
+## What a VOLLEY throws.
+@export var shot: SkillData
+## The angle of the fan of a VOLLEY.
+@export var spread_degrees: float = 60.0
+## Bursts of an ERUPT or a RING, shots of a VOLLEY.
 @export var count: int = 1
 ## Seconds from one burst of an ERUPT to the next.
 @export var gap: float = 0.6

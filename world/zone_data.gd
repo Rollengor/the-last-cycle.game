@@ -22,12 +22,19 @@ extends Resource
 @export var birds: bool = false
 ## Ground spanned by the roots that Nature's Grasp can grow into a crossing.
 @export var roots: Array[Rect2] = []
+## Ways that only Echo Sight can find: the ground each of them closes.
+@export var echoes: Array[Rect2] = []
+## Roofs that hide what is under them until the hero is there, in metres. Their pictures are
+## GROUND_roofN.png beside the ground.
+@export var roofs: Array[Rect2] = []
 ## The flag that heals the zone, or empty.
 @export var healed_by: StringName
 ## Once healed, only the enemies an unfinished quest still asks for stay.
 @export var peaceful: bool = false
 ## Bare patches that flower once healed: centre (x, y) and radius (z). Crowns flower as well.
 @export var blooms: Array[Vector3] = []
+## What comes up on those patches. Crowns take part only in blossom.
+@export var heal_art: StringName = &"blossom"
 ## Ground area where enemies neither see nor follow.
 @export var safe_area: Rect2
 ## Place id to centre (x, y) and radius (z), in metres.

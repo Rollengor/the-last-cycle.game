@@ -406,3 +406,31 @@ FIND_INSCRIPTION_FARM,Lintel of the farmhouse,Напис на одвірку
 FIND_INSCRIPTION_FARM_TEXT,"Ada built this house. What we reap we share, what we lose we name.","Цю хату збудувала Ада. Що жнемо — ділимо, що втрачаємо — називаємо на ім'я."
 FIND_INSCRIPTION_RING,Post of the ringed field,Напис на стовпі
 FIND_INSCRIPTION_RING_TEXT,"Here the last sheaf is left standing, so that the field remembers. He who guards it must not leave before the song ends.","Тут лишають останній сніп, щоб поле пам'ятало. Хто його стереже, не піде, доки не скінчиться пісня."
+PROMPT_ECHO,Listen,Прислухатися
+NOTICE_ECHO_FAINT,Something here remembers being open. You cannot hear it yet.,"Щось тут пам'ятає, що було відчиненим. Ви ще не можете цього почути."
+NOTICE_KING_ARMOUR,The song shields him. Break the three posts!,Пісня його захищає. Зруйнуйте три стовпи!
+ENEMY_SCARECROW_KING,Scarecrow King,Король Опудал
+ENEMY_KING_POST,Song post,Пісенний стовп
+SCARECROW_KING_WORDS,I sang and sang... no one came to take my place. We only followed the command.,Я співав і співав… ніхто не прийшов мене змінити. Ми лише виконували наказ.
+SEAL_MEMORY,Seal of Memory,Печатка Пам'яті
+SEAL_MEMORY_TEXT,"The seal hums the whole song, to its end. Echo Sight is yours: where the air shimmers, listen, and what is remembered will open.","Печатка наспівує всю пісню, до кінця. Тепер у вас є Зір відлуння: там, де мерехтить повітря, прислухайтеся, і те, що пам'ятають, відчиниться."
+QUEST_THE_KINGS_SONG,The King's Song,Пісня Короля
+QUEST_THE_KINGS_SONG_DESC,"Marta asks you to let the Scarecrow King stop singing, and to find out whose song it is.","Марта просить, щоб Король Опудал нарешті замовк, і хоче дізнатися, чия це пісня."
+QUEST_THE_KINGS_SONG_GOAL0,Defeat the Scarecrow King,Здолати Короля Опудал
+QUEST_THE_KINGS_SONG_GOAL1,Speak with Edward in Willowbrook,Поговорити з Едвардом у Віллоубруку
+QUEST_THE_KINGS_SONG_OFFER0,"He does not mean us harm, I think. He was given a song and never told when to stop.","Не думаю, що він бажає нам зла. Йому дали пісню й не сказали, коли зупинитися."
+QUEST_THE_KINGS_SONG_OFFER1,"Let him rest. Then take the song to whoever can tell us who made it. Your old man by the camp, perhaps.","Дай йому спочити. А тоді віднеси пісню тому, хто скаже, хто її склав. Може, вашому дідові в таборі."
+QUEST_THE_KINGS_SONG_ACTIVE,"The lower road west leads to him. After that, go to Edward.",Нижня дорога на захід веде до нього. Потім іди до Едварда.
+QUEST_THE_KINGS_SONG_DONE0,His song? Edward's own? Then he forgot more than any of us.,Його пісня? Самого Едварда? Тоді він забув більше за нас усіх.
+QUEST_THE_KINGS_SONG_DONE1,"Tell him the harvest is in, and this time it stays in. He is welcome at our fire.","Передай йому, що жнива зібрано і цього разу вони не повернуться в поле. Біля нашого вогню йому раді."
+NPC_EDWARD_SONG0,Hum that again... No. I know it. I made that song.,Наспівай ще раз… Ні. Я її знаю. Це я склав цю пісню.
+NPC_EDWARD_SONG1,"It was for someone I loved, so that I could let each year go. Then she died, and I could not let anything go.","Я склав її для тієї, кого любив, щоб уміти відпускати кожен рік. А потім вона померла, і я вже нічого не міг відпустити."
+NPC_EDWARD_SONG2,Someone taught it to the man of straw. Someone who trusted me. What did we do?,"Хтось навчив цієї пісні солом'яну людину. Хтось, хто мені довіряв. Що ж ми накоїли?"
+NPC_EDWARD_AFTER_SONG,The tune stays with me now. I am afraid of what else will come back with it.,"Тепер мелодія зі мною. Боюся того, що повернеться разом із нею."
+NPC_MARTA_HEALED,"A new morning. I know it is new, because yesterday I remember.","Новий ранок. Я знаю, що новий, бо пам'ятаю вчорашній."
+NPC_OSRIC_HEALED,"I mended a scythe, and it stayed mended. You have no idea how good that feels.","Я полагодив косу, і вона лишилася полагодженою. Ти не уявляєш, яка це втіха."
+NPC_HANNA_HEALED,My herbs have gone to seed. At last! Now there will be next year's.,Мої трави дали насіння. Нарешті! Тепер будуть і наступного року.
+NPC_PETE_HEALED,"The wheel turned, the flour stayed flour. I could weep into it.","Колесо крутилося, і борошно лишилося борошном. Хоч бери та плач у нього."
+NPC_NELL_HEALED,I said all our names this morning. Every one. Nobody had to remind me.,Сьогодні вранці я назвала всі наші імена. Усі до одного. Ніхто не підказував.
+FIND_PAGE_ADA,Ada's note,Записка Ади
+FIND_PAGE_ADA_TEXT,"The old gardener taught the children a song for the end of harvest. If nobody sings it through, he says, the field will not know it may rest. I have hidden this where only remembering will find it.","Старий садівник навчив дітей пісні на кінець жнив. Каже, якщо ніхто не доспіває її до кінця, поле не знатиме, що може спочити. Я сховала це там, де знайде тільки той, хто пам'ятає."
