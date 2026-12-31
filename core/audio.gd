@@ -5,7 +5,6 @@ extends Node
 const FOLDER: String = "res://assets/audio/"
 const NAMES: Array[String] = ["swing", "hit", "fireball", "burst", "wolf", "pickup", "button", "hurt", "level"]
 const VOICES: int = 10
-const BOSS_MUSIC: StringName = &"boss"
 const FADE: float = 1.2
 const SILENT_DB: float = -60.0
 const MUSIC_DB: float = -6.0
@@ -33,7 +32,7 @@ func _ready() -> void:
 		add_child(voice)
 		_voices.append(voice)
 	_ambience = _looping("birds")
-	EventBus.boss_engaged.connect(func(_b: Enemy) -> void: _play_track(BOSS_MUSIC))
+	EventBus.boss_engaged.connect(func(b: Enemy) -> void: _play_track((b.data as BossData).music))
 	EventBus.combatant_died.connect(_on_combatant_died)
 	EventBus.attack_struck.connect(_on_attack_struck)
 	EventBus.hit_landed.connect(_on_hit_landed)

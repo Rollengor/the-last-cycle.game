@@ -8,7 +8,7 @@ WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_CRIMSON_FIELDS"
 PAINTED = True
 RETREAT = "crimson_ford"
-MUSIC = "forest"
+MUSIC = "fields"
 BIRDS = True
 
 BLOCKED = (

@@ -7,6 +7,8 @@ extends EnemyData
 @export var phases: Array[BossPhase] = []
 ## What it says as it falls.
 @export var death_words: String
+## The track of the fight (assets/audio/music_NAME.ogg).
+@export var music: StringName = &"boss"
 ## Text keys of what is won from it, shown after its words and kept in the journal.
 @export var seal_name: String
 @export var seal_text: String

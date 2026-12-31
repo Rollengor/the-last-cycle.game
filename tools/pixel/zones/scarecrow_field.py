@@ -7,7 +7,7 @@ WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_SCARECROW_FIELD"
 PAINTED = True
 RETREAT = "crimson_ford"
-MUSIC = "forest"
+MUSIC = "fields"
 BIRDS = True
 
 # The corn round the ring and the road, in a northern and a southern half, then what lies about.

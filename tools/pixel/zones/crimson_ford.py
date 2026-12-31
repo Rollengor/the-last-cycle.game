@@ -7,7 +7,7 @@ from painted import box, oval
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_CRIMSON_FORD"
 PAINTED = True
-MUSIC = "town"
+MUSIC = "ford"
 BIRDS = True
 HEALED_BY = "defeated_scarecrow_king"
 HEAL_ART = "sprout"

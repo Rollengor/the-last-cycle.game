@@ -45,7 +45,7 @@ The player approved the plan and painted three maps: the village of Crimson Ford
 
 Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds, then a playthrough up to the boss; (4) the Scarecrow King, the Seal of Memory, Echo Sight, healing; (5) music, chosen by the player; (6) balance, tests, documents and a final playthrough. Steps 1 to 3 are built. On 2026-12-31 the player reported that they played them and everything works well.
 
-Step 4 is built, and the player tried it on 2026-12-31 and reports that everything works: the Scarecrow King on a stand-in, the quest "The King's Song" (Marta, then the King, then Edward), Echo Sight with the hidden room at the ruined farm, and the healed region. His numbers are draft. To try it: `godot --path . -s tools/play_region2.gd`.
+Step 4 is built, and the player tried it on 2026-12-31 and reports that everything works: the Scarecrow King on a stand-in, the quest "The King's Song" (Marta, then the King, then Edward), Echo Sight with the hidden room at the ruined farm, and the healed region. His numbers are draft. Step 5 is done: the player chose the music of the Ford, the fields and the King. To try it: `godot --path . -s tools/play_region2.gd`.
 
 ## Open decisions
 
