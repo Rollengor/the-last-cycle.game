@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/frost_fang.tres" id="frost_fang"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="coin"]
+
+[sub_resource type="Resource" id="frost_fang"]
+script = ExtResource("2")
+item = ExtResource("frost_fang")
+chance = 0.6
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="coin"]
+script = ExtResource("2")
+item = ExtResource("coin")
+chance = 0.8
+min_count = 6
+max_count = 12
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("frost_fang"), SubResource("coin")])

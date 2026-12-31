@@ -1,0 +1,23 @@
+{
+ "frame": 66,
+ "directions": 1,
+ "animations": {
+  "idle": {
+   "fps": 3,
+   "loop": true
+  },
+  "rise": {
+   "fps": 8,
+   "loop": false
+  },
+  "attack": {
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "rotate": true
+}

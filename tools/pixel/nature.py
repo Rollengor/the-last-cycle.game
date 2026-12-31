@@ -115,6 +115,16 @@ def straw_shot():
     return im
 
 
+def ice_shot():
+    """A shard of ice, point first to the east, dark enough to be seen on snow."""
+    im = Image.new("RGBA", (28, 14))
+    d = ImageDraw.Draw(im)
+    d.polygon([(1, 7), (10, 2), (27, 7), (10, 12)], fill=(20, 40, 76))
+    d.polygon([(4, 7), (11, 4), (23, 7), (11, 10)], fill=(92, 160, 214))
+    d.line([(8, 6), (20, 6)], fill=(226, 246, 255))
+    return im
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     bridge().save(OUT / "root_bridge.png")
@@ -125,6 +135,7 @@ def main():
     sprout(1, (108, 150, 58), (178, 206, 100)).save(OUT / "sprout0.png")
     sprout(4, (132, 164, 62), (214, 220, 130)).save(OUT / "sprout1.png")
     sprout(9, (88, 132, 60), (244, 240, 214)).save(OUT / "sprout2.png")
+    ice_shot().save(OUT / "ice_shot.png")
     echo_veil().save(OUT / "echo_veil.png")
     straw_shot().save(OUT / "straw_shot.png")
 

@@ -437,3 +437,16 @@ FIND_PAGE_ADA_TEXT,"The old gardener taught the children a song for the end of h
 ZONE_FROSTHAVEN,Frosthaven,Фростгейвен
 ZONE_FROZEN_LAKE,Frozen Lake,Замерзле озеро
 ZONE_ICE_RING,The Ring of Ice,Крижане коло
+ITEM_FROST_FANG,Frost Fang,Крижане ікло
+ITEM_FROST_FANG_DESC,"Cold to the touch, even by the fire.",Холодне навіть біля вогню.
+ITEM_RIME_SHARD,Rime Shard,Уламок паморозі
+ITEM_RIME_SHARD_DESC,It does not melt.,Він не тане.
+ITEM_COLD_IRON,Cold Iron,Холодне залізо
+ITEM_COLD_IRON_DESC,Armour that stood guard too long.,"Обладунок, що надто довго стояв на варті."
+ITEM_BEAR_PELT,White Pelt,Біла шкура
+ITEM_BEAR_PELT_DESC,Thick and heavy. The frost slides off it.,Густа й важка. Мороз з неї зсковзує.
+ENEMY_FROST_WOLF,Frost Wolf,Морозний вовк
+ENEMY_SNOW_SPIRIT,Snow Spirit,Сніговий дух
+ENEMY_FROZEN_KNIGHT,Frozen Knight,Застиглий лицар
+ENEMY_ICICLE_TRAP,Icicle Trap,Бурулькова пастка
+ENEMY_WHITE_BEAR,White Bear,Білий ведмідь

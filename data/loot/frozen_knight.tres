@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/cold_iron.tres" id="cold_iron"]
+[ext_resource type="Resource" path="res://data/items/health_potion.tres" id="health_potion"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="coin"]
+
+[sub_resource type="Resource" id="cold_iron"]
+script = ExtResource("2")
+item = ExtResource("cold_iron")
+chance = 0.7
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="health_potion"]
+script = ExtResource("2")
+item = ExtResource("health_potion")
+chance = 0.25
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="coin"]
+script = ExtResource("2")
+item = ExtResource("coin")
+chance = 0.9
+min_count = 12
+max_count = 22
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("cold_iron"), SubResource("health_potion"), SubResource("coin")])

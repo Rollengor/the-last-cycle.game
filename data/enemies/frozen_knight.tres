@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/frozen_knight.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/knight_cleave.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"frozen_knight"
+name_key = "ENEMY_FROZEN_KNIGHT"
+sheet_path = "res://assets/topdown/frozen_knight/frozen_knight"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 50.0
+max_health = 110.0
+radius = 0.55
+experience = 34
+roam_speed = 0.9
+chase_speed = 2.3
+notice_range = 7.0
+attack_range = 2.0
+attack_cooldown = 1.6
+circle_range = 1.7
+guard = 0.75
+stagger_immunity = 4.0

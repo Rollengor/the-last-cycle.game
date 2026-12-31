@@ -102,6 +102,22 @@ func can_be_hit() -> bool:
 	return is_alive() and state != State.DORMANT and state != State.RISING
 
 
+func receive_hit(hit: HitInfo) -> bool:
+	if can_be_hit() and is_guarding(hit.direction):
+		var passed: float = 1.0 - data.guard
+		hit.blocked = true
+		hit.amount = maxi(1, roundi(hit.amount * passed))
+		hit.knockback *= passed
+		hit.staggers = false
+	return super(hit)
+
+
+## True if its shield meets a hit travelling in this ground direction. It is lowered while it strikes.
+func is_guarding(direction: Vector2) -> bool:
+	return data.guard > 0.0 and state != State.ATTACK and direction != Vector2.ZERO \
+			and absf(facing.angle_to(-direction)) <= deg_to_rad(data.guard_degrees * 0.5)
+
+
 func _enter(next: State) -> void:
 	if state == State.ATTACK and next != State.ATTACK:
 		_attackers.erase(self)
@@ -166,8 +182,7 @@ func _roam(delta: float) -> void:
 
 
 func _chase(delta: float) -> void:
-	# What cannot move has nothing to chase with, and no drawing of a walk.
-	if data.chase_speed <= 0.0 or target == null or not is_instance_valid(target):
+	if target == null or not is_instance_valid(target):
 		move_ground(Vector2.ZERO, delta)
 		return
 	var offset: Vector2 = target.ground_position - ground_position
@@ -182,6 +197,11 @@ func _chase(delta: float) -> void:
 		facing = toward
 		_runner.start(chosen, toward)
 		_enter(State.ATTACK)
+		return
+	# What cannot move only waits, and has no drawing of a walk.
+	if data.chase_speed <= 0.0:
+		sprite.play(&"idle")
+		move_ground(Vector2.ZERO, delta)
 		return
 	if _clear_line and distance < data.circle_range + 0.4:
 		# Waiting for a turn: circle, and drift back to the preferred distance.

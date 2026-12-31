@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/snow_spirit.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/ice_cast.tres" id="attack"]
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="skill_script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+[ext_resource type="Texture2D" path="res://assets/topdown/world/ice_shot.png" id="ice"]
+
+[sub_resource type="Resource" id="burst"]
+script = ExtResource("attack_script")
+id = &"ice_shard"
+shape = 1
+reach = 0.5
+damage = 20.0
+knockback = 0.0
+staggers = false
+
+[sub_resource type="Resource" id="shot"]
+script = ExtResource("skill_script")
+kind = 1
+attack = SubResource("burst")
+slow = 0.45
+slow_time = 2.0
+speed = 8.5
+travel = 8.0
+radius = 0.25
+projectile_texture = ExtResource("ice")
+trail_color = Color(0.25, 0.45, 0.8, 0.7)
+
+[resource]
+script = ExtResource("1")
+id = &"snow_spirit"
+name_key = "ENEMY_SNOW_SPIRIT"
+sheet_path = "res://assets/topdown/snow_spirit/snow_spirit"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+shot = SubResource("shot")
+bar_height = 38.0
+max_health = 55.0
+radius = 0.4
+experience = 24
+roam_speed = 1.2
+chase_speed = 3.2
+notice_range = 8.5
+attack_range = 7.0
+attack_cooldown = 2.2
+circle_range = 5.0

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/white_bear.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/bear_charge.tres" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/bear_swipe.tres" id="second"]
+
+[resource]
+script = ExtResource("1")
+id = &"white_bear"
+name_key = "ENEMY_WHITE_BEAR"
+sheet_path = "res://assets/topdown/white_bear/white_bear"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+close_attack = ExtResource("second")
+bar_height = 76.0
+max_health = 650.0
+radius = 0.85
+experience = 180
+roam_speed = 1.1
+chase_speed = 3.3
+notice_range = 9.0
+forget_range = 16.0
+attack_range = 6.0
+close_range = 2.3
+attack_cooldown = 1.5
+circle_range = 2.1
+respawns = false
+stagger_immunity = 6.0

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/icicle_trap.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/icicle_fall.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"icicle_trap"
+name_key = "ENEMY_ICICLE_TRAP"
+sheet_path = "res://assets/topdown/icicle_trap/icicle_trap"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 34.0
+max_health = 30.0
+radius = 0.4
+experience = 8
+roam_speed = 0.0
+roam_radius = 0.0
+chase_speed = 0.0
+wake_range = 1.8
+notice_range = 2.5
+forget_range = 40.0
+attack_range = 30.0
+attack_cooldown = 1.0
+circle_range = 0.0
+unstoppable = true
+bursts = true

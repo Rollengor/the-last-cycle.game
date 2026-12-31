@@ -44,5 +44,14 @@ HOLES = [
      (996, 104), (934, 132), (870, 122), (798, 138), (714, 122), (658, 70)],
 ]
 
-THINGS = {"S": [(52, 16)]}
+# Wolves in two packs, one on the ice and one by the north road; spirits over the lake; knights
+# keeping the ruins; icicles where the ways narrow, and the bear at the far end of the lake.
+THINGS = {
+    "S": [(52, 16)],
+    "v": [(11, 17), (13, 20), (9, 20), (36, 8), (39, 11), (34, 11)],
+    "e": [(16, 10), (18, 21), (27, 17), (44, 9)],
+    "l": [(31, 23), (37, 23), (35, 26), (44, 22)],
+    "b": [(34, 19), (30, 27), (12, 8), (22, 24), (31, 7), (40, 27)],
+    "P": [(8, 12)],
+}
 EXITS = (((54.8, 14.6, 1.2, 2.4), "frosthaven", (2.6, 17.0), ""),)
