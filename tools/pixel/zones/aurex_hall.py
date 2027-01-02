@@ -7,7 +7,7 @@ WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_AUREX_HALL"
 PAINTED = True
 RETREAT = "last_refuge"
-MUSIC = "gardens"
+MUSIC = "ash"
 # The gold in the bark of the Tree would otherwise turn the orange of the fire around.
 # If the year is let turn, the ash stops and the rain comes.
 HEALED_BY = "ending_dawn"

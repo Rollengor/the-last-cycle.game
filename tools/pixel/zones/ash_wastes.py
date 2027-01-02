@@ -7,7 +7,7 @@ WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_ASH_WASTES"
 PAINTED = True
 RETREAT = "last_refuge"
-MUSIC = "gardens"
+MUSIC = "ash"
 TINT = (0.88, 0.81, 0.74)
 ASH = True
 # If the year is let turn, the ash stops and the rain comes.

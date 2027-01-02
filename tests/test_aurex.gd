@@ -51,11 +51,14 @@ func test_the_choice_is_made_once_and_the_dawn_heals() -> void:
 		(world.menus.top().find_child("confirm", true, false) as Button).pressed.emit()
 		await steps(2)
 		check(TimeTree.ending() == flag and world.menus.top().find_child("done", true, false) != null, "chosen, and told")
+		check(Audio.track == &"ending", "to its own music")
 		TimeTree.choose(TimeTree.ETERNITY if flag == TimeTree.DAWN else TimeTree.DAWN)
 		check(TimeTree.ending() == flag, "for good")
 		check(world.is_healed() == (flag == TimeTree.DAWN), "only the dawn brings rain")
 		check(DialogueScreen.greeting(Content.npcs[&"cyrus"])[0] == ("NPC_CYRUS_DAWN" if flag == TimeTree.DAWN else "NPC_CYRUS_ETERNITY"), "and Cyrus knows")
 		world.menus.close_all()
+		await steps(2)
+		check(Audio.track == &"refuge", "and the place has its music back")
 		await close()
 
 

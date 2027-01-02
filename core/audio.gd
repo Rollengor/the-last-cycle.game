@@ -33,6 +33,7 @@ func _ready() -> void:
 		_voices.append(voice)
 	_ambience = _looping("birds")
 	EventBus.boss_engaged.connect(func(b: Enemy) -> void: _play_track((b.data as BossData).music))
+	EventBus.epilogue_shown.connect(func(shown: bool) -> void: _play_track(&"ending" if shown else _place))
 	EventBus.combatant_died.connect(_on_combatant_died)
 	EventBus.attack_struck.connect(_on_attack_struck)
 	EventBus.hit_landed.connect(_on_hit_landed)

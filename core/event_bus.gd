@@ -18,6 +18,8 @@ signal dialogue_requested(npc: NpcData)
 signal reading_requested(find: FindData)
 signal travel_requested(from: StringName)
 signal ending_requested
+## The epilogue has come on screen, or has left it.
+signal epilogue_shown(shown: bool)
 signal notice(text: String)
 signal before_save
 signal boss_engaged(boss: Enemy)

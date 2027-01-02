@@ -7,7 +7,7 @@ WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_LAST_REFUGE"
 PAINTED = True
 WAYSTONE = (23.5, 21)
-MUSIC = "frost"
+MUSIC = "refuge"
 # The picture reads as snow: warmer and darker, it is ash, and ash still falls.
 TINT = (0.88, 0.81, 0.74)
 ASH = True

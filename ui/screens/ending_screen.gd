@@ -17,6 +17,7 @@ func build() -> void:
 	var list: VBoxContainer = scroll_list(body)
 	var taken: StringName = TimeTree.ending()
 	if taken != &"":
+		EventBus.epilogue_shown.emit(true)
 		var tag: String = "DAWN" if taken == TimeTree.DAWN else "ETERNITY"
 		list.add_child(UiTheme.label("ENDING_%s_NAME" % tag, 30, UiTheme.ACCENT))
 		for part: String in PARTS:
@@ -33,6 +34,11 @@ func build() -> void:
 		list.add_child(UiTheme.label(tr("ENDING_INTRO"), 24))
 		_button(list, "dawn", "ENDING_DAWN_NAME", _ask.bind(TimeTree.DAWN))
 		_button(list, "eternity", "ENDING_ETERNITY_NAME", _ask.bind(TimeTree.ETERNITY))
+
+
+func _exit_tree() -> void:
+	if TimeTree.ending() != &"":
+		EventBus.epilogue_shown.emit(false)
 
 
 func _button(list: VBoxContainer, id: String, key: String, pressed: Callable) -> void:
