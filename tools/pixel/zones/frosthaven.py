@@ -1,5 +1,6 @@
 """Frosthaven on its painted map: houses round the fire where four roads meet, the smithy in the
-south-east. The road south leads back to the fields, west to the frozen lake, north to the King."""
+south-east. The road south leads back to the fields, west to the frozen lake, north to the King, and
+east, once the winter is over, to Sunhaven."""
 
 from painted import box, line, oval
 
@@ -70,4 +71,5 @@ EXITS = (
     ((26.5, 29.8, 3.5, 1.2), "crimson_fields", (43.0, 2.8), ""),
     ((0, 15.9, 1.2, 2.2), "frozen_lake", (53.0, 15.8), ""),
     ((26.5, 0, 3.5, 1.2), "ice_ring", (23.3, 28.0), ""),
+    ((54.8, 15.0, 1.2, 2.4), "sunhaven", (3.0, 16.2), "", "defeated_ice_king"),
 )

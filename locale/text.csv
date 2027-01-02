@@ -570,3 +570,6 @@ NPC_EDWARD_WINTER0,"He held. All this time, because I asked him, and I did not e
 NPC_EDWARD_WINTER1,She is still gone. I think I can bear to know that now.,"Її все одно нема. Здається, тепер я здатен це знати."
 FIND_PAGE_NORTH,A Guardian's page: the relief,Сторінка Вартового: зміна
 FIND_PAGE_NORTH_TEXT,"We swore to return and relieve him. I write this so that someone will, since we are forgetting already.","Ми присяглися повернутися й змінити його. Пишу це, щоб хтось таки повернувся, бо ми вже забуваємо."
+ZONE_SUNHAVEN,Sunhaven,Сангейвен
+ZONE_SUN_GARDENS,Sunken Gardens,Потонулі сади
+ZONE_SUN_COURT,Sun Court,Сонячний двір

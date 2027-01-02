@@ -57,6 +57,14 @@ Planned: five enemies (frost wolf, snow spirit that shoots, frozen knight with a
 
 Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds; (4) the Ice King, Frost Step, healing; (5) music; (6) balance and a final playthrough. Steps 1 to 4 are built. The player tried steps 2 and 3 and found them good. The Ice King freezes the floor (it slows), raises walls about the hero and, in his last third, holds his shards in the air before letting them go. His seal gives Frost Step, which crosses the water round the islet and the crevasse north of the lake, and the region thaws. Step 5 is built: the player chose CC0 tracks for the town, the lake and the ring, and the Ice King. Step 6 is built, 2026-12-31: with everything done the hero ends the region at level 10; the common enemies hit harder, the frozen knight and the Ice King were tuned, and the tests play the region from the fields to the thaw. The player played it through on 2026-12-31 and found it good: Phase 5 is closed. The frame rate on a phone is not measured. The player walked the maps of step 1 on 2026-12-31 and found them good. The knight's shield stops three quarters of a blow from ahead while he is not striking.
 
+## Phase 5b: Emeraldlands, started 2027-01-02
+
+The player approved the plan and painted three maps: the town of Sunhaven, the sunken gardens with the old observatory, and the Sun Court. The maps show a scorched land: this is what has become of the green country under a sun that does not set, and it greens again once the Colossus is at rest. The road to Sunhaven leaves Frosthaven by the east once the winter is over.
+
+Planned: five enemies (a sand panther that strikes twice, a sunflower that shoots a ray, a bronze scarab with a shell ahead, a light bearer that shields the others, a rare golden lion), about five townspeople, the Solar Colossus in three phases (its noon blast is hidden from behind a pillar), the Seal of Strength and Sunburst, which lights dead sun crystals that open stone ways. The observatory shows that the seals are parts of one mechanism, and who wrote the Warden's pages.
+
+Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds; (4) the Colossus, Sunburst, healing; (5) music; (6) balance and a final playthrough. Step 1 is built: the canals are crossed at three bridges, and the strip between the two eastern arms of the gardens is left closed, for Sunburst. To try it: `godot --path . -s tools/play_region4.gd`.
+
 ## Open decisions
 
 | Decision | Needed by |

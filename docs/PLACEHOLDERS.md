@@ -16,6 +16,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `ice_king/`; `world/frost_mark`; the ice walls and frozen floor | The boss of the Silverlands; walls and floor are drawn by code. | Stand-ins |
 | `npc/marta`, `osric`, `hanna`, `pete`, `nell`; `world/note.png`, `ribbon.png` | The people of Crimson Ford, a verse of the melody, a ribbon | Stand-ins; their items reuse the older icons |
 | `zones/frosthaven.png`, `frozen_lake.png`, `ice_ring.png` | The painted maps of the Silverlands, traced the same way; the open water and the crevasse drawn on by `painted.py` | Under review; empty for now |
+| `zones/sunhaven.png`, `sun_gardens.png`, `sun_court.png` | The painted maps of Emeraldlands, traced the same way | Under review; empty for now |
 | `zones/test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Only the tests use it |
 | `hero/` | The art kit's ranger in layers. The knight armor, flame sword and heater shield try out the layers | Under review; no heavy, skill, interact or hit animation (he swings or stands instead) |
 | `root/`, `root_node/` | The Ancient Root and the nodes of its armour, drawn flat by `tools/pixel/characters.py` | Stand-ins until the model is approved |

@@ -27,6 +27,14 @@ arrival = Vector2(23.3, 28)
 quest = &""
 flag = &""
 
+[sub_resource type="Resource" id="exit3"]
+script = ExtResource("exit")
+area = Rect2(54.8, 15, 1.2, 2.4)
+zone = &"sunhaven"
+arrival = Vector2(3, 16.2)
+quest = &""
+flag = &"defeated_ice_king"
+
 [resource]
 script = ExtResource("main")
 id = &"frosthaven"
@@ -50,7 +58,7 @@ peaceful = false
 blooms = Array[Vector3]([Vector3(12.5, 12.5, 1.67), Vector3(20, 17.5, 1.46), Vector3(34.17, 15.83, 1.67), Vector3(26.67, 23.33, 1.25), Vector3(39.58, 12.5, 1.67), Vector3(17.5, 26.67, 1.46)])
 safe_area = Rect2(0, 0, 56, 31)
 places = Dictionary[StringName, Vector3]({})
-exits = Array[ExtResource("exit")]([SubResource("exit0"), SubResource("exit1"), SubResource("exit2")])
+exits = Array[ExtResource("exit")]([SubResource("exit0"), SubResource("exit1"), SubResource("exit2"), SubResource("exit3")])
 finds = Dictionary[Vector2i, StringName]({Vector2i(48, 16): &"page_frosthaven"})
 retreat = &""
 respawn = 90.0
