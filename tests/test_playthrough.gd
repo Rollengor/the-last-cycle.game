@@ -203,3 +203,70 @@ func test_the_silverlands_from_the_fields_to_the_thaw() -> void:
 	tree.current_scene.queue_free()
 	await tree.process_frame
 	await close()
+
+
+func test_emeraldlands_from_the_thaw_to_the_rain() -> void:
+	new_hero()
+	for id: StringName in [&"heart_of_the_cycle", &"the_first_seal", &"the_ancient_root", &"harvest_without_end",
+			&"three_verses", &"the_kings_song", &"a_town_that_does_not_age", &"what_the_ruins_remember",
+			&"the_keeper_of_winter"]:
+		GameState.hero.quests[id] = {"done": true, "progress": {}}
+	for flag: StringName in [&"defeated_ancient_root", &"defeated_scarecrow_king", &"defeated_ice_king"]:
+		GameState.hero.flags[flag] = true
+	Travel.go(&"frosthaven", Vector2.ZERO)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+
+	await _go_through(&"sunhaven")
+	GameState.accept_quest(Content.quests[&"the_day_that_stays"])
+	for id: StringName in [&"idris", &"nura", &"yusuf"]:
+		_talk(id)
+	_do(&"the_day_that_stays")
+	GameState.accept_quest(Content.quests[&"the_clockmakers_wheels"])
+	await _go_through(&"sun_gardens")
+	_take(&"brass_gear")
+	await _go_through(&"sunhaven")
+	_do(&"the_clockmakers_wheels")
+	GameState.accept_quest(Content.quests[&"what_the_orrery_shows"])
+	await _go_through(&"sun_gardens")
+	_take(&"orrery_drawing")
+	# Edward reads it at home, three regions away.
+	for to: StringName in [&"sunhaven", &"frosthaven", &"crimson_fields", &"crimson_ford", &"willowbrook"]:
+		await _go_through(to)
+	_talk(&"edward")
+	for to: StringName in [&"crimson_ford", &"crimson_fields", &"frosthaven", &"sunhaven"]:
+		await _go_through(to)
+	_do(&"what_the_orrery_shows")
+	GameState.accept_quest(Content.quests[&"the_unsetting_sun"])
+
+	await _go_through(&"sun_court")
+	var world: Zone = _zone()
+	world.player.max_health = 10000.0
+	world.player.health = 10000.0
+	var boss: Boss = null
+	await until(func() -> bool: return not Combatant.members(Combatant.Team.ENEMY).is_empty(), 120)
+	for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY):
+		if enemy is Boss:
+			boss = enemy as Boss
+	check(boss != null, "the Colossus is in his court")
+	if boss != null:
+		world.player.ground_position = boss.ground_position + Vector2(0.0, 5.0)
+		await steps(5)
+		for i: int in 600:
+			if not boss.is_alive():
+				break
+			for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY).duplicate():
+				var hit: HitInfo = HitInfo.new()
+				hit.amount = 500
+				enemy.receive_hit(hit)
+			await tree.physics_frame
+		check(not boss.is_alive(), "he may rest")
+		await steps(120)
+		while world.menus.is_open():
+			world.menus.back()
+		await _go_through(&"sunhaven")
+		_do(&"the_unsetting_sun")
+		check(_zone().is_healed() and SunWay.has_burst(), "the rain, and Sunburst")
+	tree.current_scene.queue_free()
+	await tree.process_frame
+	await close()

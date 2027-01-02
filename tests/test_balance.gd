@@ -4,6 +4,7 @@ extends TestCase
 const SPRINGLANDS: Array[StringName] = [&"willowbrook", &"old_forest", &"root_lair"]
 const CRIMSONLANDS: Array[StringName] = [&"crimson_ford", &"crimson_fields", &"scarecrow_field"]
 const SILVERLANDS: Array[StringName] = [&"frosthaven", &"frozen_lake", &"ice_ring"]
+const EMERALDLANDS: Array[StringName] = [&"sunhaven", &"sun_gardens", &"sun_court"]
 
 
 ## Experience from every quest, each boss and one clearing of each zone.
@@ -37,6 +38,9 @@ func test_levels_by_the_end_of_each_region() -> void:
 	check(both == 7 or both == 8, "with everything, Crimsonlands ends at level %d" % both)
 	var three: int = _level_with(_everything(SPRINGLANDS) + _everything(CRIMSONLANDS) + _everything(SILVERLANDS))
 	check(three == 10 or three == 11, "with everything, the Silverlands end at level %d" % three)
+	var four: int = _level_with(_everything(SPRINGLANDS) + _everything(CRIMSONLANDS) + _everything(SILVERLANDS)
+			+ _everything(EMERALDLANDS))
+	check(four == 13 or four == 14, "with everything, Emeraldlands ends at level %d" % four)
 	await close()
 
 
