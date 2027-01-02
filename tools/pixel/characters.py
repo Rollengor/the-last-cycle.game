@@ -79,7 +79,10 @@ def townsfolk():
                               ("nell", (176, 86, 56), (150, 126, 92)),
                               ("ingrid", (64, 78, 108), (130, 120, 112)), ("torvald", (58, 56, 62), (136, 78, 52)),
                               ("sigrun", (70, 118, 104), (120, 96, 84)), ("eirik", (110, 80, 54), (170, 150, 120)),
-                              ("liv", (168, 58, 66), (96, 104, 132))):
+                              ("liv", (168, 58, 66), (96, 104, 132)),
+                              ("samira", (160, 62, 46), (214, 190, 150)), ("idris", (52, 82, 112), (150, 112, 70)),
+                              ("nura", (42, 128, 132), (196, 120, 80)), ("yusuf", (92, 112, 52), (206, 184, 140)),
+                              ("zaid", (214, 168, 60), (130, 88, 62))):
         colors = {"cloak": cloak, "body": body, "boot": hero.BOOT, "trim": None}
         frames = []
         for bob in (0, .6, 1.2, .6):
@@ -164,7 +167,20 @@ def things():
         part(img, (222, 186, 150), [("e", [11, 6, 21, 17])])
         part(img, (120, 82, 40), [("p", [(11, 9), (16, 4), (21, 9)])])
 
-    for name, draw in (("tablet", tablet), ("doll", doll), ("note", note), ("ribbon", ribbon), ("shard", shard), ("spores", spores), ("web", web), ("branch", branch), ("root", root),
+    def gear(img, d):
+        from math import cos, sin, tau
+        for k in range(8):
+            x, y = 16 + cos(tau * k / 8) * 10, 16 + sin(tau * k / 8) * 10
+            part(img, (196, 146, 60), [("e", [x - 3, y - 3, x + 3, y + 3])], 1)
+        part(img, (196, 146, 60), [("e", [7, 7, 25, 25])])
+        part(img, (60, 40, 24), [("e", [13, 13, 19, 19])], 1)
+
+    def star_glass(img, d):
+        part(img, (40, 58, 120), [("p", [(7, 9), (22, 5), (27, 21), (12, 27)])])
+        for x, y in ((13, 12), (20, 10), (17, 19), (22, 18), (12, 21)):
+            d.rectangle([x, y, x + 1, y + 1], fill=(255, 248, 200, 255))
+
+    for name, draw in (("gear", gear), ("star_glass", star_glass), ("tablet", tablet), ("doll", doll), ("note", note), ("ribbon", ribbon), ("shard", shard), ("spores", spores), ("web", web), ("branch", branch), ("root", root),
                        ("chest0", chest(False)), ("chest1", chest(True)), ("journal", journal), ("stone", stone)):
         save(name, draw)
 

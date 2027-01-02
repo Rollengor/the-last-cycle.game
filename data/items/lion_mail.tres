@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/leather_armor.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"lion_mail"
+name_key = "ITEM_LION_MAIL"
+desc_key = "ITEM_LION_MAIL_DESC"
+icon = ExtResource("icon")
+category = 1
+rarity = 2
+price = 520
+required_level = 11
+modifiers = Dictionary[StringName, float]({&"max_health": 100.0, &"damage_reduction": 0.17})
+set_id = &"summer"

@@ -77,7 +77,7 @@ func test_content_counts() -> void:
 	check(Content.skills.size() == 15, "15 skills")
 	for branch: int in 3:
 		check(Content.skills.values().filter(func(s: SkillData) -> bool: return s.branch == branch).size() == 5, "5 skills in branch %d" % branch)
-	check(Content.recipes.size() >= 8 and Content.quests.size() >= 4 and Content.npcs.size() == 16, "town content")
+	check(Content.recipes.size() >= 8 and Content.quests.size() >= 4 and Content.npcs.size() == 21, "town content")
 
 
 func _check_references(path: String, resource: Resource) -> void:

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 0
+target = &"sunflower"
+count = 4
+text_key = "QUEST_WATER_FOR_SUNHAVEN_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"water_for_sunhaven"
+name_key = "QUEST_WATER_FOR_SUNHAVEN"
+desc_key = "QUEST_WATER_FOR_SUNHAVEN_DESC"
+category = 3
+giver = &"nura"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 150
+coins = 90
+items = Dictionary[StringName, int]({&"mana_potion": 3})
+offer_lines = PackedStringArray("QUEST_WATER_FOR_SUNHAVEN_OFFER0", "QUEST_WATER_FOR_SUNHAVEN_OFFER1")
+active_line = "QUEST_WATER_FOR_SUNHAVEN_ACTIVE"
+done_lines = PackedStringArray("QUEST_WATER_FOR_SUNHAVEN_DONE0")

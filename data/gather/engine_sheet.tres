@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GatherData" format=3]
+
+[ext_resource type="Script" path="res://systems/gather_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/topdown/world/note.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"engine_sheet"
+item = &"orrery_drawing"
+texture = ExtResource("icon")
+respawn = 0.0

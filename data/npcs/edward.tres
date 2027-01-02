@@ -47,10 +47,15 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_EDWARD_WINTER0", "NPC_EDWARD_WINTER1")
 after_quest = &"the_keeper_of_winter"
 
+[sub_resource type="Resource" id="orrery"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_ORRERY0", "NPC_EDWARD_ORRERY1", "NPC_EDWARD_ORRERY2")
+after_quest = &"what_the_orrery_shows"
+
 [resource]
 script = ExtResource("main")
 id = &"edward"
 name_key = "NPC_EDWARD"
 sheet_path = "res://assets/topdown/npc/edward/edward"
-greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0"), SubResource("healed"), SubResource("road_east"), SubResource("song"), SubResource("after_song"), SubResource("tablet"), SubResource("winter")])
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0"), SubResource("healed"), SubResource("road_east"), SubResource("song"), SubResource("after_song"), SubResource("tablet"), SubResource("winter"), SubResource("orrery")])
 respec = true

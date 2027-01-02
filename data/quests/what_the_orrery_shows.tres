@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 1
+target = &"orrery_drawing"
+count = 1
+text_key = "QUEST_WHAT_THE_ORRERY_SHOWS_GOAL0"
+
+[sub_resource type="Resource" id="goal1"]
+script = ExtResource("goal")
+type = 2
+target = &"edward"
+count = 1
+text_key = "QUEST_WHAT_THE_ORRERY_SHOWS_GOAL1"
+after_previous = true
+
+[resource]
+script = ExtResource("main")
+id = &"what_the_orrery_shows"
+name_key = "QUEST_WHAT_THE_ORRERY_SHOWS"
+desc_key = "QUEST_WHAT_THE_ORRERY_SHOWS_DESC"
+category = 0
+giver = &"samira"
+requires = Array[StringName]([&"the_clockmakers_wheels"])
+objectives = Array[ExtResource("goal")]([SubResource("goal0"), SubResource("goal1")])
+experience = 300
+coins = 150
+items = Dictionary[StringName, int]({&"health_potion": 3})
+offer_lines = PackedStringArray("QUEST_WHAT_THE_ORRERY_SHOWS_OFFER0", "QUEST_WHAT_THE_ORRERY_SHOWS_OFFER1")
+active_line = "QUEST_WHAT_THE_ORRERY_SHOWS_ACTIVE"
+done_lines = PackedStringArray("QUEST_WHAT_THE_ORRERY_SHOWS_DONE0", "QUEST_WHAT_THE_ORRERY_SHOWS_DONE1")

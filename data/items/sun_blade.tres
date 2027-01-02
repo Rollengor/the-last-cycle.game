@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/family_blade.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"sun_blade"
+name_key = "ITEM_SUN_BLADE"
+desc_key = "ITEM_SUN_BLADE_DESC"
+icon = ExtResource("icon")
+category = 0
+rarity = 3
+price = 620
+required_level = 11
+modifiers = Dictionary[StringName, float]({&"physical_power": 0.8, &"crit_chance": 0.06})
+set_id = &"summer"
+look = "steel"

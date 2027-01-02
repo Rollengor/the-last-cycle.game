@@ -588,3 +588,103 @@ ENEMY_SUNFLOWER,Sunflower,Сонцецвіт
 ENEMY_BRONZE_SCARAB,Bronze Scarab,Бронзовий скарабей
 ENEMY_LIGHT_BEARER,Light Bearer,Світлоносець
 ENEMY_GOLDEN_LION,Golden Lion,Золотий лев
+NPC_SAMIRA,Samira,Саміра
+NPC_SAMIRA_HELLO,Sit in what shade there is. It has not moved since my daughter was born.,"Сідай у тінь, яка є. Вона не ворухнулася, відколи народилася моя донька."
+NPC_SAMIRA_AFTER_ORRERY,"Five places, and four of them ours to mend. We had better not waste this noon.","П’ять гнізд, і чотири з них нам лагодити. Не змарнуймо цей полудень."
+NPC_IDRIS,Idris,Ідріс
+NPC_IDRIS_HELLO,I mend clocks. There has been very little call for it.,Я лагоджу годинники. Попит на це тепер невеликий.
+NPC_IDRIS_AFTER_WHEELS,The wheels turn in the old engine. Only the sun will not.,Колеса в старому механізмі крутяться. Лише сонце не хоче.
+NPC_NURA,Nura,Нура
+NPC_NURA_HELLO,Every morning I fill the jars. I only call it morning out of habit.,Щоранку я наповнюю глеки. «Ранком» це зву тільки за звичкою.
+NPC_NURA_AFTER_WATER,The canal holds its level for once. Drink something.,Вода в каналі нарешті не спадає. Попий чогось.
+NPC_YUSUF,Yusuf,Юсуф
+NPC_YUSUF_HELLO,"I sow, it grows, it burns. It is a full day’s work, and the day is long.","Сію, росте, горить. Роботи на цілий день, а день довгий."
+NPC_YUSUF_AFTER_PANTHERS,"I slept under a palm. An hour, I think. Who can tell?","Поспав під пальмою. Мабуть, годину. Хто ж тут скаже?"
+NPC_ZAID,Zaid,Заїд
+NPC_ZAID_HELLO,Grandmother says there are lights in the sky. I think she made them up.,"Бабуся каже, що в небі є вогники. Мабуть, вона їх вигадала."
+NPC_ZAID_AFTER_STARS,I hold the glass up and the stars are on the wall. So they are true.,"Піднімаю скло — і на стіні зорі. Отже, вони справжні."
+QUEST_THE_DAY_THAT_STAYS,The Day That Stays,"День, що не минає"
+QUEST_THE_DAY_THAT_STAYS_DESC,Samira wants you to hear what an endless noon has done to Sunhaven.,"Саміра хоче, щоб ти почув, що вічний полудень зробив із Сангейвеном."
+QUEST_THE_DAY_THAT_STAYS_GOAL0,Talk to the clockmaker,Поговорити з годинникарем
+QUEST_THE_DAY_THAT_STAYS_GOAL1,Talk to the water carrier,Поговорити з водоноскою
+QUEST_THE_DAY_THAT_STAYS_GOAL2,Talk to the gardener,Поговорити з садівником
+QUEST_THE_DAY_THAT_STAYS_OFFER0,You came by the winter road. Here we would give much for a little of it.,Ти з зимової дороги. Тут ми багато віддали б за дрібку тої зими.
+QUEST_THE_DAY_THAT_STAYS_OFFER1,"Speak with Idris, Nura and Yusuf. Then you will know what we know.","Поговори з Ідрісом, Нурою та Юсуфом. Тоді знатимеш те, що знаємо ми."
+QUEST_THE_DAY_THAT_STAYS_ACTIVE,"Idris is at the smithy, Nura by the well, Yusuf near the north-western houses.","Ідріс біля кузні, Нура біля колодязя, Юсуф коло північно-західних хат."
+QUEST_THE_DAY_THAT_STAYS_DONE0,"No night, no rain, no harvest. The sun is not kind when it never leaves.","Ні ночі, ні дощу, ні жнив. Сонце не добре, коли не заходить."
+QUEST_THE_DAY_THAT_STAYS_DONE1,Idris says the old observatory in the gardens can still tell us why.,"Ідріс каже, що стара обсерваторія в садах ще може пояснити чому."
+QUEST_THE_CLOCKMAKERS_WHEELS,The Clockmaker’s Wheels,Колеса годинникаря
+QUEST_THE_CLOCKMAKERS_WHEELS_DESC,The engine of the observatory lacks three brass wheels.,Механізмові обсерваторії бракує трьох латунних коліс.
+QUEST_THE_CLOCKMAKERS_WHEELS_GOAL0,Brass wheels,Латунні колеса
+QUEST_THE_CLOCKMAKERS_WHEELS_OFFER0,Under the dial in the gardens there is an engine that once showed the turning of the year.,"Під циферблатом у садах є механізм, що колись показував кругообіг року."
+QUEST_THE_CLOCKMAKERS_WHEELS_OFFER1,Three of its wheels are gone. Bring them and I will make it speak.,"Трьох коліс нема. Принеси їх, і я змушу його заговорити."
+QUEST_THE_CLOCKMAKERS_WHEELS_ACTIVE,"Look about the terraces of the gardens, north of the town.","Пошукай на терасах садів, на північ від містечка."
+QUEST_THE_CLOCKMAKERS_WHEELS_DONE0,Good brass. Give me a moment with the file.,Добра латунь. Дай хвильку попрацювати терпугом.
+QUEST_THE_CLOCKMAKERS_WHEELS_DONE1,Done. Samira should hear of this before anyone turns the handle.,"Готово. Саміра має дізнатися, перш ніж хтось крутне ручку."
+QUEST_WHAT_THE_ORRERY_SHOWS,What the Engine Shows,Що показує механізм
+QUEST_WHAT_THE_ORRERY_SHOWS_DESC,The mended engine in the observatory draws what the Guardians built.,"Полагоджений механізм в обсерваторії показує, що збудували Вартові."
+QUEST_WHAT_THE_ORRERY_SHOWS_GOAL0,Copy the engine’s drawing,Забрати креслення механізму
+QUEST_WHAT_THE_ORRERY_SHOWS_GOAL1,Show it to Edward,Показати його Едварду
+QUEST_WHAT_THE_ORRERY_SHOWS_OFFER0,"Idris has set the wheels. The engine has drawn a sheet, as it did for the old keepers.","Ідріс вставив колеса. Механізм накреслив аркуш, як колись для давніх хранителів."
+QUEST_WHAT_THE_ORRERY_SHOWS_OFFER1,Fetch it from the observatory. Then take it to the old man who came with you in your stories. Edward.,Забери його з обсерваторії. А тоді віднеси тому старому з твоїх розповідей — Едварду.
+QUEST_WHAT_THE_ORRERY_SHOWS_ACTIVE,The drawing is in the observatory. Edward waits in the camp at Willowbrook.,Креслення в обсерваторії. Едвард чекає в таборі Віллобрука.
+QUEST_WHAT_THE_ORRERY_SHOWS_DONE0,So the seals are not five keys. They are five parts of one thing.,То печатки — не п’ять ключів. Це п’ять частин одного цілого.
+QUEST_WHAT_THE_ORRERY_SHOWS_DONE1,And one part was never made by the four. Hold on to that drawing.,І одну частину робили не четверо. Бережи це креслення.
+QUEST_WATER_FOR_SUNHAVEN,Water for Sunhaven,Вода для Сангейвена
+QUEST_WATER_FOR_SUNHAVEN_DESC,The sunflowers of the gardens drink the canals dry.,Сонцецвіти в садах випивають канали.
+QUEST_WATER_FOR_SUNHAVEN_GOAL0,Cut down sunflowers,Зрубати сонцецвіти
+QUEST_WATER_FOR_SUNHAVEN_OFFER0,The water that reaches the well gets less. Something upstream is drinking it.,До колодязя доходить дедалі менше води. Хтось вище за течією її п’є.
+QUEST_WATER_FOR_SUNHAVEN_OFFER1,"Great yellow heads, roots in the canal. Do not stand where they look.","Великі жовті голови, коріння в каналі. Не стій там, куди вони дивляться."
+QUEST_WATER_FOR_SUNHAVEN_ACTIVE,"The sunflowers stand in the gardens, north of the town.",Сонцецвіти стоять у садах на північ від містечка.
+QUEST_WATER_FOR_SUNHAVEN_DONE0,"Listen — it is running again. Thin, but running.","Чуєш — знову тече. Тоненько, але тече."
+QUEST_SHADE_WITHOUT_CLAWS,Shade Without Claws,Тінь без кігтів
+QUEST_SHADE_WITHOUT_CLAWS_DESC,Panthers have taken every shady corner of the gardens.,Пантери зайняли всі тінисті закутки садів.
+QUEST_SHADE_WITHOUT_CLAWS_GOAL0,Drive off sand panthers,Прогнати піщаних пантер
+QUEST_SHADE_WITHOUT_CLAWS_OFFER0,"I would work the beds again, but something tawny sleeps in each of them.","Я б повернувся до грядок, та на кожній спить щось руде."
+QUEST_SHADE_WITHOUT_CLAWS_OFFER1,"Five fewer and I will risk it. They leap, and then they swipe.","П’ятьма менше — і я ризикну. Вони стрибають, а тоді б’ють лапою."
+QUEST_SHADE_WITHOUT_CLAWS_ACTIVE,Panthers prowl the sand of the gardens.,Пантери нишпорять пісками садів.
+QUEST_SHADE_WITHOUT_CLAWS_DONE0,Five. I will take my hoe and a little courage.,П’ять. Візьму сапу та трохи відваги.
+QUEST_THE_GOLDEN_LION,The Golden Lion,Золотий лев
+QUEST_THE_GOLDEN_LION_DESC,A lion older than the noon guards the south-western corner of the gardens.,"У південно-західному кутку садів сидить лев, старший за цей полудень."
+QUEST_THE_GOLDEN_LION_GOAL0,Defeat the Golden Lion,Здолати Золотого лева
+QUEST_THE_GOLDEN_LION_OFFER0,"Below the western canal lies a lion. It was old when I was small, and it is no older now.","Під західним каналом лежить лев. Він був старий, коли я був малим, і не постарів досі."
+QUEST_THE_GOLDEN_LION_OFFER1,Let it rest at last. Keep your shield up when it crouches.,"Дай йому нарешті спочити. Тримай щит, коли він припадає до землі."
+QUEST_THE_GOLDEN_LION_ACTIVE,South of the western canal.,На південь від західного каналу.
+QUEST_THE_GOLDEN_LION_DONE0,"Rest, old one. The mane is yours by right.","Спочивай, старий. Грива твоя по праву."
+QUEST_STARS_FOR_ZAID,Stars for Zaid,Зорі для Заїда
+QUEST_STARS_FOR_ZAID_DESC,Zaid has never seen a star. The observatory had them on glass.,Заїд ніколи не бачив зір. В обсерваторії вони були на склі.
+QUEST_STARS_FOR_ZAID_GOAL0,Pieces of star glass,Уламки зоряного скла
+QUEST_STARS_FOR_ZAID_OFFER0,"Grandmother says the old people kept the stars on glass, in the gardens.","Бабуся каже, що давні люди тримали зорі на склі, десь у садах."
+QUEST_STARS_FOR_ZAID_OFFER1,Will you find some? I will not tell her you went.,"Знайдеш? Я не скажу їй, що ти ходив."
+QUEST_STARS_FOR_ZAID_ACTIVE,"Three pieces of blue glass, somewhere in the gardens.","Три уламки синього скла, десь у садах."
+QUEST_STARS_FOR_ZAID_DONE0,So many! Do they really all fit up there?,Так багато! Невже вони всі там уміщаються?
+NPC_EDWARD_ORRERY0,Four sockets for the four of us. I remember now: we each gave one thing to hold the year still.,"Чотири гнізда для нас чотирьох. Пригадую: кожен віддав щось одне, щоб утримати рік."
+NPC_EDWARD_ORRERY1,Oren kept the record. He sleeps in those gardens. Cyrus lives — I sent him to the Last Refuge myself.,Орен вів записи. Він спочиває в тих садах. Сайрус живий — я сам вигнав його в Останній Прихисток.
+NPC_EDWARD_ORRERY2,The fifth socket is not ours. Whoever made it wants the year to move.,"П’яте гніздо не наше. Той, хто його створив, хоче, щоб рік рушив."
+ITEM_BRASS_GEAR,Brass Wheel,Латунне колесо
+ITEM_BRASS_GEAR_DESC,"Toothed, and hardly worn.",Зубчасте й майже не стерте.
+ITEM_ORRERY_DRAWING,Engine Drawing,Креслення механізму
+ITEM_ORRERY_DRAWING_DESC,A tree with five empty places.,Дерево з п’ятьма порожніми гніздами.
+ITEM_STAR_GLASS,Star Glass,Зоряне скло
+ITEM_STAR_GLASS_DESC,"Dark blue, pricked with points of light.","Темно-синє, з проколами світла."
+ITEM_SUN_BLADE,Sun Blade,Сонячний клинок
+ITEM_SUN_BLADE_DESC,Bronze that stays warm in the hand.,"Бронза, що лишається теплою в долоні."
+ITEM_LION_MAIL,Maned Mail,Гривастий обладунок
+ITEM_LION_MAIL_DESC,No claw has found its way through yet.,Жоден кіготь ще не пробився крізь нього.
+ITEM_SUN_SHIELD,Sunhaven Shield,Щит Сангейвена
+ITEM_SUN_SHIELD_DESC,Polished so that noon slides off it.,"Відполірований так, що полудень із нього зісковзує."
+ITEM_SUN_CHARM,Prism Charm,Оберіг-призма
+ITEM_SUN_CHARM_DESC,It throws small rainbows.,Кидає маленькі веселки.
+SET_SUMMER,Long Day,Довгий день
+FIND_PAGE_SUNHAVEN,A Guardian’s page: the long day,Сторінка Вартового: довгий день
+FIND_PAGE_SUNHAVEN_TEXT,"Edward asked for one more summer day. We gave him all of them. The children will not go to bed, and it is still charming.","Едвард просив ще один літній день. Ми дали йому всі. Діти не хочуть спати, і це поки що миле."
+FIND_PAGE_GARDENS,A Guardian’s page: the dry bed,Сторінка Вартового: суха грядка
+FIND_PAGE_GARDENS_TEXT,"Nothing I plant will set seed. A fruit is a year’s last word, and I have taken the year’s voice away.","Жоден мій посів не дає насіння. Плід — це останнє слово року, а я відібрав у року голос."
+FIND_PAGE_OBSERVATORY,A Guardian’s page: the strong one,Сторінка Вартового: найміцніший
+FIND_PAGE_OBSERVATORY_TEXT,The sun had to be held by something that does not tire. We built him of bronze and gave him our strength. I did not ask whether bronze can wish to stop.,"Сонце мав тримати хтось, хто не втомлюється. Ми зробили його з бронзи й віддали йому свою силу. Я не спитав, чи може бронза хотіти спинитися."
+FIND_INSCRIPTION_ORRERY,Rim of the engine,Обід механізму
+FIND_INSCRIPTION_ORRERY_TEXT,"Life, Memory, Stillness, Strength: four hands to hold. A fifth to let go.","Життя, Пам’ять, Спокій, Сила — чотири руки, щоб тримати. П’ята — щоб відпустити."
+FIND_INSCRIPTION_OREN,A grave among the terraces,Могила серед терас
+FIND_INSCRIPTION_OREN_TEXT,"Oren, Guardian, who wrote it down. He left his pages where he hoped someone would still walk.","Орен, Вартовий, який усе записував. Свої сторінки він лишив там, де, сподівався, ще хтось ходитиме."
+FIND_INSCRIPTION_COURT,Stone at the way in,Камінь біля входу
+FIND_INSCRIPTION_COURT_TEXT,"At noon, put stone between yourself and him.",Опівдні постав камінь між собою і ним.

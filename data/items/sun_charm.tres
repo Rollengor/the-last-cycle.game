@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/hunters_charm.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"sun_charm"
+name_key = "ITEM_SUN_CHARM"
+desc_key = "ITEM_SUN_CHARM_DESC"
+icon = ExtResource("icon")
+category = 2
+rarity = 2
+price = 450
+required_level = 10
+modifiers = Dictionary[StringName, float]({&"crit_chance": 0.1, &"max_mana": 30.0})

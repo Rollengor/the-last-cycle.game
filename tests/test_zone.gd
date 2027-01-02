@@ -123,6 +123,17 @@ func test_everything_in_every_zone_can_be_walked_to() -> void:
 				if not path.is_empty():
 					near = minf(near, WorldSpace.to_ground(path[-1]).distance_to(ground))
 			check(near <= target.reach, "%s: nothing leads to %s" % [id, ground])
+		# Nor is an enemy's ground cut off.
+		for y: int in world.data.layout.size():
+			for x: int in world.data.layout[y].length():
+				if Zone.ENEMIES.has(world.data.layout[y][x]):
+					var home: Vector2 = WorldSpace.to_screen(Vector2(x + 0.5, y + 0.5))
+					var short: float = INF
+					for start: Vector2 in starts:
+						var way: PackedVector2Array = NavigationServer2D.map_get_path(map, start, home, true)
+						if not way.is_empty():
+							short = minf(short, WorldSpace.to_ground(way[-1] - home).length())
+					check(short <= 1.5, "%s: the enemy at %d,%d is cut off" % [id, x, y])
 		for exit: ZoneExit in world.data.exits:
 			var middle: Vector2 = WorldSpace.to_screen(exit.area.get_center())
 			var path: PackedVector2Array = NavigationServer2D.map_get_path(map, from, middle, true)

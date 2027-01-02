@@ -30,10 +30,11 @@ BLOCKED = (
     # The terraces west of it.
     + wall((250, 225), (227, 252), (226, 300), (240, 340), (262, 380), (266, 424), (290, 453), (322, 474))
     + wall((345, 493), (380, 523), (425, 543), (503, 543)) + wall((552, 540), (625, 532), (665, 510))
-    # The terraces east of it. The walls stop short of the upper bridge, which runs along one.
-    + wall((778, 40), (848, 70), (882, 100), (908, 142), (922, 186), (932, 235))
+    # The terraces east of it. The walls stop short of the upper bridge, which runs along one, and
+    # of the northern edge, which is the only way to the eastern sand.
+    + wall((800, 52), (848, 70), (882, 100), (908, 142), (922, 186), (932, 235))
     + wall((932, 270), (942, 320), (944, 380), (930, 410), (906, 452), (872, 478), (842, 503), (808, 528))
-    + wall((897, 0), (942, 35), (977, 75), (998, 130), (1008, 190), (1012, 235))
+    + wall((942, 55), (977, 80), (998, 130), (1008, 190), (1012, 235))
     + wall((787, 115), (817, 150), (834, 190), (835, 200)) + wall((837, 300), (836, 360), (803, 388), (782, 418), (757, 453))
     # The trunks of the palms and the thorn trees, and the cart.
     + [oval(126, 298, 10), oval(362, 145, 10), oval(80, 548, 12), oval(111, 540, 10), oval(1145, 172, 12), oval(1187, 305, 10),
@@ -69,5 +70,10 @@ THINGS = {
     "*": [(18, 10), (24, 10), (22, 19), (9, 16), (26, 21)],
     "-": [(21, 8), (35, 5), (48, 25)],
     ":": [(9, 28)],
+    # Idris's wheels on the terraces, the engine's drawing under the dial, Zaid's glass.
+    "}": [(33, 20), (14, 20), (50, 14)], "]": [(23, 13)], "[": [(12, 5), (38, 25), (53, 24)],
+    "C": [(40, 4), (52, 27), (3, 6)], "j": [(38, 13), (17, 5)], "i": [(25, 8), (5, 4)],
 }
+FINDS = {(40, 4): "terrace_chest", (52, 27): "canal_chest", (3, 6): "grave_chest", (38, 13): "page_gardens",
+         (17, 5): "page_observatory", (25, 8): "inscription_orrery", (5, 4): "inscription_oren"}
 EXITS = (((26.8, 29.8, 3.0, 1.2), "sunhaven", (28.1, 2.8), ""),)

@@ -42,7 +42,14 @@ BLOCKED = (
 # The forge: centre and reach of the light.
 LIGHTS = [(333, 565, 55)]
 
-THINGS = {"S": [(28, 19)]}
+# Samira by the sundial, Idris in the smithy yard, Nura by the well, Yusuf under the north-western
+# palm, Zaid by the north road.
+THINGS = {
+    "S": [(28, 19)],
+    "(": [(31, 13)], ")": [(15, 24)], "<": [(35, 21)], ">": [(9, 13)], "{": [(25, 8)],
+    "j": [(46, 9)],
+}
+FINDS = {(46, 9): "page_sunhaven"}
 # The whole town is safe.
 SAFE = (0, 0, 56, 31)
 EXITS = (

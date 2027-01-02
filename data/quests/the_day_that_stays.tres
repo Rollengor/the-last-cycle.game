@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 2
+target = &"idris"
+count = 1
+text_key = "QUEST_THE_DAY_THAT_STAYS_GOAL0"
+
+[sub_resource type="Resource" id="goal1"]
+script = ExtResource("goal")
+type = 2
+target = &"nura"
+count = 1
+text_key = "QUEST_THE_DAY_THAT_STAYS_GOAL1"
+
+[sub_resource type="Resource" id="goal2"]
+script = ExtResource("goal")
+type = 2
+target = &"yusuf"
+count = 1
+text_key = "QUEST_THE_DAY_THAT_STAYS_GOAL2"
+
+[resource]
+script = ExtResource("main")
+id = &"the_day_that_stays"
+name_key = "QUEST_THE_DAY_THAT_STAYS"
+desc_key = "QUEST_THE_DAY_THAT_STAYS_DESC"
+category = 0
+giver = &"samira"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0"), SubResource("goal1"), SubResource("goal2")])
+experience = 140
+coins = 80
+items = Dictionary[StringName, int]({&"health_potion": 3})
+offer_lines = PackedStringArray("QUEST_THE_DAY_THAT_STAYS_OFFER0", "QUEST_THE_DAY_THAT_STAYS_OFFER1")
+active_line = "QUEST_THE_DAY_THAT_STAYS_ACTIVE"
+done_lines = PackedStringArray("QUEST_THE_DAY_THAT_STAYS_DONE0", "QUEST_THE_DAY_THAT_STAYS_DONE1")

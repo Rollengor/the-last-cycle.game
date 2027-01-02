@@ -13,11 +13,13 @@ const NPCS: Dictionary[String, StringName] = {
 	"E": &"edward", "M": &"mira", "t": &"bran", "L": &"lina", "Z": &"tom", "h": &"rowan",
 	"1": &"marta", "2": &"osric", "3": &"hanna", "4": &"pete", "5": &"nell",
 	"8": &"ingrid", "9": &"torvald", "0": &"sigrun", "@": &"eirik", "&": &"liv",
+	"(": &"samira", ")": &"idris", "<": &"nura", ">": &"yusuf", "{": &"zaid",
 }
 const GATHER: Dictionary[String, StringName] = {
 	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
 	"6": &"melody_verse", "7": &"name_ribbon",
 	"!": &"tablet_piece", "?": &"doll_in_ice",
+	"}": &"gear_wheel", "]": &"engine_sheet", "[": &"star_pane",
 }
 const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
