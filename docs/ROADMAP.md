@@ -67,6 +67,14 @@ Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins;
 
 After the phone test of 2027-01-02: a second bridge opens the north-east of the gardens, the Sun Court waits for its quest, saving and leaving are separate buttons, and a waystone in each of the four towns takes the hero to any other whose road is open.
 
+## Phase 5c: Ashlands, started 2027-01-02
+
+The player approved the plan and painted three maps: the Last Refuge, the Ash Wastes with their rivers of fire, and the seat of Aurex under the Tree of Time. The road south leaves Sunhaven once the Colossus rests.
+
+Planned: five enemies (an ash hound, an ember spirit, a burnt-out husk that bursts when it dies, an obsidian guard with a shield, one rare beast), Cyrus and three or four others with about five quests, Aurex in three phases as a trial rather than an enemy, then the choice between the two endings.
+
+Steps: (1) maps and roads; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds; (4) Aurex and the endings; (5) music; (6) balance and a final playthrough. Step 1 is built: the town and the wastes are toned from snow-white to ash, which also drifts from the sky; the island in the ring of fire is reached by Frost Step. The music of the three places is borrowed until step 5. To try it: `godot --path . -s tools/play_region5.gd`.
+
 ## Open decisions
 
 | Decision | Needed by |

@@ -341,7 +341,7 @@ func test_waystones_join_the_towns_whose_roads_are_open() -> void:
 	Travel.go(&"sunhaven", Vector2.ZERO)
 	await until(func() -> bool: return not Travel.busy, 20000)
 	await steps(3)
-	for to: StringName in [&"willowbrook", &"crimson_ford", &"frosthaven", &"sunhaven"]:
+	for to: StringName in [&"willowbrook", &"crimson_ford", &"frosthaven", &"last_refuge", &"sunhaven"]:
 		var world: Zone = tree.current_scene as Zone
 		var stone: Waystone = tree.get_nodes_in_group(Interactable.GROUP).filter(func(n: Node) -> bool: return n is Waystone)[0]
 		stone.interact()

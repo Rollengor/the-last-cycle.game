@@ -54,6 +54,8 @@ func _draw() -> void:
 	draw_texture_rect(_texture, Rect2(Vector2.ZERO, zone.size()), false)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	for exit: ZoneExit in zone.exits:
+		if exit.zone == &"":
+			continue
 		var at: Vector2 = to_map(exit.area.get_center())
 		var color: Color = Color("bfe6ff") if exit.is_open(GameState.hero) else Color("8a8a8a")
 		draw_rect(Rect2(at - Vector2(5.0, 5.0), Vector2(10.0, 10.0)), color)

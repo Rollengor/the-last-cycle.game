@@ -1,6 +1,7 @@
 """Sunhaven on its painted map: flat-roofed houses round the great sundial where the roads meet,
 the smithy in the south-west. The road west leads back to Frosthaven, north to the sunken gardens,
-east to the Sun Court."""
+east to the Sun Court,
+and south, once the Colossus rests, to the Last Refuge."""
 
 from painted import box, line, oval, sun_corners
 
@@ -41,8 +42,6 @@ BLOCKED = (
     # The stone benches round the sundial, and its needle.
     + line([(564, 308), (602, 272)], 9) + line([(742, 272), (780, 308)], 9) + line([(564, 450), (600, 484)], 9)
     + line([(742, 484), (780, 450)], 9) + [oval(678, 372, 14)]
-    # The road south leads nowhere.
-    + [box(625, 735, 730, 766)]
 )
 
 # The forge: centre and reach of the light.
@@ -59,6 +58,7 @@ FINDS = {(46, 9): "page_sunhaven"}
 # The whole town is safe.
 SAFE = (0, 0, 56, 31)
 EXITS = (
+    ((26.4, 29.8, 3.4, 1.2), "last_refuge", (28.1, 2.8), "", "defeated_solar_colossus"),
     ((0, 15.0, 1.2, 2.4), "frosthaven", (53.0, 16.4), ""),
     ((26.6, 0, 3.0, 1.2), "sun_gardens", (28.4, 28.0), ""),
     ((54.8, 15.0, 1.2, 2.4), "sun_court", (3.0, 16.4), "the_unsetting_sun"),

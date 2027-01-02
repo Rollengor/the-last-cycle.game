@@ -329,6 +329,11 @@ func _build_objects() -> void:
 		ways.append(way)
 	if data.waystone != Vector2.ZERO:
 		entities.add_child(Waystone.create(data.waystone, data.id))
+	if data.ash and not is_healed():
+		var sky: CanvasLayer = CanvasLayer.new()
+		sky.layer = 0
+		sky.add_child(AshFall.new())
+		add_child(sky)
 	for pillar: Vector3 in data.pillars:
 		entities.add_child(CourtPillar.create(Vector2(pillar.x, pillar.y), pillar.z))
 	for shape: PackedVector2Array in data.walls:

@@ -26,7 +26,7 @@ DEFAULTS = {
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "HOLES": [], "CROWNS": [], "LIGHTS": [],
     "ROOTS": [], "ECHOES": [], "LEAPS": [], "SUNWAYS": [], "PILLARS": [], "RAIN": False, "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
-    "MUSIC": "", "BIRDS": False, "COPIES": (), "WAYSTONE": (0, 0),
+    "MUSIC": "", "BIRDS": False, "COPIES": (), "WAYSTONE": (0, 0), "TINT": (), "ASH": False, "OWN_COLORS": (),
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKko~^#"
@@ -177,6 +177,11 @@ class Plan:
             import painted
             image = painted.picture(self.id).crop((0, 0, self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
             metres = lambda v: round(v / painted.PER_METRE, 2)
+            # Parts that get their own colors, where those of the whole picture would not do.
+            for box in self.OWN_COLORS:
+                image.paste(painted.picture(self.id, box), box[:2])
+            if self.TINT:
+                painted.tint(image, self.TINT)
             # Pieces of the painting used a second time, such as a bridge where the map needs one more.
             for box, corner in self.COPIES:
                 image.paste(image.crop(box), corner)
@@ -235,7 +240,7 @@ class Plan:
             "pillars = Array[Vector3]([%s])" % ", ".join(
                 "Vector3(%g, %g, %g)" % (round(x / 24, 2), round(y / 24, 2), round(r / 24, 2)) for x, y, r in self.PILLARS),
             "waystone = Vector2(%g, %g)" % tuple(self.WAYSTONE),
-            "rain = %s" % str(self.RAIN).lower(),
+            "rain = %s" % str(self.RAIN).lower(), "ash = %s" % str(self.ASH).lower(),
             'music = &"%s"' % self.MUSIC, "birds = %s" % str(self.BIRDS).lower(),
             'healed_by = &"%s"' % self.HEALED_BY, "peaceful = %s" % str(self.PEACEFUL).lower(),
             "blooms = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % b for b in blooms),
