@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sun_ray"
+windup = 1.1
+active = 0.15
+recovery = 0.6
+aim_lock = 0.45
+shape = 2
+reach = 9.0
+width = 0.7
+damage = 52.0
+knockback = 2.0
+flash = Color(1, 0.72, 0.1, 1)

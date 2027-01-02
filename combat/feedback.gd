@@ -14,6 +14,12 @@ class Trail extends Node2D:
 
 	func _draw() -> void:
 		var fade: float = 1.0 - age / TRAIL_TIME
+		if attack.shape == AttackData.Shape.LINE:
+			var end: Vector2 = WorldSpace.to_screen(aim * attack.reach)
+			var width: float = attack.width * WorldSpace.to_screen(Vector2.RIGHT).length() * fade
+			draw_line(Vector2.ZERO, end, Color(attack.flash, 0.8 * fade), width)
+			draw_line(Vector2.ZERO, end, Color(1.0, 1.0, 0.95, fade), width * 0.35)
+			return
 		var half: float = deg_to_rad(attack.arc_degrees) * 0.5
 		var points: PackedVector2Array = PackedVector2Array()
 		for i: int in 13:
@@ -103,7 +109,11 @@ func _on_hit_landed(target: Combatant, hit: HitInfo) -> void:
 
 func _on_attack_struck(attacker: Combatant, attack: AttackData, aim: Vector2) -> void:
 	# The hero's own sheet has the trail of the sword.
-	if attack.shape != AttackData.Shape.ARC or attacker is Player:
+	if attacker is Player:
+		return
+	if attack.shape == AttackData.Shape.CIRCLE and attack.flash.a > 0.0:
+		_show_burst(attacker.ground_position, attack.reach, attack.flash)
+	if attack.shape == AttackData.Shape.CIRCLE or (attack.shape == AttackData.Shape.LINE and attack.flash.a <= 0.0):
 		return
 	var trail: Trail = _trails.take()
 	trail.position = attacker.position

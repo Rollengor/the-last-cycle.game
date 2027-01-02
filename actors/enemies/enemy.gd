@@ -53,6 +53,8 @@ func _ready() -> void:
 	# A boss has its bar at the top of the screen.
 	if not data is BossData:
 		add_child(EnemyHealthBar.new(self))
+	if data.ward_radius > 0.0:
+		add_child(WardAura.new(self))
 	if data.wake_range > 0.0 and not data is BossData:
 		state = State.DORMANT
 		facing = Vector2.DOWN
@@ -109,7 +111,21 @@ func receive_hit(hit: HitInfo) -> bool:
 		hit.amount = maxi(1, roundi(hit.amount * passed))
 		hit.knockback *= passed
 		hit.staggers = false
+	if can_be_hit() and ward_giver() != null:
+		hit.amount = maxi(1, roundi(hit.amount * (1.0 - ward_giver().data.ward)))
 	return super(hit)
+
+
+## The living light that shields this one, or null.
+func ward_giver() -> Enemy:
+	if data.ward_radius > 0.0:
+		return null
+	for other: Combatant in members(team):
+		var enemy: Enemy = other as Enemy
+		if enemy != null and enemy.data.ward_radius > 0.0 \
+				and enemy.ground_position.distance_to(ground_position) <= enemy.data.ward_radius:
+			return enemy
+	return null
 
 
 ## True if its shield meets a hit travelling in this ground direction. It is lowered while it strikes.

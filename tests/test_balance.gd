@@ -67,3 +67,22 @@ func test_the_enemies_of_the_silverlands_are_a_match() -> void:
 		var survived: float = stats[&"max_health"] / (blow * (1.0 - stats[&"damage_reduction"]))
 		check(survived >= 6.0 and survived <= 10.0, "%s: the hero stands %.1f of its blows" % [id, survived])
 	await close()
+
+
+## A hero who arrives at level 11 with what the Silverlands gave.
+func test_the_enemies_of_emeraldlands_are_a_match() -> void:
+	new_hero()
+	var hero: HeroState = GameState.hero
+	hero.level = 11
+	hero.attributes[&"strength"] = 10
+	hero.attributes[&"vitality"] = 10
+	hero.equipment = {&"weapon": &"frost_blade", &"armor": &"pelt_coat", &"shield": &"frost_shield"}
+	var stats: Dictionary[StringName, float] = Stats.compute(hero)
+	var slash: AttackData = load("res://data/attacks/hero_slash.tres")
+	for id: StringName in [&"sand_panther", &"sunflower", &"bronze_scarab", &"light_bearer"]:
+		var enemy: EnemyData = Content.enemies[id]
+		var hits: int = ceili(enemy.max_health / (slash.damage * stats[&"physical_power"]))
+		check(hits >= 3 and hits <= 5, "%s takes %d hits" % [id, hits])
+		var survived: float = stats[&"max_health"] / (enemy.attack.damage * (1.0 - stats[&"damage_reduction"]))
+		check(survived >= 6.0 and survived <= 10.0, "%s: the hero stands %.1f of its blows" % [id, survived])
+	await close()

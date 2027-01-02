@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/sand_panther.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/sand_pounce.tres" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/sand_swipe.tres" id="second"]
+
+[resource]
+script = ExtResource("1")
+id = &"sand_panther"
+name_key = "ENEMY_SAND_PANTHER"
+sheet_path = "res://assets/topdown/sand_panther/sand_panther"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+follow_up = ExtResource("second")
+bar_height = 40.0
+max_health = 105.0
+radius = 0.45
+experience = 40
+roam_speed = 1.5
+chase_speed = 4.6
+notice_range = 8.0
+attack_range = 3.4
+attack_cooldown = 1.4
+circle_range = 3.0
+retreat_time = 0.4

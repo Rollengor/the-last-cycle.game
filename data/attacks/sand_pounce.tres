@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sand_pounce"
+windup = 0.55
+active = 0.26
+recovery = 0.15
+aim_lock = 0.2
+shape = 1
+reach = 0.5
+damage = 46.0
+knockback = 3.0
+lunge_speed = 11.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lion_charge"
+windup = 0.85
+active = 0.5
+recovery = 1.0
+aim_lock = 0.3
+shape = 1
+reach = 0.9
+damage = 70.0
+knockback = 8.0
+lunge_speed = 11.0

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/sunflower.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/sun_ray.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"sunflower"
+name_key = "ENEMY_SUNFLOWER"
+sheet_path = "res://assets/topdown/sunflower/sunflower"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 46.0
+max_health = 80.0
+radius = 0.5
+experience = 38
+roam_speed = 0.0
+chase_speed = 0.0
+roam_radius = 0.0
+notice_range = 9.5
+attack_range = 8.0
+attack_cooldown = 2.2
+unstoppable = true

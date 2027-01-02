@@ -23,6 +23,7 @@ const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
 	"d": &"scarecrow_king", "v": &"frost_wolf", "e": &"snow_spirit", "l": &"frozen_knight",
 		"b": &"icicle_trap", "P": &"white_bear", "+": &"ice_king", "a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
+	"$": &"sand_panther", "%": &"sunflower", "*": &"bronze_scarab", "-": &"light_bearer", ":": &"golden_lion",
 }
 ## Layout characters that the hero cannot stand on.
 const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKko~^#"

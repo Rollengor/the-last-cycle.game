@@ -573,3 +573,18 @@ FIND_PAGE_NORTH_TEXT,"We swore to return and relieve him. I write this so that s
 ZONE_SUNHAVEN,Sunhaven,Сангейвен
 ZONE_SUN_GARDENS,Sunken Gardens,Потонулі сади
 ZONE_SUN_COURT,Sun Court,Сонячний двір
+ITEM_SAND_CLAW,Sand Claw,Піщаний кіготь
+ITEM_SAND_CLAW_DESC,"Curved, and still warm from the sand.",Вигнутий і досі теплий від піску.
+ITEM_SUN_SEED,Sun Seed,Сонячне насіння
+ITEM_SUN_SEED_DESC,"It turns over in your palm, looking for light.","Перевертається в долоні, шукаючи світла."
+ITEM_BRONZE_PLATE,Bronze Plate,Бронзова пластина
+ITEM_BRONZE_PLATE_DESC,"A scarab’s shell, ringing like a bell.","Панцир скарабея, дзвенить, мов дзвін."
+ITEM_LIGHT_PRISM,Light Prism,Світлова призма
+ITEM_LIGHT_PRISM_DESC,It holds a noon that has not ended.,"У ній полудень, що не скінчився."
+ITEM_GOLDEN_MANE,Golden Mane,Золота грива
+ITEM_GOLDEN_MANE_DESC,"Heavy as coin, soft as grass.","Важка, мов монети, м’яка, мов трава."
+ENEMY_SAND_PANTHER,Sand Panther,Піщана пантера
+ENEMY_SUNFLOWER,Sunflower,Сонцецвіт
+ENEMY_BRONZE_SCARAB,Bronze Scarab,Бронзовий скарабей
+ENEMY_LIGHT_BEARER,Light Bearer,Світлоносець
+ENEMY_GOLDEN_LION,Golden Lion,Золотий лев

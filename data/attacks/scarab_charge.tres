@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"scarab_charge"
+windup = 0.8
+active = 0.45
+recovery = 1.4
+aim_lock = 0.3
+shape = 1
+reach = 0.65
+damage = 58.0
+knockback = 6.0
+lunge_speed = 9.0

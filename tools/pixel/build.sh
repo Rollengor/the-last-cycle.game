@@ -11,5 +11,6 @@ python3 mushroom_model.py
 python3 thornhart_model.py
 python3 autumn.py
 python3 winter.py
+python3 sun.py
 python3 nature.py
 python3 zone_plan.py

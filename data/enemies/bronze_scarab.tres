@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/bronze_scarab.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/scarab_charge.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"bronze_scarab"
+name_key = "ENEMY_BRONZE_SCARAB"
+sheet_path = "res://assets/topdown/bronze_scarab/bronze_scarab"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 44.0
+max_health = 115.0
+radius = 0.6
+experience = 46
+roam_speed = 0.9
+chase_speed = 2.6
+notice_range = 7.0
+attack_range = 4.2
+attack_cooldown = 1.6
+circle_range = 2.8
+guard = 0.8
+stagger_immunity = 4.0

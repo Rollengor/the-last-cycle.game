@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://systems/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://systems/loot_entry.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/light_prism.tres" id="light_prism"]
+[ext_resource type="Resource" path="res://data/items/coin.tres" id="coin"]
+
+[sub_resource type="Resource" id="light_prism"]
+script = ExtResource("2")
+item = ExtResource("light_prism")
+chance = 0.7
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="coin"]
+script = ExtResource("2")
+item = ExtResource("coin")
+chance = 0.9
+min_count = 14
+max_count = 24
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("light_prism"), SubResource("coin")])

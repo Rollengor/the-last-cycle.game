@@ -24,6 +24,8 @@ enum Shape { ARC, CIRCLE, LINE }
 @export var critical_chance: float = 0.0
 @export var knockback: float = 3.0
 @export var staggers: bool = true
+## Unless clear, an enemy's strike of a line or a circle flashes in this colour.
+@export var flash: Color = Color(0.0, 0.0, 0.0, 0.0)
 ## Forward speed while the attack is active, in metres per second.
 @export var lunge_speed: float = 0.0
 

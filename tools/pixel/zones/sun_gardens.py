@@ -59,5 +59,15 @@ WATER = (
     + canal((1020, 496), (1045, 535), (1032, 575))
 )
 
-THINGS = {"S": [(28, 27)]}
+# A light bearer in the observatory, among the terraces and in the south-east, each with others to
+# shield; panthers on the open sand, sunflowers where a line of sight is long, and the lion alone
+# in the south-west.
+THINGS = {
+    "S": [(28, 27)],
+    "$": [(5, 9), (9, 6), (49, 8), (52, 12), (45, 26), (50, 27)],
+    "%": [(33, 7), (37, 8), (35, 17), (14, 16)],
+    "*": [(18, 10), (24, 10), (22, 19), (9, 16), (26, 21)],
+    "-": [(21, 8), (35, 5), (48, 25)],
+    ":": [(9, 28)],
+}
 EXITS = (((26.8, 29.8, 3.0, 1.2), "sunhaven", (28.1, 2.8), ""),)

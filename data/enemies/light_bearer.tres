@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/light_bearer.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/light_pulse.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"light_bearer"
+name_key = "ENEMY_LIGHT_BEARER"
+sheet_path = "res://assets/topdown/light_bearer/light_bearer"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 50.0
+max_health = 75.0
+radius = 0.4
+experience = 50
+roam_speed = 0.9
+chase_speed = 2.8
+notice_range = 9.0
+attack_range = 1.9
+attack_cooldown = 2.4
+circle_range = 5.5
+ward_radius = 4.5
+ward = 0.7

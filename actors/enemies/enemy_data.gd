@@ -38,6 +38,12 @@ extends Resource
 ## The share of a hit from ahead that is stopped while it is not striking.
 @export_range(0.0, 1.0) var guard: float = 0.0
 @export var guard_degrees: float = 140.0
+@export_group("Ward")
+## Above zero, others of its kind standing this close, in metres, are shielded by its light. It does
+## not shield itself, nor another that gives light.
+@export var ward_radius: float = 0.0
+## The share of a hit on a shielded one that is stopped.
+@export_range(0.0, 1.0) var ward: float = 0.0
 @export_group("Death")
 ## Left on the ground where it falls.
 @export var death_hazard: HazardData

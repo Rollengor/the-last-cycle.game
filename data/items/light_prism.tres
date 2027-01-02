@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://systems/item_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/living_wood.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"light_prism"
+name_key = "ITEM_LIGHT_PRISM"
+desc_key = "ITEM_LIGHT_PRISM_DESC"
+icon = ExtResource("icon")
+category = 4
+rarity = 0
+price = 12
