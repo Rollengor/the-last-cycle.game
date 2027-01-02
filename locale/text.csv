@@ -721,3 +721,18 @@ TRAVEL_NOWHERE,The other stones still sleep.,Інші камені ще спля
 ZONE_LAST_REFUGE,Last Refuge,Останній Прихисток
 ZONE_ASH_WASTES,Ash Wastes,Попеляста пустка
 ZONE_AUREX_HALL,Seat of Aurex,Місце Аврекса
+ITEM_ASH_FANG,Ash Fang,Попелясте ікло
+ITEM_ASH_FANG_DESC,"Still warm, and grey right through.",Досі тепле й сіре наскрізь.
+ITEM_LIVE_EMBER,Live Ember,Жива жарина
+ITEM_LIVE_EMBER_DESC,It breathes when you blow on it.,"Дихає, коли на нього подмухати."
+ITEM_CHARRED_HEART,Charred Heart,Обвуглене серце
+ITEM_CHARRED_HEART_DESC,Something here did not finish burning.,Щось тут так і не догоріло.
+ITEM_OBSIDIAN_SHARD,Obsidian Shard,Уламок обсидіану
+ITEM_OBSIDIAN_SHARD_DESC,Sharper than any blade you carry.,Гостріший за будь-яке ваше лезо.
+ITEM_DRAKE_SCALE,Drake Scale,Луска ящера
+ITEM_DRAKE_SCALE_DESC,No fire marks it.,Жоден вогонь не лишає на ній сліду.
+ENEMY_ASH_HOUND,Ash Hound,Попелястий пес
+ENEMY_EMBER_SPIRIT,Ember Spirit,Дух жарини
+ENEMY_CINDER_HUSK,Burnt Husk,Вигорілий
+ENEMY_OBSIDIAN_GUARD,Obsidian Guard,Обсидіановий страж
+ENEMY_CINDER_DRAKE,Cinder Drake,Жаровий ящір

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/cinder_drake.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/drake_charge.tres" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/drake_breath.tres" id="second"]
+
+[resource]
+script = ExtResource("1")
+id = &"cinder_drake"
+name_key = "ENEMY_CINDER_DRAKE"
+sheet_path = "res://assets/topdown/cinder_drake/cinder_drake"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+close_attack = ExtResource("second")
+bar_height = 80.0
+max_health = 1700.0
+radius = 0.9
+experience = 450
+roam_speed = 1.2
+chase_speed = 3.5
+notice_range = 9.0
+forget_range = 16.0
+attack_range = 6.5
+close_range = 3.0
+attack_cooldown = 1.2
+circle_range = 2.4
+respawns = false
+stagger_immunity = 8.0

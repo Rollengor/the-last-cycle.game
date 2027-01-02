@@ -63,7 +63,16 @@ WATER = [
     [(1105, 302), (1150, 300), (1190, 290), (1225, 250), (1270, 232), (1354, 215), (1354, 292), (1290, 300), (1250, 322),
      (1210, 345), (1150, 358), (1118, 358)],
 ]
-THINGS = {"S": [(3, 16)]}
+# Hounds in two packs, spirits across the water of fire, husks about the crossroads, guards on the way
+# to Aurex, and the drake by the broken shrine.
+THINGS = {
+    "S": [(3, 16)],
+    ";": [(10, 20), (13, 22), (8, 22), (33, 5), (37, 3)],
+    "'": [(10, 5), (23, 23), (45, 8), (51, 19)],
+    "|": [(21, 16), (24, 20), (39, 23), (43, 26)],
+    "_": [(29, 7), (40, 7), (46, 20)],
+    "`": [(47, 24)],
+}
 # Frost Step, over the fire to the island.
 LEAPS = [((35.6, 9.4), (35.6, 13.8))]
 EXITS = (

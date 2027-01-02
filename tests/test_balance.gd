@@ -53,6 +53,26 @@ func test_common_enemies_of_the_ford_fall_quickly() -> void:
 		check(hits >= 3 and hits <= 6, "%s takes %d hits" % [id, hits])
 
 
+## A hero who arrives at level 13 with what Emeraldlands gave.
+func test_the_enemies_of_the_ashlands_are_a_match() -> void:
+	new_hero()
+	var hero: HeroState = GameState.hero
+	hero.level = 13
+	hero.attributes[&"strength"] = 12
+	hero.attributes[&"vitality"] = 12
+	hero.equipment = {&"weapon": &"sun_blade", &"armor": &"lion_mail", &"shield": &"sun_shield"}
+	var stats: Dictionary[StringName, float] = Stats.compute(hero)
+	var slash: AttackData = load("res://data/attacks/hero_slash.tres")
+	for id: StringName in [&"ash_hound", &"ember_spirit", &"cinder_husk", &"obsidian_guard"]:
+		var enemy: EnemyData = Content.enemies[id]
+		var hits: int = ceili(enemy.max_health / (slash.damage * stats[&"physical_power"]))
+		check(hits >= 3 and hits <= 5, "%s takes %d hits" % [id, hits])
+		var blow: float = enemy.attack.damage if enemy.shot == null else enemy.shot.attack.damage
+		var survived: float = stats[&"max_health"] / (blow * (1.0 - stats[&"damage_reduction"]))
+		check(survived >= 6.0 and survived <= 10.0, "%s: the hero stands %.1f of its blows" % [id, survived])
+	await close()
+
+
 ## A hero who arrives at level 8 with what the Ford gave.
 func test_the_enemies_of_the_silverlands_are_a_match() -> void:
 	new_hero()

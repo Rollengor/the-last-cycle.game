@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hound_lunge"
+windup = 0.55
+active = 0.25
+recovery = 0.6
+aim_lock = 0.2
+shape = 1
+reach = 0.6
+damage = 54.0
+knockback = 4.0
+lunge_speed = 10.0

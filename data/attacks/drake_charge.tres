@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drake_charge"
+windup = 0.9
+active = 0.55
+recovery = 1.2
+aim_lock = 0.35
+shape = 1
+reach = 0.9
+damage = 74.0
+knockback = 9.0
+lunge_speed = 10.0
