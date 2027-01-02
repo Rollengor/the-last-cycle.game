@@ -24,7 +24,7 @@ script = ExtResource("exit")
 area = Rect2(54.8, 15, 1.2, 2.4)
 zone = &"sun_court"
 arrival = Vector2(3, 16.4)
-quest = &""
+quest = &"the_unsetting_sun"
 flag = &""
 
 [resource]
@@ -47,6 +47,7 @@ crystals = PackedVector2Array()
 sunways = Array[Rect2]([])
 bridges = Array[bool]([])
 pillars = Array[Vector3]([])
+waystone = Vector2(21, 19)
 rain = true
 music = &"sun"
 birds = false

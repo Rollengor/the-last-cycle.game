@@ -26,7 +26,7 @@ DEFAULTS = {
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "HOLES": [], "CROWNS": [], "LIGHTS": [],
     "ROOTS": [], "ECHOES": [], "LEAPS": [], "SUNWAYS": [], "PILLARS": [], "RAIN": False, "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
-    "MUSIC": "", "BIRDS": False,
+    "MUSIC": "", "BIRDS": False, "COPIES": (), "WAYSTONE": (0, 0),
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKko~^#"
@@ -177,6 +177,9 @@ class Plan:
             import painted
             image = painted.picture(self.id).crop((0, 0, self.WIDTH * painted.PER_METRE, self.HEIGHT * painted.PER_METRE))
             metres = lambda v: round(v / painted.PER_METRE, 2)
+            # Pieces of the painting used a second time, such as a bridge where the map needs one more.
+            for box, corner in self.COPIES:
+                image.paste(image.crop(box), corner)
             walls, water = self.BLOCKED, self.WATER + self.HOLES
             if self.HOLES:
                 painted.holes(image, self.HOLES)
@@ -231,6 +234,7 @@ class Plan:
             "bridges = Array[bool]([%s])" % ", ".join("true" if k == "bridge" else "false" for _, _, k in self.SUNWAYS),
             "pillars = Array[Vector3]([%s])" % ", ".join(
                 "Vector3(%g, %g, %g)" % (round(x / 24, 2), round(y / 24, 2), round(r / 24, 2)) for x, y, r in self.PILLARS),
+            "waystone = Vector2(%g, %g)" % tuple(self.WAYSTONE),
             "rain = %s" % str(self.RAIN).lower(),
             'music = &"%s"' % self.MUSIC, "birds = %s" % str(self.BIRDS).lower(),
             'healed_by = &"%s"' % self.HEALED_BY, "peaceful = %s" % str(self.PEACEFUL).lower(),

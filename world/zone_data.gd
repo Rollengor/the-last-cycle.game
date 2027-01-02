@@ -32,6 +32,8 @@ extends Resource
 @export var bridges: Array[bool] = []
 ## Pillars that cast shadows and can fall: centre (x, y) and radius (z).
 @export var pillars: Array[Vector3] = []
+## Where the waystone of a town stands. Zero means there is none.
+@export var waystone: Vector2 = Vector2.ZERO
 ## Rain falls once healed, under a softer evening light.
 @export var rain: bool = false
 ## Roofs that hide what is under them until the hero is there, in metres. Their pictures are

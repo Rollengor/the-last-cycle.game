@@ -7,6 +7,7 @@ from painted import box, line, oval, sun_corners
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_SUNHAVEN"
 PAINTED = True
+WAYSTONE = (21, 19)
 MUSIC = "sun"
 HEALED_BY = "defeated_solar_colossus"
 HEAL_ART = "sprout"
@@ -60,5 +61,5 @@ SAFE = (0, 0, 56, 31)
 EXITS = (
     ((0, 15.0, 1.2, 2.4), "frosthaven", (53.0, 16.4), ""),
     ((26.6, 0, 3.0, 1.2), "sun_gardens", (28.4, 28.0), ""),
-    ((54.8, 15.0, 1.2, 2.4), "sun_court", (3.0, 16.4), ""),
+    ((54.8, 15.0, 1.2, 2.4), "sun_court", (3.0, 16.4), "the_unsetting_sun"),
 )

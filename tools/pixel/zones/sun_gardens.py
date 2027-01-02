@@ -61,7 +61,8 @@ WATER = (
     + canal((1028, 250), (1037, 310), (1060, 365), (1058, 418), (1043, 458), (1020, 496))
     + canal((945, 578), (908, 602), (862, 624), (812, 640), (745, 645))
     # Its eastern arm, the arm out to the edge, and the loop that closes the strip between them.
-    + canal((1035, 250), (1092, 252), (1117, 280), (1132, 320), (1167, 362), (1212, 377), (1364, 380))
+    + canal((1035, 250), (1092, 252), (1117, 280), (1132, 320), (1167, 362), (1212, 377), (1244, 378))
+    + canal((1320, 379), (1364, 380))
     # It is parted where the sunken bridge lies.
     + canal((1172, 375), (1150, 428))
     + canal((1137, 512), (1132, 528), (1112, 556), (1097, 573), (1052, 584), (1030, 575))
@@ -84,6 +85,9 @@ THINGS = {
 }
 FINDS = {(40, 4): "terrace_chest", (52, 27): "canal_chest", (3, 6): "grave_chest", (38, 13): "page_gardens",
          (17, 5): "page_observatory", (45, 15): "pocket_chest", (18, 13): "vault_chest", (45, 20): "page_pocket", (25, 8): "inscription_orrery", (5, 4): "inscription_oren"}
+# A second bridge, copied from the one on the upper canal, over the arm that runs to the edge. Without
+# it the sand to the north-east is reached only by a strip behind the terraces that nobody sees.
+COPIES = (((815, 230, 857, 272), (1261, 358)),)
 # Sunburst raises the bridge to the strip between the eastern arms, and moves the slab over the
 # vault in the observatory.
 SUNWAYS = [((48.9, 19.6), (46.4, 18.4, 2.6, 2.4), "bridge"), ((20.6, 12.9), (16.9, 11.8, 2.6, 2.4), "slab")]

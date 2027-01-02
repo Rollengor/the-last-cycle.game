@@ -327,6 +327,8 @@ func _build_objects() -> void:
 		way.opened.connect(_bake_navigation)
 		entities.add_child(way)
 		ways.append(way)
+	if data.waystone != Vector2.ZERO:
+		entities.add_child(Waystone.create(data.waystone, data.id))
 	for pillar: Vector3 in data.pillars:
 		entities.add_child(CourtPillar.create(Vector2(pillar.x, pillar.y), pillar.z))
 	for shape: PackedVector2Array in data.walls:

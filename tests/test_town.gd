@@ -311,3 +311,48 @@ func test_full_loop_then_reload() -> void:
 	check(again.player.stats[&"physical_power"] > 1.0, "same equipment")
 	again.queue_free()
 	_world = null
+
+
+func test_the_pause_menu_saves_and_leaves_apart() -> void:
+	var world: Zone = await open_world()
+	world.menus.open(PauseScreen.new())
+	await steps(2)
+	(world.menus.top().find_child("MENU_SAVE", true, false) as Button).pressed.emit()
+	await steps(2)
+	check(SaveService.exists(GameState.save_path), "written")
+	check(world.menus.top() is PauseScreen and world.menus.top().find_child("MENU_SAVED", true, false) != null,
+			"says so, and the game stays")
+	(world.menus.top().find_child("MENU_TO_TITLE", true, false) as Button).pressed.emit()
+	check(await until(func() -> bool: return tree.current_scene is MainMenu, 120), "the title screen opens")
+	if tree.current_scene != null:
+		tree.current_scene.queue_free()
+	await tree.process_frame
+	await close()
+
+
+func test_waystones_join_the_towns_whose_roads_are_open() -> void:
+	new_hero()
+	check(Waystone.destinations(&"willowbrook").is_empty(), "nowhere at first")
+	GameState.hero.flags[&"defeated_ancient_root"] = true
+	check(Waystone.destinations(&"willowbrook") == ([&"crimson_ford"] as Array[StringName]), "the Ford once its road opens")
+	for town: StringName in Waystone.TOWNS:
+		GameState.hero.flags[Waystone.TOWNS[town]] = true
+		check(Content.zones[town].waystone != Vector2.ZERO, "%s has a stone" % town)
+	Travel.go(&"sunhaven", Vector2.ZERO)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+	for to: StringName in [&"willowbrook", &"crimson_ford", &"frosthaven", &"sunhaven"]:
+		var world: Zone = tree.current_scene as Zone
+		var stone: Waystone = tree.get_nodes_in_group(Interactable.GROUP).filter(func(n: Node) -> bool: return n is Waystone)[0]
+		stone.interact()
+		await steps(2)
+		(world.menus.top().find_child(to, true, false) as Button).pressed.emit()
+		await until(func() -> bool: return not Travel.busy, 20000)
+		await steps(3)
+		world = tree.current_scene as Zone
+		check(GameState.hero.zone == to, "stepped to %s" % to)
+		var at: Vector2 = Content.zones[to].waystone + Waystone.ARRIVAL
+		check(world.player.ground_position.distance_to(at) < 0.3, "and stands beside the stone in %s" % to)
+	tree.current_scene.queue_free()
+	await tree.process_frame
+	await close()

@@ -32,13 +32,15 @@ func load_game() -> bool:
 	return true
 
 
-func save_game() -> void:
+## Returns false if the game could not be written.
+func save_game() -> bool:
 	_save_queued = false
 	EventBus.before_save.emit()
 	var error: Error = SaveService.write(save_path, hero)
 	if error != OK:
 		push_error("Could not save: " + error_string(error))
 		EventBus.notice.emit(tr("NOTICE_SAVE_FAILED"))
+	return error == OK
 
 
 ## Call after any change to the hero. Saves once at the end of the frame.

@@ -177,3 +177,27 @@ func test_the_road_to_sunhaven_waits_for_the_thaw() -> void:
 	GameState.hero.flags[&"defeated_ice_king"] = true
 	check(road != null and road.is_open(GameState.hero), "open once the winter is over")
 	await close()
+
+
+func test_the_eastern_sand_of_the_gardens_has_a_near_way_in() -> void:
+	var world: Zone = await open_world(false, &"sun_gardens")
+	await steps(5)
+	var from: Vector2 = WorldSpace.to_screen(Vector2(53.0, 19.0))
+	var to: Vector2 = WorldSpace.to_screen(Vector2(50.5, 13.5))
+	var path: PackedVector2Array = NavigationServer2D.map_get_path(world.get_world_2d().navigation_map, from, to, true)
+	var length: float = 0.0
+	for i: int in path.size() - 1:
+		length += WorldSpace.to_ground(path[i + 1] - path[i]).length()
+	check(path[path.size() - 1].distance_to(to) < 60.0 and length < 14.0, "over the new bridge, %.1f m" % length)
+	await close()
+
+
+func test_the_sun_court_waits_for_its_quest() -> void:
+	new_hero()
+	for exit: ZoneExit in Content.zones[&"sunhaven"].exits:
+		if exit.zone != &"sun_court":
+			continue
+		check(not exit.is_open(GameState.hero), "closed before Samira asks")
+		GameState.hero.quests[&"the_unsetting_sun"] = {"done": false, "progress": {}}
+		check(exit.is_open(GameState.hero), "and open after")
+	await close()

@@ -20,6 +20,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `sand_panther/`, `sunflower/`, `bronze_scarab/`, `light_bearer/`, `golden_lion/` | The enemies of Emeraldlands, drawn by `sun.py`; their drops reuse an older icon | Stand-ins; models at the end |
 | `npc/samira`, `idris`, `nura`, `yusuf`, `zaid`; `world/gear`, `star_glass` | The people of Sunhaven and what they ask for; new gear and drops reuse older icons | Stand-ins |
 | `solar_colossus/`; `world/sun_crystal*`, `sun_bridge`, `sun_slab`, `rubble`; the rays, noon and rain | The boss of Emeraldlands and what his seal opens; his light and the rain are drawn by code | Stand-ins |
+| `world/waystone.png` | The stone of passage in each town | Stand-in |
 | `zones/test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Only the tests use it |
 | `hero/` | The art kit's ranger in layers. The knight armor, flame sword and heater shield try out the layers | Under review; no heavy, skill, interact or hit animation (he swings or stands instead) |
 | `root/`, `root_node/` | The Ancient Root and the nodes of its armour, drawn flat by `tools/pixel/characters.py` | Stand-ins until the model is approved |

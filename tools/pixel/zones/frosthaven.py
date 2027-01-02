@@ -7,6 +7,7 @@ from painted import box, line, oval
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_FROSTHAVEN"
 PAINTED = True
+WAYSTONE = (25, 25)
 MUSIC = "frost"
 
 BLOCKED = (

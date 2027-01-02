@@ -39,6 +39,7 @@ crystals = PackedVector2Array()
 sunways = Array[Rect2]([])
 bridges = Array[bool]([])
 pillars = Array[Vector3]([])
+waystone = Vector2(33.5, 18.3)
 rain = false
 music = &"town"
 birds = true

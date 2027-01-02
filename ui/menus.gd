@@ -31,6 +31,7 @@ func _ready() -> void:
 	_area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	EventBus.dialogue_requested.connect(func(npc: NpcData) -> void: open(DialogueScreen.new(npc)))
 	EventBus.reading_requested.connect(func(find: FindData) -> void: open(ReadScreen.new(find)))
+	EventBus.travel_requested.connect(func(from: StringName) -> void: open(TravelScreen.new(from)))
 
 
 func is_open() -> bool:

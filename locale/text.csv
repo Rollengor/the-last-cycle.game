@@ -134,7 +134,10 @@ MENU_CHARACTER,Character,Персонаж
 MENU_INVENTORY,Inventory,Інвентар
 MENU_SKILLS,Skills,Навички
 MENU_JOURNAL,Journal,Журнал
-MENU_TO_TITLE,Save and quit,Зберегти та вийти
+MENU_TO_TITLE,Main menu,Головне меню
+MENU_SAVE,Save,Зберегти
+MENU_SAVED,Game saved,Гру збережено
+MENU_QUIT_GAME,Quit game,Вийти з гри
 CHARACTER_POINTS,Attribute points: %d,Очки атрибутів: %d
 CHARACTER_XP,Level %d  -  %d / %d XP,Рівень %d  -  досвід %d / %d
 ATTRIBUTE_STRENGTH,Strength,Сила
@@ -712,3 +715,6 @@ NPC_YUSUF_RAIN,Smell that? Wet earth. There will be seed this year.,Чуєш? М
 NPC_ZAID_RAIN,It is getting dark. Grandmother says that is how it should be.,"Темніє. Бабуся каже, що так і треба."
 NPC_EDWARD_SUMMER0,"The sun went down. I stood and watched it go, and I did not try to stop it.","Сонце сіло. Я стояв, дивився, як воно заходить, і не намагався його спинити."
 QUEST_THE_UNSETTING_SUN_GOAL0,Stop the Solar Colossus,Спинити Сонячного Колосса
+PROMPT_WAYSTONE,Waystone,Камінь переходу
+MENU_TRAVEL,Where to?,Куди вирушити?
+TRAVEL_NOWHERE,The other stones still sleep.,Інші камені ще сплять.
