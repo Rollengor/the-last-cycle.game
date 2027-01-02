@@ -125,8 +125,8 @@ func _check_boss(path: String, boss: BossData) -> void:
 		check(phase.summon_at.is_empty() or Content.enemies.has(phase.summon), "%s: unknown summon" % path)
 		check(not phase.armoured or Content.enemies.has(boss.node), "%s: unknown node" % path)
 		for move: BossMove in phase.moves:
-			if move.kind == BossMove.Kind.SWEEP:
-				check(move.attack != null, "%s: a sweep without an attack" % path)
+			if move.kind in [BossMove.Kind.SWEEP, BossMove.Kind.BEAM, BossMove.Kind.NOON]:
+				check(move.attack != null, "%s: a strike without an attack" % path)
 			elif move.kind == BossMove.Kind.VOLLEY:
 				check(move.attack != null and move.shot != null and move.shot.attack != null, "%s: a volley without a shot" % path)
 			else:

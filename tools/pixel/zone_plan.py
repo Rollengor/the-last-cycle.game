@@ -25,7 +25,7 @@ DEFAULTS = {
     "PLACES": {}, "EXITS": (), "RETREAT": "", "RESPAWN": 90.0,
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "HOLES": [], "CROWNS": [], "LIGHTS": [],
-    "ROOTS": [], "ECHOES": [], "LEAPS": [], "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
+    "ROOTS": [], "ECHOES": [], "LEAPS": [], "SUNWAYS": [], "PILLARS": [], "RAIN": False, "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
     "MUSIC": "", "BIRDS": False,
 }
 # Characters that nothing walks through.
@@ -86,13 +86,15 @@ class Plan:
         d = ImageDraw.Draw(mask)
         for shape in self.BLOCKED + self.WATER + self.HOLES:
             d.polygon(shape, fill=255)
+        for x, y, r in self.PILLARS:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=255)
         for x, y, _, _ in self.CROWNS:
             d.ellipse([x - 8, y - 3, x + 8, y + 13], fill=255)
         half = painted.PER_METRE // 2
         grid = [["#" if mask.getpixel((x * painted.PER_METRE + half, y * painted.PER_METRE + half)) else "."
                  for x in range(self.WIDTH)] for y in range(self.HEIGHT)]
         # Tiles under a crossing or a remembered way are closed until it is opened.
-        for rx, ry, w, h in self.ROOTS + self.ECHOES:
+        for rx, ry, w, h in self.ROOTS + self.ECHOES + [way for _, way, kind in self.SUNWAYS if kind == "bridge"]:
             for y in range(self.HEIGHT):
                 for x in range(self.WIDTH):
                     if rx <= x + 0.5 < rx + w and ry <= y + 0.5 < ry + h:
@@ -224,6 +226,12 @@ class Plan:
             "roofs = Array[Rect2]([%s])" % ", ".join(
                 "Rect2(%g, %g, %g, %g)" % (metres(x0), metres(y0), metres(x1 - x0), metres(y1 - y0)) for x0, y0, x1, y1 in self.ROOFS),
             'heal_art = &"%s"' % self.HEAL_ART,
+            "crystals = PackedVector2Array(%s)" % ", ".join("%g, %g" % c for c, _, _ in self.SUNWAYS),
+            "sunways = Array[Rect2]([%s])" % ", ".join("Rect2(%g, %g, %g, %g)" % tuple(w) for _, w, _ in self.SUNWAYS),
+            "bridges = Array[bool]([%s])" % ", ".join("true" if k == "bridge" else "false" for _, _, k in self.SUNWAYS),
+            "pillars = Array[Vector3]([%s])" % ", ".join(
+                "Vector3(%g, %g, %g)" % (round(x / 24, 2), round(y / 24, 2), round(r / 24, 2)) for x, y, r in self.PILLARS),
+            "rain = %s" % str(self.RAIN).lower(),
             'music = &"%s"' % self.MUSIC, "birds = %s" % str(self.BIRDS).lower(),
             'healed_by = &"%s"' % self.HEALED_BY, "peaceful = %s" % str(self.PEACEFUL).lower(),
             "blooms = Array[Vector3]([%s])" % ", ".join("Vector3(%g, %g, %g)" % b for b in blooms),

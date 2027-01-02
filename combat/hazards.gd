@@ -7,7 +7,7 @@ var pool: NodePool
 
 
 func _ready() -> void:
-	pool = NodePool.new(self, func() -> Hazard: return Hazard.new(), 24)
+	pool = NodePool.new(self, func() -> Hazard: return Hazard.new(), 96)
 
 
 func add(data: HazardData, ground: Vector2, team: Combatant.Team, along: Vector2 = Vector2.RIGHT) -> void:

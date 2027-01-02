@@ -12,9 +12,14 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_ZAID_AFTER_STARS")
 after_quest = &"stars_for_zaid"
 
+[sub_resource type="Resource" id="rain"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_ZAID_RAIN")
+after_quest = &"the_unsetting_sun"
+
 [resource]
 script = ExtResource("main")
 id = &"zaid"
 name_key = "NPC_ZAID"
 sheet_path = "res://assets/topdown/npc/zaid/zaid"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("rain")])

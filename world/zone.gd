@@ -25,7 +25,7 @@ const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
 	"d": &"scarecrow_king", "v": &"frost_wolf", "e": &"snow_spirit", "l": &"frozen_knight",
 		"b": &"icicle_trap", "P": &"white_bear", "+": &"ice_king", "a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
-	"$": &"sand_panther", "%": &"sunflower", "*": &"bronze_scarab", "-": &"light_bearer", ":": &"golden_lion",
+	"$": &"sand_panther", "%": &"sunflower", "*": &"bronze_scarab", "-": &"light_bearer", ":": &"golden_lion", "/": &"solar_colossus",
 }
 ## Layout characters that the hero cannot stand on.
 const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKko~^#"
@@ -37,6 +37,8 @@ const TRUNK: float = 0.33
 const SPAWN_DISTANCE: float = 17.0
 const NAVIGATION_MARGIN: float = 20.0
 const EDGE_THICKNESS: float = 1.0
+## Multiplies the picture of a zone healed with rain: the sun has moved on.
+const EVENING: Color = Color(0.76, 0.8, 0.98)
 ## Added to the picture of a healed zone: warmer light.
 const WARMTH: Color = Color(0.075, 0.045, 0.01)
 
@@ -172,6 +174,9 @@ func _is_walkable(ground: Vector2) -> bool:
 		for i: int in data.echoes.size():
 			if data.echoes[i].has_point(ground):
 				return GameState.hero.flags.get(EchoWay.flag_of(data.id, i), false)
+		for i: int in data.sunways.size():
+			if data.sunways[i].has_point(ground):
+				return GameState.hero.flags.get(SunWay.flag_of(data.id, i), false)
 	return ground != Vector2.ZERO and tile != "" and not BLOCKED.contains(tile)
 
 
@@ -227,11 +232,13 @@ func _bloom(fade: bool) -> void:
 	var warmth: CanvasLayer = CanvasLayer.new()
 	warmth.layer = 0
 	var shade: ColorRect = ColorRect.new()
-	shade.color = WARMTH
+	shade.color = EVENING if data.rain else WARMTH
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var additive: CanvasItemMaterial = CanvasItemMaterial.new()
-	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	shade.material = additive
+	var blend: CanvasItemMaterial = CanvasItemMaterial.new()
+	blend.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL if data.rain else CanvasItemMaterial.BLEND_MODE_ADD
+	shade.material = blend
+	if data.rain:
+		warmth.add_child(Rain.new())
 	warmth.add_child(shade)
 	add_child(warmth)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -314,6 +321,14 @@ func _build_objects() -> void:
 	for leap: Vector4 in data.leaps:
 		entities.add_child(FrostStep.create(Vector2(leap.x, leap.y), Vector2(leap.z, leap.w)))
 		entities.add_child(FrostStep.create(Vector2(leap.z, leap.w), Vector2(leap.x, leap.y)))
+	var ways: Array[SunWay] = []
+	for i: int in data.sunways.size():
+		var way: SunWay = SunWay.create(data.crystals[i], data.sunways[i], data.bridges[i], data.id, i)
+		way.opened.connect(_bake_navigation)
+		entities.add_child(way)
+		ways.append(way)
+	for pillar: Vector3 in data.pillars:
+		entities.add_child(CourtPillar.create(Vector2(pillar.x, pillar.y), pillar.z))
 	for shape: PackedVector2Array in data.walls:
 		_add_shape(shape, WorldSpace.PHYSICS_SOLID)
 	for shape: PackedVector2Array in data.water:
@@ -372,6 +387,11 @@ func _build_objects() -> void:
 						spawn.id = ENEMIES[other]
 						spawn.ground = center
 						_spawns.append(spawn)
+	# What a slab covers is out of reach until it moves.
+	for thing: Node in entities.get_children():
+		for way: SunWay in ways:
+			if not way.bridge and thing is Find and way.area.has_point(WorldSpace.to_ground((thing as Find).position)):
+				way.hide_thing(thing as Find)
 
 
 func _add_solid(ground: Vector2, polygon: PackedVector2Array) -> void:

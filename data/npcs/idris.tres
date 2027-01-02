@@ -12,11 +12,16 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_IDRIS_AFTER_WHEELS")
 after_quest = &"the_clockmakers_wheels"
 
+[sub_resource type="Resource" id="rain"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_IDRIS_RAIN")
+after_quest = &"the_unsetting_sun"
+
 [resource]
 script = ExtResource("main")
 id = &"idris"
 name_key = "NPC_IDRIS"
 sheet_path = "res://assets/topdown/npc/idris/idris"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("rain")])
 shop = Array[StringName]([&"sun_shield", &"frost_blade", &"pelt_coat"])
 station = 0

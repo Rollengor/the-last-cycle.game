@@ -1,0 +1,167 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://actors/bosses/boss_data.gd" id="main"]
+[ext_resource type="Script" path="res://actors/bosses/boss_phase.gd" id="phase"]
+[ext_resource type="Script" path="res://actors/bosses/boss_move.gd" id="move"]
+[ext_resource type="Script" path="res://combat/hazard_data.gd" id="hz"]
+[ext_resource type="Resource" path="res://data/loot/solar_colossus.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/stone_fist.tres" id="stone_fist"]
+[ext_resource type="Resource" path="res://data/attacks/ground_wave.tres" id="ground_wave"]
+[ext_resource type="Resource" path="res://data/attacks/sun_spot.tres" id="sun_spot"]
+[ext_resource type="Resource" path="res://data/attacks/colossus_ray.tres" id="colossus_ray"]
+[ext_resource type="Resource" path="res://data/attacks/colossus_ray_fast.tres" id="colossus_ray_fast"]
+[ext_resource type="Resource" path="res://data/attacks/high_noon.tres" id="high_noon"]
+
+[sub_resource type="Resource" id="wave"]
+script = ExtResource("hz")
+attack = ExtResource("ground_wave")
+duration = 0.25
+interval = 10.0
+color = Color(0.78, 0.45, 0.12, 1)
+
+[sub_resource type="Resource" id="spot"]
+script = ExtResource("hz")
+attack = ExtResource("sun_spot")
+duration = 0.25
+interval = 10.0
+color = Color(1, 0.68, 0.1, 1)
+
+[sub_resource type="Resource" id="a_fist"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("stone_fist")
+pause = 1.8
+
+[sub_resource type="Resource" id="a_wave"]
+script = ExtResource("move")
+kind = 5
+hazard = SubResource("wave")
+count = 3
+gap = 0.55
+radius = 2.2
+spread_degrees = 70.0
+pause = 1.6
+
+[sub_resource type="Resource" id="a_spots"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("spot")
+count = 3
+gap = 0.7
+pause = 1.7
+
+[sub_resource type="Resource" id="b_ray"]
+script = ExtResource("move")
+kind = 6
+attack = ExtResource("colossus_ray")
+spread_degrees = 240.0
+pause = 1.5
+
+[sub_resource type="Resource" id="b_wave"]
+script = ExtResource("move")
+kind = 5
+hazard = SubResource("wave")
+count = 3
+gap = 0.5
+radius = 2.2
+spread_degrees = 60.0
+pause = 1.4
+
+[sub_resource type="Resource" id="b_noon"]
+script = ExtResource("move")
+kind = 7
+attack = ExtResource("high_noon")
+pause = 1.8
+
+[sub_resource type="Resource" id="b_fist"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("stone_fist")
+pause = 1.5
+
+[sub_resource type="Resource" id="b_spots"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("spot")
+count = 3
+gap = 0.6
+pause = 1.6
+
+[sub_resource type="Resource" id="c_ray"]
+script = ExtResource("move")
+kind = 6
+attack = ExtResource("colossus_ray_fast")
+spread_degrees = 270.0
+pause = 1.1
+
+[sub_resource type="Resource" id="c_fist"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("stone_fist")
+pause = 1.0
+
+[sub_resource type="Resource" id="c_wave"]
+script = ExtResource("move")
+kind = 5
+hazard = SubResource("wave")
+count = 4
+gap = 0.45
+radius = 2.2
+spread_degrees = 60.0
+pause = 1.1
+
+[sub_resource type="Resource" id="c_noon"]
+script = ExtResource("move")
+kind = 7
+attack = ExtResource("high_noon")
+pause = 1.4
+
+[sub_resource type="Resource" id="c_spots"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("spot")
+count = 4
+gap = 0.5
+pause = 1.2
+
+[sub_resource type="Resource" id="one"]
+script = ExtResource("phase")
+from_health = 1.0
+moves = Array[ExtResource("move")]([SubResource("a_fist"), SubResource("a_wave"), SubResource("a_spots")])
+
+[sub_resource type="Resource" id="two"]
+script = ExtResource("phase")
+from_health = 0.66
+moves = Array[ExtResource("move")]([SubResource("b_ray"), SubResource("b_wave"), SubResource("b_noon"), SubResource("b_fist"), SubResource("b_spots")])
+
+[sub_resource type="Resource" id="three"]
+script = ExtResource("phase")
+from_health = 0.33
+breaks = 3
+exposed = 1.2
+tint = Color(1.35, 0.9, 0.65, 1)
+moves = Array[ExtResource("move")]([SubResource("c_ray"), SubResource("c_fist"), SubResource("c_wave"), SubResource("c_noon"), SubResource("c_spots")])
+
+[resource]
+script = ExtResource("main")
+id = &"solar_colossus"
+name_key = "ENEMY_SOLAR_COLOSSUS"
+sheet_path = "res://assets/topdown/solar_colossus/solar_colossus"
+max_health = 6800.0
+radius = 1.5
+experience = 600
+loot = ExtResource("loot")
+roam_speed = 0.0
+chase_speed = 0.0
+wake_range = 10.0
+forget_range = 26.0
+unstoppable = true
+respawns = false
+bar_height = 110.0
+quest = &"the_unsetting_sun"
+phases = Array[ExtResource("phase")]([SubResource("one"), SubResource("two"), SubResource("three")])
+death_words = "SOLAR_COLOSSUS_WORDS"
+music = &"boss"
+seal_name = "SEAL_STRENGTH"
+seal_text = "SEAL_STRENGTH_TEXT"
+body_radius = 1.3

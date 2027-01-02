@@ -688,3 +688,27 @@ FIND_INSCRIPTION_OREN,A grave among the terraces,Могила серед тер�
 FIND_INSCRIPTION_OREN_TEXT,"Oren, Guardian, who wrote it down. He left his pages where he hoped someone would still walk.","Орен, Вартовий, який усе записував. Свої сторінки він лишив там, де, сподівався, ще хтось ходитиме."
 FIND_INSCRIPTION_COURT,Stone at the way in,Камінь біля входу
 FIND_INSCRIPTION_COURT_TEXT,"At noon, put stone between yourself and him.",Опівдні постав камінь між собою і ним.
+ENEMY_SOLAR_COLOSSUS,Solar Colossus,Сонячний Колосс
+SOLAR_COLOSSUS_WORDS,"Held. Held. I was made not to tire, and I tired long ago. I only followed the command.","Тримав. Тримав. Мене зробили таким, щоб не втомлювався, а я втомився давно. Я лише виконував наказ."
+SEAL_STRENGTH,Seal of Strength,Печатка Сили
+SEAL_STRENGTH_TEXT,With it you can call the sun into a dead crystal. What the crystal held shut will open: look for them in the gardens.,"З нею можна покликати сонце в згаслий кристал. Те, що він тримав зачиненим, відкриється: шукай такі в садах."
+PROMPT_SUNBURST,Sunburst,Сонячний спалах
+NOTICE_CRYSTAL_DEAD,A dull crystal. Something bright once lived in it.,Тьмяний кристал. Колись у ньому жило щось яскраве.
+ITEM_SUNSTONE,Sunstone,Сонячний камінь
+ITEM_SUNSTONE_DESC,Warm even in the dark.,Теплий навіть у темряві.
+FIND_PAGE_POCKET,A Guardian's page: the last one,Сторінка Вартового: остання
+FIND_PAGE_POCKET_TEXT,"I am old, in a summer where nobody should be. The engine still has its fifth place. Aurex left it for whoever is braver than we were. Let them be.","Я старію посеред літа, в якому ніхто не мав би старіти. У механізмі досі є п’яте гніздо. Аврекс лишив його тому, хто виявиться сміливішим за нас. Нехай такий знайдеться."
+QUEST_THE_UNSETTING_SUN,The Unsetting Sun,Незахідне сонце
+QUEST_THE_UNSETTING_SUN_DESC,East of Sunhaven something of bronze holds the sun still.,На схід від Сангейвена щось бронзове тримає сонце на місці.
+QUEST_THE_UNSETTING_SUN_OFFER0,The drawing shows where the strength sits: a figure of bronze in the court to the east.,"Креслення показує, де тримається сила: бронзова постать у дворі на сході."
+QUEST_THE_UNSETTING_SUN_OFFER1,The stone at the way in says to put stone between you and him at noon. Will you?,Камінь біля входу радить опівдні мати камінь між собою і ним. Підеш?
+QUEST_THE_UNSETTING_SUN_ACTIVE,Take the east road from the sundial. Remember the pillars.,Іди від сонячного годинника східною дорогою. Пам’ятай про колони.
+QUEST_THE_UNSETTING_SUN_DONE0,Look. Look at the shadow of the dial. It moved.,Дивись. Дивись на тінь годинника. Вона зрушила.
+QUEST_THE_UNSETTING_SUN_DONE1,My daughter is asleep. A real sleep. Thank you.,Моя донька спить. Справжнім сном. Дякую.
+NPC_SAMIRA_RAIN,Rain. I had forgotten that it makes a noise.,"Дощ. Я забула, що він шумить."
+NPC_IDRIS_RAIN,Every clock I own is wrong at once. Wonderful.,Усі мої годинники враз показують неправду. Чудово.
+NPC_NURA_RAIN,The jars fill by themselves. What am I to do all evening?,Глеки наповнюються самі. Що ж мені робити цілий вечір?
+NPC_YUSUF_RAIN,Smell that? Wet earth. There will be seed this year.,Чуєш? Мокра земля. Цього року буде насіння.
+NPC_ZAID_RAIN,It is getting dark. Grandmother says that is how it should be.,"Темніє. Бабуся каже, що так і треба."
+NPC_EDWARD_SUMMER0,"The sun went down. I stood and watched it go, and I did not try to stop it.","Сонце сіло. Я стояв, дивився, як воно заходить, і не намагався його спинити."
+QUEST_THE_UNSETTING_SUN_GOAL0,Stop the Solar Colossus,Спинити Сонячного Колосса

@@ -26,6 +26,14 @@ extends Resource
 @export var echoes: Array[Rect2] = []
 ## Gaps that Frost Step carries the hero over: from (x, y) to (z, w), in metres. Both ways.
 @export var leaps: Array[Vector4] = []
+## Dead sun crystals: where each stands, the ground its way takes and whether that is a bridge.
+@export var crystals: PackedVector2Array = PackedVector2Array()
+@export var sunways: Array[Rect2] = []
+@export var bridges: Array[bool] = []
+## Pillars that cast shadows and can fall: centre (x, y) and radius (z).
+@export var pillars: Array[Vector3] = []
+## Rain falls once healed, under a softer evening light.
+@export var rain: bool = false
 ## Roofs that hide what is under them until the hero is there, in metres. Their pictures are
 ## GROUND_roofN.png beside the ground.
 @export var roofs: Array[Rect2] = []

@@ -12,11 +12,16 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_NURA_AFTER_WATER")
 after_quest = &"water_for_sunhaven"
 
+[sub_resource type="Resource" id="rain"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_NURA_RAIN")
+after_quest = &"the_unsetting_sun"
+
 [resource]
 script = ExtResource("main")
 id = &"nura"
 name_key = "NPC_NURA"
 sheet_path = "res://assets/topdown/npc/nura/nura"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("rain")])
 shop = Array[StringName]([&"health_potion", &"mana_potion", &"regrowth_tonic"])
 station = 2

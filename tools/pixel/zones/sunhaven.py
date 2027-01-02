@@ -7,6 +7,10 @@ from painted import box, line, oval, sun_corners
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_SUNHAVEN"
 PAINTED = True
+HEALED_BY = "defeated_solar_colossus"
+HEAL_ART = "sprout"
+RAIN = True
+BLOOMS = [(300, 440, 40), (480, 120, 35), (880, 300, 35), (1220, 360, 40), (100, 440, 35), (640, 640, 30), (840, 400, 30)]
 
 BLOCKED = (
     sun_corners()

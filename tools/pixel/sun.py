@@ -88,7 +88,81 @@ def lion(step=0, head=0, paw=0):
     return img
 
 
+def colossus(lean=0, arm=0, glow=0):
+    img, d = blank()
+    for side in (-1, 1):
+        shape(img, HORN, [(side * 14, -34), (side * 38, -30), (side * 34, -8), (side * 14, -10)], 3)
+    disc(img, BRONZE, 0, -6, 38, 28, 4)
+    for side in (-1, 1):
+        disc(img, BRONZE, side * (40 - arm // 2), -2 + arm, 16, 17, 3)
+        disc(img, HORN, side * (42 - arm), 14 + arm * 2, 13, 13, 3)
+        stick(d, VERDIGRIS, (side * 10, -24), (side * 22, 4), 6)
+    for k in range(12):
+        from math import cos, sin, tau
+        a = tau * k / 12
+        shape(img, GOLD, [(cos(a) * 15 - sin(a) * 4, sin(a) * 15 + cos(a) * 4 + lean), (cos(a) * 25, sin(a) * 25 + lean),
+                          (cos(a) * 15 + sin(a) * 4, sin(a) * 15 - cos(a) * 4 + lean)], 1)
+    disc(img, BRONZE, 0, lean, 17, 17, 3)
+    disc(img, HOT, 0, lean, 6 + glow, width=2)
+    for side in (-1, 1):
+        disc(img, DARK, side * 7, 10 + lean, 3, width=1)
+    return img
+
+
+def save_world(name, img):
+    from characters import OUT
+    (OUT / "world").mkdir(parents=True, exist_ok=True)
+    img.save(OUT / "world" / (name + ".png"))
+
+
+def things():
+    """The sun crystals, the sunken bridge, the slab of the vault and a fallen pillar."""
+    import random
+    from PIL import Image, ImageDraw
+    from hero import part
+
+    for name, color, core in (("sun_crystal", (128, 112, 96), (96, 82, 70)), ("sun_crystal_lit", (250, 196, 50), (255, 244, 180))):
+        img = Image.new("RGBA", (32, 40))
+        part(img, (120, 92, 66), [("p", [(6, 30), (26, 30), (28, 37), (4, 37)])])
+        part(img, color, [("p", [(16, 2), (24, 14), (20, 31), (12, 31), (8, 14)])])
+        part(img, core, [("p", [(16, 8), (19, 16), (16, 26), (13, 16)])], 1)
+        save_world(name, img)
+    bridge = Image.new("RGBA", (64, 60))
+    d = ImageDraw.Draw(bridge)
+    d.rectangle([2, 4, 61, 55], fill=(186, 150, 104), outline=(60, 40, 26), width=2)
+    for x in range(12, 62, 11):
+        d.line([(x, 6), (x, 54)], fill=(128, 98, 66), width=2)
+    for y in (4, 52):
+        d.rectangle([1, y, 62, y + 5], fill=(222, 190, 134), outline=(60, 40, 26))
+    save_world("sun_bridge", bridge)
+    slab = Image.new("RGBA", (64, 60))
+    d = ImageDraw.Draw(slab)
+    d.rectangle([1, 1, 62, 58], fill=(196, 166, 122), outline=(60, 40, 26), width=3)
+    d.rectangle([7, 7, 56, 52], outline=(140, 110, 78), width=2)
+    d.ellipse([20, 18, 44, 42], outline=(150, 112, 60), width=3)
+    for k in range(8):
+        from math import cos, sin, tau
+        a = tau * k / 8
+        d.line([(32 + cos(a) * 14, 30 + sin(a) * 14), (32 + cos(a) * 21, 30 + sin(a) * 21)], fill=(150, 112, 60), width=2)
+    save_world("sun_slab", slab)
+    rubble = Image.new("RGBA", (96, 96))
+    d = ImageDraw.Draw(rubble)
+    d.ellipse([3, 6, 93, 92], fill=(214, 178, 122))
+    d.ellipse([16, 18, 80, 80], fill=(180, 140, 94))
+    rng = random.Random(7)
+    for x, y, r in [(34, 38, 15), (60, 50, 13), (44, 64, 11), (66, 28, 8), (24, 60, 8)] + [
+            (rng.randint(12, 84), rng.randint(14, 84), rng.randint(3, 6)) for _ in range(14)]:
+        part(rubble, (206, 180, 138), [("p", [(x - r, y - 2), (x - r // 3, y - r), (x + r, y - r // 2), (x + r // 2, y + r),
+                                            (x - r // 2, y + r - 2)])])
+    save_world("rubble", rubble)
+
+
 def main():
+    things()
+    write("solar_colossus", {"idle": (3, True, [colossus(glow=g) for g in (0, 1, 2, 1)]),
+                             "attack": (12, False, [colossus(-3, -4, 1), colossus(-5, -8, 2), colossus(4, 8, 3), colossus(6, 10, 2),
+                                                    colossus(3, 6, 1), colossus(0, 2)]),
+                             "death": (8, False, dying(colossus(8, 4)))}, directions=1, rotate=True)
     write("sand_panther", complete({"idle": (4, True, [panther(head=h) for h in (0, 1, 2, 1)]),
                                     "walk": (12, True, [panther(s) for s in (-5, 0, 5, 0)]),
                                     "attack": (12, False, [panther(head=-3), panther(head=-6), panther(4, 3, 6), panther(-4, 5, 12),

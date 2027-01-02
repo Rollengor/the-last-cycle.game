@@ -52,7 +52,7 @@ func test_sunflower_warns_with_a_ray_that_can_be_stepped_out_of() -> void:
 
 
 func test_scarab_is_shut_ahead_and_open_while_it_charges() -> void:
-	var made: Array = await _face(&"bronze_scarab", 4.0)
+	var made: Array = await _face(&"bronze_scarab", 6.0)
 	var scarab: Enemy = made[1]
 	await steps(2)
 	check_near(_strike(scarab, scarab.ground_position + scarab.facing), 8.0, 0.5, "the shell takes most of it")

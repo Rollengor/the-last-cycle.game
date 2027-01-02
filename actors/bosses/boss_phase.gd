@@ -4,6 +4,11 @@ extends Resource
 
 ## The share of health at which the phase begins.
 @export var from_health: float = 1.0
+## Pillars of the arena that fall when the phase begins.
+@export var breaks: int = 0
+## Multiplies the damage the boss takes during the phase, as its armour cracks.
+@export var exposed: float = 1.0
+@export var tint: Color = Color.WHITE
 ## Done in order, over and over.
 @export var moves: Array[BossMove] = []
 ## If set, the boss grows its nodes, and is armoured while any of them stands.

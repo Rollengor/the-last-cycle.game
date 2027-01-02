@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 0
+target = &"solar_colossus"
+count = 1
+text_key = "QUEST_THE_UNSETTING_SUN_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"the_unsetting_sun"
+name_key = "QUEST_THE_UNSETTING_SUN"
+desc_key = "QUEST_THE_UNSETTING_SUN_DESC"
+category = 0
+giver = &"samira"
+requires = Array[StringName]([&"what_the_orrery_shows"])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 420
+coins = 250
+items = Dictionary[StringName, int]({&"health_potion": 3})
+offer_lines = PackedStringArray("QUEST_THE_UNSETTING_SUN_OFFER0", "QUEST_THE_UNSETTING_SUN_OFFER1")
+active_line = "QUEST_THE_UNSETTING_SUN_ACTIVE"
+done_lines = PackedStringArray("QUEST_THE_UNSETTING_SUN_DONE0", "QUEST_THE_UNSETTING_SUN_DONE1")

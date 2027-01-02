@@ -7,6 +7,11 @@ WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_SUN_GARDENS"
 PAINTED = True
 RETREAT = "sunhaven"
+HEALED_BY = "defeated_solar_colossus"
+HEAL_ART = "sprout"
+RAIN = True
+BLOOMS = [(300, 260, 40), (760, 130, 35), (880, 300, 40), (420, 590, 40), (880, 560, 35), (1100, 380, 45), (1240, 460, 40),
+          (120, 200, 35), (760, 420, 30)]
 
 
 def wall(*points):
@@ -56,7 +61,9 @@ WATER = (
     + canal((945, 578), (908, 602), (862, 624), (812, 640), (745, 645))
     # Its eastern arm, the arm out to the edge, and the loop that closes the strip between them.
     + canal((1035, 250), (1092, 252), (1117, 280), (1132, 320), (1167, 362), (1212, 377), (1364, 380))
-    + canal((1172, 375), (1152, 418), (1142, 478), (1132, 528), (1112, 556), (1097, 573), (1052, 584), (1030, 575))
+    # It is parted where the sunken bridge lies.
+    + canal((1172, 375), (1150, 428))
+    + canal((1137, 512), (1132, 528), (1112, 556), (1097, 573), (1052, 584), (1030, 575))
     + canal((1020, 496), (1045, 535), (1032, 575))
 )
 
@@ -72,8 +79,11 @@ THINGS = {
     ":": [(9, 28)],
     # Idris's wheels on the terraces, the engine's drawing under the dial, Zaid's glass.
     "}": [(33, 20), (14, 20), (50, 14)], "]": [(23, 13)], "[": [(12, 5), (38, 25), (53, 24)],
-    "C": [(40, 4), (52, 27), (3, 6)], "j": [(38, 13), (17, 5)], "i": [(25, 8), (5, 4)],
+    "C": [(40, 4), (52, 27), (3, 6), (45, 15), (18, 13)], "j": [(38, 13), (17, 5), (45, 20)], "i": [(25, 8), (5, 4)],
 }
 FINDS = {(40, 4): "terrace_chest", (52, 27): "canal_chest", (3, 6): "grave_chest", (38, 13): "page_gardens",
-         (17, 5): "page_observatory", (25, 8): "inscription_orrery", (5, 4): "inscription_oren"}
+         (17, 5): "page_observatory", (45, 15): "pocket_chest", (18, 13): "vault_chest", (45, 20): "page_pocket", (25, 8): "inscription_orrery", (5, 4): "inscription_oren"}
+# Sunburst raises the bridge to the strip between the eastern arms, and moves the slab over the
+# vault in the observatory.
+SUNWAYS = [((48.9, 19.6), (46.4, 18.4, 2.6, 2.4), "bridge"), ((20.6, 12.9), (16.9, 11.8, 2.6, 2.4), "slab")]
 EXITS = (((26.8, 29.8, 3.0, 1.2), "sunhaven", (28.1, 2.8), ""),)

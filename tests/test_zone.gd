@@ -101,11 +101,14 @@ func test_everything_in_every_zone_can_be_walked_to() -> void:
 		await steps(30)
 		GameState.hero.flags[&"defeated_ancient_root"] = true
 		GameState.hero.flags[&"defeated_scarecrow_king"] = true
+		GameState.hero.flags[&"defeated_solar_colossus"] = true
 		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
 			if node is RootCrossing:
 				(node as RootCrossing).interact()
 			elif node is EchoWay:
 				(node as EchoWay).interact()
+			elif node is SunWay:
+				(node as SunWay).interact()
 		# The mesh follows a grown crossing a few frames later.
 		await steps(30)
 		var map: RID = world.get_world_2d().navigation_map

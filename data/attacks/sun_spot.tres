@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sun_spot"
+windup = 0.9
+shape = 1
+reach = 1.4
+damage = 56.0
+knockback = 0.0
+staggers = false

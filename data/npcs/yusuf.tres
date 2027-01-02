@@ -12,9 +12,14 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_YUSUF_AFTER_PANTHERS")
 after_quest = &"shade_without_claws"
 
+[sub_resource type="Resource" id="rain"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_YUSUF_RAIN")
+after_quest = &"the_unsetting_sun"
+
 [resource]
 script = ExtResource("main")
 id = &"yusuf"
 name_key = "NPC_YUSUF"
 sheet_path = "res://assets/topdown/npc/yusuf/yusuf"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("rain")])
