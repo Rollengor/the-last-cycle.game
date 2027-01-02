@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 1
+target = &"tree_shard"
+count = 3
+text_key = "QUEST_WHAT_WAS_GIVEN_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"what_was_given"
+name_key = "QUEST_WHAT_WAS_GIVEN"
+desc_key = "QUEST_WHAT_WAS_GIVEN_DESC"
+category = 0
+giver = &"cyrus"
+requires = Array[StringName]([&"the_one_who_stayed"])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 300
+coins = 150
+items = Dictionary[StringName, int]({&"regrowth_tonic": 2})
+offer_lines = PackedStringArray("QUEST_WHAT_WAS_GIVEN_OFFER0", "QUEST_WHAT_WAS_GIVEN_OFFER1")
+active_line = "QUEST_WHAT_WAS_GIVEN_ACTIVE"
+done_lines = PackedStringArray("QUEST_WHAT_WAS_GIVEN_DONE0")

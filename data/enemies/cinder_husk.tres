@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/cinder_husk.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/husk_slam.tres" id="attack"]
+[ext_resource type="Script" path="res://combat/hazard_data.gd" id="hazard_script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+
+[sub_resource type="Resource" id="blast"]
+script = ExtResource("attack_script")
+id = &"husk_blast"
+windup = 0.9
+active = 0.1
+shape = 1
+reach = 1.9
+damage = 64.0
+knockback = 0.0
+
+[sub_resource type="Resource" id="hazard"]
+script = ExtResource("hazard_script")
+attack = SubResource("blast")
+duration = 0.25
+interval = 10.0
+color = Color(1, 0.45, 0.1, 1)
+
+[resource]
+script = ExtResource("1")
+id = &"cinder_husk"
+name_key = "ENEMY_CINDER_HUSK"
+sheet_path = "res://assets/topdown/cinder_husk/cinder_husk"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+death_hazard = SubResource("hazard")
+bar_height = 46.0
+max_health = 125.0
+radius = 0.55
+experience = 55
+roam_speed = 0.8
+chase_speed = 2.3
+notice_range = 7.5
+attack_range = 1.7
+attack_cooldown = 1.6
+circle_range = 1.6

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"flame_sweep"
+windup = 0.95
+active = 0.15
+recovery = 0.9
+aim_lock = 0.35
+shape = 0
+reach = 3.8
+arc_degrees = 150.0
+damage = 80.0
+knockback = 8.0

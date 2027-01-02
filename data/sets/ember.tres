@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SetData" format=3]
+
+[ext_resource type="Script" path="res://systems/set_data.gd" id="main"]
+
+[resource]
+script = ExtResource("main")
+id = &"ember"
+name_key = "SET_EMBER"
+pieces = 2
+modifiers = Dictionary[StringName, float]({&"physical_power": 0.15, &"damage_reduction": 0.04})

@@ -57,10 +57,25 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_EDWARD_SUMMER0")
 after_quest = &"the_unsetting_sun"
 
+[sub_resource type="Resource" id="cyrus"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_CYRUS0", "NPC_EDWARD_CYRUS1")
+after_quest = &"the_one_who_stayed"
+
+[sub_resource type="Resource" id="dawn"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_DAWN")
+after_flag = &"ending_dawn"
+
+[sub_resource type="Resource" id="eternity"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_EDWARD_ETERNITY")
+after_flag = &"ending_eternity"
+
 [resource]
 script = ExtResource("main")
 id = &"edward"
 name_key = "NPC_EDWARD"
 sheet_path = "res://assets/topdown/npc/edward/edward"
-greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0"), SubResource("healed"), SubResource("road_east"), SubResource("song"), SubResource("after_song"), SubResource("tablet"), SubResource("winter"), SubResource("orrery"), SubResource("summer")])
+greetings = Array[ExtResource("entry")]([SubResource("hello0"), SubResource("hello1"), SubResource("later0"), SubResource("healed"), SubResource("road_east"), SubResource("song"), SubResource("after_song"), SubResource("tablet"), SubResource("winter"), SubResource("orrery"), SubResource("summer"), SubResource("cyrus"), SubResource("dawn"), SubResource("eternity")])
 respec = true

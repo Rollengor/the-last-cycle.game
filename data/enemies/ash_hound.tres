@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/loot/ash_hound.tres" id="loot"]
+[ext_resource type="Resource" path="res://data/attacks/hound_lunge.tres" id="attack"]
+
+[resource]
+script = ExtResource("1")
+id = &"ash_hound"
+name_key = "ENEMY_ASH_HOUND"
+sheet_path = "res://assets/topdown/ash_hound/ash_hound"
+loot = ExtResource("loot")
+attack = ExtResource("attack")
+bar_height = 36.0
+max_health = 125.0
+radius = 0.45
+experience = 52
+roam_speed = 1.8
+chase_speed = 5.0
+notice_range = 8.5
+attack_range = 3.6
+attack_cooldown = 1.2
+circle_range = 3.2
+retreat_time = 0.5

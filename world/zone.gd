@@ -14,18 +14,21 @@ const NPCS: Dictionary[String, StringName] = {
 	"1": &"marta", "2": &"osric", "3": &"hanna", "4": &"pete", "5": &"nell",
 	"8": &"ingrid", "9": &"torvald", "0": &"sigrun", "@": &"eirik", "&": &"liv",
 	"(": &"samira", ")": &"idris", "<": &"nura", ">": &"yusuf", "{": &"zaid",
+	"α": &"cyrus", "β": &"hesta", "γ": &"vesper", "δ": &"taya",
 }
 const GATHER: Dictionary[String, StringName] = {
 	"x": &"sword_shard", "m": &"spore_patch", "s": &"spider_web", "r": &"old_root", "n": &"fallen_branch",
 	"6": &"melody_verse", "7": &"name_ribbon",
 	"!": &"tablet_piece", "?": &"doll_in_ice",
 	"}": &"gear_wheel", "]": &"engine_sheet", "[": &"star_pane",
+	"ε": &"tree_splinter", "ζ": &"old_lantern",
 }
 const ENEMIES: Dictionary[String, StringName] = {
 	"w": &"corrupted_wolf", "u": &"mushroom_creature", "p": &"forest_spider", "g": &"root_golem", "X": &"thornhart", "D": &"ancient_root",
 	"d": &"scarecrow_king", "v": &"frost_wolf", "e": &"snow_spirit", "l": &"frozen_knight",
 		"b": &"icicle_trap", "P": &"white_bear", "+": &"ice_king", "a": &"field_crow", "q": &"strawman", "y": &"pumpkin_hopper", "z": &"reaper", "J": &"wicker_bull",
 	"$": &"sand_panther", "%": &"sunflower", "*": &"bronze_scarab", "-": &"light_bearer", ":": &"golden_lion", "/": &"solar_colossus",
+	";": &"ash_hound", "'": &"ember_spirit", "|": &"cinder_husk", "_": &"obsidian_guard", "`": &"cinder_drake", "ω": &"aurex",
 }
 ## Layout characters that the hero cannot stand on.
 const BLOCKED: String = "TNYRWHAUGIFfOQiCVcKko~^#"
@@ -329,6 +332,13 @@ func _build_objects() -> void:
 		ways.append(way)
 	if data.waystone != Vector2.ZERO:
 		entities.add_child(Waystone.create(data.waystone, data.id))
+	if data.ash and not is_healed():
+		var sky: CanvasLayer = CanvasLayer.new()
+		sky.layer = 0
+		sky.add_child(AshFall.new())
+		add_child(sky)
+	if data.time_tree != Vector2.ZERO:
+		entities.add_child(TimeTree.create(data.time_tree, (Content.enemies[TimeTree.KEEPER] as BossData).seals))
 	for pillar: Vector3 in data.pillars:
 		entities.add_child(CourtPillar.create(Vector2(pillar.x, pillar.y), pillar.z))
 	for shape: PackedVector2Array in data.walls:

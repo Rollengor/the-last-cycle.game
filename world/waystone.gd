@@ -10,6 +10,7 @@ const TOWNS: Dictionary[StringName, StringName] = {
 	&"crimson_ford": &"defeated_ancient_root",
 	&"frosthaven": &"defeated_scarecrow_king",
 	&"sunhaven": &"defeated_ice_king",
+	&"last_refuge": &"defeated_solar_colossus",
 }
 ## From a stone to where the hero appears beside it, on the ground.
 const ARRIVAL: Vector2 = Vector2(0.0, 1.2)

@@ -1,0 +1,199 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://actors/bosses/boss_data.gd" id="main"]
+[ext_resource type="Script" path="res://actors/bosses/boss_phase.gd" id="phase"]
+[ext_resource type="Script" path="res://actors/bosses/boss_move.gd" id="move"]
+[ext_resource type="Script" path="res://combat/hazard_data.gd" id="hz"]
+[ext_resource type="Script" path="res://combat/skill_data.gd" id="skill_script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack_script"]
+[ext_resource type="Resource" path="res://data/loot/aurex.tres" id="loot"]
+[ext_resource type="Texture2D" path="res://assets/topdown/world/ember_shot.png" id="ember_art"]
+[ext_resource type="Resource" path="res://data/attacks/flame_sweep.tres" id="flame_sweep"]
+[ext_resource type="Resource" path="res://data/attacks/ember_throw.tres" id="ember_throw"]
+[ext_resource type="Resource" path="res://data/attacks/fire_root.tres" id="fire_root"]
+[ext_resource type="Resource" path="res://data/attacks/ash_wall.tres" id="ash_wall"]
+[ext_resource type="Resource" path="res://data/attacks/fire_wave.tres" id="fire_wave"]
+[ext_resource type="Resource" path="res://data/attacks/first_ray.tres" id="first_ray"]
+
+[sub_resource type="Resource" id="root"]
+script = ExtResource("hz")
+attack = ExtResource("fire_root")
+duration = 0.25
+interval = 10.0
+color = Color(1, 0.4, 0.1, 1)
+
+[sub_resource type="Resource" id="wave"]
+script = ExtResource("hz")
+attack = ExtResource("fire_wave")
+duration = 0.25
+interval = 10.0
+color = Color(0.95, 0.55, 0.15, 1)
+
+[sub_resource type="Resource" id="wall"]
+script = ExtResource("hz")
+attack = ExtResource("ash_wall")
+duration = 6.0
+interval = 10.0
+color = Color(0.45, 0.2, 0.18, 1)
+wall = Vector2(2.2, 0.7)
+wall_top = Color(0.95, 0.5, 0.15, 1)
+wall_foot = Color(0.22, 0.08, 0.05, 1)
+
+[sub_resource type="Resource" id="spark"]
+script = ExtResource("attack_script")
+id = &"aurex_spark"
+shape = 1
+reach = 0.5
+damage = 44.0
+knockback = 2.0
+staggers = false
+
+[sub_resource type="Resource" id="ember"]
+script = ExtResource("skill_script")
+kind = 1
+attack = SubResource("spark")
+speed = 8.5
+travel = 18.0
+radius = 0.3
+projectile_texture = ExtResource("ember_art")
+trail_color = Color(0.9, 0.4, 0.1, 0.7)
+
+[sub_resource type="Resource" id="a_sweep"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("flame_sweep")
+pause = 1.7
+
+[sub_resource type="Resource" id="a_roots"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("root")
+count = 3
+gap = 0.7
+pause = 1.7
+
+[sub_resource type="Resource" id="a_embers"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("ember_throw")
+shot = SubResource("ember")
+count = 3
+spread_degrees = 40.0
+pause = 1.8
+
+[sub_resource type="Resource" id="b_cage"]
+script = ExtResource("move")
+kind = 4
+hazard = SubResource("wall")
+count = 4
+radius = 2.8
+pause = 1.0
+
+[sub_resource type="Resource" id="b_still"]
+script = ExtResource("move")
+kind = 3
+attack = ExtResource("ember_throw")
+shot = SubResource("ember")
+count = 9
+spread_degrees = 320.0
+hang = 1.6
+halt = 2.8
+pause = 2.8
+
+[sub_resource type="Resource" id="b_roots"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("root")
+count = 3
+gap = 0.6
+pause = 1.6
+
+[sub_resource type="Resource" id="b_sweep"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("flame_sweep")
+pause = 1.4
+
+[sub_resource type="Resource" id="c_ray"]
+script = ExtResource("move")
+kind = 6
+attack = ExtResource("first_ray")
+spread_degrees = 250.0
+pause = 1.3
+
+[sub_resource type="Resource" id="c_wave"]
+script = ExtResource("move")
+kind = 5
+hazard = SubResource("wave")
+count = 3
+gap = 0.5
+radius = 2.2
+spread_degrees = 60.0
+pause = 1.3
+
+[sub_resource type="Resource" id="c_cage"]
+script = ExtResource("move")
+kind = 4
+hazard = SubResource("wall")
+count = 3
+radius = 2.6
+pause = 0.9
+
+[sub_resource type="Resource" id="c_roots"]
+script = ExtResource("move")
+kind = 1
+hazard = SubResource("root")
+count = 4
+gap = 0.5
+pause = 1.3
+
+[sub_resource type="Resource" id="c_sweep"]
+script = ExtResource("move")
+kind = 0
+attack = ExtResource("flame_sweep")
+pause = 1.2
+
+[sub_resource type="Resource" id="one"]
+script = ExtResource("phase")
+from_health = 1.0
+sealed = 2
+moves = Array[ExtResource("move")]([SubResource("a_sweep"), SubResource("a_roots"), SubResource("a_embers")])
+
+[sub_resource type="Resource" id="two"]
+script = ExtResource("phase")
+from_health = 0.66
+sealed = 3
+tint = Color(0.75, 0.9, 1.4, 1)
+moves = Array[ExtResource("move")]([SubResource("b_cage"), SubResource("b_still"), SubResource("b_roots"), SubResource("b_sweep")])
+
+[sub_resource type="Resource" id="three"]
+script = ExtResource("phase")
+from_health = 0.33
+sealed = 4
+tint = Color(1.3, 1.1, 0.7, 1)
+moves = Array[ExtResource("move")]([SubResource("c_ray"), SubResource("c_wave"), SubResource("c_cage"), SubResource("c_roots"), SubResource("c_sweep")])
+
+[resource]
+script = ExtResource("main")
+id = &"aurex"
+name_key = "ENEMY_AUREX"
+sheet_path = "res://assets/topdown/aurex/aurex"
+max_health = 7000.0
+radius = 1.5
+experience = 800
+loot = ExtResource("loot")
+roam_speed = 0.0
+chase_speed = 0.0
+wake_range = 10.0
+forget_range = 30.0
+unstoppable = true
+respawns = false
+bar_height = 110.0
+quest = &"the_fifth_seal"
+seals = PackedVector2Array(19, 13.5, 37.3, 13.5, 21.8, 22.6, 34.3, 22.6, 28, 10)
+phases = Array[ExtResource("phase")]([SubResource("one"), SubResource("two"), SubResource("three")])
+death_words = "AUREX_WORDS"
+music = &"aurex"
+seal_name = "SEAL_FIFTH"
+seal_text = "SEAL_FIFTH_TEXT"
+body_radius = 1.2

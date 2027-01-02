@@ -13,4 +13,7 @@ extends Resource
 
 
 func is_open(hero: HeroState) -> bool:
+	# A road that leads nowhere is never open.
+	if zone == &"":
+		return false
 	return (quest == &"" or hero.quests.has(quest)) and (flag == &"" or hero.flags.get(flag, false))

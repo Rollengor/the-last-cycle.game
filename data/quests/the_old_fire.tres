@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 0
+target = &"cinder_drake"
+count = 1
+text_key = "QUEST_THE_OLD_FIRE_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"the_old_fire"
+name_key = "QUEST_THE_OLD_FIRE"
+desc_key = "QUEST_THE_OLD_FIRE_DESC"
+category = 3
+giver = &"hesta"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 250
+coins = 300
+items = Dictionary[StringName, int]({&"regrowth_tonic": 2})
+offer_lines = PackedStringArray("QUEST_THE_OLD_FIRE_OFFER0")
+active_line = "QUEST_THE_OLD_FIRE_ACTIVE"
+done_lines = PackedStringArray("QUEST_THE_OLD_FIRE_DONE0")

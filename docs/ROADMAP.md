@@ -67,6 +67,14 @@ Steps: (1) maps and roads, then the player walks them; (2) enemies on stand-ins;
 
 After the phone test of 2027-01-02: a second bridge opens the north-east of the gardens, the Sun Court waits for its quest, saving and leaving are separate buttons, and a waystone in each of the four towns takes the hero to any other whose road is open.
 
+## Phase 5c: Ashlands, started 2027-01-02
+
+The player approved the plan and painted three maps: the Last Refuge, the Ash Wastes with their rivers of fire, and the seat of Aurex under the Tree of Time. The road south leaves Sunhaven once the Colossus rests.
+
+Planned: five enemies (an ash hound, an ember spirit, a burnt-out husk that bursts when it dies, an obsidian guard with a shield, one rare beast), Cyrus and three or four others with about five quests, Aurex in three phases as a trial rather than an enemy, then the choice between the two endings.
+
+Steps: (1) maps and roads; (2) enemies on stand-ins; (3) townspeople, quests, dialogue and finds; (4) Aurex and the endings; (5) music; (6) balance and a final playthrough. Step 1 is built: the town and the wastes are toned from snow-white to ash, which also drifts from the sky; the island in the ring of fire is reached by Frost Step. Step 2 is built: ash hounds, ember spirits, burnt husks, obsidian guards and the cinder drake live in the wastes, on stand-ins. Step 3 is built: Cyrus, Hesta, Vesper and Taya in the refuge, seven quests, the four Guardians named (the fourth is Ilva), finds and the Embers set; the main road so far takes a question to Edward and three splinters of the Tree to Cyrus. Step 4 is built: Aurex fights as the four Wardens did, a phase for each pair, the seals of the floor lighting as he goes; then the Tree waits for the choice, which is asked twice and told in five parts. The dawn stops the ash and brings rain to the three places; eternity leaves them. Step 5 is built: the player chose CC0 tracks for the refuge, for the wastes and the hall, for Aurex and for the epilogue. Step 6 is built: with everything done the hero ends the game at level 16, the last; Aurex was raised to 7000 health, so that a scripted fight takes a little over three minutes with the shield up and under two without blocking; the tests play the region from Sunhaven to the new dawn. To try the trial: `godot --path . -s tools/play_aurex.gd`. To try it: `godot --path . -s tools/play_region5.gd`.
+
 ## Open decisions
 
 | Decision | Needed by |

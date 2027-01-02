@@ -32,6 +32,7 @@ func _ready() -> void:
 	EventBus.dialogue_requested.connect(func(npc: NpcData) -> void: open(DialogueScreen.new(npc)))
 	EventBus.reading_requested.connect(func(find: FindData) -> void: open(ReadScreen.new(find)))
 	EventBus.travel_requested.connect(func(from: StringName) -> void: open(TravelScreen.new(from)))
+	EventBus.ending_requested.connect(func() -> void: open(EndingScreen.new()))
 
 
 func is_open() -> bool:

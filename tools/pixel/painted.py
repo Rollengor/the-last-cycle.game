@@ -53,8 +53,18 @@ def line(points, half=7):
     return shapes
 
 
-def picture(zone):
-    return pixelate(Image.open(HERE / "source" / (zone + ".jpg")).convert("RGB"))
+def tint(image, factors):
+    """Darkens and warms a picture, all but its fire."""
+    r, _, b = image.split()
+    fire = ImageChops.multiply(r.point(lambda v: 255 if v > 150 else 0),
+                               ImageChops.subtract(r, b).point(lambda v: 255 if v > 75 else 0))
+    toned = Image.merge("RGB", [band.point(lambda v, f=f: round(v * f)) for band, f in zip(image.split(), factors)])
+    image.paste(toned, (0, 0), ImageChops.invert(fire))
+
+
+def picture(zone, part=None):
+    source = Image.open(HERE / "source" / (zone + ".jpg")).convert("RGB")
+    return pixelate(source.crop(part) if part else source)
 
 
 def floor(image, x0, y0, x1, y1):

@@ -81,6 +81,8 @@ func test_every_exit_leads_somewhere() -> void:
 		check("S" in "".join(zone.layout), "%s: no start" % zone.id)
 		check(ResourceLoader.exists(zone.ground), "%s: no picture %s" % [zone.id, zone.ground])
 		for exit: ZoneExit in zone.exits:
+			if exit.zone == &"":
+				continue
 			check(Content.zones.has(exit.zone), "%s: exit to unknown %s" % [zone.id, exit.zone])
 			check(exit.quest == &"" or Content.quests.has(exit.quest), "%s: unknown quest %s" % [zone.id, exit.quest])
 			if not Content.zones.has(exit.zone):
@@ -95,13 +97,15 @@ func test_every_exit_leads_somewhere() -> void:
 ## Walks the navigation mesh, which is what enemies use, from the start of each zone.
 func test_everything_in_every_zone_can_be_walked_to() -> void:
 	for id: StringName in [&"willowbrook", &"old_forest", &"root_lair", &"crimson_ford", &"crimson_fields", &"scarecrow_field",
-			&"frosthaven", &"frozen_lake", &"ice_ring", &"sunhaven", &"sun_gardens", &"sun_court"]:
+			&"frosthaven", &"frozen_lake", &"ice_ring", &"sunhaven", &"sun_gardens", &"sun_court",
+			&"last_refuge", &"ash_wastes", &"aurex_hall"]:
 		var world: Zone = await open_world(false, id)
 		# With every crossing grown, once the first mesh is in place: a change made sooner is lost.
 		await steps(30)
 		GameState.hero.flags[&"defeated_ancient_root"] = true
 		GameState.hero.flags[&"defeated_scarecrow_king"] = true
 		GameState.hero.flags[&"defeated_solar_colossus"] = true
+		GameState.hero.flags[&"defeated_aurex"] = true
 		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
 			if node is RootCrossing:
 				(node as RootCrossing).interact()
@@ -176,6 +180,18 @@ func test_the_road_to_sunhaven_waits_for_the_thaw() -> void:
 	check(road != null and not road.is_open(GameState.hero), "closed at first")
 	GameState.hero.flags[&"defeated_ice_king"] = true
 	check(road != null and road.is_open(GameState.hero), "open once the winter is over")
+	await close()
+
+
+func test_the_road_to_the_refuge_waits_for_the_colossus() -> void:
+	new_hero()
+	var road: ZoneExit = null
+	for exit: ZoneExit in Content.zones[&"sunhaven"].exits:
+		if exit.zone == &"last_refuge":
+			road = exit
+	check(road != null and not road.is_open(GameState.hero), "closed at first")
+	GameState.hero.flags[&"defeated_solar_colossus"] = true
+	check(road != null and road.is_open(GameState.hero), "open once he rests")
 	await close()
 
 

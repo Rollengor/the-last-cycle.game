@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drake_breath"
+windup = 0.8
+active = 0.2
+recovery = 0.9
+aim_lock = 0.3
+shape = 0
+reach = 3.4
+arc_degrees = 90.0
+damage = 60.0
+knockback = 4.0

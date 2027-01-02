@@ -26,6 +26,7 @@ var _light: BossLight
 var _beam_start: Vector2
 var _beam_turn: float = 1.0
 var _burned: Array[Combatant] = []
+var _lit_seals: int = 0
 
 
 func _ready() -> void:
@@ -91,6 +92,7 @@ func _listen() -> void:
 			_pause_left = PHASE_PAUSE
 			_enter(State.CHASE)
 			EventBus.boss_engaged.emit(self)
+			_light_seals()
 			return
 
 
@@ -294,6 +296,7 @@ func _begin_phase() -> void:
 	var now: BossPhase = boss.phases[phase]
 	_light.stop()
 	_telegraph.stop()
+	_light_seals()
 	sprite.self_modulate = now.tint
 	var standing: Array[Node] = get_tree().get_nodes_in_group(CourtPillar.GROUP)
 	for i: int in mini(now.breaks, standing.size()):
@@ -305,6 +308,16 @@ func _begin_phase() -> void:
 		EventBus.notice.emit(tr(boss.armour_notice))
 	for at: Vector2 in now.summon_at:
 		_summoned.append(summon.call(now.summon, ground_position + at) as Enemy)
+
+
+func _light_seals() -> void:
+	while _lit_seals < mini(boss.phases[phase].sealed, boss.seals.size()):
+		var glow: SealGlow = SealGlow.create(boss.seals[_lit_seals])
+		# A child, so that the lights go with it, but standing on the floor where the seal is.
+		glow.position -= position
+		add_child(glow)
+		EventBus.area_burst.emit(boss.seals[_lit_seals], SealGlow.RADIUS, SealGlow.COLOR)
+		_lit_seals += 1
 
 
 func _on_hurt(_hit: HitInfo) -> void:

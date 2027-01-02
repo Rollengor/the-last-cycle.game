@@ -270,3 +270,75 @@ func test_emeraldlands_from_the_thaw_to_the_rain() -> void:
 	tree.current_scene.queue_free()
 	await tree.process_frame
 	await close()
+
+
+func test_the_ashlands_from_the_rain_to_the_new_dawn() -> void:
+	new_hero()
+	for id: StringName in [&"heart_of_the_cycle", &"the_first_seal", &"the_ancient_root", &"harvest_without_end",
+			&"three_verses", &"the_kings_song", &"a_town_that_does_not_age", &"what_the_ruins_remember",
+			&"the_keeper_of_winter", &"the_day_that_stays", &"the_clockmakers_wheels", &"what_the_orrery_shows",
+			&"the_unsetting_sun"]:
+		GameState.hero.quests[id] = {"done": true, "progress": {}}
+	for flag: StringName in [&"defeated_ancient_root", &"defeated_scarecrow_king", &"defeated_ice_king",
+			&"defeated_solar_colossus"]:
+		GameState.hero.flags[flag] = true
+	Travel.go(&"sunhaven", Vector2.ZERO)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+
+	await _go_through(&"last_refuge")
+	GameState.accept_quest(Content.quests[&"the_one_who_stayed"])
+	# Edward is at the other end of the world: the waystones carry the hero there and back.
+	await _carry_to(&"willowbrook")
+	_talk(&"edward")
+	await _carry_to(&"last_refuge")
+	_do(&"the_one_who_stayed")
+	GameState.accept_quest(Content.quests[&"what_was_given"])
+	await _go_through(&"ash_wastes")
+	_take(&"tree_shard")
+	await _go_through(&"last_refuge")
+	_do(&"what_was_given")
+	GameState.accept_quest(Content.quests[&"the_fifth_seal"])
+
+	await _go_through(&"ash_wastes")
+	await _go_through(&"aurex_hall")
+	var world: Zone = _zone()
+	world.player.max_health = 10000.0
+	world.player.health = 10000.0
+	var boss: Boss = null
+	await until(func() -> bool: return not Combatant.members(Combatant.Team.ENEMY).is_empty(), 120)
+	for enemy: Combatant in Combatant.members(Combatant.Team.ENEMY):
+		if enemy is Boss:
+			boss = enemy as Boss
+	check(boss != null, "Aurex is in his hall")
+	if boss != null:
+		world.player.ground_position = boss.ground_position + Vector2(0.0, 5.0)
+		await steps(5)
+		for i: int in 600:
+			if not boss.is_alive():
+				break
+			var hit: HitInfo = HitInfo.new()
+			hit.amount = 500
+			boss.receive_hit(hit)
+			await tree.physics_frame
+		check(not boss.is_alive(), "the trial is passed")
+		await steps(120)
+		while world.menus.is_open():
+			world.menus.back()
+		TimeTree.choose(TimeTree.DAWN)
+		await _go_through(&"ash_wastes")
+		await _go_through(&"last_refuge")
+		_do(&"the_fifth_seal")
+		check(_zone().is_healed(), "the rain reaches the ash")
+	tree.current_scene.queue_free()
+	await tree.process_frame
+	await close()
+
+
+func _carry_to(zone: StringName) -> void:
+	var from: StringName = GameState.hero.zone
+	check(zone in Waystone.destinations(from), "a stone leads to %s" % zone)
+	Waystone.travel(zone)
+	await until(func() -> bool: return not Travel.busy, 20000)
+	await steps(3)
+	check(GameState.hero.zone == zone, "carried to %s" % zone)

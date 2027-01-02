@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 1
+target = &"live_ember"
+count = 4
+text_key = "QUEST_WATER_THAT_BURNS_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"water_that_burns"
+name_key = "QUEST_WATER_THAT_BURNS"
+desc_key = "QUEST_WATER_THAT_BURNS_DESC"
+category = 1
+giver = &"vesper"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 200
+coins = 160
+items = Dictionary[StringName, int]({&"regrowth_tonic": 2})
+offer_lines = PackedStringArray("QUEST_WATER_THAT_BURNS_OFFER0")
+active_line = "QUEST_WATER_THAT_BURNS_ACTIVE"
+done_lines = PackedStringArray("QUEST_WATER_THAT_BURNS_DONE0")

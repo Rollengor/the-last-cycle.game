@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember_throw"
+windup = 0.8
+active = 0.1
+recovery = 0.5
+aim_lock = 0.3
+shape = 0
+reach = 7.0
+arc_degrees = 60.0
+damage = 0.0
+knockback = 0.0
