@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://systems/quest_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/objective_data.gd" id="goal"]
+
+[sub_resource type="Resource" id="goal0"]
+script = ExtResource("goal")
+type = 2
+target = &"edward"
+count = 1
+text_key = "QUEST_THE_ONE_WHO_STAYED_GOAL0"
+
+[resource]
+script = ExtResource("main")
+id = &"the_one_who_stayed"
+name_key = "QUEST_THE_ONE_WHO_STAYED"
+desc_key = "QUEST_THE_ONE_WHO_STAYED_DESC"
+category = 0
+giver = &"cyrus"
+requires = Array[StringName]([])
+objectives = Array[ExtResource("goal")]([SubResource("goal0")])
+experience = 250
+coins = 100
+items = Dictionary[StringName, int]({&"health_potion": 3})
+offer_lines = PackedStringArray("QUEST_THE_ONE_WHO_STAYED_OFFER0", "QUEST_THE_ONE_WHO_STAYED_OFFER1")
+active_line = "QUEST_THE_ONE_WHO_STAYED_ACTIVE"
+done_lines = PackedStringArray("QUEST_THE_ONE_WHO_STAYED_DONE0", "QUEST_THE_ONE_WHO_STAYED_DONE1")

@@ -98,7 +98,25 @@ def ember_shot():
     save_world("ember_shot", img)
 
 
+def lying():
+    """A living splinter of the Tree and Ilva's lantern."""
+    from PIL import Image
+    from hero import part
+    img = Image.new("RGBA", (32, 32))
+    part(img, (150, 104, 56), [("p", [(8, 27), (13, 12), (19, 4), (22, 8), (18, 18), (14, 28)])])
+    part(img, (252, 208, 90), [("p", [(14, 20), (18, 9), (19, 12), (16, 21)])], 0)
+    part(img, (118, 190, 86), [("e", [19, 12, 27, 18])], 1)
+    save_world("splinter", img)
+    img = Image.new("RGBA", (32, 32))
+    part(img, (90, 74, 60), [("p", [(13, 3), (19, 3), (21, 8), (11, 8)])])
+    part(img, (255, 214, 110), [("p", [(10, 8), (22, 8), (24, 24), (8, 24)])])
+    part(img, (255, 244, 200), [("e", [13, 12, 19, 21])], 0)
+    part(img, (90, 74, 60), [("p", [(7, 24), (25, 24), (23, 29), (9, 29)])])
+    save_world("lantern", img)
+
+
 def main():
+    lying()
     ember_shot()
     write("ash_hound", complete({"idle": (4, True, [hound(head=h) for h in (0, 1, 2, 1)]),
                                  "walk": (13, True, [hound(s) for s in (-5, 0, 5, 0)]),

@@ -56,7 +56,13 @@ BLOCKED = (
 # The fire and the forge: centre and reach of the light.
 LIGHTS = [(672, 382, 80), (333, 565, 55)]
 
-THINGS = {"S": [(28, 20)]}
+# Cyrus by his house and the dead tree, Hesta in the smithy yard, Vesper by the well, Taya on the road east.
+THINGS = {
+    "S": [(28, 20)],
+    "α": [(18, 10)], "β": [(17, 23)], "γ": [(34, 22)], "δ": [(44, 15)],
+    "j": [(11, 6)], "i": [(17, 7)],
+}
+FINDS = {(11, 6): "page_refuge", (17, 7): "inscription_refuge"}
 # The whole refuge is safe.
 SAFE = (0, 0, 56, 31)
 EXITS = (

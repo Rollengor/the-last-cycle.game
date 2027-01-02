@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://systems/equipment_data.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/ui/hunters_charm.png" id="icon"]
+
+[resource]
+script = ExtResource("main")
+id = &"ember_charm"
+name_key = "ITEM_EMBER_CHARM"
+desc_key = "ITEM_EMBER_CHARM_DESC"
+icon = ExtResource("icon")
+category = 2
+rarity = 2
+price = 600
+required_level = 13
+modifiers = Dictionary[StringName, float]({&"crit_chance": 0.12, &"max_mana": 40.0})
+set_id = &"ember"

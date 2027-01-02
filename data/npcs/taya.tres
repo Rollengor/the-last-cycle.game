@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://systems/npc_data.gd" id="main"]
+[ext_resource type="Script" path="res://systems/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_TAYA_SAY0_0")
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_TAYA_SAY1_0")
+after_quest = &"hounds_at_the_wall"
+
+[resource]
+script = ExtResource("main")
+id = &"taya"
+name_key = "NPC_TAYA"
+sheet_path = "res://assets/topdown/npc/taya/taya"
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1")])

@@ -736,3 +736,84 @@ ENEMY_EMBER_SPIRIT,Ember Spirit,Дух жарини
 ENEMY_CINDER_HUSK,Burnt Husk,Вигорілий
 ENEMY_OBSIDIAN_GUARD,Obsidian Guard,Обсидіановий страж
 ENEMY_CINDER_DRAKE,Cinder Drake,Жаровий ящір
+NPC_CYRUS,Cyrus,Сайрус
+NPC_CYRUS_SAY0_0,Sit by the fire. Nobody here will ask where you come from: there is nowhere left to come from.,"Сідай до вогню. Тут ніхто не питає, звідки ти: нема вже звідки приходити."
+NPC_CYRUS_SAY1_0,He remembers my name. I had stopped expecting that.,Він пам’ятає моє ім’я. Я вже й чекати перестав.
+NPC_CYRUS_SAY2_0,"Aurex is no warden. Aurex will not hold you back out of duty, only ask whether you mean it.","Аврекс — не хранитель. Аврекс не спинятиме тебе з обов’язку, лише спитає, чи ти справді цього хочеш."
+NPC_HESTA,Hesta,Геста
+NPC_HESTA_SAY0_0,Iron is the one thing here that still does what I tell it.,"Залізо — єдине, що тут досі мене слухається."
+NPC_HESTA_SAY1_0,"A forge that draws properly. I could cry, if this place let anything wet.","Горн, що тягне як слід. Я б заплакала, якби тут щось могло бути мокрим."
+NPC_VESPER,Vesper,Веспер
+NPC_VESPER_SAY0_0,"I keep the well. It gives the same bucket of water every time, never a drop more.","Я доглядаю колодязь. Щоразу він дає те саме відро води, ні краплею більше."
+NPC_VESPER_SAY1_0,"Boiled over live embers, even this water is good for something.","Закип’ячена на живих жаринах, навіть ця вода на щось годиться."
+NPC_TAYA,Taya,Тая
+NPC_TAYA_SAY0_0,I watch the road. Not much comes down it that is friendly.,Я стежу за дорогою. Дружнього нею ходить небагато.
+NPC_TAYA_SAY1_0,Quiet nights. I had to learn how to sleep through them.,Тихі ночі. Довелося вчитися спати.
+QUEST_THE_ONE_WHO_STAYED,The One Who Stayed,"Той, хто лишився"
+QUEST_THE_ONE_WHO_STAYED_DESC,"Cyrus asks you to take a question to Edward, who sent him here.","Сайрус просить віднести запитання Едвардові, який його сюди вигнав."
+QUEST_THE_ONE_WHO_STAYED_ACTIVE,Edward is in Willowbrook. The waystone by the fire will take you.,Едвард у Вербовому Ручаї. Камінь біля вогню перенесе тебе.
+QUEST_THE_ONE_WHO_STAYED_GOAL0,Ask Edward whether he remembers,"Спитати Едварда, чи пам’ятає"
+QUEST_THE_ONE_WHO_STAYED_OFFER0,"I was a Guardian. I said we should go back and let the year turn, and Edward sent me away for it.","Я був Вартовим. Я казав, що треба повернутися й пустити рік далі, — і за це Едвард мене вигнав."
+QUEST_THE_ONE_WHO_STAYED_OFFER1,The stones in the towns still carry people. Go to him. Ask if he remembers why.,"Камені в містечках досі переносять людей. Піди до нього. Спитай, чи пам’ятає чому."
+QUEST_THE_ONE_WHO_STAYED_DONE0,"He said he was afraid, and that it was not my fault? ... That is more than I hoped for.","Каже, що боявся і що то була не моя вина?.. Це більше, ніж я сподівався."
+QUEST_THE_ONE_WHO_STAYED_DONE1,"Four of us: Edward, Oren, Ilva and me. Then you had better hear what each of us gave.","Нас було четверо: Едвард, Орен, Ільва і я. Тоді тобі треба знати, що віддав кожен."
+QUEST_WHAT_WAS_GIVEN,What Was Given,Що було віддано
+QUEST_WHAT_WAS_GIVEN_DESC,The way to Aurex opens to one who carries living wood of the Tree.,"Шлях до Аврекса відкривається тому, хто несе живе дерево Дерева Часу."
+QUEST_WHAT_WAS_GIVEN_ACTIVE,"Look where the ash is thickest, and beyond the fire.","Шукай там, де попіл найгустіший, і за вогнем."
+QUEST_WHAT_WAS_GIVEN_GOAL0,Gather living shards of the Tree,Зібрати живі тріски Дерева
+QUEST_WHAT_WAS_GIVEN_OFFER0,"Edward gave his memory. Oren gave his years, Ilva her life, and I... I only gave my word, and took it back.","Едвард віддав пам’ять. Орен — свої роки, Ільва — життя, а я… лише дав слово й забрав назад."
+QUEST_WHAT_WAS_GIVEN_OFFER1,"Splinters of the Tree lie in the wastes, still alive. Bring me three and the Tree will know you.","У пустці лежать тріски Дерева, досі живі. Принеси три — і Дерево тебе впізнає."
+QUEST_WHAT_WAS_GIVEN_DONE0,Warm. Still trying to grow. All this time.,Теплі. Досі пробують рости. Увесь цей час.
+QUEST_FORGE_IN_THE_ASH,A Forge in the Ash,Кузня в попелі
+QUEST_FORGE_IN_THE_ASH_DESC,Hesta needs obsidian to line her forge.,"Гесті потрібен обсидіан, щоб викласти горн."
+QUEST_FORGE_IN_THE_ASH_ACTIVE,Mind their shields.,Стережися їхніх щитів.
+QUEST_FORGE_IN_THE_ASH_GOAL0,Bring obsidian shards,Принести уламки обсидіану
+QUEST_FORGE_IN_THE_ASH_OFFER0,The guards out there are made of the only stone that will not crack in my fire. Five shards.,"Стражі в пустці — з єдиного каменю, що не тріскає в моєму вогні. П’ять уламків."
+QUEST_FORGE_IN_THE_ASH_DONE0,Good glass. Come to me when you want something made of it.,Добре скло. Захочеш щось із нього — приходь.
+QUEST_WATER_THAT_BURNS,Water That Burns,"Вода, що горить"
+QUEST_WATER_THAT_BURNS_DESC,Vesper needs live embers to boil the well water.,"Весперу потрібні живі жарини, щоб кип’ятити воду з колодязя."
+QUEST_WATER_THAT_BURNS_ACTIVE,The spirits like the far side of the fire.,Духи люблять той бік вогню.
+QUEST_WATER_THAT_BURNS_GOAL0,Bring live embers,Принести живі жарини
+QUEST_WATER_THAT_BURNS_OFFER0,"The spirits carry embers that never go out. Four would keep my pots going all year, if there were years.","Духи носять жарини, що не гаснуть. Чотирьох стало б моїм казанам на рік, якби роки були."
+QUEST_WATER_THAT_BURNS_DONE0,They hiss in the water. Lovely.,Шиплять у воді. Краса.
+QUEST_HOUNDS_AT_THE_WALL,Hounds at the Wall,Пси під стіною
+QUEST_HOUNDS_AT_THE_WALL_DESC,Taya wants the packs in the wastes thinned.,"Тая хоче, щоб зграї в пустці порідшали."
+QUEST_HOUNDS_AT_THE_WALL_ACTIVE,They run in packs. Do not let them get behind you.,Вони ходять зграєю. Не пускай їх за спину.
+QUEST_HOUNDS_AT_THE_WALL_GOAL0,Hunt ash hounds,Вполювати попелястих псів
+QUEST_HOUNDS_AT_THE_WALL_OFFER0,"They come up to the wall when the fire burns low. Five fewer, and I might shut my eyes.","Вони підходять до стіни, коли вогонь пригасає. Було б на п’ять менше — я б заплющила очі."
+QUEST_HOUNDS_AT_THE_WALL_DONE0,I counted the howls last night. Fewer.,Уночі я рахувала виття. Поменшало.
+QUEST_THE_OLD_FIRE,The Old Fire,Старий вогонь
+QUEST_THE_OLD_FIRE_DESC,A drake guards the broken shrine in the wastes.,Зруйноване святилище в пустці стереже ящір.
+QUEST_THE_OLD_FIRE_ACTIVE,"By the shrine, south and east.","Біля святилища, на південному сході."
+QUEST_THE_OLD_FIRE_GOAL0,Slay the cinder drake,Здолати жарового ящера
+QUEST_THE_OLD_FIRE_OFFER0,Something big sleeps by the old shrine. Its scales would turn any blow. Just saying.,"Біля старого святилища спить щось велике. Його луска відіб’є будь-який удар. Це я так, між іншим."
+QUEST_THE_OLD_FIRE_DONE0,You did it? Sit down before you fall down.,"Невже вдалося? Сідай, поки не впав хто з нас."
+QUEST_ILVAS_LANTERN,The Lantern Across the Fire,Ліхтар за вогнем
+QUEST_ILVAS_LANTERN_DESC,A light shows on the island in the ring of fire.,На острові в кільці вогню щось світиться.
+QUEST_ILVAS_LANTERN_ACTIVE,Perhaps you know a way of stepping over what cannot be walked.,"Може, ти вмієш переступати там, де пройти не можна."
+QUEST_ILVAS_LANTERN_GOAL0,Fetch the lantern from the island,Забрати ліхтар з острова
+QUEST_ILVAS_LANTERN_OFFER0,There is a light on the island. My grandmother said it was hers once. Nobody can cross that fire.,"На острові світло. Бабуся казала, що колись воно було її. Ніхто не перейде той вогонь."
+QUEST_ILVAS_LANTERN_DONE0,Ilva’s lantern. She lit the road for people coming here. I will hang it where she would.,"Ліхтар Ільви. Вона світила дорогу тим, хто йшов сюди. Повішу там, де повісила б вона."
+NPC_EDWARD_CYRUS0,"Cyrus asked you to come? I remember his face. He was weeping, and I told him to go.","Тебе прислав Сайрус? Пригадую його обличчя. Він плакав, а я звелів йому йти."
+NPC_EDWARD_CYRUS1,I was afraid he would persuade me. Tell him it was never his fault.,"Я боявся, що він мене переконає. Скажи, що його вини тут ніколи не було."
+ITEM_TREE_SHARD,Living Splinter,Жива тріска
+ITEM_TREE_SHARD_DESC,"Warm, with one green bud.","Тепла, з однією зеленою брунькою."
+ITEM_ILVA_LANTERN,Ilva’s Lantern,Ліхтар Ільви
+ITEM_ILVA_LANTERN_DESC,It has burned unwatched for a very long time.,Горить без нагляду вже дуже давно.
+ITEM_ASH_BLADE,Ashfall Blade,Клинок попелу
+ITEM_ASH_BLADE_DESC,Black glass on a steel spine.,Чорне скло на сталевому хребті.
+ITEM_DRAKE_MAIL,Drakescale Mail,Кольчуга з луски ящера
+ITEM_DRAKE_MAIL_DESC,"It is warm inside, even here.",Усередині тепло навіть тут.
+ITEM_EMBER_CHARM,Ember Charm,Жаровий оберіг
+ITEM_EMBER_CHARM_DESC,A coal that keeps its own counsel.,"Жаринка, що мовчить про своє."
+ITEM_OBSIDIAN_SHIELD,Obsidian Shield,Обсидіановий щит
+ITEM_OBSIDIAN_SHIELD_DESC,A slab of the guards’ own stone.,"Плита з того самого каменю, що й стражі."
+SET_EMBER,Embers,Жар
+FIND_PAGE_REFUGE,"Cyrus's letter, never sent","Лист Сайруса, так і не надісланий"
+FIND_PAGE_REFUGE_TEXT,"Edward, the ash does not settle. I have waited by this fire longer than we were ever friends. Send for me. I will come.","Едварде, попіл не осідає. Я жду біля цього вогню довше, ніж ми з тобою товаришували. Поклич. Я прийду."
+FIND_PAGE_WASTES,A Guardian's page: Ilva,Сторінка Вартового: Ільва
+FIND_PAGE_WASTES_TEXT,"Ilva went to ask the First Flame to change its mind. She did not come back, and the fields behind her never stopped smouldering.","Ільва пішла просити Перше Полум’я передумати. Вона не повернулася, а поля за нею так і не перестали тліти."
+FIND_INSCRIPTION_ILVA,A grave in the ash,Могила в попелі
+FIND_INSCRIPTION_ILVA_TEXT,"Ilva, Guardian, who gave the most and asked for it back.","Ільва, Вартова, яка віддала найбільше й попросила це назад."
+FIND_INSCRIPTION_REFUGE,Carved in the dead tree,Вирізьблено на мертвому дереві
+FIND_INSCRIPTION_REFUGE_TEXT,"Whoever comes, sit. The fire is for everyone.",Хто б не прийшов — сідай. Вогонь для всіх.

@@ -23,6 +23,7 @@ Nothing here is final. The world is seen from above in pixel art; `tools/pixel/b
 | `world/waystone.png` | The stone of passage in each town | Stand-in |
 | The ash that falls in the Ashlands | Drawn by code | Stand-in |
 | `ash_hound/`, `ember_spirit/`, `cinder_husk/`, `obsidian_guard/`, `cinder_drake/`; `world/ember_shot.png` | Enemies of the Ashlands | Stand-ins |
+| `npc/cyrus`, `hesta`, `vesper`, `taya`; `world/splinter.png`, `lantern.png` | People of the Last Refuge and what is gathered in the wastes | Stand-ins |
 | `zones/test_valley.png` | Drawn tile by tile by `tools/pixel/draw.py` | Only the tests use it |
 | `hero/` | The art kit's ranger in layers. The knight armor, flame sword and heater shield try out the layers | Under review; no heavy, skill, interact or hit animation (he swings or stands instead) |
 | `root/`, `root_node/` | The Ancient Root and the nodes of its armour, drawn flat by `tools/pixel/characters.py` | Stand-ins until the model is approved |

@@ -72,7 +72,12 @@ THINGS = {
     "|": [(21, 16), (24, 20), (39, 23), (43, 26)],
     "_": [(29, 7), (40, 7), (46, 20)],
     "`": [(47, 24)],
+    # The splinters of the Tree, Ilva's lantern on the island, and what was left lying.
+    "ε": [(12, 7), (24, 26), (46, 10)], "ζ": [(35, 14)],
+    "C": [(13, 27), (50, 24), (37, 15)], "j": [(30, 27)], "i": [(9, 9)],
 }
+FINDS = {(13, 27): "ash_chest", (50, 24): "shrine_chest", (37, 15): "island_chest", (30, 27): "page_wastes",
+         (9, 9): "inscription_ilva"}
 # Frost Step, over the fire to the island.
 LEAPS = [((35.6, 9.4), (35.6, 13.8))]
 EXITS = (
