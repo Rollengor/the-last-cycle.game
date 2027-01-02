@@ -4,6 +4,7 @@ in from the west. The low kerb between the pillars is stepped over."""
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_SUN_COURT"
 PAINTED = True
+MUSIC = "gardens"
 RETREAT = "sunhaven"
 HEALED_BY = "defeated_solar_colossus"
 HEAL_ART = "sprout"

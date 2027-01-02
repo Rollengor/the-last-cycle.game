@@ -7,6 +7,7 @@ from painted import box, line, oval, sun_corners
 WIDTH, HEIGHT = 56, 31
 NAME_KEY = "ZONE_SUNHAVEN"
 PAINTED = True
+MUSIC = "sun"
 HEALED_BY = "defeated_solar_colossus"
 HEAL_ART = "sprout"
 RAIN = True

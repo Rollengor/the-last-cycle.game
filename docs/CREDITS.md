@@ -14,6 +14,8 @@ All sound is CC0 (public domain): attribution is not required, and is given with
 | `music_frost` | [Snow Theme](https://opengameart.org/content/snow-theme) | CleytonKauffman |
 | `music_ice` | [Icy Heights](https://opengameart.org/content/icy-heights) | Écrivain |
 | `music_winter_king` | "Epic Boss Battle", from "Boss Battle Music" on opengameart.org | Juhani Junkala (SubspaceAudio) |
+| `music_sun` | [Desert Theme](https://opengameart.org/content/desert-theme) | yd |
+| `music_gardens` | [Desert calmness and fighting](https://opengameart.org/content/desert-calmness-and-fighting-orchestral-141), the calm part | Dizzy Crow |
 | `birds` | [Birds and Wind](https://opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth) | Spring Spring |
 | `swing`, `fireball`, `wolf`, `pickup` | [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx): `blade_01`, `spell_fire_01`, `creature_misc_03`, `item_misc_02` | rubberduck |
 | `hit`, `hurt`, `burst`, `level` | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx): `slam_02`, `slam_05`, `explosion`, `bell_02` | rubberduck |
