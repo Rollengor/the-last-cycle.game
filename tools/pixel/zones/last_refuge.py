@@ -11,6 +11,11 @@ MUSIC = "frost"
 # The picture reads as snow: warmer and darker, it is ash, and ash still falls.
 TINT = (0.88, 0.81, 0.74)
 ASH = True
+# If the year is let turn, the ash stops and the rain comes.
+HEALED_BY = "ending_dawn"
+HEAL_ART = "sprout"
+RAIN = True
+BLOOMS = [(420, 120, 40), (960, 120, 35), (1180, 360, 40), (140, 390, 35), (640, 620, 35), (880, 690, 30)]
 
 BLOCKED = (
     # The cliffs in the four corners.

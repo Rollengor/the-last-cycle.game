@@ -127,7 +127,7 @@ func _draw() -> void:
 	draw_polyline(area, Color(data.color, warming), 2.5, true)
 
 
-## An outline that fills while it is coming, then blocks of ice.
+## An outline that fills while it is coming, then solid blocks.
 func _draw_wall(warming: float, lasting: float) -> void:
 	var base: PackedVector2Array = _wall_outline()
 	var rim: PackedVector2Array = base.duplicate()
@@ -137,7 +137,7 @@ func _draw_wall(warming: float, lasting: float) -> void:
 		draw_polyline(rim, Color(data.color, 0.4 + 0.6 * warming), 2.5, true)
 		return
 	var lift: Vector2 = Vector2(0.0, -26.0)
-	draw_colored_polygon(base, Color(0.1, 0.22, 0.4, lasting))
+	draw_colored_polygon(base, Color(data.wall_foot, lasting))
 	for i: int in 4:
 		var face: PackedVector2Array = PackedVector2Array([base[i], base[(i + 1) % 4], base[(i + 1) % 4] + lift, base[i] + lift])
 		if not Geometry2D.triangulate_polygon(face).is_empty():
@@ -146,7 +146,7 @@ func _draw_wall(warming: float, lasting: float) -> void:
 	var top: PackedVector2Array = PackedVector2Array()
 	for point: Vector2 in base:
 		top.append(point + lift)
-	draw_colored_polygon(top, Color(0.72, 0.88, 0.98, lasting))
+	draw_colored_polygon(top, Color(data.wall_top, lasting))
 	top.append(top[0])
 	draw_polyline(top, Color(0.05, 0.1, 0.2, lasting), 2.0)
 

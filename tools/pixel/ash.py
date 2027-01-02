@@ -89,6 +89,25 @@ def drake(step=0, head=0, glow=0):
     return img
 
 
+def aurex(flare=0, arm=0, turn=0):
+    img, d = blank()
+    for k in range(10):
+        a = tau * k / 10 + turn
+        shape(img, FLAME, [(cos(a - 0.25) * 26, sin(a - 0.25) * 26), (cos(a) * (42 + flare), sin(a) * (42 + flare)),
+                           (cos(a + 0.25) * 26, sin(a + 0.25) * 26)], 1)
+    disc(img, EMBER, 0, 0, 30, 28, 3)
+    for side in (-1, 1):
+        stick(d, CHAR, (side * 18, -2), (side * (34 - arm // 2), 14 + arm), 9)
+        disc(img, HOT, side * (34 - arm // 2), 16 + arm, 7)
+    disc(img, CHAR, 0, -4, 18, 17, 3)
+    disc(img, FLAME, 0, 2, 11 + flare // 2)
+    disc(img, HOT, 0, 4, 6 + flare // 2, width=1)
+    for side in (-1, 1):
+        shape(img, HOT, [(side * 8, -16), (side * 18, -34), (side * 3, -20)], 1)
+        disc(img, DARK, side * 5, 9, 2.5, width=1)
+    return img
+
+
 def ember_shot():
     from PIL import Image
     from hero import part
@@ -118,6 +137,9 @@ def lying():
 def main():
     lying()
     ember_shot()
+    write("aurex", {"idle": (5, True, [aurex(f, turn=t * 0.16) for t, f in enumerate((0, 2, 4, 2))]),
+                    "attack": (12, False, [aurex(-2, -6), aurex(3, -12), aurex(8, 8), aurex(10, 14), aurex(5, 6), aurex(0, 0)]),
+                    "death": (8, False, dying(aurex(2, 8)))}, directions=1, rotate=True)
     write("ash_hound", complete({"idle": (4, True, [hound(head=h) for h in (0, 1, 2, 1)]),
                                  "walk": (13, True, [hound(s) for s in (-5, 0, 5, 0)]),
                                  "attack": (12, False, [hound(head=-3), hound(head=-6), hound(4, 3, 6), hound(-4, 5, 11),

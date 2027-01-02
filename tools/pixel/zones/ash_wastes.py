@@ -10,6 +10,11 @@ RETREAT = "last_refuge"
 MUSIC = "gardens"
 TINT = (0.88, 0.81, 0.74)
 ASH = True
+# If the year is let turn, the ash stops and the rain comes.
+HEALED_BY = "ending_dawn"
+HEAL_ART = "sprout"
+RAIN = True
+BLOOMS = [(200, 200, 40), (560, 130, 35), (880, 120, 35), (180, 480, 40), (520, 640, 40), (980, 560, 40), (1240, 380, 35)]
 
 BLOCKED = (
     # The cliffs.
@@ -82,5 +87,5 @@ FINDS = {(13, 27): "ash_chest", (50, 24): "shrine_chest", (37, 15): "island_ches
 LEAPS = [((35.6, 9.4), (35.6, 13.8))]
 EXITS = (
     ((0, 14.8, 1.2, 2.4), "last_refuge", (52.8, 15.4), ""),
-    ((26.4, 0, 3.0, 1.2), "aurex_hall", (28.0, 27.5), ""),
+    ((26.4, 0, 3.0, 1.2), "aurex_hall", (28.0, 27.5), "the_fifth_seal"),
 )

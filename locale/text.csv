@@ -817,3 +817,38 @@ FIND_INSCRIPTION_ILVA,A grave in the ash,Могила в попелі
 FIND_INSCRIPTION_ILVA_TEXT,"Ilva, Guardian, who gave the most and asked for it back.","Ільва, Вартова, яка віддала найбільше й попросила це назад."
 FIND_INSCRIPTION_REFUGE,Carved in the dead tree,Вирізьблено на мертвому дереві
 FIND_INSCRIPTION_REFUGE_TEXT,"Whoever comes, sit. The fire is for everyone.",Хто б не прийшов — сідай. Вогонь для всіх.
+ENEMY_AUREX,"Aurex, the First Flame","Аврекс, Перше Полум’я"
+AUREX_WORDS,Enough. I did not want your strength. I wanted to see whether you would still be standing when it hurt. The Tree will hear you now.,"Досить. Мені не потрібна була твоя сила. Я хотів побачити, чи стоятимеш ти, коли болітиме. Тепер Дерево тебе почує."
+SEAL_FIFTH,The Fifth Seal,П’ята Печатка
+SEAL_FIFTH_TEXT,"The seal of letting go. Go to the Tree, under the roots, when you are ready to choose.","Печатка відпускання. Іди до Дерева, під коріння, коли настане час обирати."
+QUEST_THE_FIFTH_SEAL,The Fifth Seal,П’ята печатка
+QUEST_THE_FIFTH_SEAL_DESC,"Aurex waits under the Tree of Time, north of the wastes.","Аврекс чекає під Деревом Часу, на північ від пустки."
+QUEST_THE_FIFTH_SEAL_GOAL0,Stand Aurex’s trial,Витримати випробування Аврекса
+QUEST_THE_FIFTH_SEAL_OFFER0,With these the way is open to you. Aurex made the Tree. The fifth place in the engine was always meant for one who is willing to let go.,"З ними шлях для тебе відкритий. Аврекс створив Дерево. П’яте гніздо в механізмі завжди чекало на того, хто згоден відпустити."
+QUEST_THE_FIFTH_SEAL_OFFER1,It will test you with everything you have overcome. Rest first.,"Тебе випробують усім, що тобі довелося здолати. Спочатку перепочинь."
+QUEST_THE_FIFTH_SEAL_ACTIVE,"North, across the wastes.","На північ, через пустку."
+QUEST_THE_FIFTH_SEAL_DONE0,"Then it is in your hands, as it was once in ours. Choose better, or at least choose awake.","Отже, тепер це у твоїх руках, як колись було в наших. Обери краще за нас — або хоч обери з розплющеними очима."
+PROMPT_TREE,The Tree,Дерево
+ENDING_TITLE,The Tree of Time,Дерево Часу
+ENDING_INTRO,"Five seals wake under the roots. The Tree waits. It can take up its cycle again, or hold as it is for ever. This is chosen once.",П’ять печаток прокидаються під корінням. Дерево чекає. Воно може знову піти по колу — або завмерти таким назавжди. Вибір робиться один раз.
+ENDING_DAWN_NAME,A New Dawn,Новий світанок
+ENDING_DAWN_ASK,"The seasons will turn. Things will grow. People will grow old, and some of those you have met will die.","Пори року підуть далі. Усе почне рости. Люди старітимуть, і хтось із тих, кого ти знаєш, помре."
+ENDING_ETERNITY_NAME,Eternity,Вічність
+ENDING_ETERNITY_ASK,Nobody will age and nobody will be lost. Nothing will ever grow again.,Ніхто не старітиме й нікого не буде втрачено. Ніщо більше не виросте.
+ENDING_CONFIRM,Let it be so,Нехай буде так
+ENDING_THE_END,The end. Thank you for walking the whole cycle.,Кінець. Дякуємо за пройдений цикл.
+ENDING_STAY,Stay in the world,Лишитися у світі
+EPILOGUE_DAWN_SPRING,"In Willowbrook the blossom falls, and for the first time nobody minds: it will come again.","У Вербовому Ручаї опадає цвіт, і вперше ніхто не журиться: він повернеться."
+EPILOGUE_DAWN_CRIMSON,"At Crimson Ford the harvest is brought in, and eaten, and the fields are sown anew.","У Багряному Броді збирають урожай, з’їдають його й засівають поля знову."
+EPILOGUE_DAWN_SILVER,"The ice leaves Frosthaven. Liv is a finger taller by autumn, and will not stop mentioning it.",Лід покидає Морозний Прихисток. До осені Лів підростає на палець і нагадує про це всім.
+EPILOGUE_DAWN_EMERALD,In Sunhaven night falls every evening. Samira’s daughter learns what morning is.,"У Сонячній Гавані щовечора настає ніч. Донька Саміри дізнається, що таке ранок."
+EPILOGUE_DAWN_ASH,"Rain reaches the ash. Edward comes to sit by Cyrus’s fire. They do not have long, and they do not waste it.","Дощ доходить до попелу. Едвард приходить посидіти біля Сайрусового вогню. Часу в них небагато, і вони його не гають."
+EPILOGUE_ETERNITY_SPRING,In Willowbrook the blossom hangs where it is. The children have stopped looking up at it.,"У Вербовому Ручаї цвіт висить, де висів. Діти вже не задивляються на нього."
+EPILOGUE_ETERNITY_CRIMSON,At Crimson Ford the sheaves stand full. Nobody remembers how to sow.,"У Багряному Броді снопи стоять повні. Ніхто не пам’ятає, як сіяти."
+EPILOGUE_ETERNITY_SILVER,Frosthaven keeps its snow. Liv has been seven for a very long time.,Морозний Прихисток береже свій сніг. Лів сім років уже дуже давно.
+EPILOGUE_ETERNITY_EMERALD,"Over Sunhaven the noon does not move. It is quiet, and nobody is mourned.","Над Сонячною Гаванню полудень не зрушує. Тихо, і нікого не оплакують."
+EPILOGUE_ETERNITY_ASH,"The ash lies as it fell. Cyrus looks at you for a long while, and then turns back to the fire.","Попіл лежить, як ліг. Сайрус довго дивиться на тебе, а тоді відвертається до вогню."
+NPC_CYRUS_DAWN,Rain on the fire. I have never been so glad to see it hiss.,Дощ у вогнищі. Ніколи ще так не тішило це шипіння.
+NPC_CYRUS_ETERNITY,"I will keep the fire. It does not need me to, any more than it ever did.",Я доглядатиму вогонь. Йому це не потрібно — як і завжди.
+NPC_EDWARD_DAWN,I am getting old. Did you know it starts in the knees? I had forgotten.,"Я старію. Знаєш, це починається з колін? Я забув."
+NPC_EDWARD_ETERNITY,It is the choice I made. I will not tell you that you are wrong. I cannot.,"Колись я обрав так само. Не казатиму, що ти помиляєшся. Не можу."

@@ -9,6 +9,13 @@ PAINTED = True
 RETREAT = "last_refuge"
 MUSIC = "gardens"
 # The gold in the bark of the Tree would otherwise turn the orange of the fire around.
+# If the year is let turn, the ash stops and the rain comes.
+HEALED_BY = "ending_dawn"
+HEAL_ART = "sprout"
+RAIN = True
+BLOOMS = [(330, 520, 40), (1000, 520, 40), (500, 620, 30), (850, 620, 30)]
+# Before the topmost seal, under the roots.
+TIME_TREE = (28, 10)
 OWN_COLORS = ((420, 0, 930, 290),)
 
 BLOCKED = (
@@ -23,5 +30,6 @@ BLOCKED = (
     # The walls beside the way in.
     + line([(566, 672), (566, 766)], 22) + line([(788, 672), (788, 766)], 22)
 )
-THINGS = {"S": [(28, 26)]}
+# Aurex stands in the middle of the floor.
+THINGS = {"S": [(28, 26)], "ω": [(28, 16)]}
 EXITS = (((24.6, 29.8, 6.4, 1.2), "ash_wastes", (27.9, 2.8), ""),)

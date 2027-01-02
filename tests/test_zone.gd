@@ -105,6 +105,7 @@ func test_everything_in_every_zone_can_be_walked_to() -> void:
 		GameState.hero.flags[&"defeated_ancient_root"] = true
 		GameState.hero.flags[&"defeated_scarecrow_king"] = true
 		GameState.hero.flags[&"defeated_solar_colossus"] = true
+		GameState.hero.flags[&"defeated_aurex"] = true
 		for node: Node in tree.get_nodes_in_group(Interactable.GROUP):
 			if node is RootCrossing:
 				(node as RootCrossing).interact()

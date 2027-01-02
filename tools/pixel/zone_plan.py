@@ -26,7 +26,7 @@ DEFAULTS = {
     "WOODS": (), "SEED": 1, "CHAPELS": (), "KEEPS": (), "BOULDERS": (), "FINDS": {}, "PAINTED": False,
     "BLOCKED": [], "WATER": [], "HOLES": [], "CROWNS": [], "LIGHTS": [],
     "ROOTS": [], "ECHOES": [], "LEAPS": [], "SUNWAYS": [], "PILLARS": [], "RAIN": False, "ROOFS": [], "HEAL_ART": "blossom", "HEALED_BY": "", "PEACEFUL": False, "BLOOMS": [],
-    "MUSIC": "", "BIRDS": False, "COPIES": (), "WAYSTONE": (0, 0), "TINT": (), "ASH": False, "OWN_COLORS": (),
+    "MUSIC": "", "BIRDS": False, "COPIES": (), "WAYSTONE": (0, 0), "TINT": (), "ASH": False, "OWN_COLORS": (), "TIME_TREE": (0, 0),
 }
 # Characters that nothing walks through.
 SOLID = "TNYRWHAUGIFfOQiCVcKko~^#"
@@ -240,6 +240,7 @@ class Plan:
             "pillars = Array[Vector3]([%s])" % ", ".join(
                 "Vector3(%g, %g, %g)" % (round(x / 24, 2), round(y / 24, 2), round(r / 24, 2)) for x, y, r in self.PILLARS),
             "waystone = Vector2(%g, %g)" % tuple(self.WAYSTONE),
+            "time_tree = Vector2(%g, %g)" % tuple(self.TIME_TREE),
             "rain = %s" % str(self.RAIN).lower(), "ash = %s" % str(self.ASH).lower(),
             'music = &"%s"' % self.MUSIC, "birds = %s" % str(self.BIRDS).lower(),
             'healed_by = &"%s"' % self.HEALED_BY, "peaceful = %s" % str(self.PEACEFUL).lower(),

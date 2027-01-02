@@ -34,6 +34,8 @@ extends Resource
 @export var pillars: Array[Vector3] = []
 ## Where the waystone of a town stands. Zero means there is none.
 @export var waystone: Vector2 = Vector2.ZERO
+## Where the Tree of Time is reached. Zero means it is not here.
+@export var time_tree: Vector2 = Vector2.ZERO
 ## Ash drifts down until the zone is healed.
 @export var ash: bool = false
 ## Rain falls once healed, under a softer evening light.

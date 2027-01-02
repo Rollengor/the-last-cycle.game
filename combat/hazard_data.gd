@@ -16,3 +16,6 @@ extends Resource
 @export var slow_time: float = 0.0
 ## Length and thickness in metres of a wall that rises here when the warning ends, or zero.
 @export var wall: Vector2 = Vector2.ZERO
+## The top of the risen wall and the ground under it; ice unless said otherwise.
+@export var wall_top: Color = Color(0.72, 0.88, 0.98)
+@export var wall_foot: Color = Color(0.1, 0.22, 0.4)

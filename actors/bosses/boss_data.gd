@@ -3,6 +3,8 @@ extends EnemyData
 ## A boss: it stays in its place and goes through its phases. `wake_range` is how close wakes it.
 
 ## It sleeps until this quest is accepted, so that it can be looked at first.
+## Places on the floor, on the ground, that light as its phases pass.
+@export var seals: PackedVector2Array = PackedVector2Array()
 @export var quest: StringName
 @export var phases: Array[BossPhase] = []
 ## What it says as it falls.

@@ -17,9 +17,19 @@ script = ExtResource("entry")
 lines = PackedStringArray("NPC_CYRUS_SAY2_0")
 after_quest = &"what_was_given"
 
+[sub_resource type="Resource" id="dawn"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_CYRUS_DAWN")
+after_flag = &"ending_dawn"
+
+[sub_resource type="Resource" id="eternity"]
+script = ExtResource("entry")
+lines = PackedStringArray("NPC_CYRUS_ETERNITY")
+after_flag = &"ending_eternity"
+
 [resource]
 script = ExtResource("main")
 id = &"cyrus"
 name_key = "NPC_CYRUS"
 sheet_path = "res://assets/topdown/npc/cyrus/cyrus"
-greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("g2")])
+greetings = Array[ExtResource("entry")]([SubResource("g0"), SubResource("g1"), SubResource("g2"), SubResource("dawn"), SubResource("eternity")])
